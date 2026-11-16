@@ -10,8 +10,14 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
 
 ## 公開を検出 — 収録の候補
 
-次の版らしいリンクが一次ソースに出ている。 (1 自治体)
+次の版らしいリンクが一次ソースに出ている。 (2 自治体)
 
+- **kawaguchi** (saitama) — 収録 `2026-01--2026-12` (2026-12 末)
+  - 令和9年 地区1(PDFファイル:585.1KB) → https://www.city.kawaguchi.lg.jp/material/files/group/94/R91.pdf
+  - 令和9年 地区2(PDFファイル:589.2KB) → https://www.city.kawaguchi.lg.jp/material/files/group/94/92.pdf
+  - 令和9年 地区3(PDFファイル:588.2KB) → https://www.city.kawaguchi.lg.jp/material/files/group/94/93.pdf
+  - 令和9年 地区4(PDFファイル:585.4KB) → https://www.city.kawaguchi.lg.jp/material/files/group/94/94.pdf
+  - 令和9年 地区5(PDFファイル:600.9KB) → https://www.city.kawaguchi.lg.jp/material/files/group/94/95.pdf
 - **setagaya** (tokyo) — 収録 `2025-12--2026-12` (2026-12 末) / 現行 令和8年版
   - 令和9年(2027年)版資源とごみの収集カレンダー（PDF） → https://www.city.setagaya.lg.jp/02241/27859.html
 
@@ -33,7 +39,7 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
 
 ## 未検出
 
-次の版はまだ見当たらない。 (36 自治体)
+次の版はまだ見当たらない。 (35 自治体)
 
 - **arakawa** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.city.arakawa.tokyo.jp/portal/gomi/index.html
@@ -61,8 +67,6 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
   - 探した年: 2027 / 令和9 — https://www.city.kadoma.osaka.jp/kurashi/gomi/9/35805.html
 - **kamifurano-town** (hokkaido) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.town.kamifurano.hokkaido.jp/index.php?id=333
-- **kawaguchi** (saitama) — 収録 `2026-01--2026-12` (2026-12 末)
-  - 探した年: 2027 / 令和9 — https://www.city.kawaguchi.lg.jp/soshiki/01100/040/4/2/3488.html
 - **kawasaki** (kanagawa) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.city.kawasaki.jp/kurashi/category/261-0-0-0-0-0-0-0-0-0.html
 - **koto** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度版 地区別 資源回収・ごみ収集日一覧
