@@ -1,0 +1,251 @@
+metadata:
+  city: koshigaya
+  course: "7"
+  course_name_ja: 第7地区
+  areas:
+    - name: 大字中島
+      yomi: おおあざなかじま
+      machiaza_id: 112224-0051000
+    - name: 大字花田
+      yomi: おおあざはなた
+      machiaza_id: 112224-0002000
+    - name: 大字増林
+      yomi: おおあざましばやし
+      machiaza_id: 112224-0084000
+    - name: 大字増森
+      yomi: おおあざましもり
+      machiaza_id: 112224-0081000
+    - name: 大沢4丁目（越谷野田線の南側）
+      yomi: おおさわ
+      machiaza_id: 112224-0010004
+      note: 1番台〜5番台と、17番台〜20番台 （住居表示区域の例：1番○号）
+    - name: 大沢（越谷野田線の南側）
+      yomi: おおさわ
+      machiaza_id: 112224-0010000
+      note: 3100〜3299
+    - name: 越ヶ谷
+      yomi: こしがや
+      machiaza_id: 112224-0004000
+    - name: 中島1丁目
+      yomi: なかじま
+      machiaza_id: 112224-0017001
+    - name: 中島2丁目
+      yomi: なかじま
+      machiaza_id: 112224-0017002
+    - name: 中島3丁目
+      yomi: なかじま
+      machiaza_id: 112224-0017003
+    - name: 花田1丁目
+      yomi: はなた
+      machiaza_id: 112224-0020001
+    - name: 花田2丁目（越谷野田線の南側）
+      yomi: はなた
+      machiaza_id: 112224-0020002
+      note: 16番台〜21番台と、26番台〜29番台と、34番台（例：16番○号〜21番○号）
+    - name: 花田3丁目
+      yomi: はなた
+      machiaza_id: 112224-0020003
+    - name: 花田4丁目
+      yomi: はなた
+      machiaza_id: 112224-0020004
+    - name: 花田5丁目
+      yomi: はなた
+      machiaza_id: 112224-0020005
+    - name: 花田6丁目
+      yomi: はなた
+      machiaza_id: 112224-0020006
+    - name: 花田7丁目
+      yomi: はなた
+      machiaza_id: 112224-0020007
+    - name: 東越谷10丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029010
+    - name: 東越谷1丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029001
+    - name: 東越谷2丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029002
+    - name: 東越谷3丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029003
+    - name: 東越谷4丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029004
+    - name: 東越谷5丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029005
+    - name: 東越谷6丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029006
+    - name: 東越谷7丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029007
+    - name: 東越谷8丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029008
+    - name: 東越谷9丁目
+      yomi: ひがしこしがや
+      machiaza_id: 112224-0029009
+    - name: 増林1丁目
+      yomi: ましばやし
+      machiaza_id: 112224-0042001
+    - name: 増林2丁目
+      yomi: ましばやし
+      machiaza_id: 112224-0042002
+    - name: 増林3丁目
+      yomi: ましばやし
+      machiaza_id: 112224-0042003
+    - name: 増森1丁目
+      yomi: ましもり
+      machiaza_id: 112224-0049001
+    - name: 増森2丁目
+      yomi: ましもり
+      machiaza_id: 112224-0049002
+    - name: 宮前1丁目
+      yomi: みやまえ
+      machiaza_id: 112224-0036001
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度版
+    source_url: https://www.city.koshigaya.saitama.jp/kurashi_shisei/kurashi/gomi_recycle/gomicalendar/files/R8-07.pdf
+    extracted_at: 2026-11-28
+    extracted_by: claude-opus-5-5
+    verified_by: Claude(越谷市「ごみ収集カレンダー」令和8年度版の地区別PDF (第1〜第10地区) の色ベース抽出。日番号も品目名もアウトライン図版のため、品目ごとのセルの塗り (ベクタ矩形) の色と位置だけで判定し、行数を暦の週数と照合。expandRange 再展開で全365日を自己照合。音声対応版 (日付×品目のテキスト HTML、当月分のみ公開) と取得できた月を全地区全日で照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_specific
+    dates: &a2
+      - 2026-04-02
+      - 2026-04-16
+      - 2026-04-30
+      - 2026-05-14
+      - 2026-05-28
+      - 2026-06-11
+      - 2026-06-25
+      - 2026-07-09
+      - 2026-07-23
+      - 2026-08-06
+      - 2026-08-20
+      - 2026-09-03
+      - 2026-09-17
+      - 2026-10-01
+      - 2026-10-15
+      - 2026-10-29
+      - 2026-11-12
+      - 2026-11-26
+      - 2026-12-10
+      - 2026-12-24
+      - 2027-01-14
+      - 2027-01-28
+      - 2027-02-11
+      - 2027-02-25
+      - 2027-03-11
+      - 2027-03-25
+  - category: plastic
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-04-08
+      - 2026-04-22
+      - 2026-05-06
+      - 2026-05-20
+      - 2026-06-03
+      - 2026-06-17
+      - 2026-07-01
+      - 2026-07-15
+      - 2026-07-29
+      - 2026-08-12
+      - 2026-08-26
+      - 2026-09-09
+      - 2026-09-23
+      - 2026-10-07
+      - 2026-10-21
+      - 2026-11-04
+      - 2026-11-18
+      - 2026-12-02
+      - 2026-12-16
+      - 2027-01-06
+      - 2027-01-20
+      - 2027-02-03
+      - 2027-02-17
+      - 2027-03-03
+      - 2027-03-17
+      - 2027-03-31
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates:
+      - 2026-04-09
+      - 2026-04-23
+      - 2026-05-07
+      - 2026-05-21
+      - 2026-06-04
+      - 2026-06-18
+      - 2026-07-02
+      - 2026-07-16
+      - 2026-07-30
+      - 2026-08-13
+      - 2026-08-27
+      - 2026-09-10
+      - 2026-09-24
+      - 2026-10-08
+      - 2026-10-22
+      - 2026-11-05
+      - 2026-11-19
+      - 2026-12-03
+      - 2026-12-17
+      - 2027-01-07
+      - 2027-01-21
+      - 2027-02-04
+      - 2027-02-18
+      - 2027-03-04
+      - 2027-03-18
+  - category: beverage_can
+    pattern: monthly_specific
+    dates:
+      - 2026-04-01
+      - 2026-04-15
+      - 2026-04-29
+      - 2026-05-13
+      - 2026-05-27
+      - 2026-06-10
+      - 2026-06-24
+      - 2026-07-08
+      - 2026-07-22
+      - 2026-08-05
+      - 2026-08-19
+      - 2026-09-02
+      - 2026-09-16
+      - 2026-09-30
+      - 2026-10-14
+      - 2026-10-28
+      - 2026-11-11
+      - 2026-11-25
+      - 2026-12-09
+      - 2026-12-23
+      - 2027-01-13
+      - 2027-01-27
+      - 2027-02-10
+      - 2027-02-24
+      - 2027-03-10
+      - 2027-03-24
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: cloth
+    pattern: monthly_specific
+    dates: *a1
+  - category: paper
+    pattern: monthly_specific
+    dates: *a2
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始休止
