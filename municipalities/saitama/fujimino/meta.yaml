@@ -1,0 +1,19 @@
+handle: fujimino
+name_ja: ふじみ野市
+region_ja: 埼玉県
+code: "11245"
+source:
+  index_url: https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/haikibutsutaisakugakari/kateigomi/wakekatadasikta/2415.html
+  schedule_url: https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/haikibutsutaisakugakari/kateigomi/wakekatadasikta/2415.html
+notes:
+  - "一次ソース: 市公式「家庭ごみの分け方・出し方、地域別収集カレンダー」配下の令和8年度 地域別収集カレンダー PDF (A〜D 地域、2026A〜D.pdf、各 A3判 1 ページ・InDesign 製)。収録期間 2026-04〜2027-03 は入口ページの「令和8年度4月1日から令和9年3月31日」の明記が裏付ける。CSV/曜日一覧表のオープンデータは無し。"
+  - "ライセンス: 市サイトに CC 等の宣言なし (proprietary-site)。収集日という事実データを抽出して収録 (所沢・朝霞と同じ整理)。市の分別アプリ「ごみすけ」は第三者商用のため一次にも照合にも使わない。"
+  - "収録単位: 市の地域区分そのままの 4 コース (A〜D地域、course-A〜D)。地区割は各 PDF 冒頭の町名リストと入口ページ HTML の列挙が一致することを確認済み。番地で割れる町 (亀久保・福岡1丁目・苗間字街道西・大井中央1丁目ほか) は判別子を area の name に含めた (例「亀久保1601番地以降」「苗間字街道西の一部地域（市道より南側）」)。area は全 71 件。"
+  - "種別 7 区分 → 正典 10 語彙 (語彙追加なし): もやすごみ=burnable / 容プラ (容器包装プラスチック類) と容器以外プラ (容器包装以外のプラスチック類) はどちらも plastic (収集日が違うだけ。統合されるため plastic は水曜+隔週月曜の実日付列挙になる) / 資源物1 (びん・新聞紙・ダンボール・紙パック・布類、同日) =glass_bottle+paper+cloth / 資源物2 (飲み物のかん・ペットボトル・雑誌・雑がみ、同日) =beverage_can+pet_bottle+paper (紙は両グループに出るため毎週木曜収集になる) / もやさないごみ・有害ごみ・粗大ごみ (同日、凡例表記「有害・粗大」) =non_burnable+hazardous+oversized。"
+  - "粗大ごみ: 分別 BOOK (令和8年度版「家庭の資源物とごみの分け方・出し方BOOK」) でも集積所に出す区分で、一部品目 (自転車・ソファー等) は有料の粗大ごみ処理手数料納付券を貼る方式。申込制の戸別収集ではないため oversized を rules に含めた。"
+  - "収集リズム: もやすごみは週2回 (地域で曜日が異なる)、紙は毎週木曜。資源物1/2 は木曜を、もやさない・有害・粗大 と容器以外プラは月曜を、それぞれ隔週で分け合う (月跨ぎで連続する隔週サイクル。第n曜日では表せないため monthly_specific で実日付列挙)。"
+  - "年末年始: 通年カレンダーに実日付で明示 (calendar-explicit)。全地域とも最終収集は 12/30、12/31〜1/1 は収集なし、再開は 1/4 (ほかに 12/28 月曜は A・C 地域のみ、12/29 火曜は B・D 地域のみ収集なし)。weekly 規則に当たる 12/31・1/1 は cancelled override で表現。"
+  - "抽出の罠: この PDF は一部環境の pdftotext では Adobe-Japan1 マッピング欠落で 1 文字も取れず画像 PDF に見えるが、テキスト層は健全で pdfplumber では全文字が読める (survey の「pdftotext でテキスト層あり」は pdfplumber 前提では正しい)。6 週必要な月 (5・8・1月) は最終週を最終行セルの斜め分割で表し、分割側の日付 (例 8/31) にはラベル文字列が無い。"
+  - "検証 (2026-11-28): (1) 日本語版内部照合 — 品目ラベル文字列とセル背景色 (品目と 1 対 1 の CMYK 6 色) が全セル一致 (地域あたり文字列あり 255 セル全一致、斜め分割の 3 セルは色で決定)。(2) 自己検証 — 生成規則の再展開が抽出実日付と 4 コースとも完全一致。(3) 独立照合 — 市公式の英語版カレンダー PDF (2026Aarea〜Darea.pdf、別組版・全面アウトライン化) を日付数字+背景色だけで独立抽出し、生成 course と全日 diff してゼロ不一致 (英語版の収集セル A/B 412 件、C/D 410 件)。独立項目 40 パターン (4 コース × 10 品目) ゼロ不一致 → 片側性誤り 95% 信頼で <7.5%/パターン。地区割は入口ページ HTML と PDF 冒頭リストの二重表現で照合済み。"
+  - "未完: areas の yomi / machiaza_id は未付与。デジタル庁 ABR (data.address-br.digital.go.jp) が収録作業環境 (海外 egress) から CloudFront に 403 で遮断され取得できなかったためで、推測では付けない。日本国内の環境で tools/pdf-extractor/fujimino/fetch-yomi.mjs を実行してから make regen HANDLE=fujimino すれば付与される (build の ABR 引き当ては実装済み)。"
+  - "次回更新: 令和9年度版カレンダー (2027-04〜2028-03) の公開後に fetch → build → verify を再実行。PDF のファイル名 (2026A.pdf 等) と入口ページのリンクが版ごとに変わる点に注意。"

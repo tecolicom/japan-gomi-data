@@ -1,0 +1,64 @@
+# ふじみ野市。地域収集カレンダー凡例の 7 区分を正典語彙へ割り当てる。
+#   もやすごみ / もやさないごみ・有害ごみ・粗大ごみ (同日) / 資源物1 (同日) /
+#   資源物2 (同日) / 容プラ (容器包装プラスチック類) / 容器以外プラ (容器包装以外のプラスチック類)
+# 「資源物1」は びん・新聞紙・ダンボール・紙パック・布類、「資源物2」は
+# 飲み物のかん・ペットボトル・雑誌・雑がみ の同日収集。紙 (paper) は両グループに
+# 含まれるため、結果として毎週木曜に収集される。
+# 「もやさないごみ・有害ごみ・粗大ごみ」はカレンダー上ひとつの区分 (同じ色・同じ日) で、
+# もやさないごみ=non_burnable / 有害ごみ=hazardous / 粗大ごみ=oversized へ分解する。
+# 容プラと容器以外プラはどちらも plastic で、収集日が違うだけである。
+categories:
+  - burnable
+  - plastic
+  - pet_bottle
+  - beverage_can
+  - glass_bottle
+  - paper
+  - cloth
+  - non_burnable
+  - hazardous
+  - oversized
+overrides:
+  burnable:
+    label: もやすごみ
+    short: もやす
+  plastic:
+    label: 容器包装プラスチック類
+    short: 容プラ
+  pet_bottle:
+    label: ペットボトル
+  beverage_can:
+    label: 飲み物のかん
+    short: かん
+  glass_bottle:
+    label: びん
+  paper:
+    label: 新聞紙・ダンボール・紙パック・雑誌・雑がみ
+    short: 紙
+  cloth:
+    label: 布類
+    short: 布
+  non_burnable:
+    label: もやさないごみ
+    short: もやさない
+  hazardous:
+    label: 有害ごみ
+    short: 有害
+  oversized:
+    label: 粗大ごみ
+    short: 粗大
+
+# 参考情報: 市区の括り名 (同日一括回収の呼称)。データ本体は構成カテゴリへ分解済み。
+groups:
+  - label: 資源物1
+    short: 資源物1
+    members: [glass_bottle, paper, cloth]
+    note: びん、新聞紙、ダンボール、紙パック、布類
+  - label: 資源物2
+    short: 資源物2
+    members: [beverage_can, pet_bottle, paper]
+    note: 飲み物のかん、ペットボトル、雑誌・雑がみ
+  - label: もやさないごみ・有害ごみ・粗大ごみ
+    short: 有害・粗大
+    members: [non_burnable, hazardous, oversized]
+    note: カレンダー凡例の表記は「有害・粗大」。もやさないごみと同日収集

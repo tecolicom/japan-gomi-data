@@ -12,14 +12,16 @@ calendar_urls:
 - https://www.city.fujimino.saitama.jp/material/files/group/19/2026C.pdf
 - https://www.city.fujimino.saitama.jp/material/files/group/19/2026D.pdf
 verify_sources:
-- app
+- 英語版カレンダーPDF (2026Aarea〜Darea.pdf、市公式・別組版)
 license: proprietary-site
 difficulty: 3
 district_unit: 地域
 district_count_approx: 4
-yearend: unknown
-notes: 令和8年度(2026/4〜2027/3)版。市内を4地域(A〜D)に分割、地域別収集カレンダーPDF (2026A〜D.pdf, 各約300KB)。pdftotext でテキスト層あり=日付入りカレンダー本体
-  に加え、各PDF冒頭に対象町名(例A:池上/上ノ原1〜3丁目/亀久保1601番地以降/駒林…) と分別品目(資源物1=びん・新聞紙・ダンボール・紙パック・布類 ほか)を列挙。 丁目・番地単位の分割あり(亀久保が番地で分かれる)。年末年始はカレンダーPDF内に
-  日付で入る可能性が高いが未精読(unknown)。収集曜日OD・CSVなし。多言語版・ ごみ分別アプリあり。日付入りテキスト層PDFで機械抽出しやすく難度は中。
-surveyed_at: '2026-07-17'
+yearend: calendar-explicit
+notes: 令和8年度(2026/4〜2027/3)版。市内を4地域(A〜D)に分割、地域別収集カレンダーPDF (2026A〜D.pdf, 各約300KB、A3判1ページ)。【2026-11-28
+  収録済み】訂正 — 「pdftotext でテキスト層あり」は環境依存で、一部環境の pdftotext では Adobe-Japan1 マッピング欠落により 1 文字も取れない (画像 PDF に見える)。テキスト層自体は健全で
+  pdfplumber では全文字 (町名リスト・凡例・各日の品目ラベル) が読める。各PDF冒頭に対象町名(例A:池上/上ノ原1〜3丁目/亀久保1601番地以降/駒林…) と分別品目(資源物1=びん・新聞紙・ダンボール・紙パック・布類
+  ほか)を列挙。丁目・番地単位の分割あり(亀久保が番地で分かれる)。年末年始はカレンダーに実日付で明示 (calendar-explicit、12/31〜1/1 休止)。6週必要な月は最終行セルの斜め分割で最終週を表し、分割側の日付はラベル文字列が無くセル背景色で判定。収集曜日OD・CSVなし。照合は英語版カレンダーPDF
+  (別組版) で実施し全日一致。ごみ分別アプリ (ごみすけ) は第三者商用のため不採用。詳細は meta.yaml。
+surveyed_at: '2026-11-28'
 granularity: dates
