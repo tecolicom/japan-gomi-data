@@ -1,5 +1,7 @@
 # japan-gomi-data
 
+![japan-gomi-data — 日本の自治体ごみ収集カレンダー オープンデータ](docs/images/social-preview.png)
+
 日本の自治体の家庭ごみ収集カレンダーを機械可読なオープンデータとして集約するリポジトリ。
 **公開ページ (カレンダー購読はこちら): https://tecolicom.github.io/japan-gomi-data/**
 調査の背景と経緯は解説記事 [「ごみの日」データを東京・埼玉の 125 自治体で調べた](https://zenn.dev/tecolicom/articles/gomi-open-data-survey-125) を参照。
