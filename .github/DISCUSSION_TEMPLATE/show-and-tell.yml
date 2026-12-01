@@ -60,22 +60,36 @@ body:
     id: environment
     attributes:
       label: 実行環境
-      description: OS、ローカルかクラウドか。ローカル LLM ならハードウェアも
-      placeholder: macOS / ローカル / M3 Max 128GB
+      description: OS、端末やホストアプリ (iTerm、cmux、VS Code、デスクトップアプリなど)、ローカルかクラウドか。ローカル LLM ならハードウェアも
+      placeholder: macOS / iTerm2 / ローカル / M3 Max 128GB
 
   - type: input
-    id: minutes
+    id: settings
     attributes:
-      label: かかった時間 (分)
-      description: 数字だけ。開始から収録 (または撤退) まで
+      label: 主な設定
+      description: 補助モデル、推論の強さ、権限の扱いなど、結果に効きそうなもの
+      placeholder: Advisor に claude-fable-5-2 を指定
+
+  - type: input
+    id: elapsed_minutes
+    attributes:
+      label: 実時間 (分)
+      description: 数字だけ。開始から収録 (または撤退) までの経過時間
       placeholder: "70"
+
+  - type: input
+    id: active_minutes
+    attributes:
+      label: 正味の時間 (分)
+      description: 数字だけ。エージェントが実際に動いていた時間 (人の返事待ちを除く)
+      placeholder: "25"
 
   - type: input
     id: interventions
     attributes:
       label: 人が介入した回数
       description: 数字だけ。停止点への返答も 1 回と数えます
-      placeholder: "2"
+      placeholder: "1"
 
   - type: input
     id: input_tokens

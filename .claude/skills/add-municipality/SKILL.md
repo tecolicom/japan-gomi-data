@@ -22,7 +22,8 @@ date '+%Y-%m-%dT%H:%M:%S%z'
 ```
 
    以後、人に判断を求めて返事をもらうたびに 1 回と数える (停止点への返答も含む)。
-   何を聞いて何と答えたかも控えておく。
+   何を聞いて何と答えたかも控えておく。**止まる直前と返事を受けた直後にも `date` を取る。**
+   返事待ちの時間を除いた正味の時間を出すため。
 2. `docs/playbook.md` を読む。
 3. handle をレジストリで引く。
 
@@ -205,8 +206,10 @@ make test                    # 全ゲート
 | 結果 | 収録した / 途中まで / 撤退した / 調査だけ |
 | エージェント | |
 | モデル | extracted_by と同じ表記 |
-| 実行環境 | OS、ローカル / クラウド。ローカル LLM ならハードウェア |
-| かかった時間 (分) | 開始と終了の date から計算。数字だけ |
+| 実行環境 | OS、端末やホストアプリ、ローカル / クラウド。ローカル LLM ならハードウェア |
+| 主な設定 | 補助モデル・推論の強さ・権限の扱いなど、分かる範囲で |
+| 実時間 (分) | 開始と終了の date の差。数字だけ |
+| 正味の時間 (分) | 実時間から返事待ち (止まる直前〜返事を受けた直後) を引いたもの。数字だけ |
 | 人が介入した回数 | 数字だけ。続けて何を聞いて何と答えたか |
 | 入力トークン数 | キャッシュの読み込みも含めた合計。数字だけ |
 | 出力トークン数 | 数字だけ |
@@ -214,6 +217,16 @@ make test                    # 全ゲート
 | コース数 / 町丁目数 | |
 | 照合 | 何と照合して、何日分で不一致いくつか |
 ```
+
+   実行環境とエージェントの版は、聞かずにまず自分で調べる。版番号は細かくしすぎない (macOS は 15.8 程度)。
+
+```bash
+sw_vers -productVersion 2>/dev/null || uname -sr          # OS
+sysctl -n machdep.cpu.brand_string hw.memsize 2>/dev/null  # CPU とメモリ (macOS)
+echo "$TERM_PROGRAM $TERM_PROGRAM_VERSION ${TMUX:+tmux}"   # 端末 (iTerm.app / vscode など)
+```
+
+   エージェント自身の版はそれぞれのコマンドで (`claude --version` など)。
 
    最後に、Show and tell のフォーム
    (https://github.com/tecolicom/japan-gomi-data/discussions/new?category=show-and-tell)
