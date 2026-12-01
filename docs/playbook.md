@@ -227,6 +227,10 @@ ABR 町字マスターを引く `abr.mjs` も含めてそこが正典。
 5. 一次ソースのスナップショットは **テキスト / CSV 由来のときだけ** `docs/sources/<handle>_…_<日付>` へ置く。
    HTML / PDF 由来は置かない慣行になっている (2026-08-19 時点で 34 収録中 4 件のみ。
    いずれも chofu / iruma / suginami / tokyo-nakano で、fetch から再取得できるものは残していない)
+6. **作業記録を残す** (収録でも撤退でも)。エージェント・モデル・かかった時間・介入回数・トークン数・
+   結果を、`.github/DISCUSSION_TEMPLATE/show-and-tell.yml` と同じ項目で報告する。
+   書式は `.claude/skills/add-municipality/SKILL.md` Phase 4 の 6。開始時刻は着手時に `date` で控える。
+   確かめられない欄 (トークン数など) は推測で埋めない
 
 ## 5. エージェント並行運用 (統括者向け)
 
