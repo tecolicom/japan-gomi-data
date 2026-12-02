@@ -75,9 +75,9 @@ function resolveArea({ name, base }) {
   const chomes = chomesOf(name);
   let ids = [];
   if (chomes.length) {
-    ids = rows.filter((r) => chomes.includes(r.chome_number)).map((r) => r.id);
+    ids = rows.filter((r) => chomes.includes(r.chome_number)).map((r) => `${r.lg}-${r.id}`);
   } else {
-    ids = rows.filter((r) => r.chome_number == null).map((r) => r.id);
+    ids = rows.filter((r) => r.chome_number == null).map((r) => `${r.lg}-${r.id}`);
   }
   if (ids.length) {
     area.machiaza_id = ids;
