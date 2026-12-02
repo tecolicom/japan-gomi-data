@@ -129,4 +129,4 @@ body:
     id: notes
     attributes:
       label: ひとこと
-      description: 転んだところ、面白かったところ、手順書に足りないと思ったところなど
+      description: つまずいたところ、面白かったところ、手順書に足りないと思ったところなど
