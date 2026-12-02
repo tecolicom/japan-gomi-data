@@ -1,0 +1,117 @@
+metadata:
+  city: tokyo-ota
+  course: "3"
+  areas:
+    - name: 池上5丁目（23番・24番・27番・28番）
+      yomi: いけがみ5
+      machiaza_id: 131113-0044005
+    - name: 大森中1丁目
+      yomi: おおもりなか1
+      machiaza_id: 131113-0031001
+    - name: 大森中2丁目
+      yomi: おおもりなか2
+      machiaza_id: 131113-0031002
+    - name: 大森中3丁目
+      yomi: おおもりなか3
+      machiaza_id: 131113-0031003
+    - name: 大森東1丁目
+      yomi: おおもりひがし1
+      machiaza_id: 131113-0039001
+    - name: 大森東2丁目
+      yomi: おおもりひがし2
+      machiaza_id: 131113-0039002
+    - name: 大森本町2丁目（25番（10～19号）・27番（5～7号）・28～30番）
+      yomi: おおもりほんちょう2
+      machiaza_id: 131113-0014002
+    - name: 久が原1丁目
+      yomi: くがはら1
+      machiaza_id: 131113-0009001
+    - name: 西蒲田1丁目
+      yomi: にしかまた1
+      machiaza_id: 131113-0035001
+    - name: 西蒲田2丁目
+      yomi: にしかまた2
+      machiaza_id: 131113-0035002
+    - name: 西蒲田3丁目
+      yomi: にしかまた3
+      machiaza_id: 131113-0035003
+    - name: 西蒲田4丁目
+      yomi: にしかまた4
+      machiaza_id: 131113-0035004
+    - name: 西蒲田5丁目
+      yomi: にしかまた5
+      machiaza_id: 131113-0035005
+    - name: 西蒲田6丁目
+      yomi: にしかまた6
+      machiaza_id: 131113-0035006
+    - name: 西蒲田7丁目
+      yomi: にしかまた7
+      machiaza_id: 131113-0035007
+    - name: 東嶺町
+      yomi: ひがしみねまち
+      machiaza_id: 131113-0049000
+    - name: 平和島1丁目
+      yomi: へいわじま1
+      machiaza_id: 131113-0002001
+    - name: 平和島2丁目
+      yomi: へいわじま2
+      machiaza_id: 131113-0002002
+    - name: 平和島3丁目
+      yomi: へいわじま3
+      machiaza_id: 131113-0002003
+    - name: 平和島4丁目
+      yomi: へいわじま4
+      machiaza_id: 131113-0002004
+    - name: 平和島5丁目
+      yomi: へいわじま5
+      machiaza_id: 131113-0002005
+    - name: 平和島6丁目
+      yomi: へいわじま6
+      machiaza_id: 131113-0002006
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: claude-spark
+    verified_by: Claude(東京都ODカタログXLSXの機械変換。令和8年度の年末年始住所別一覧(区公式HTML表)と全87行・年末最終日/年始開始日を突合 + 不燃ごみ令和8年度実日付一覧と全12グループ288日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - FR
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - TU
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始休止

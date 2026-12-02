@@ -1,0 +1,84 @@
+metadata:
+  city: tokyo-ota
+  course: "12"
+  areas:
+    - name: 上池台5丁目
+      yomi: かみいけだい5
+      machiaza_id: 131113-0057005
+    - name: 中央3丁目
+      yomi: ちゅうおう3
+      machiaza_id: 131113-0043003
+    - name: 中央7丁目
+      yomi: ちゅうおう7
+      machiaza_id: 131113-0043007
+    - name: 中央8丁目
+      yomi: ちゅうおう8
+      machiaza_id: 131113-0043008
+    - name: 西糀谷1丁目
+      yomi: にしこうじや1
+      machiaza_id: 131113-0025001
+    - name: 西糀谷2丁目
+      yomi: にしこうじや2
+      machiaza_id: 131113-0025002
+    - name: 西糀谷3丁目
+      yomi: にしこうじや3
+      machiaza_id: 131113-0025003
+    - name: 西糀谷4丁目
+      yomi: にしこうじや4
+      machiaza_id: 131113-0025004
+    - name: 東雪谷2丁目
+      yomi: ひがしゆきがや2
+      machiaza_id: 131113-0053002
+    - name: 東雪谷3丁目
+      yomi: ひがしゆきがや3
+      machiaza_id: 131113-0053003
+    - name: 東雪谷5丁目
+      yomi: ひがしゆきがや5
+      machiaza_id: 131113-0053005
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: claude-spark
+    verified_by: Claude(東京都ODカタログXLSXの機械変換。令和8年度の年末年始住所別一覧(区公式HTML表)と全87行・年末最終日/年始開始日を突合 + 不燃ごみ令和8年度実日付一覧と全12グループ288日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - WE
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - SA
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始休止

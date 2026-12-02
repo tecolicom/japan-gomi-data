@@ -1,0 +1,93 @@
+metadata:
+  city: tokyo-ota
+  course: "10"
+  areas:
+    - name: 大森西3丁目
+      yomi: おおもりにし3
+      machiaza_id: 131113-0042003
+    - name: 大森西4丁目
+      yomi: おおもりにし4
+      machiaza_id: 131113-0042004
+    - name: 大森西5丁目
+      yomi: おおもりにし5
+      machiaza_id: 131113-0042005
+    - name: 大森西6丁目
+      yomi: おおもりにし6
+      machiaza_id: 131113-0042006
+    - name: 大森西7丁目（1～6番・7番（6～19号））
+      yomi: おおもりにし7
+      machiaza_id: 131113-0042007
+    - name: 久が原2丁目
+      yomi: くがはら2
+      machiaza_id: 131113-0009002
+    - name: 下丸子1丁目
+      yomi: しもまるこ1
+      machiaza_id: 131113-0046001
+    - name: 下丸子2丁目
+      yomi: しもまるこ2
+      machiaza_id: 131113-0046002
+    - name: 下丸子3丁目
+      yomi: しもまるこ3
+      machiaza_id: 131113-0046003
+    - name: 下丸子4丁目
+      yomi: しもまるこ4
+      machiaza_id: 131113-0046004
+    - name: 千鳥2丁目（27番・36番・38～41番）
+      yomi: ちどり2
+      machiaza_id: 131113-0045002
+    - name: 千鳥3丁目
+      yomi: ちどり3
+      machiaza_id: 131113-0045003
+    - name: 仲池上1丁目
+      yomi: なかいけがみ1
+      machiaza_id: 131113-0012001
+    - name: 仲池上2丁目
+      yomi: なかいけがみ2
+      machiaza_id: 131113-0012002
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: claude-spark
+    verified_by: Claude(東京都ODカタログXLSXの機械変換。令和8年度の年末年始住所別一覧(区公式HTML表)と全87行・年末最終日/年始開始日を突合 + 不燃ごみ令和8年度実日付一覧と全12グループ288日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - MO
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - TU
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - FR
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始休止

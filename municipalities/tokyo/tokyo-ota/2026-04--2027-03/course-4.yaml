@@ -1,0 +1,120 @@
+metadata:
+  city: tokyo-ota
+  course: "4"
+  areas:
+    - name: 池上7丁目（24番・27番・28番・30番・31番）
+      yomi: いけがみ7
+      machiaza_id: 131113-0044007
+    - name: 池上8丁目（20～27番）
+      yomi: いけがみ8
+      machiaza_id: 131113-0044008
+    - name: 大森東3丁目
+      yomi: おおもりひがし3
+      machiaza_id: 131113-0039003
+    - name: 大森東4丁目
+      yomi: おおもりひがし4
+      machiaza_id: 131113-0039004
+    - name: 大森東5丁目
+      yomi: おおもりひがし5
+      machiaza_id: 131113-0039005
+    - name: 大森南1丁目（5～11番・12番（8～16号）・17番（7～17号）・18番（7～14号））
+      yomi: おおもりみなみ1
+      machiaza_id: 131113-0004001
+    - name: 大森南2丁目
+      yomi: おおもりみなみ2
+      machiaza_id: 131113-0004002
+    - name: 大森南3丁目
+      yomi: おおもりみなみ3
+      machiaza_id: 131113-0004003
+    - name: 大森南4丁目
+      yomi: おおもりみなみ4
+      machiaza_id: 131113-0004004
+    - name: 大森南5丁目
+      yomi: おおもりみなみ5
+      machiaza_id: 131113-0004005
+    - name: 北嶺町
+      yomi: きたみねまち
+      machiaza_id: 131113-0018000
+    - name: 新蒲田1丁目
+      yomi: しんかまた1
+      machiaza_id: 131113-0034001
+    - name: 新蒲田2丁目
+      yomi: しんかまた2
+      machiaza_id: 131113-0034002
+    - name: 新蒲田3丁目
+      yomi: しんかまた3
+      machiaza_id: 131113-0034003
+    - name: 西蒲田8丁目
+      yomi: にしかまた8
+      machiaza_id: 131113-0035008
+    - name: 東矢口1丁目（5～7番・9番（8～18号）・10番（1～7号）・11～18番）
+      yomi: ひがしやぐち1
+      machiaza_id: 131113-0036001
+    - name: 東矢口2丁目
+      yomi: ひがしやぐち2
+      machiaza_id: 131113-0036002
+    - name: 東矢口3丁目
+      yomi: ひがしやぐち3
+      machiaza_id: 131113-0036003
+    - name: 南雪谷1丁目
+      yomi: みなみゆきがや1
+      machiaza_id: 131113-0052001
+    - name: 南雪谷2丁目
+      yomi: みなみゆきがや2
+      machiaza_id: 131113-0052002
+    - name: 南雪谷3丁目
+      yomi: みなみゆきがや3
+      machiaza_id: 131113-0052003
+    - name: 南雪谷4丁目
+      yomi: みなみゆきがや4
+      machiaza_id: 131113-0052004
+    - name: 南雪谷5丁目
+      yomi: みなみゆきがや5
+      machiaza_id: 131113-0052005
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: claude-spark
+    verified_by: Claude(東京都ODカタログXLSXの機械変換。令和8年度の年末年始住所別一覧(区公式HTML表)と全87行・年末最終日/年始開始日を突合 + 不燃ごみ令和8年度実日付一覧と全12グループ288日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TH
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - FR
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - TU
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始休止

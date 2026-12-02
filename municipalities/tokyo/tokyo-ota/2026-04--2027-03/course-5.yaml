@@ -1,0 +1,90 @@
+metadata:
+  city: tokyo-ota
+  course: "5"
+  areas:
+    - name: 石川町1丁目
+      yomi: いしかわちょう1
+      machiaza_id: 131113-0060001
+    - name: 石川町2丁目
+      yomi: いしかわちょう2
+      machiaza_id: 131113-0060002
+    - name: 大森北1丁目
+      yomi: おおもりきた1
+      machiaza_id: 131113-0015001
+    - name: 大森北4丁目
+      yomi: おおもりきた4
+      machiaza_id: 131113-0015004
+    - name: 大森北5丁目
+      yomi: おおもりきた5
+      machiaza_id: 131113-0015005
+    - name: 蒲田4丁目
+      yomi: かまた4
+      machiaza_id: 131113-0032004
+    - name: 蒲田5丁目
+      yomi: かまた5
+      machiaza_id: 131113-0032005
+    - name: 蒲田本町1丁目
+      yomi: かまたほんちょう1
+      machiaza_id: 131113-0033001
+    - name: 蒲田本町2丁目
+      yomi: かまたほんちょう2
+      machiaza_id: 131113-0033002
+    - name: 田園調布1丁目
+      yomi: でんえんちょうふ1
+      machiaza_id: 131113-0017001
+    - name: 仲六郷1丁目
+      yomi: なかろくごう1
+      machiaza_id: 131113-0022001
+    - name: 西六郷1丁目
+      yomi: にしろくごう1
+      machiaza_id: 131113-0023001
+    - name: 雪谷大塚町
+      yomi: ゆきがやおおつかまち
+      machiaza_id: 131113-0061000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: claude-spark
+    verified_by: Claude(東京都ODカタログXLSXの機械変換。令和8年度の年末年始住所別一覧(区公式HTML表)と全87行・年末最終日/年始開始日を突合 + 不燃ごみ令和8年度実日付一覧と全12グループ288日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - TH
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - MO
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始休止

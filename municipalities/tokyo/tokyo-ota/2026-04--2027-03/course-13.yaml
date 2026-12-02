@@ -1,0 +1,96 @@
+metadata:
+  city: tokyo-ota
+  course: "13"
+  areas:
+    - name: 北馬込1丁目
+      yomi: きたまごめ1
+      machiaza_id: 131113-0056001
+    - name: 北馬込2丁目
+      yomi: きたまごめ2
+      machiaza_id: 131113-0056002
+    - name: 山王1丁目
+      yomi: さんのう1
+      machiaza_id: 131113-0010001
+    - name: 田園調布本町
+      yomi: でんえんちょうふほんちょう
+      machiaza_id: 131113-0013000
+    - name: 田園調布南
+      yomi: でんえんちょうふみなみ
+      machiaza_id: 131113-0051000
+    - name: 西嶺町
+      yomi: にしみねまち
+      machiaza_id: 131113-0050000
+    - name: 東馬込1丁目
+      yomi: ひがしまごめ1
+      machiaza_id: 131113-0055001
+    - name: 東馬込2丁目
+      yomi: ひがしまごめ2
+      machiaza_id: 131113-0055002
+    - name: 東六郷1丁目
+      yomi: ひがしろくごう1
+      machiaza_id: 131113-0027001
+    - name: 東六郷2丁目
+      yomi: ひがしろくごう2
+      machiaza_id: 131113-0027002
+    - name: 東六郷3丁目
+      yomi: ひがしろくごう3
+      machiaza_id: 131113-0027003
+    - name: 南六郷1丁目
+      yomi: みなみろくごう1
+      machiaza_id: 131113-0021001
+    - name: 南六郷2丁目
+      yomi: みなみろくごう2
+      machiaza_id: 131113-0021002
+    - name: 南六郷3丁目
+      yomi: みなみろくごう3
+      machiaza_id: 131113-0021003
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: claude-spark
+    verified_by: Claude(東京都ODカタログXLSXの機械変換。令和8年度の年末年始住所別一覧(区公式HTML表)と全87行・年末最終日/年始開始日を突合 + 不燃ごみ令和8年度実日付一覧と全12グループ288日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - SA
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - MO
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - TH
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始休止

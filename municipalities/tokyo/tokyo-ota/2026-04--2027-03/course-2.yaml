@@ -1,0 +1,99 @@
+metadata:
+  city: tokyo-ota
+  course: "2"
+  areas:
+    - name: 池上3丁目
+      yomi: いけがみ3
+      machiaza_id: 131113-0044003
+    - name: 池上5丁目（1～22番・25番・26番）
+      yomi: いけがみ5
+      machiaza_id: 131113-0044005
+    - name: 池上6丁目
+      yomi: いけがみ6
+      machiaza_id: 131113-0044006
+    - name: 池上7丁目（1～23番・25番・26番・29番）
+      yomi: いけがみ7
+      machiaza_id: 131113-0044007
+    - name: 池上8丁目（1～19番）
+      yomi: いけがみ8
+      machiaza_id: 131113-0044008
+    - name: 上池台2丁目
+      yomi: かみいけだい2
+      machiaza_id: 131113-0057002
+    - name: 上池台3丁目
+      yomi: かみいけだい3
+      machiaza_id: 131113-0057003
+    - name: 萩中1丁目
+      yomi: はぎなか1
+      machiaza_id: 131113-0026001
+    - name: 萩中2丁目
+      yomi: はぎなか2
+      machiaza_id: 131113-0026002
+    - name: 萩中3丁目
+      yomi: はぎなか3
+      machiaza_id: 131113-0026003
+    - name: 東矢口1丁目（1～4番・8番・9番（1～7号・19～21号）・10番（8～13号））
+      yomi: ひがしやぐち1
+      machiaza_id: 131113-0036001
+    - name: 東雪谷1丁目
+      yomi: ひがしゆきがや1
+      machiaza_id: 131113-0053001
+    - name: 東雪谷4丁目
+      yomi: ひがしゆきがや4
+      machiaza_id: 131113-0053004
+    - name: 南蒲田1丁目
+      yomi: みなみかまた1
+      machiaza_id: 131113-0028001
+    - name: 南蒲田2丁目
+      yomi: みなみかまた2
+      machiaza_id: 131113-0028002
+    - name: 南蒲田3丁目
+      yomi: みなみかまた3
+      machiaza_id: 131113-0028003
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: claude-spark
+    verified_by: Claude(東京都ODカタログXLSXの機械変換。令和8年度の年末年始住所別一覧(区公式HTML表)と全87行・年末最終日/年始開始日を突合 + 不燃ごみ令和8年度実日付一覧と全12グループ288日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TU
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - WE
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - SA
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始休止
