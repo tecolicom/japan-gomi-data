@@ -1,0 +1,39 @@
+# 越谷市。ごみ収集カレンダー (令和8年度版) の凡例の品目:
+#   燃えるごみ / 燃えないごみ / 古紙類 / ペットボトル / びん / 古着類(ふるぎ) /
+#   缶 / 白色トレイ / 危険ごみ / 粗大ごみ (予約制のため rules 対象外)
+# カレンダーは品目の組ごとに色分けされ、同じ色の品目は同じ日に収集する:
+#   燃えないごみ + 古紙類 / びん + 古着類 + 白色トレイ + 危険ごみ
+# 組に市の呼び名は無いので groups は置かない。
+# plastic は「白色トレイ」専用 (倉敷の真備地区と同じ扱い。容器包装プラ全般ではない)。
+categories:
+  - burnable
+  - non_burnable
+  - plastic
+  - pet_bottle
+  - beverage_can
+  - glass_bottle
+  - cloth
+  - paper
+  - hazardous
+overrides:
+  burnable:
+    label: 燃えるごみ
+  non_burnable:
+    label: 燃えないごみ
+  plastic:
+    label: 白色トレイ
+    short: トレイ
+  pet_bottle:
+    label: ペットボトル
+  beverage_can:
+    label: 缶
+  glass_bottle:
+    label: びん
+  cloth:
+    label: 古着類
+    short: 古着
+  paper:
+    label: 古紙類
+  hazardous:
+    label: 危険ごみ
+    short: 危険

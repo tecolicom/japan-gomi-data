@@ -1,0 +1,132 @@
+title: "[やってみた] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        自治体のごみ収集カレンダーを作ってみた報告をどうぞ。うまくいかなかった話も歓迎です。
+        数字の欄は、あとでエージェント別の比較表にまとめるために使います。分からない欄は空のままで構いません。
+        タイトルは「[やってみた] 市区町村名 / エージェント名」のようにしてもらえると一覧で探しやすくなります。
+
+  - type: input
+    id: article
+    attributes:
+      label: 記事の URL
+      description: Qiita などの記事があれば
+      placeholder: https://qiita.com/...
+
+  - type: input
+    id: municipality
+    attributes:
+      label: 自治体
+      description: 都道府県から。複数あればカンマ区切り
+      placeholder: 埼玉県越谷市
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: 結果
+      options:
+        - 収録した
+        - 途中まで
+        - 撤退した
+        - 調査だけ (survey.yaml)
+    validations:
+      required: true
+
+  - type: input
+    id: pr
+    attributes:
+      label: PR の URL
+      description: 出した場合
+      placeholder: https://github.com/tecolicom/japan-gomi-data/pull/...
+
+  - type: input
+    id: agent
+    attributes:
+      label: エージェント
+      placeholder: Claude Code / Codex / Gemini CLI / ...
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: モデル
+      placeholder: claude-opus-5-5 / gpt-... / qwen3-coder (ローカル) / ...
+
+  - type: input
+    id: environment
+    attributes:
+      label: 実行環境
+      description: OS、端末やホストアプリ (iTerm、cmux、VS Code、デスクトップアプリなど)、ローカルかクラウドか。ローカル LLM ならハードウェアも
+      placeholder: macOS / iTerm2 / ローカル / M3 Max 128GB
+
+  - type: input
+    id: settings
+    attributes:
+      label: 主な設定
+      description: 補助モデル、推論の強さ、権限の扱いなど、結果に効きそうなもの
+      placeholder: Advisor に claude-fable-5-2 を指定
+
+  - type: input
+    id: elapsed_minutes
+    attributes:
+      label: 実時間 (分)
+      description: 数字だけ。開始から収録 (または撤退) までの経過時間
+      placeholder: "70"
+
+  - type: input
+    id: active_minutes
+    attributes:
+      label: 正味の時間 (分)
+      description: 数字だけ。エージェントが実際に動いていた時間 (人の返事待ちを除く)
+      placeholder: "25"
+
+  - type: input
+    id: interventions
+    attributes:
+      label: 人が介入した回数
+      description: 数字だけ。停止点への返答も 1 回と数えます
+      placeholder: "1"
+
+  - type: input
+    id: input_tokens
+    attributes:
+      label: 入力トークン数
+      description: 数字だけ。キャッシュの読み込みも含めた合計
+      placeholder: "15837014"
+
+  - type: input
+    id: output_tokens
+    attributes:
+      label: 出力トークン数
+      description: 数字だけ
+      placeholder: "79790"
+
+  - type: input
+    id: cost
+    attributes:
+      label: 費用
+      description: 従量課金なら金額と通貨。定額プランならプラン名
+      placeholder: 3.20 USD
+
+  - type: input
+    id: courses
+    attributes:
+      label: コース数 / 町丁目数
+      placeholder: 10 / 235
+
+  - type: input
+    id: verification
+    attributes:
+      label: 照合
+      description: 何と照合して、何日分で不一致いくつか
+      placeholder: 音声対応版の 11 月分 300 日で不一致 0
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: ひとこと
+      description: つまずいたところ、面白かったところ、手順書に足りないと思ったところなど

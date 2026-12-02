@@ -1,5 +1,7 @@
 # japan-gomi-data
 
+![japan-gomi-data — 日本の自治体ごみ収集カレンダー オープンデータ](docs/images/social-preview.png)
+
 日本の自治体の家庭ごみ収集カレンダーを機械可読なオープンデータとして集約するリポジトリ。
 **公開ページ (カレンダー購読はこちら): https://tecolicom.github.io/japan-gomi-data/**
 調査の背景と経緯は解説記事 [「ごみの日」データを東京・埼玉の 125 自治体で調べた](https://zenn.dev/tecolicom/articles/gomi-open-data-survey-125) を参照。
@@ -73,8 +75,12 @@ handle は自治体の **lg.jp ドメイン**(`<種別>.<値>.lg.jp`、J-LIS/JPR
 ### areas の読み(yomi)・町字ID ソース
 
 areas の `yomi` / `machiaza_id` はデジタル庁 **アドレス・ベース・レジストリ (ABR) 町字マスター**
-由来 (政府標準利用規約)。各 extractor の `fetch-yomi.mjs` が県版 CSV を取得する
+由来 (公共データ利用規約 第1.0版 = PDL1.0)。各 extractor の `fetch-yomi.mjs` が県版 CSV を取得する
 (`https://data.address-br.digital.go.jp/mt_town_fullset/pref/mt_town_fullset_pref<NN>.csv.zip`)。
+
+配信元に届かない環境 (海外からの接続で 403 になるなど) のために、47 都道府県分の同梱版を
+[`data/abr/`](data/abr/) に置いている。`tools/_lib/abr.mjs` は配信元を先に試し、届かないときだけ
+同梱版を使う。どちらを使ったかは `cache/abr-source.txt` に残る。同梱版は `make update-abr` で取り直す。
 
 ABR は住居表示ベースのため、横浜市の「戸塚町」「和泉町」のような**古い広域大字を持たない**ことがある。
 これを補うため **日本郵便 郵便番号データ (ken_all) を第2の yomi ソースに併用**する (横浜で導入)。

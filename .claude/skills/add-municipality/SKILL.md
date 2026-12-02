@@ -15,18 +15,27 @@ description: このリポジトリに新しい自治体のごみ収集カレン�
 
 ## Phase 0: 準備
 
-1. `docs/playbook.md` を読む。
-2. handle をレジストリで引く。
+1. **開始時刻を記録する。** 最後の作業記録に使う。体感で答えない。
+
+```bash
+date '+%Y-%m-%dT%H:%M:%S%z'
+```
+
+   以後、人に判断を求めて返事をもらうたびに 1 回と数える (停止点への返答も含む)。
+   何を聞いて何と答えたかも控えておく。**止まる直前と返事を受けた直後にも `date` を取る。**
+   返事待ちの時間を除いた正味の時間を出すため。
+2. `docs/playbook.md` を読む。
+3. handle をレジストリで引く。
 
 ```bash
 node -e "import('./tools/_lib/registry.mjs').then(async m => console.log(await m.lookupMunicipality('市区町村名')))"
 ```
 
-3. **その自治体が既に収録済みなら、本書ではなく `docs/playbook.md` §6 に従う。**
+4. **その自治体が既に収録済みなら、本書ではなく `docs/playbook.md` §6 に従う。**
    既存データが照合の基準になるので、停止点も承認項目も本書とは別になる。
    **2026-08-21 に skip は 0 になった。** 再び 0 でなくなったら放置しない。
 
-4. `municipalities/<pref>/<handle>/survey.yaml` があれば読む。
+5. `municipalities/<pref>/<handle>/survey.yaml` があれば読む。
    **survey の記述を鵜呑みにしない。** 誤りは 4 件見つかっている。
 
    | survey の記述 | 実際 |
@@ -97,7 +106,7 @@ for i, p in enumerate(pdf.pages):
 - 地区割が公開資料から確定できない
 - 第三者商用アプリ (ごみスケ・さんあ〜る等) しか情報源が無い — 方針により不採用
 
-撤退するときは `survey.yaml` に調査結果と理由を書いて終わる。
+撤退するときは `survey.yaml` に調査結果と理由を書き、Phase 4 の 6 (作業記録) を出して終わる。
 
 ## Phase 2: 抽出
 
@@ -184,6 +193,44 @@ make test                    # 全ゲート
 
 5. 完了報告: コース数・area 数 / 照合統計 (N・不一致内訳・確率的信頼度) /
    `make test` の結果 / 未解決事項。
+6. **作業記録を出す。** 終了時刻を `date` で取り、次の表を埋めて報告の最後に付ける。
+   項目は GitHub Discussions の Show and tell のフォーム
+   (`.github/DISCUSSION_TEMPLATE/show-and-tell.yml`) と同じ。
+   **自分で確かめられない欄は推測で埋めず「(人が記入)」と書く。** トークン数・費用は
+   多くのエージェントが自分では知らない。知っている環境 (コマンドで出せる等) なら、その出し方も添える。
+
+```markdown
+| 項目 | 値 |
+|---|---|
+| 自治体 | 都道府県から |
+| 結果 | 収録した / 途中まで / 撤退した / 調査だけ |
+| エージェント | |
+| モデル | extracted_by と同じ表記 |
+| 実行環境 | OS、端末やホストアプリ、ローカル / クラウド。ローカル LLM ならハードウェア |
+| 主な設定 | 補助モデル・推論の強さ・権限の扱いなど、分かる範囲で |
+| 実時間 (分) | 開始と終了の date の差。数字だけ |
+| 正味の時間 (分) | 実時間から返事待ち (止まる直前〜返事を受けた直後) を引いたもの。数字だけ |
+| 人が介入した回数 | 数字だけ。続けて何を聞いて何と答えたか |
+| 入力トークン数 | キャッシュの読み込みも含めた合計。数字だけ |
+| 出力トークン数 | 数字だけ |
+| 費用 | 従量なら金額と通貨、定額ならプラン名 |
+| コース数 / 町丁目数 | |
+| 照合 | 何と照合して、何日分で不一致いくつか |
+```
+
+   実行環境とエージェントの版は、聞かずにまず自分で調べる。版番号は細かくしすぎない (macOS は 15.8 程度)。
+
+```bash
+sw_vers -productVersion 2>/dev/null || uname -sr          # OS
+sysctl -n machdep.cpu.brand_string hw.memsize 2>/dev/null  # CPU とメモリ (macOS)
+echo "$TERM_PROGRAM $TERM_PROGRAM_VERSION ${TMUX:+tmux}"   # 端末 (iTerm.app / vscode など)
+```
+
+   エージェント自身の版はそれぞれのコマンドで (`claude --version` など)。
+
+   最後に、Show and tell のフォーム
+   (https://github.com/tecolicom/japan-gomi-data/discussions/new?category=show-and-tell)
+   で報告できることを人に伝える。投稿は人がする。
 
 ## 詰まったとき
 

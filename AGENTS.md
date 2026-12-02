@@ -89,7 +89,7 @@ municipalities/<都道府県>/<handle>/
 | `schedule.mjs` | 収集日展開の正典 (`categoriesOn` / `expandRange` / `periodDates` / `cancelledOverrides`) |
 | `classify.mjs` | 実日付 → weekly / monthly_specific の自動分類 |
 | `emit.mjs` | コース畳み込みと course YAML 出力 (フィールド順を統一) |
-| `abr.mjs` | ABR 町字マスター取得 (yomi / machiaza_id) |
+| `abr.mjs` | ABR 町字マスター取得 (yomi / machiaza_id)。配信元に届かなければ同梱版 `data/abr/` |
 | `jp.mjs` | 曜日・第n回目の日本語パース、町名正規化 |
 | `verify.mjs` | 期間 diff、rule of three、層化サンプリング |
 | `fetch.mjs` | キャッシュつき取得 |

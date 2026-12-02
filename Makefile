@@ -1,7 +1,7 @@
 # 人間向けの入口。実装は npm scripts と scripts/ にある。
 # CI は npm を直接叩くので、ここに実装を書かないこと。
 .DEFAULT_GOAL := help
-.PHONY: help setup test lint new regen verify fetch ics editions
+.PHONY: help setup test lint new regen verify fetch ics editions update-abr
 
 help: ## このヘルプを表示する
 	@grep -hE '^[a-z-]+:.*?##' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -48,3 +48,6 @@ ics: ## .ics と stats を生成する
 
 editions: ## 次の版が公開されたか確認する
 	npm run check:editions
+
+update-abr: ## 同梱の ABR 町字マスター (data/abr/) を 47 都道府県分取り直す
+	npm run update:abr

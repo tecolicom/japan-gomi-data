@@ -17,9 +17,10 @@ license: proprietary-site
 difficulty: 2
 district_unit: 地区(町丁目を10地区に割当)
 district_count_approx: 10
-yearend: december-announce
+yearend: calendar-explicit
 notes: 一次ソースは「音声対応版ごみ収集カレンダー」のテキストHTML。URLパターンは onsei_calendar/YYYYMMchiku[01-10].html で、地区ごと×月ごとにページ分割 (例 202607chiku01.html)。各ページは「7月2日
   木曜 燃えるごみ」形式の日付 ×ごみ種別テキスト表で機械可読。全10地区×各月を巡回する必要あり。地区割は 町丁目単位で10地区に割当(別途「収集地区割り表」PDFで対応)。地区別の正式版 はfiles/R8-0[1-10].pdf(令和8年度、各約9.4MBで画像主体の可能性、検証用)。
   埼玉県ODポータル(opendata.pref.saitama.lg.jp/datasets/2084)に越谷市データ あるが「ゴミの分別方法一覧」CSVのみで収集日程は含まず。年末年始の特別扱いは 月次ページに記載なく別途告知と推測(要確認)。CLIでのPDFテキスト層未確認。
+  【収録済 2026-11-28】10 地区を 10 コースで収録 (tools/pdf-extractor/koshigaya)。一次ソースは地区別 PDF の色ベース抽出 (塗りがベクタ矩形で残っている)、照合は音声対応版 HTML。【訂正】(1) 音声対応版は月を巡回できず、当月 1 か月分しか公開されない (過去・先の月は 404、Wayback にも無い) ので一次ソースにならない。(2) PDF は「画像主体」ではなく、文字はアウトラインだが品目の塗りはベクタ矩形で機械的に読める。(3) 年末年始は別途告知ではなく、PDF のカレンダーに塗りの無いマスとして明示されている (yearend を calendar-explicit に訂正)。
 surveyed_at: '2026-07-17'
 granularity: dates
