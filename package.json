@@ -17,7 +17,8 @@
     "check:tools": "node scripts/check-tools.mjs",
     "lint": "eslint tools scripts",
     "regen": "node scripts/check-regen.mjs",
-    "new": "node scripts/new-municipality.mjs"
+    "new": "node scripts/new-municipality.mjs",
+    "update:abr": "node scripts/update-abr.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

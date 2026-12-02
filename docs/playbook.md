@@ -169,7 +169,7 @@ ABR 町字マスターを引く `abr.mjs` も含めてそこが正典。
 - **1 area = 1 町名 (丁目単位)**。ソースが地名列挙の塊でも分解する (倉敷の教訓)。
   構造は `{name, yomi?, machiaza_id?, note?}` (schema は name のみ必須)。
 - **yomi**: ①デジタル庁 ABR 町字マスター (`data.address-br.digital.go.jp/mt_town/pref/mt_town_pref<NN>.csv.zip`、
-  政府標準利用規約。DCAT フィード `/api/feed/dcat-ap/2.1.1.json` で全 URL が引ける) のカナをひらがな化。
+  PDL1.0。配信元に届かなければ同梱版 `data/abr/` を使う。DCAT フィード `/api/feed/dcat-ap/2.1.1.json` で全 URL が引ける) のカナをひらがな化。
   ベース町名 (丁目・注記・記号サフィクス除去) で照合。② ABR に無ければ一次資料自身の読み括弧
   「地名（ひらがな）」(市公式ルビ。倉敷の宇頭間（うとうま）等)。③ひらがな/カタカナのみの町名は表記=読み。
   **どれにも無ければ付けない — 推測カナ禁止** (町内会・団地級は無いのが普通)。
