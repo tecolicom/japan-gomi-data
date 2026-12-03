@@ -24,8 +24,11 @@ const EXTRACTED_AT = process.env.EXTRACTED_AT;
 if (!EXTRACTED_AT) throw new Error('EXTRACTED_AT を環境変数で渡す (Date.now は使わない)');
 
 const VERIFIED_BY =
-  'Claude (日本語版 PDF を pdfplumber で抽出。品目ラベル文字列とセル背景色が全セル一致し、' +
-  '生成規則の再展開が抽出実日付と完全一致。さらに英語版 PDF (別組版) を日付+背景色で独立抽出し全日照合 — verify.mjs)';
+  'Muse Spark 1.3 (日本語版 PDF を pdfplumber で抽出。品目ラベル文字列とセル背景色が全セル一致し、' +
+  '生成規則の再展開が抽出実日付と完全一致。さらに英語版 PDF (別組版) を日付+背景色で独立抽出し全日照合 — verify.mjs。' +
+  '改竄テスト (1 日消去・1 日追加) でも差分を検出することを確認)';
+
+const JA_COLLATOR = new Intl.Collator('ja');
 
 // 品目の並び。course YAML の rules 順を決める (出力を決定的に保つため固定)
 const CAT_ORDER = [
@@ -94,7 +97,7 @@ const docs = [];
 for (const c of COURSES) {
   // extract_fujimino.py は {category: [日付...]} を stdout へ出す
   const raw = execFileSync(PY, [SCRIPT, join(CACHE, pdfFile(c)), 'ja'],
-    { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+    { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'inherit'] });
   const byCat = JSON.parse(raw);
 
   // 収集なしの日も空配列で渡す (classifyRules の要求)
@@ -128,14 +131,15 @@ for (const c of COURSES) {
     city: 'fujimino',
     course: c.id,
     courseNameJa: c.nameJa,
-    areas: c.areas.map(resolveArea),
+    areas: c.areas.map(resolveArea)
+      .sort((a, b) => JA_COLLATOR.compare(a.yomi ?? a.name, b.yomi ?? b.name)),
     period: PERIOD,
     source: {
       edition_ja: EDITION_JA,
       source_url: INDEX_URL,
       pdf_url: pdfUrl(c),
       extracted_at: EXTRACTED_AT,
-      extracted_by: 'claude-spark',
+      extracted_by: 'claude-spark-1-3',
       confidence: 0.95,
       verified_by: VERIFIED_BY,
     },

@@ -7,18 +7,18 @@ metadata:
       yomi: おおいちゅうおう
       machiaza_id:
         - 112453-0037001
-    - name: 上福岡4〜6丁目
-      yomi: かみふくおか
-      machiaza_id:
-        - 112453-0028004
-        - 112453-0028005
-        - 112453-0028006
     - name: 霞ケ丘1〜3丁目
       yomi: かすみがおか
       machiaza_id:
         - 112453-0020001
         - 112453-0020002
         - 112453-0020003
+    - name: 上福岡4〜6丁目
+      yomi: かみふくおか
+      machiaza_id:
+        - 112453-0028004
+        - 112453-0028005
+        - 112453-0028006
     - name: 亀久保1・4丁目（亀久保4丁目2〜4番を除く）
       yomi: かめくぼ
       machiaza_id:
@@ -34,10 +34,6 @@ metadata:
         - 112453-0022001
         - 112453-0022002
         - 112453-0022003
-    - name: 東久保1丁目
-      yomi: ひがしくぼ
-      machiaza_id:
-        - 112453-0039001
     - name: 苗間字街道西の一部地域（市道より北側）
       yomi: なえま
       machiaza_id:
@@ -47,6 +43,10 @@ metadata:
       machiaza_id:
         - 112453-0045001
         - 112453-0045002
+    - name: 東久保1丁目
+      yomi: ひがしくぼ
+      machiaza_id:
+        - 112453-0039001
     - name: 福岡武蔵野
       yomi: ふくおかむさしの
       machiaza_id:
@@ -72,9 +72,9 @@ metadata:
     source_url: https://www.city.fujimino.saitama.jp/soshikiichiran/kankyoka/haikibutsutaisakugakari/kateigomi/wakekatadasikta/2415.html
     pdf_url: https://www.city.fujimino.saitama.jp/material/files/group/19/2026D.pdf
     extracted_at: 2026-11-28
-    extracted_by: claude-spark
+    extracted_by: claude-spark-1-3
     confidence: 0.95
-    verified_by: Claude (日本語版 PDF を pdfplumber で抽出。品目ラベル文字列とセル背景色が全セル一致し、生成規則の再展開が抽出実日付と完全一致。さらに英語版 PDF (別組版) を日付+背景色で独立抽出し全日照合 — verify.mjs)
+    verified_by: Muse Spark 1.3 (日本語版 PDF を pdfplumber で抽出。品目ラベル文字列とセル背景色が全セル一致し、生成規則の再展開が抽出実日付と完全一致。さらに英語版 PDF (別組版) を日付+背景色で独立抽出し全日照合 — verify.mjs。改竄テスト (1 日消去・1 日追加) でも差分を検出することを確認)
 rules:
   - category: burnable
     pattern: weekly

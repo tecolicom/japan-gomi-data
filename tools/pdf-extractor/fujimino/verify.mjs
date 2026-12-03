@@ -24,7 +24,7 @@ for (const c of COURSES) {
   const { metadata, rules, overrides = [], unknown_periods: unknown = [] } =
     yamlParse(readFileSync(join(DIR, f), 'utf8'));
   const raw = execFileSync(PY, [SCRIPT, join(CACHE, enPdfFile(c)), 'en'],
-    { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+    { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'inherit'] });
   const byCat = JSON.parse(raw);
   const expected = new Map();
   for (const [cat, ds] of Object.entries(byCat)) {
@@ -34,9 +34,12 @@ for (const c of COURSES) {
     }
   }
   const diffs = diffRange(metadata.period, rules, overrides, expected, unknown);
-  patterns += rules.length;
+  // 独立な単位は市の 6 区分 (コースあたり)。正典 10 品目は 6 区分の分解で、1 区分の
+  // 読み違いは複数品目に同時に効くため、品目数 (40) ではなく 4 × 6 = 24 で数える。
+  patterns += 6;
+  const pairs = [...expected.values()].reduce((a, v) => a + v.length, 0);
   if (diffs.length) { failed++; console.log(`${f}: ${diffs.length} 件不一致`, diffs.slice(0, 5)); }
-  else console.log(`${f}: OK (英語版 ${[...expected.values()].reduce((a, v) => a + v.length, 0)} 収集セル)`);
+  else console.log(`${f}: OK (英語版 (日付, 品目) の組 ${pairs} 件 / 収集日 ${expected.size} 日)`);
 }
 if (failed) throw new Error(`${failed} コースで不一致`);
 console.log(`OK: 全コース一致。独立項目 ${patterns} パターン ゼロ不一致 → 片側性誤り 95% 信頼で <${ruleOfThreePct(patterns)}/パターン`);

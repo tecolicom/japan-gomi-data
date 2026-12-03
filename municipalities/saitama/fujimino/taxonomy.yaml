@@ -23,8 +23,8 @@ overrides:
     label: もやすごみ
     short: もやす
   plastic:
-    label: 容器包装プラスチック類
-    short: 容プラ
+    label: プラスチック
+    short: プラ
   pet_bottle:
     label: ペットボトル
   beverage_can:
@@ -33,7 +33,7 @@ overrides:
   glass_bottle:
     label: びん
   paper:
-    label: 新聞紙・ダンボール・紙パック・雑誌・雑がみ
+    label: 紙類
     short: 紙
   cloth:
     label: 布類

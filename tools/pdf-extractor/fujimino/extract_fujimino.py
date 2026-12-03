@@ -28,7 +28,7 @@
 """
 import sys, re, json, calendar, datetime
 import pdfplumber
-from collections import defaultdict
+from collections import defaultdict, Counter
 
 # PDF 内ラベル → 正典 category 群 (同日収集の括りは構成カテゴリへ分解する)
 LABEL_MAP = {
@@ -40,6 +40,9 @@ LABEL_MAP = {
     'もやさない+有害・粗大': ['non_burnable', 'hazardous', 'oversized'],
 }
 LABELS = ['もやす', 'もやさない', '有害・粗大', '容プラ', '容器以外プラ', '資源物１', '資源物２']
+# セルによっては「もやさない」「有害・粗大」が 1 文字ずつの断片で組まれる (実測: 11 月の
+# 一部のセル)。断片の文字集合はこの範囲に限る。それ以外の未知の表記は throw する。
+FRAG_CHARS = set('もやさない') | set('有害・粗大')
 
 # セル背景色 (CMYK) → PDF 内ラベル。凡例・実セルで実測し、テキストと全セル一致を確認済み。
 COLOR2LABEL = {
@@ -138,6 +141,7 @@ def extract(path, mode):
               if gx - 2 <= w['x0'] < gx + CELL_W * 7 + 2
               and gy - 2 <= w['top'] < gy + CELL_H * 5 + 6]
         dates, labels = {}, defaultdict(list)
+        frags, rest_cells = defaultdict(list), set()
         for w in bw:
             col = int(((w['x0'] + w['x1']) / 2 - gx) // CELL_W)
             if not 0 <= col <= 6:
@@ -149,8 +153,28 @@ def extract(path, mode):
                 if rel - row * CELL_H > 10 and int(w['text']) >= 29:
                     row = 5
                 dates.setdefault((row, col), []).append(int(w['text']))
-            elif mode == 'ja' and w['text'] in LABELS:
-                labels[(row, col)].append(w['text'])
+            elif mode == 'ja':
+                if w['text'] in LABELS:
+                    labels[(row, col)].append(w['text'])
+                elif rel >= CELL_H * 5:
+                    pass  # 格子の下の脚注 (納期限のお知らせ等) はセル内容ではない
+                elif len(w['text']) == 1 and w['text'] in FRAG_CHARS:
+                    frags[(row, col)].append(w['text'])
+                elif w['text'] == '休':
+                    rest_cells.add((row, col))  # 収集なしの印 (年末年始のセル)
+                else:
+                    raise ValueError(
+                        f'{year}-{month}: 未対応の表記 "{w["text"]}" (row {row}, col {col})')
+        # 1 文字ずつ組まれたラベル断片を、文字の多重集合が一致するラベルへ戻す
+        for cell, chars in frags.items():
+            cnt = Counter(chars)
+            for lab in ('もやさない', '有害・粗大'):
+                need = Counter(lab)
+                if all(cnt[ch] >= n for ch, n in need.items()):
+                    labels[cell].append(lab)
+                    cnt.subtract(need)
+            if any(cnt.values()):
+                raise ValueError(f'{year}-{month}: ラベル断片が余る {dict(cnt)} (cell {cell})')
 
         seen = {}
         for (row, col), ds in dates.items():
@@ -192,6 +216,8 @@ def extract(path, mode):
                                 for c in {o['non_stroking_color'] for o in cellfills}]
                 if textlab and colorlab and set(textlab) != set(colorlab):
                     raise ValueError(f'{iso}: ラベル {textlab} と背景色 {colorlab} が食い違う')
+                if (row, col) in rest_cells and (textlab or colorlab):
+                    raise ValueError(f'{iso}: 「休」の印があるのに収集ラベルがある')
                 final = textlab if textlab else colorlab
                 for lab in final:
                     events[iso].append(lab)
