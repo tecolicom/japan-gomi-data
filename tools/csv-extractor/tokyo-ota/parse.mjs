@@ -7,7 +7,8 @@
 // 丁目セルは次の形を取る:
 //   "全域"                                        → ABR の全丁目へ展開
 //   "1丁目・2丁目・4丁目"                          → 丁目ごとに area 化
-//   "3丁目・5丁目〔1～22番・25番・26番〕\n6丁目…"  → 〔…〕は直前の丁目群への番地制限。
+//   "3丁目・5丁目〔1～22番・25番・26番〕\n6丁目…"  → 〔…〕は直前の 1 丁目への番地制限
+//     (年末年始一覧との照合で確定。3丁目・6丁目は全域)。
 //     同じ丁目が複数行に割れる場合は判別子を area 名へ昇格させる (playbook §2)。
 import { parseWeeklyJa, parseMonthlyNthJa, normJa, zen2han } from '../../_lib/jp.mjs';
 
@@ -129,17 +130,10 @@ export function rowToRules(row) {
 export const banchiNorm = (s) => normText(s)
   .replace(/から/g, '〜')
   .replace(/、/g, '・')
+  .replace(/\./g, '・') // PDF 抽出で中点が '.' に化けることがある
+  .replace(/([）)])・/g, '$1') // 号グループの後の区切りは PDF の改行で行方不明になることがある
   .replace(/番(?=[〜・])/g, '')
   .replace(/号(?=[〜・])/g, '');
-
-// 行の同一性キー (XLSX ↔ PDF 突合用)。丁目は展開した数値列 + 番地で比べる。
-// chome null (全域) は ABR 展開後の丁目列に直してから比べる (build 側で寄せる)。
-export function rowKey(row) {
-  const segs = parseChomeCell(row.chome)
-    .map((s) => `${s.chome ?? '全'}:${s.banchi ? banchiNorm(s.banchi) : ''}`)
-    .join('|');
-  return `${row.town}|${segs}`;
-}
 
 // 行 → areas の展開。abrByTown: Map<町名, [{chome_number, kana, id}]> (ABR 由来)。
 // 「全域」は ABR の全丁目へ展開する。番地制限のある丁目は判別子を名へ昇格させる
@@ -182,17 +176,6 @@ export function areaKeyFromName(name) {
   const m = name.match(/^(.+?)(\d+)丁目(?:（(.+)）)?$/);
   if (m) return areaKeyOf({ town: m[1], chome: Number(m[2]), banchi: m[3] ?? null });
   return areaKeyOf({ town: name, chome: null, banchi: null });
-}
-
-// 日程シグネチャ比較用の正規化済み行表現 (XLSX / PDF / 事務所別 PDF で共通)
-export function scheduleOf(row) {
-  const nb = parseFunenCell(row.non_burnable);
-  return {
-    plastic: parseWeeklyCell(row.plastic).join(','),
-    resource: parseWeeklyCell(row.resource).join(','),
-    burnable: parseWeeklyCell(row.burnable).join(','),
-    non_burnable: `${nb.occurrences.join(',')}:${nb.days.join(',')}`,
-  };
 }
 
 export { normJa };

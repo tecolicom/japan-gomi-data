@@ -2,14 +2,18 @@
 //
 // 一次ソース: 東京都オープンデータカタログ「資源・ごみ収集曜日、清掃事業所管轄一覧」
 //   (dataset t131113d0000000024, XLSX, CC BY 4.0)。シート名は「R07全域」で令和7年度版だが、
-//   曜日ルールの現行性は令和8年度の事務所別カレンダー PDF と不燃ごみ実日付一覧で裏付ける。
-// 照合ソース:
-//   - 大田区公式 PDF「資源・ごみ収集曜日、清掃事務所管轄地区一覧」(shuushuuyoubi.pdf、
-//     令和7年1月作成)。一次ソースと同じ表を別組版で持つ → 全行突合に使う。
-//   - 令和8年度 事務所別カレンダー PDF 3 本 (大森/調布/蒲田)。曜日ルール + 不燃の月別実日付。
-//   - 不燃ごみ収集日一覧 XLS (令和8年度、実日付)。年の誤記が 13 件ある (meta.yaml に記録)。
-//     区サイトの収集曜日ページ HTML にも同じ一覧が誤記なしで載る。
-//   - 年末年始ページ (令和8年度): 12/31〜1/3 全収集休止を明記。
+//   曜日ルールの現行性は令和8年度の照合ソースで裏付ける。
+// 照合ソース (verify.mjs):
+//   A. 年末年始ページ (区公式、令和8年度) の住所別一覧 HTML 表 2 本。
+//      年末最終日・年始開始日を日付レベルで突合する。
+//   B. 不燃ごみ収集日一覧 XLS (都 OD、令和8年度、実日付)。
+//      「第n曜日」の数え方と一覧自体の誤記 (年の誤記 19 日) を確かめる。
+//   C. 令和8年度 事務所別「プラ・資源・ごみ収集曜日一覧」PDF 3 本 (大森/調布/蒲田)。
+//      全 87 行の全曜日 (可燃の 2 曜日を含む) を突合する。縦方向に結合した
+//      セルは同じ値のトークンが 1 つしか現れないので、連続重複を畳んだ
+//      トークン列の一致で判定する。
+//   shuushuuyoubi.pdf は fetch で控えを取るだけで機械照合には使わない
+//   (表抽出で行の割り当てがずれる行があるため)。
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -49,8 +53,27 @@ export const OFFICE_PDFS = [
 export const CANCELLED = ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
 export const CANCELLED_NOTE = '年末年始休止';
 
-// rules の並び順 (台東の先例に倣う)
-export const CAT_ORDER = [
-  'burnable', 'non_burnable', 'paper', 'glass_bottle', 'beverage_can',
-  'pet_bottle', 'spray_can', 'plastic',
-];
+// コース番号の固定表 (playbook: metadata.course は下流の識別子で振り直さない)。
+// キーは日程シグネチャ (res=資源の日 / bur=可燃 / pla=プラ / fun=不燃の回と曜日)。
+// 2026-04--2027-03 の収録時の割り当てを固定したもの。来年度に新しい日程が
+// 現れたら、既存の番号を変えずに新しい番号を末尾へ足すこと (build が未登録の
+// シグネチャで throw する)。
+export const COURSE_IDS = {
+  'res=SA;bur=MO.TH;pla=WE;fun=2.4FR': '1',
+  'res=WE;bur=MO.TH;pla=SA;fun=1.3TU': '2',
+  'res=FR;bur=WE.SA;pla=TU;fun=2.4TH': '3',
+  'res=FR;bur=WE.SA;pla=TU;fun=1.3TH': '4',
+  'res=TH;bur=TU.FR;pla=MO;fun=2.4WE': '5',
+  'res=TH;bur=TU.FR;pla=MO;fun=1.3SA': '6',
+  'res=TH;bur=TU.FR;pla=MO;fun=2.4SA': '7',
+  'res=TH;bur=TU.FR;pla=MO;fun=1.3WE': '8',
+  'res=TU;bur=WE.SA;pla=FR;fun=2.4MO': '9',
+  'res=TU;bur=WE.SA;pla=FR;fun=1.3MO': '10',
+  'res=SA;bur=MO.TH;pla=WE;fun=1.3FR': '11',
+  'res=WE;bur=MO.TH;pla=SA;fun=2.4TU': '12',
+  'res=MO;bur=TU.FR;pla=TH;fun=1.3SA': '13',
+  'res=MO;bur=TU.FR;pla=TH;fun=2.4SA': '14',
+  'res=MO;bur=TU.FR;pla=TH;fun=2.4WE': '15',
+  'res=WE;bur=TU.FR;pla=TH;fun=2.4MO': '16',
+  'res=TU;bur=WE.SA;pla=FR;fun=2.4TH': '17',
+};

@@ -9,11 +9,11 @@ node fetch.mjs          # XLSX + 不燃XLS + 公式PDF 4本 + HTML 4ページ �
 node fetch-yomi.mjs     # ABR 町字マスター (東京都版) → cache/abr-town.json
 node --test             # パーサ単体テスト
 EXTRACTED_AT=2026-12-02 node build.mjs   # extract.py (openpyxl/xlrd) 経由で course YAML 生成
-node verify.mjs         # 令和8年度の独立ソース 2 系統と日付レベル照合
+node verify.mjs         # 令和8年度の独立ソース 3 系統 + 内部整合を照合
 ```
 
-python は `tools/_lib/python.mjs` の `findPython(['openpyxl','xlrd'])` が探す
-(この環境では `PYTHON=/tmp/ota_venv/bin/python` のように venv を指す場合がある)。
+python は `tools/_lib/python.mjs` の `findPython(['openpyxl','xlrd','pdfplumber'])` が探す
+(必要なら `PYTHON` 環境変数で openpyxl・xlrd・pdfplumber の入った python を指す)。
 
 ## ソースと照合の構造
 
@@ -26,10 +26,20 @@ python は `tools/_lib/python.mjs` の `findPython(['openpyxl','xlrd'])` が探�
   生成 YAML の展開 (休止 overrides 込み) と全数突合する。
   XLSX が 87 行なのに対し一覧は 88 行 (大森北5丁目の集積所が番地で 2 行に割れる。
   日付は同一で、XLSX は日程が同じ番地分割をまとめている)。
-- **照合 B (日付レベル・令和8年度)**: 不燃ごみ収集日一覧 XLS (都 OD、旧 .xls)。
-  12 グループ × 12 か月 = 288 日 (年始休止 2 日含む) を不燃の展開と全数突合する。
+- **照合 B (令和8年度)**: 不燃ごみ収集日一覧 XLS (都 OD、旧 .xls)。
+  一覧の日付が一覧自身の見出し (第n曜日) の規則と合うかを見るもので、生成データは
+  読んでいない。確かめているのは「第n曜日」の数え方と一覧側の誤記の切り分け。
   **年の誤記が 19 日 (13 グループ)** ある (月日・曜日は正しく年だけずれる)。
   誤記は直さず meta.yaml に記録し、verify は「月日が一致する誤記」として分類して数える。
+  町ごとの不燃日は A (年末最終日・年始開始日の組で 12 通りを区別できる) と C で照合する。
+- **照合 C (全曜日・令和8年度)**: 事務所別「プラ・資源・ごみ収集曜日一覧」PDF 3 本。
+  全 87 行のプラ/資源/可燃 (両曜日) /不燃を生成データと突合する。年末年始の境界
+  だけでは決まらない可燃の 2 つ目の曜日はここで確かめる。PDF は同じ値が続く行の
+  日程セルを縦に結合するため、列ごとに連続重複を畳んだトークン列の一致で判定する
+  (結合セルの内側で隣と同じ値に化けた改変は検出できない)。行の復元は単語の
+  座標 (列帯) だけで行い、表抽出 (セル推定) は使わない。
+- **照合 D (内部整合)**: 資源 5 種 (paper/glass_bottle/beverage_can/pet_bottle/
+  spray_can) が全コースで同じ規則であること。A の「いずれか 1 品目」判定の穴を塞ぐ。
 - **build 内蔵検査**: XLSX の 50音列と ABR 読みの先頭かなが 54 町すべてで一致すること、
   areas が 54 町の全丁目を被覆すること、area 名に重複が無いこと。
 
@@ -43,10 +53,11 @@ python は `tools/_lib/python.mjs` の `findPython(['openpyxl','xlrd'])` が探�
 - 「1・4丁目」のような省略形 (・で並んだ数字が末尾の「丁目」を共有) が PDF 側にある。
 - 「全域」は ABR の全丁目へ展開する。大森北のように、照合ソースだけが番地で
   割れている町がある (日程同一なので area は割らない)。
-- **区公式 PDF は機械照合に使えない。** shuushuuyoubi.pdf は pdftotext でほぼ何も
+- **PDF の表抽出 (セル推定) は使えない。** shuushuuyoubi.pdf は pdftotext でほぼ何も
   取れない (CID フォント対応の問題。テキスト層自体はあり pdfplumber では読める) が、
   pdfplumber の表抽出は縦方向に結合した日程セルを隣の行へ割り当てる行が複数あり
-  (蒲田本町・田園調布南・山王など)、行単位の突合に耐えない。fetch で控えだけ取る。
+  (蒲田本町・田園調布南・山王など)、行単位の突合に耐えない。事務所別一覧は
+  照合 C のとおり単語座標だけで読む。shuushuuyoubi.pdf は fetch で控えだけ取る。
 - 不燃 XLS の 2027-01-01 (第1金曜) と 01-02 (第1土曜) の「ー」は誤記ではなく
   年始休止による欠落。年末年始ページの「12/31〜1/3 全収集休止」と一致する。
 

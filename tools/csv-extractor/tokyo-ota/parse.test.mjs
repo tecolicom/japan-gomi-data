@@ -1,7 +1,7 @@
 // parse.mjs の単体テスト (実例は一次ソース・照合ソースの実表記)。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseChomeCell, parseWeeklyCell, parseFunenCell, rowToRules } from './parse.mjs';
+import { parseChomeCell, parseWeeklyCell, parseFunenCell, rowToRules, banchiNorm } from './parse.mjs';
 
 test('丁目: 全域', () => {
   assert.deepEqual(parseChomeCell('全域'), [{ chome: null, banchi: null }]);
@@ -63,6 +63,15 @@ test('不燃セル: 3 系統の表記', () => {
   assert.deepEqual(parseFunenCell('第2第4\n金曜'), want);
   assert.deepEqual(parseFunenCell('2・4 金'), want);
   assert.deepEqual(parseFunenCell('第2･4金'), want);
+});
+
+test('banchiNorm: 表記ゆれの吸収 (照合ソースとの突合用)', () => {
+  // 号グループの後の区切りは PDF の改行で落ちることがある
+  assert.equal(banchiNorm('25番（1～9号・20～30号）・26番'), banchiNorm('25番（1～9号・20～30号）26番'));
+  // PDF 抽出で中点が '.' に化ける
+  assert.equal(banchiNorm('18・19番・21～53番'), banchiNorm('18・19番.21～53番'));
+  // 年末年始一覧の「から」表記
+  assert.equal(banchiNorm('1から22番'), banchiNorm('1～22番'));
 });
 
 test('rowToRules: 資源は 5 種別が days を共有する', () => {

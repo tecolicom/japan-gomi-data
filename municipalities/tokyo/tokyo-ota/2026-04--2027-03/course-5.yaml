@@ -46,8 +46,8 @@ metadata:
     edition_ja: 令和8年度
     source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
     extracted_at: 2026-12-02
-    extracted_by: claude-spark
-    verified_by: Claude(東京都ODカタログXLSXの機械変換。令和8年度の年末年始住所別一覧(区公式HTML表)と全87行・年末最終日/年始開始日を突合 + 不燃ごみ令和8年度実日付一覧と全12グループ288日を突合)
+    extracted_by: Muse Spark
+    verified_by: Muse Spark(令和8年度の年末年始住所別一覧(区公式)と全88行・704日、事務所別「プラ・資源・ごみ収集曜日一覧」(区公式PDF 3本)と全87行の全曜日、不燃ごみ実日付一覧と12グループ286日を突合)
 rules:
   - category: burnable
     pattern: weekly

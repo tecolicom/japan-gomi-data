@@ -8,13 +8,14 @@
                日付は Excel シリアル値。年だけ誤った値が混ざるので生のまま返す
                (裁定は verify.mjs 側で行う。ここで直さない)。
 
-区公式 PDF (shuushuuyoubi.pdf / 事務所別カレンダー) は fetch で控えを取るが、
-機械抽出には使わない。縦方向に結合した日程セルを pdfplumber の表抽出が
-隣の行へ割り当ててしまう行が複数あり (蒲田本町・田園調布南などで実測)、
-行単位の突合に耐えないため。令和8年度の日付レベルの照合は、年末年始ページの
-住所別一覧 (HTML 表) と本ファイルの不燃一覧で行う。
+区公式 PDF のうち shuushuuyoubi.pdf は fetch で控えを取るだけで機械抽出には
+使わない。事務所別「プラ・資源・ごみ収集曜日一覧」(令和8年度) は、表抽出
+(セル推定) では縦方向に結合した日程セルを隣の行へ割り当ててしまう行が複数
+あるため、単語の座標 (列帯) だけで行を復元して verify.mjs の照合 C に使う。
+結合セルは同じ値のトークンが 1 つしか現れないので、照合 C は「連続重複を
+畳んだトークン列」の一致で判定する (verify.mjs 側)。
 
-出力: {"xlsx_rows": [...], "funen_groups": [...]}
+出力: {"xlsx_rows": [...], "funen_groups": [...], "office_lines": {...}}
 使い方: python3 extract.py <cache_dir>
 """
 import json
@@ -22,6 +23,7 @@ import os
 import sys
 
 import openpyxl
+import pdfplumber
 import xlrd
 
 
@@ -84,11 +86,64 @@ def extract_funen_xls(path):
     return groups
 
 
+def extract_office_lines(path, towns):
+    """事務所別一覧 PDF (1 ページ) を単語座標で読み、行 (テキスト行) の列トークンを返す。
+    列帯は見出しの座標で決める: 町名・丁目 x<300 (うち町名は既知の町名集合で判定する。
+    丁目テキストの開始 x は事務所で揺れる) / プラ 308〜346 / 資源 346〜384 /
+    可燃 384〜421 / 不燃 421〜485。それより右 (不燃の月別日付や右端の注記) は
+    捨てる。セル推定はしない (結合セルの割り当て誤りを避ける)。"""
+    with pdfplumber.open(path) as pdf:
+        words = pdf.pages[0].extract_words()
+    lines = {}
+    for w in words:
+        key = None
+        for k in lines:
+            if abs(k - w['top']) < 4:
+                key = k
+                break
+        if key is None:
+            key = w['top']
+            lines[key] = []
+        lines[key].append(w)
+    out = []
+    for top in sorted(lines):
+        if top <= 70:  # 表の見出しより上 (タイトル行) は捨てる
+            continue
+        town = None
+        chome = []
+        cols = {}
+        for w in sorted(lines[top], key=lambda x: x['x0']):
+            x, t = w['x0'], w['text']
+            if x < 300 and t in towns:
+                town = t
+            elif x < 300:
+                chome.append(t)
+            elif 308 <= x < 346:
+                cols.setdefault('pla', t)
+            elif 346 <= x < 384:
+                cols.setdefault('res', t)
+            elif 384 <= x < 421:
+                cols.setdefault('bur', t)
+            elif 421 <= x < 485:
+                cols.setdefault('fun', t)
+        if chome or cols:
+            out.append({'town': town, 'chome': ''.join(chome), 'cols': cols})
+    return out
+
+
 def main():
     cache = sys.argv[1]
+    xlsx_rows = extract_xlsx(os.path.join(cache, 'shigen.xlsx'))
+    towns = {r['town'] for r in xlsx_rows}
     out = {
-        'xlsx_rows': extract_xlsx(os.path.join(cache, 'shigen.xlsx')),
+        'xlsx_rows': xlsx_rows,
         'funen_groups': extract_funen_xls(os.path.join(cache, 'funen.xls')),
+        'office_lines': {
+            office: extract_office_lines(os.path.join(cache, fname), towns)
+            for office, fname in (('大森', 'office-omori.pdf'),
+                                  ('調布', 'office-chofu.pdf'),
+                                  ('蒲田', 'office-kamata.pdf'))
+        },
     }
     json.dump(out, sys.stdout, ensure_ascii=False)
 

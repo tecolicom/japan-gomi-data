@@ -21,6 +21,7 @@ import { findPython } from '../../_lib/python.mjs';
 import { rowToRules, expandRowAreas } from './parse.mjs';
 import {
   HERE, CACHE, HANDLE, PREF, PERIOD, EDITION_JA, XLSX_URL, CANCELLED, CANCELLED_NOTE,
+  COURSE_IDS,
 } from './sources.mjs';
 
 const EXTRACTED_AT = process.env.EXTRACTED_AT;
@@ -31,7 +32,7 @@ for (const f of ['shigen.xlsx', 'funen.xls', 'abr-town.json']) {
   if (!existsSync(join(CACHE, f))) throw new Error(`${f} が無い (先に fetch.mjs / fetch-yomi.mjs を回す)`);
 }
 
-const py = findPython(['openpyxl', 'xlrd']);
+const py = findPython(['openpyxl', 'xlrd', 'pdfplumber']);
 const extracted = JSON.parse(execFileSync(py, [join(HERE, 'extract.py'), CACHE],
   { encoding: 'utf8', maxBuffer: 64 << 20 }));
 const rows = extracted.xlsx_rows;
@@ -85,20 +86,35 @@ const folded = foldCourses(flatRows,
 const byYomi = (a, b) => (a.yomi < b.yomi ? -1 : a.yomi > b.yomi ? 1
   : a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
-const docs = folded.map(({ rules, areas }, i) => courseDoc({
-  city: HANDLE,
-  course: String(i + 1),
-  areas: [...areas].sort(byYomi),
-  period: PERIOD,
-  source: {
-    edition_ja: EDITION_JA,
-    source_url: XLSX_URL,
-    extracted_at: EXTRACTED_AT,
-    extracted_by: 'claude-spark',
-    verified_by: 'Claude(東京都ODカタログXLSXの機械変換。令和8年度の年末年始住所別一覧(区公式HTML表)と全87行・年末最終日/年始開始日を突合 + 不燃ごみ令和8年度実日付一覧と全12グループ288日を突合)',
-  },
-  rules,
-  overrides: cancelledOverrides(rules, CANCELLED, CANCELLED_NOTE),
-}));
+// 日程シグネチャ (COURSE_IDS のキー)。資源 5 種は同日なので paper の日で代表する。
+const signatureOf = (rules) => {
+  const byCat = new Map(rules.map((r) => [r.category, r]));
+  const nb = byCat.get('non_burnable');
+  return `res=${byCat.get('paper').days.join('.')};bur=${byCat.get('burnable').days.join('.')}`
+    + `;pla=${byCat.get('plastic').days.join('.')};fun=${nb.occurrences.join('.')}${nb.days.join('.')}`;
+};
+
+const docs = folded.map(({ rules, areas }) => {
+  const sig = signatureOf(rules);
+  const course = COURSE_IDS[sig];
+  if (!course) {
+    throw new Error(`COURSE_IDS に無い日程シグネチャ: ${sig} — 既存の番号を変えずに sources.mjs の COURSE_IDS へ新しい番号で追加すること`);
+  }
+  return courseDoc({
+    city: HANDLE,
+    course,
+    areas: [...areas].sort(byYomi),
+    period: PERIOD,
+    source: {
+      edition_ja: EDITION_JA,
+      source_url: XLSX_URL,
+      extracted_at: EXTRACTED_AT,
+      extracted_by: 'Muse Spark',
+      verified_by: 'Muse Spark(令和8年度の年末年始住所別一覧(区公式)と全88行・704日、事務所別「プラ・資源・ごみ収集曜日一覧」(区公式PDF 3本)と全87行の全曜日、不燃ごみ実日付一覧と12グループ286日を突合)',
+    },
+    rules,
+    overrides: cancelledOverrides(rules, CANCELLED, CANCELLED_NOTE),
+  });
+});
 
 console.log(`generated ${writeCourses(OUT, PERIOD, docs)} courses (${rows.length} 行 → ${allAreas.length} areas)`);
