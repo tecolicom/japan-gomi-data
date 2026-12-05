@@ -104,9 +104,11 @@
               "type": "string"
             },
             "extracted_by": {
+              "description": "抽出したエージェントのモデル。作業した本人が自分の実際のモデルを書く (例: claude-opus-5-5、Muse Spark)。モデル ID を確かめられるならその ID、確かめられなければモデル名。既存データの値を真似ない (claude-* が多いのは Claude Code で収録した自治体が多いからにすぎない)。人が手で作ったときは人の名前",
               "type": "string"
             },
             "verified_by": {
+              "description": "照合した者と照合の内容。先頭は照合したエージェントかモデル (新規は extracted_by と同じ表記)、または人の名前。続く括弧内に、何と照合して何件で不一致いくつかを書く。件数は何を数えたか (収集日か、日付と品目の組か) が分かるように書く",
               "type": "string"
             },
             "confidence": {
