@@ -24,11 +24,12 @@ const EXTRACTED_AT = process.env.EXTRACTED_AT;
 if (!EXTRACTED_AT) throw new Error('EXTRACTED_AT を環境変数で渡す (Date.now は使わない)');
 
 const VERIFIED_BY =
-  'Muse Spark 1.3 (日本語版 PDF を pdfplumber で抽出。品目ラベル文字列とセル背景色が全セル一致し、' +
+  'Muse Spark (日本語版 PDF を pdfplumber で抽出。品目ラベル文字列とセル背景色が全セル一致し、' +
   '生成規則の再展開が抽出実日付と完全一致。さらに英語版 PDF (別組版) を日付+背景色で独立抽出し全日照合 — verify.mjs。' +
   '改竄テスト (1 日消去・1 日追加) でも差分を検出することを確認)';
 
-const JA_COLLATOR = new Intl.Collator('ja');
+// areas は読み仮名のコードポイント順 (playbook §2。localeCompare / Collator は濁点の扱いが環境で変わる)
+const byCodepoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 // 品目の並び。course YAML の rules 順を決める (出力を決定的に保つため固定)
 const CAT_ORDER = [
@@ -132,14 +133,14 @@ for (const c of COURSES) {
     course: c.id,
     courseNameJa: c.nameJa,
     areas: c.areas.map(resolveArea)
-      .sort((a, b) => JA_COLLATOR.compare(a.yomi ?? a.name, b.yomi ?? b.name)),
+      .sort((a, b) => byCodepoint(a.yomi ?? a.name, b.yomi ?? b.name)),
     period: PERIOD,
     source: {
       edition_ja: EDITION_JA,
       source_url: INDEX_URL,
       pdf_url: pdfUrl(c),
       extracted_at: EXTRACTED_AT,
-      extracted_by: 'claude-spark-1-3',
+      extracted_by: 'Muse Spark',
       confidence: 0.95,
       verified_by: VERIFIED_BY,
     },
