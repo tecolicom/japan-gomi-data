@@ -1,0 +1,93 @@
+metadata:
+  city: tokyo-ota
+  course: "8"
+  areas:
+    - name: 大森北2丁目
+      yomi: おおもりきた2
+      machiaza_id: 131113-0015002
+    - name: 大森北3丁目
+      yomi: おおもりきた3
+      machiaza_id: 131113-0015003
+    - name: 大森北6丁目
+      yomi: おおもりきた6
+      machiaza_id: 131113-0015006
+    - name: 大森西7丁目（7番（1～5号・20～28号）・8番・9番）
+      yomi: おおもりにし7
+      machiaza_id: 131113-0042007
+    - name: 大森本町1丁目（1～8番）
+      yomi: おおもりほんちょう1
+      machiaza_id: 131113-0014001
+    - name: 蒲田1丁目
+      yomi: かまた1
+      machiaza_id: 131113-0032001
+    - name: 蒲田2丁目
+      yomi: かまた2
+      machiaza_id: 131113-0032002
+    - name: 蒲田3丁目
+      yomi: かまた3
+      machiaza_id: 131113-0032003
+    - name: 田園調布2丁目
+      yomi: でんえんちょうふ2
+      machiaza_id: 131113-0017002
+    - name: 田園調布3丁目
+      yomi: でんえんちょうふ3
+      machiaza_id: 131113-0017003
+    - name: 田園調布4丁目
+      yomi: でんえんちょうふ4
+      machiaza_id: 131113-0017004
+    - name: 田園調布5丁目
+      yomi: でんえんちょうふ5
+      machiaza_id: 131113-0017005
+    - name: 東蒲田1丁目
+      yomi: ひがしかまた1
+      machiaza_id: 131113-0030001
+    - name: 東蒲田2丁目
+      yomi: ひがしかまた2
+      machiaza_id: 131113-0030002
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: Muse Spark
+    verified_by: Muse Spark(令和8年度の年末年始住所別一覧(区公式)と全88行・704日、事務所別「プラ・資源・ごみ収集曜日一覧」(区公式PDF 3本)と全87行の全曜日、不燃ごみ実日付一覧と12グループ286日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - TH
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - MO
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始休止

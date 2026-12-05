@@ -4,6 +4,7 @@ code: '13111'
 handle: tokyo-ota
 name_ja: 大田区
 population: 748569
+status: collected
 source_type: xls
 schedule_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
 calendar_urls:
@@ -19,8 +20,8 @@ difficulty: 2
 granularity: weekday-rules
 district_unit: 町丁目 (一部は丁目内を番地で分割)
 district_count_approx: 54町名 / 約87丁目グループ
-yearend: unknown
-notes: '【下調べ 2026-09-14】23 区整備のため一次ソースを実測した (収録はまだ)。**difficulty 4 → 2 に訂正。** 一次ソースの実体は `.xlsx` (Excel 2007+ = XML
+yearend: calendar-explicit
+notes: '【下調べ 2026-09-14】23 区整備のため一次ソースを実測した。**difficulty 4 → 2 に訂正。** 一次ソースの実体は `.xlsx` (Excel 2007+ = XML
   の zip) で素直に読める。共有文字列 482 件のうち 43 件が丁目・35 件が曜日を含み、町名+カナ+曜日+全域/丁目 の表になっている。「xls」という字面から難物に見えていたが、開いてみれば町×曜日表。都カタログ由来で
   CC BY 4.0。なお不燃ごみは別ファイル (131113_funensyuusyuubi.xls、旧 .xls 形式) なので収録時に要確認。 一次ソースは東京都ODカタログの「資源・ごみ収集曜日、清掃事業所管轄一覧」(dataset
   t131113d0000000024, num_resources=1, XLSX)。 カタログHTMLはCloudFrontでCLI/WebFetch共に403だが、CKAN API https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_show?id=t131113d0000000024

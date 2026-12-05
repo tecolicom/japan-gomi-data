@@ -1,0 +1,117 @@
+metadata:
+  city: tokyo-ota
+  course: "1"
+  areas:
+    - name: 池上1丁目
+      yomi: いけがみ1
+      machiaza_id: 131113-0044001
+    - name: 池上2丁目
+      yomi: いけがみ2
+      machiaza_id: 131113-0044002
+    - name: 池上4丁目
+      yomi: いけがみ4
+      machiaza_id: 131113-0044004
+    - name: 上池台1丁目（18・19番・21～53番）
+      yomi: かみいけだい1
+      machiaza_id: 131113-0057001
+    - name: 上池台1丁目（1～17番・20番）
+      yomi: かみいけだい1
+      machiaza_id: 131113-0057001
+    - name: 上池台4丁目
+      yomi: かみいけだい4
+      machiaza_id: 131113-0057004
+    - name: 中央4丁目
+      yomi: ちゅうおう4
+      machiaza_id: 131113-0043004
+    - name: 中央5丁目
+      yomi: ちゅうおう5
+      machiaza_id: 131113-0043005
+    - name: 中央6丁目
+      yomi: ちゅうおう6
+      machiaza_id: 131113-0043006
+    - name: 羽田1丁目
+      yomi: はねだ1
+      machiaza_id: 131113-0003001
+    - name: 羽田2丁目
+      yomi: はねだ2
+      machiaza_id: 131113-0003002
+    - name: 羽田3丁目
+      yomi: はねだ3
+      machiaza_id: 131113-0003003
+    - name: 羽田4丁目
+      yomi: はねだ4
+      machiaza_id: 131113-0003004
+    - name: 羽田5丁目
+      yomi: はねだ5
+      machiaza_id: 131113-0003005
+    - name: 羽田6丁目
+      yomi: はねだ6
+      machiaza_id: 131113-0003006
+    - name: 本羽田1丁目
+      yomi: ほんはねだ1
+      machiaza_id: 131113-0024001
+    - name: 本羽田2丁目
+      yomi: ほんはねだ2
+      machiaza_id: 131113-0024002
+    - name: 本羽田3丁目
+      yomi: ほんはねだ3
+      machiaza_id: 131113-0024003
+    - name: 南千束1丁目
+      yomi: みなみせんぞく1
+      machiaza_id: 131113-0058001
+    - name: 南千束2丁目
+      yomi: みなみせんぞく2
+      machiaza_id: 131113-0058002
+    - name: 南馬込4丁目
+      yomi: みなみまごめ4
+      machiaza_id: 131113-0011004
+    - name: 南馬込6丁目
+      yomi: みなみまごめ6
+      machiaza_id: 131113-0011006
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: Muse Spark
+    verified_by: Muse Spark(令和8年度の年末年始住所別一覧(区公式)と全88行・704日、事務所別「プラ・資源・ごみ収集曜日一覧」(区公式PDF 3本)と全87行の全曜日、不燃ごみ実日付一覧と12グループ286日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - SA
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - WE
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始休止

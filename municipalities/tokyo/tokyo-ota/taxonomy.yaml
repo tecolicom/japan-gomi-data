@@ -1,0 +1,23 @@
+# 大田区。公式区分は プラスチック / 資源 / 可燃ごみ / 不燃ごみ の 4 つ (週1・週1・週2・月2回)。
+# 「資源」(週1回) は 7 品目 (新聞・チラシ・雑誌・雑がみ・紙パック・段ボール・飲食用びん・
+# 飲食用かん・ペットボトル) を同じ日に回収するひとまとまりの区分 (区公式「資源 (7品目)」)。
+# 正典語彙に「資源」一括の種別が無いため paper / glass_bottle / beverage_can / pet_bottle の
+# 4 つに展開し、同日収集として days を共有させている (世田谷・台東の先例)。
+# スプレー缶・カセットボンベは区公式が「資源の回収日に、別袋に入れて出す」と明記するため
+# spray_can を資源と同日に含める。
+# 粗大ごみは申込制のため対象外。
+categories:
+  - burnable
+  - non_burnable
+  - paper
+  - glass_bottle
+  - beverage_can
+  - pet_bottle
+  - spray_can
+  - plastic
+
+# 参考情報: 区の括り名 (同日一括回収の呼称)。データ本体は構成カテゴリへ分解済み。
+groups:
+  - label: 資源
+    members: [paper, glass_bottle, beverage_can, pet_bottle, spray_can]
+    note: スプレー缶・カセットボンベは別袋で資源の日に出す (区公式の明記)。他の 4 種は 7 品目の内訳

@@ -1,0 +1,93 @@
+metadata:
+  city: tokyo-ota
+  course: "9"
+  areas:
+    - name: 大森西1丁目
+      yomi: おおもりにし1
+      machiaza_id: 131113-0042001
+    - name: 大森西2丁目
+      yomi: おおもりにし2
+      machiaza_id: 131113-0042002
+    - name: 大森本町1丁目（9～11番）
+      yomi: おおもりほんちょう1
+      machiaza_id: 131113-0014001
+    - name: 大森本町2丁目（1～24番・25番（1～9号・20～30号）・26番・27番（1～4号）・31～33番）
+      yomi: おおもりほんちょう2
+      machiaza_id: 131113-0014002
+    - name: 久が原3丁目
+      yomi: くがはら3
+      machiaza_id: 131113-0009003
+    - name: 久が原4丁目
+      yomi: くがはら4
+      machiaza_id: 131113-0009004
+    - name: 久が原5丁目
+      yomi: くがはら5
+      machiaza_id: 131113-0009005
+    - name: 久が原6丁目
+      yomi: くがはら6
+      machiaza_id: 131113-0009006
+    - name: 多摩川1丁目
+      yomi: たまがわ1
+      machiaza_id: 131113-0037001
+    - name: 多摩川2丁目
+      yomi: たまがわ2
+      machiaza_id: 131113-0037002
+    - name: 千鳥1丁目（1～19番）
+      yomi: ちどり1
+      machiaza_id: 131113-0045001
+    - name: 矢口1丁目
+      yomi: やぐち1
+      machiaza_id: 131113-0038001
+    - name: 矢口2丁目
+      yomi: やぐち2
+      machiaza_id: 131113-0038002
+    - name: 矢口3丁目
+      yomi: やぐち3
+      machiaza_id: 131113-0038003
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
+    extracted_at: 2026-12-02
+    extracted_by: Muse Spark
+    verified_by: Muse Spark(令和8年度の年末年始住所別一覧(区公式)と全88行・704日、事務所別「プラ・資源・ごみ収集曜日一覧」(区公式PDF 3本)と全87行の全曜日、不燃ごみ実日付一覧と12グループ286日を突合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - MO
+  - category: paper
+    pattern: weekly
+    days: &a1
+      - TU
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: spray_can
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - FR
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始休止
