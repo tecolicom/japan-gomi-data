@@ -12,20 +12,37 @@ overrides:
   burnable:
     label: もやすごみ
     short: もやす
+    color: "#969696"
   non_burnable:
     label: 埋立ごみ
     short: 埋立
+    color: "#E60050"
   paper:
     label: 紙類資源
     short: 紙類
+    color: "#F09100"
   hazardous:
     label: 水銀を含むごみ
     short: 水銀
+    color: "#FFEB00"
   pet_bottle:
     label: ペットボトル
     short: ペット
+    color: "#009B50"
+  beverage_can:
+    color: "#00A0DC"
+  glass_bottle:
+    color: "#00A0DC"
+  spray_can:
+    color: "#00A0DC"
+  metal:
+    color: "#00A0DC"
 groups:
   - label: 資源物
     short: 資源物
-    members: [beverage_can, glass_bottle, spray_can, metal]
+    members:
+      - beverage_can
+      - glass_bottle
+      - spray_can
+      - metal
     note: 公式カレンダーの青い資源物マークに対応する同日収集。
