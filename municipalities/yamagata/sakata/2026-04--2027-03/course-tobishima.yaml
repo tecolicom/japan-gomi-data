@@ -1,0 +1,25 @@
+metadata:
+  city: sakata
+  course: tobishima
+  course_name_ja: 飛島地区（ステーション収集のみ）
+  areas:
+    - name: 飛島地区
+  period: 2026-04--2027-03
+  source:
+    source_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_tobishima.html
+    pdf_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_tobishima.files/2026gomitobishima.pdf
+    edition_ja: 令和8年度ごみカレンダー
+    extracted_at: 2026-12-06
+    extracted_by: GPT-6
+    verified_by: GPT-6（公式PDFの月・木曜ステーション排出の記載を目視確認。船の中継予定日は対象外）
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: paper
+    pattern: weekly
+    days:
+      - MO
+      - TH
