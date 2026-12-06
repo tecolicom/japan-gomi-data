@@ -1,0 +1,155 @@
+metadata:
+  city: toyama
+  course: "14"
+  course_name_ja: 太田
+  areas:
+    - name: 石屋
+      yomi: いしや
+      machiaza_id: 162019-0041000
+    - name: 太田
+      yomi: おおた
+      machiaza_id: 162019-0113000
+    - name: 太田北区
+      yomi: おおたきたく
+      machiaza_id: 162019-0000308
+    - name: 太田向陽台
+      yomi: おおたこうようだい
+      machiaza_id: 162019-0000309
+    - name: 太田中区
+      yomi: おおたなかく
+      machiaza_id: 162019-0000307
+    - name: 太田南町
+      yomi: おおたみなみちょう
+      machiaza_id: 162019-0117000
+    - name: 大場
+      yomi: おおば
+      machiaza_id: 162019-0125000
+    - name: 大宮町
+      yomi: おおみやちょう
+      machiaza_id: 162019-0127000
+    - name: 昭和新町
+      yomi: しようわしんまち
+      machiaza_id: 162019-0000467
+    - name: 新名
+      yomi: しんみょう
+      machiaza_id: 162019-0313000
+    - name: 新横内町
+      yomi: しんよこうちまち
+      machiaza_id: 162019-0000459
+    - name: 城ヶ丘1区
+      yomi: じょうがおか1
+    - name: 城ヶ丘2区
+      yomi: じょうがおか2
+    - name: 城ヶ丘3区
+      yomi: じょうがおか3
+    - name: 城ヶ丘4区
+      yomi: じょうがおか4
+    - name: 城ヶ丘5区
+      yomi: じょうがおか5
+    - name: 城新町
+      yomi: じょうしんまち
+      machiaza_id: 162019-0000288
+    - name: 城村
+      yomi: じょうむら
+      machiaza_id: 162019-0293000
+    - name: 城村新町
+      yomi: じょうむらしんまち
+      machiaza_id: 162019-0294000
+    - name: 城若町
+      yomi: じょうわかまち
+      machiaza_id: 162019-0000289
+    - name: 関
+      yomi: せき
+      machiaza_id: 162019-0326000
+    - name: 中屋
+      yomi: なかや
+      machiaza_id: 162019-0446000
+    - name: 西番
+      yomi: にしのばん
+      machiaza_id: 162019-0472000
+    - name: 西番第1
+      yomi: にしのばん1
+    - name: 西番第2
+      yomi: にしのばん2
+    - name: 西番第3
+      yomi: にしのばん3
+    - name: 八川
+      yomi: はちかわ
+      machiaza_id: 162019-0504000
+    - name: 横内
+      yomi: よこうち
+      machiaza_id: 162019-1018000
+    - name: 横内第1
+      yomi: よこうち1
+    - name: 横内第2
+      yomi: よこうち2
+    - name: 横内第3
+      yomi: よこうち3
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/427/8e14.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - TU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-09-22
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-09-22
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-09-29
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

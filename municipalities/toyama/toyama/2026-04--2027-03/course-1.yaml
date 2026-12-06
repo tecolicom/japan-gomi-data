@@ -1,0 +1,219 @@
+metadata:
+  city: toyama
+  course: "1"
+  course_name_ja: 桜谷・五福
+  areas:
+    - name: 安養坊
+      yomi: あんようぼう
+      machiaza_id: 162019-0030000
+    - name: 石坂
+      yomi: いしさか
+      machiaza_id: 162019-0036000
+    - name: 石坂新
+      yomi: いしさかしん
+      machiaza_id: 162019-0037000
+    - name: 石坂東町
+      yomi: いしさかひがしまち
+      machiaza_id: 162019-0038000
+    - name: 金屋
+      yomi: かなや
+      machiaza_id: 162019-0160000
+    - name: 金屋1区
+      yomi: かなや1
+      machiaza_id: 162019-0160000
+    - name: 金屋2区
+      yomi: かなや2
+      machiaza_id: 162019-0160000
+    - name: 金屋3区
+      yomi: かなや3
+      machiaza_id: 162019-0160000
+    - name: 金屋4区
+      yomi: かなや4
+      machiaza_id: 162019-0160000
+    - name: 駒見
+      yomi: こまみ
+      machiaza_id: 162019-0246000
+    - name: 五艘
+      yomi: ごそう
+      machiaza_id: 162019-0239000
+    - name: 五福
+      yomi: ごふく
+      machiaza_id: 162019-0244000
+    - name: 五福10区
+      yomi: ごふく10
+      machiaza_id: 162019-0244000
+    - name: 五福1区の1
+      yomi: ごふく1の1
+      machiaza_id: 162019-0244000
+    - name: 五福1区の2
+      yomi: ごふく1の2
+      machiaza_id: 162019-0244000
+    - name: 五福2区
+      yomi: ごふく2
+      machiaza_id: 162019-0244000
+    - name: 五福3区
+      yomi: ごふく3
+      machiaza_id: 162019-0244000
+    - name: 五福4区
+      yomi: ごふく4
+      machiaza_id: 162019-0244000
+    - name: 五福5区
+      yomi: ごふく5
+      machiaza_id: 162019-0244000
+    - name: 五福6区
+      yomi: ごふく6
+      machiaza_id: 162019-0244000
+    - name: 五福8区
+      yomi: ごふく8
+      machiaza_id: 162019-0244000
+    - name: 五福9区
+      yomi: ごふく9
+      machiaza_id: 162019-0244000
+    - name: 五福新町
+      yomi: ごふくしんまち
+      machiaza_id: 162019-0000173
+    - name: 五福末広町
+      yomi: ごふくすえひろちょう
+      machiaza_id: 162019-0000174
+    - name: 桜谷みどり町1丁目
+      yomi: さくらだにみどりちょう1
+      machiaza_id: 162019-0255001
+    - name: 桜谷みどり町2丁目
+      yomi: さくらだにみどりちょう2
+      machiaza_id: 162019-0255002
+    - name: 下野
+      yomi: しもの
+      machiaza_id: 162019-0284000
+    - name: 下野新
+      yomi: しものしん
+      machiaza_id: 162019-0285000
+    - name: 田刈屋
+      yomi: たかりや
+      machiaza_id: 162019-0348000
+    - name: 田刈屋新町
+      yomi: たかりやしんまち
+      machiaza_id: 162019-0000571
+    - name: 寺町
+      yomi: てらまち
+      machiaza_id: 162019-0389000
+    - name: 寺町1区
+      yomi: てらまち1
+      machiaza_id: 162019-0389000
+    - name: 寺町2区
+      yomi: てらまち2
+      machiaza_id: 162019-0389000
+    - name: 寺町3区
+      yomi: てらまち3
+      machiaza_id: 162019-0389000
+    - name: 寺町4区
+      yomi: てらまち4
+      machiaza_id: 162019-0389000
+    - name: 寺町6区
+      yomi: てらまち6
+      machiaza_id: 162019-0389000
+    - name: 寺町けや木台
+      yomi: てらまちけやきだい
+      machiaza_id: 162019-0390000
+    - name: 畑中
+      yomi: はたなか
+      machiaza_id: 162019-0503000
+    - name: 鵯島
+      yomi: ひよどりじま
+      machiaza_id: 162019-0543000
+    - name: 鵯島1区
+      yomi: ひよどりじま1
+      machiaza_id: 162019-0543000
+    - name: 鵯島2区
+      yomi: ひよどりじま2
+      machiaza_id: 162019-0543000
+    - name: 鵯島3区
+      yomi: ひよどりじま3
+      machiaza_id: 162019-0543000
+    - name: ひよどり南台
+      yomi: ひよどりみなみだい
+      machiaza_id: 162019-0544000
+    - name: 文京町1丁目
+      yomi: ぶんきょうまち1
+      machiaza_id: 162019-0673001
+    - name: 文京町2丁目
+      yomi: ぶんきょうまち2
+      machiaza_id: 162019-0673002
+    - name: 文京町3丁目
+      yomi: ぶんきょうまち3
+      machiaza_id: 162019-0673003
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/414/8e01.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TU
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - TU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-19
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-19
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-05-26
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-26
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-08-18
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-18
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-08-25
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-25
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

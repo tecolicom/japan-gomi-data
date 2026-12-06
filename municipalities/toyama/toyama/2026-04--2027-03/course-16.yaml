@@ -1,0 +1,111 @@
+metadata:
+  city: toyama
+  course: "16"
+  course_name_ja: 奥田
+  areas:
+    - name: 赤江町
+      yomi: あかえまち
+      machiaza_id: 162019-0005000
+    - name: 曙町
+      yomi: あけぼのちょう
+      machiaza_id: 162019-0012000
+    - name: 牛島新町
+      yomi: うしじましんまち
+      machiaza_id: 162019-0081000
+    - name: 永楽町
+      yomi: えいらくちょう
+      machiaza_id: 162019-0094000
+    - name: 奥井町
+      yomi: おくいまち
+      machiaza_id: 162019-0133000
+    - name: 奥田寿町
+      yomi: おくだことぶきちょう
+      machiaza_id: 162019-0134000
+    - name: 奥田新町
+      yomi: おくだしんまち
+      machiaza_id: 162019-0135000
+    - name: 奥田双葉町
+      yomi: おくだふたばちょう
+      machiaza_id: 162019-0136000
+    - name: 奥田本町
+      yomi: おくだほんまち
+      machiaza_id: 162019-0137000
+    - name: 奥田町
+      yomi: おくだまち
+      machiaza_id: 162019-0138000
+    - name: 窪新町
+      yomi: くぼしんまち
+      machiaza_id: 162019-0216000
+    - name: 窪本町
+      yomi: くぼもとまち
+      machiaza_id: 162019-0217000
+    - name: 下奥井1丁目
+      yomi: しもおくい1
+      machiaza_id: 162019-0276001
+    - name: 下奥井2丁目
+      yomi: しもおくい2
+      machiaza_id: 162019-0276002
+    - name: 下新町
+      yomi: しもしんまち
+      machiaza_id: 162019-0282000
+    - name: 城北町
+      yomi: じょうほくまち
+      machiaza_id: 162019-0292000
+    - name: 久方町
+      yomi: ひさかたちょう
+      machiaza_id: 162019-0539000
+    - name: 湊入船町
+      yomi: みなといりふねちょう
+      machiaza_id: 162019-0779000
+    - name: 四ツ葉町
+      yomi: よつばちょう
+      machiaza_id: 162019-1025000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/429/8e16.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TH
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 1
+    days:
+      - TH
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

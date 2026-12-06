@@ -1,0 +1,172 @@
+metadata:
+  city: toyama
+  course: "38"
+  course_name_ja: 室牧地区
+  areas:
+    - name: 八尾町足谷
+      yomi: やつおまちあしたに
+      machiaza_id: 162019-0813000
+    - name: 八尾町天池
+      yomi: やつおまちあまいけ
+      machiaza_id: 162019-0815000
+    - name: 八尾町上ノ名
+      yomi: やつおまちうえのみょう
+      machiaza_id: 162019-0826000
+    - name: 八尾町上野
+      yomi: やつおまちうわの
+      machiaza_id: 162019-0830000
+    - name: 八尾町追分
+      yomi: やつおまちおいわけ
+      machiaza_id: 162019-0832000
+    - name: 八尾町尾久
+      yomi: やつおまちおぎゅう
+      machiaza_id: 162019-0837000
+    - name: 八尾町河筋
+      yomi: やつおまちかわすじ
+      machiaza_id: 162019-0000207
+    - name: 八尾町河西
+      yomi: やつおまちかわにし
+      machiaza_id: 162019-0000208
+    - name: 八尾町河東
+      yomi: やつおまちかわひがし
+      machiaza_id: 162019-0000206
+    - name: 八尾町北袋
+      yomi: やつおまちきたぶくろ
+      machiaza_id: 162019-0855000
+    - name: 八尾町窪
+      yomi: やつおまちくぼ
+      machiaza_id: 162019-0858000
+    - name: 八尾町坂尾
+      yomi: やつおまちさかお
+      machiaza_id: 162019-0000190
+    - name: 八尾町坂ノ下
+      yomi: やつおまちさかのした
+      machiaza_id: 162019-0868000
+    - name: 八尾町下ノ名
+      yomi: やつおまちしたのみょう
+      machiaza_id: 162019-0872000
+    - name: 八尾町柴橋
+      yomi: やつおまちしばはし
+      machiaza_id: 162019-0873000
+    - name: 八尾町須郷
+      yomi: やつおまちすごう
+      machiaza_id: 162019-0887000
+    - name: 八尾町高尾
+      yomi: やつおまちたかお
+      machiaza_id: 162019-0894000
+    - name: 八尾町高熊
+      yomi: やつおまちたかくま
+      machiaza_id: 162019-0895000
+    - name: 八尾町高熊落合
+      yomi: やつおまちたかくまおちあい
+      machiaza_id: 162019-0000226
+    - name: 八尾町高熊団地
+      yomi: やつおまちたかくまだんち
+    - name: 八尾町高熊元村
+      yomi: やつおまちたかくまもとむら
+      machiaza_id: 162019-0000225
+    - name: 八尾町高瀬
+      yomi: やつおまちたかせ
+      machiaza_id: 162019-0896000
+    - name: 八尾町高橋
+      yomi: やつおまちたかはし
+      machiaza_id: 162019-0898000
+    - name: 八尾町竹ノ内
+      yomi: やつおまちたけのうち
+      machiaza_id: 162019-0902000
+    - name: 八尾町中
+      yomi: やつおまちなか
+      machiaza_id: 162019-0911000
+    - name: 八尾町中筋
+      yomi: やつおまちなかすじ
+      machiaza_id: 162019-0000186
+    - name: 八尾町西玉
+      yomi: やつおまちにしたま
+      machiaza_id: 162019-0000221
+    - name: 八尾町野須郷
+      yomi: やつおまちのすごう
+      machiaza_id: 162019-0926000
+    - name: 八尾町細滝
+      yomi: やつおまちほそだき
+      machiaza_id: 162019-0943000
+    - name: 八尾町峯
+      yomi: やつおまちみね
+      machiaza_id: 162019-0953000
+    - name: 八尾町宮ケ島
+      yomi: やつおまちみやがしま
+      machiaza_id: 162019-0954000
+    - name: 八尾町谷橋
+      yomi: やつおまちやきよう
+      machiaza_id: 162019-0000223
+    - name: 八尾町谷内
+      yomi: やつおまちやち
+      machiaza_id: 162019-0965000
+    - name: 八尾町柚木
+      yomi: やつおまちゆのき
+      machiaza_id: 162019-0967000
+    - name: 八尾町和山
+      yomi: やつおまちわやま
+      machiaza_id: 162019-0972000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/451/8e38.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TH
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TH
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - MO
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - MO
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 2
+    days:
+      - MO
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

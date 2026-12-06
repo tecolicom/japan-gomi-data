@@ -1,0 +1,119 @@
+metadata:
+  city: toyama
+  course: "50"
+  course_name_ja: 細入地域
+  areas:
+    - name: 庵谷
+      yomi: いおりだに
+      machiaza_id: 162019-0032000
+    - name: 猪谷
+      yomi: いのたに
+      machiaza_id: 162019-0053000
+    - name: 岩稲
+      yomi: いわいね
+      machiaza_id: 162019-0060000
+    - name: 加賀沢
+      yomi: かがさわ
+      machiaza_id: 162019-0153000
+    - name: 片掛
+      yomi: かたかけ
+      machiaza_id: 162019-0158000
+    - name: 蟹寺
+      yomi: かにでら
+      machiaza_id: 162019-0168000
+    - name: 西笹津
+      yomi: にしささづ
+      machiaza_id: 162019-0460000
+    - name: 楡原
+      yomi: にれはら
+      machiaza_id: 162019-0478000
+    - name: 楡原1区
+      yomi: にれはら1
+      machiaza_id: 162019-0478000
+    - name: 楡原3区
+      yomi: にれはら3
+      machiaza_id: 162019-0478000
+    - name: 楡原高田
+      yomi: にれはらたかた
+      machiaza_id: 162019-0000510
+    - name: 割山
+      yomi: わりやま
+      machiaza_id: 162019-1031000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/463/8e50.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - FR
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TU
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 1
+    days:
+      - SU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-03
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-29
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-02-07
+    cancelled: true
+    note: 収集なし

@@ -1,0 +1,203 @@
+metadata:
+  city: toyama
+  course: "44"
+  course_name_ja: 野積地区・卯花地区（角間・梅苑町を除く）
+  areas:
+    - name: 八尾町青根
+      yomi: やつおまちあおね
+      machiaza_id: 162019-0811000
+    - name: 八尾町赤石
+      yomi: やつおまちあかいし
+      machiaza_id: 162019-0812000
+    - name: 八尾町油
+      yomi: やつおまちあぶら
+      machiaza_id: 162019-0814000
+    - name: 八尾町岩島
+      yomi: やつおまちいわしま
+      machiaza_id: 162019-0823000
+    - name: 八尾町上ケ島
+      yomi: やつおまちうえがしま
+      machiaza_id: 162019-0825000
+    - name: 八尾町小原
+      yomi: やつおまちおはら
+      machiaza_id: 162019-0840000
+    - name: 八尾町小原滝脇
+      yomi: やつおまちおはらたきのわき
+      machiaza_id: 162019-0000193
+    - name: 八尾町掛畑
+      yomi: やつおまちかけはた
+      machiaza_id: 162019-0843000
+    - name: 八尾町桂原
+      yomi: やつおまちかつらはら
+      machiaza_id: 162019-0845000
+    - name: 八尾町上黒瀬
+      yomi: やつおまちかみくろぜ
+      machiaza_id: 162019-0846000
+    - name: 八尾町上笹原
+      yomi: やつおまちかみささはら
+      machiaza_id: 162019-0848000
+    - name: 八尾町上田池
+      yomi: やつおまちかみたいけ
+      machiaza_id: 162019-0850000
+    - name: 八尾町川住
+      yomi: やつおまちかわすみ
+      machiaza_id: 162019-0853000
+    - name: 八尾町北玉
+      yomi: やつおまちきただま
+      machiaza_id: 162019-0000189
+    - name: 八尾町桐谷
+      yomi: やつおまちきりだに
+      machiaza_id: 162019-0856000
+    - name: 八尾町小井波
+      yomi: やつおまちこいなみ
+      machiaza_id: 162019-0862000
+    - name: 八尾町小畑
+      yomi: やつおまちこばたけ
+      machiaza_id: 162019-0867000
+    - name: 八尾町三和
+      yomi: やつおまちさんわ
+      machiaza_id: 162019-0000177
+    - name: 八尾町下笹原
+      yomi: やつおまちしもささはら
+      machiaza_id: 162019-0875000
+    - name: 八尾町下田池
+      yomi: やつおまちしもたいけ
+      machiaza_id: 162019-0877000
+    - name: 八尾町下乗嶺
+      yomi: やつおまちしものりみね
+      machiaza_id: 162019-0879000
+    - name: 八尾町下牧
+      yomi: やつおまちしもまき
+      machiaza_id: 162019-0880000
+    - name: 八尾町新名
+      yomi: やつおまちしんみょう
+      machiaza_id: 162019-0884000
+    - name: 八尾町神明
+      yomi: やつおまちしんめい
+      machiaza_id: 162019-0000210
+    - name: 八尾町高峯
+      yomi: やつおまちたかみね
+      machiaza_id: 162019-0899000
+    - name: 八尾町滝脇
+      yomi: やつおまちたきのわき
+      machiaza_id: 162019-0901000
+    - name: 八尾町谷折
+      yomi: やつおまちたにおり
+      machiaza_id: 162019-0905000
+    - name: 八尾町道畑下中山
+      yomi: やつおまちどばたけしもなかやま
+      machiaza_id: 162019-0910000
+    - name: 八尾町西川倉
+      yomi: やつおまちにしかわくら
+      machiaza_id: 162019-0918000
+    - name: 八尾町西葛坂
+      yomi: やつおまちにしくみさか
+      machiaza_id: 162019-0919000
+    - name: 八尾町西松瀬
+      yomi: やつおまちにしまつぜ
+      machiaza_id: 162019-0923000
+    - name: 八尾町布谷
+      yomi: やつおまちぬのたに
+      machiaza_id: 162019-0924000
+    - name: 八尾町乗嶺
+      yomi: やつおまちのりみね
+      machiaza_id: 162019-0927000
+    - name: 八尾町東川倉
+      yomi: やつおまちひがしかわくら
+      machiaza_id: 162019-0929000
+    - name: 八尾町東葛坂
+      yomi: やつおまちひがしくみさか
+      machiaza_id: 162019-0930000
+    - name: 八尾町東布谷
+      yomi: やつおまちひがしぬのたに
+      machiaza_id: 162019-0932000
+    - name: 八尾町東松瀬
+      yomi: やつおまちひがしまつぜ
+      machiaza_id: 162019-0935000
+    - name: 八尾町松瀬
+      yomi: やつおまちまつぜ
+      machiaza_id: 162019-0000202
+    - name: 八尾町水口
+      yomi: やつおまちみなくち
+      machiaza_id: 162019-0952000
+    - name: 八尾町宮ノ下
+      yomi: やつおまちみやのした
+      machiaza_id: 162019-0956000
+    - name: 八尾町茗ケ原
+      yomi: やつおまちみょうがはら
+      machiaza_id: 162019-0958000
+    - name: 八尾町八十島
+      yomi: やつおまちやそじま
+      machiaza_id: 162019-0964000
+    - name: 八尾町猟師ケ原
+      yomi: やつおまちりょうしがはら
+      machiaza_id: 162019-0971000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/457/8e44.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TU
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TU
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 1
+    days:
+      - FR
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-08
+    category: beverage_can
+    note: カレンダー実日付
+  - date: 2027-01-08
+    category: paper
+    note: カレンダー実日付

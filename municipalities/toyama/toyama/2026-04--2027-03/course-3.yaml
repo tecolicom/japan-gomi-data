@@ -1,0 +1,123 @@
+metadata:
+  city: toyama
+  course: "3"
+  course_name_ja: 浜黒崎
+  areas:
+    - name: 高来
+      yomi: こうらい
+      machiaza_id: 162019-0234000
+    - name: 古志町1丁目
+      yomi: こしまち1
+      machiaza_id: 162019-0236001
+    - name: 古志町2丁目
+      yomi: こしまち2
+      machiaza_id: 162019-0236002
+    - name: 古志町3丁目
+      yomi: こしまち3
+      machiaza_id: 162019-0236003
+    - name: 古志町4丁目
+      yomi: こしまち4
+      machiaza_id: 162019-0236004
+    - name: 古志町5丁目
+      yomi: こしまち5
+      machiaza_id: 162019-0236005
+    - name: 古志町6丁目
+      yomi: こしまち6
+      machiaza_id: 162019-0236006
+    - name: 野田
+      yomi: のだ
+      machiaza_id: 162019-0495000
+    - name: 浜黒崎
+      yomi: はまくろさき
+      machiaza_id: 162019-0517000
+    - name: 浜黒崎第1区
+      yomi: はまくろさき1
+    - name: 浜黒崎浜通り
+      yomi: はまくろさきはまどおり
+      machiaza_id: 162019-0000560
+    - name: 浜黒崎本町
+      yomi: はまくろさきほんまち
+      machiaza_id: 162019-0000558
+    - name: 針日
+      yomi: はりひ
+      machiaza_id: 162019-0520000
+    - name: 日方江
+      yomi: ひかたえ
+      machiaza_id: 162019-0538000
+    - name: 日方江第1区
+      yomi: ひかたえ1
+    - name: 日方江第2区
+      yomi: ひかたえ2
+    - name: 平榎
+      yomi: ひらえのき
+      machiaza_id: 162019-0545000
+    - name: 横越
+      yomi: よこごし
+      machiaza_id: 162019-1019000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/415/8e03.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - FR
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - FR
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-15
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-15
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-22
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-22
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-29
+    category: plastic
+    note: カレンダー実日付

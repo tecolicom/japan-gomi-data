@@ -1,0 +1,161 @@
+metadata:
+  city: toyama
+  course: "37"
+  course_name_ja: 杉原地区（井田・上井田・上井田新）・保内地区（福島・水谷望岳台・妙川寺市住・八尾コーポを除く）
+  areas:
+    - name: 八尾町井田
+      yomi: やつおまちいだ
+      machiaza_id: 162019-0819000
+    - name: 八尾町井田新
+      yomi: やつおまちいだしん
+      machiaza_id: 162019-0820000
+    - name: 八尾町奥田
+      yomi: やつおまちおくだ
+      machiaza_id: 162019-0838000
+    - name: 八尾町奥田夢タウン
+      yomi: やつおまちおくだゆめたうん
+      machiaza_id: 162019-0000191
+    - name: 八尾町上井田
+      yomi: やつおまちかみいだ
+      machiaza_id: 162019-0000179
+    - name: 八尾町上井田新
+      yomi: やつおまちかみいだしん
+      machiaza_id: 162019-0000180
+    - name: 八尾町上高善寺
+      yomi: やつおまちかみこうぜんじ
+      machiaza_id: 162019-0847000
+    - name: 八尾町上新田
+      yomi: やつおまちかみしんでん
+      machiaza_id: 162019-0000181
+    - name: 八尾町高善寺
+      yomi: やつおまちこうぜんじ
+      machiaza_id: 162019-0863000
+    - name: 八尾町下新田
+      yomi: やつおまちしもしんでん
+      machiaza_id: 162019-0000183
+    - name: 八尾町新田
+      yomi: やつおまちしんでん
+      machiaza_id: 162019-0883000
+    - name: 八尾町石戸
+      yomi: やつおまちせきど
+      machiaza_id: 162019-0890000
+    - name: 八尾町舘
+      yomi: やつおまちたち
+      machiaza_id: 162019-0000219
+    - name: 八尾町舘本郷
+      yomi: やつおまちたちほんごう
+      machiaza_id: 162019-0903000
+    - name: 八尾町田中
+      yomi: やつおまちたなか
+      machiaza_id: 162019-0904000
+    - name: 八尾町テクノタウン
+      yomi: やつおまちてくのたうん
+      machiaza_id: 162019-0000176
+    - name: 八尾町中新田
+      yomi: やつおまちなかしんでん
+      machiaza_id: 162019-0000184
+    - name: 八尾町平林
+      yomi: やつおまちひらばやし
+      machiaza_id: 162019-0937000
+    - name: 八尾町本郷
+      yomi: やつおまちほんごう
+      machiaza_id: 162019-0000201
+    - name: 八尾町松原
+      yomi: やつおまちまつばら
+      machiaza_id: 162019-0945000
+    - name: 八尾町翠尾
+      yomi: やつおまちみすお
+      machiaza_id: 162019-0947000
+    - name: 八尾町水谷
+      yomi: やつおまちみずたに
+      machiaza_id: 162019-0948000
+    - name: 八尾町三田
+      yomi: やつおまちみた
+      machiaza_id: 162019-0950000
+    - name: 八尾町三田城が丘
+      yomi: やつおまちみたじょうがおか
+      machiaza_id: 162019-0000178
+    - name: 八尾町妙川寺
+      yomi: やつおまちみょうせんじ
+      machiaza_id: 162019-0959000
+    - name: 八尾町保内1丁目
+      yomi: やつおまちやすうち1
+      machiaza_id: 162019-0962001
+    - name: 八尾町保内2丁目
+      yomi: やつおまちやすうち2
+      machiaza_id: 162019-0962002
+    - name: 八尾町保内3丁目
+      yomi: やつおまちやすうち3
+      machiaza_id: 162019-0962003
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/450/8e37.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - FR
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - TU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-29
+    category: plastic
+    note: カレンダー実日付

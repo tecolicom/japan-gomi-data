@@ -1,0 +1,135 @@
+metadata:
+  city: toyama
+  course: "2"
+  course_name_ja: 光陽
+  areas:
+    - name: 今泉西部町
+      yomi: いまいずみせいぶまち
+      machiaza_id: 162019-0055000
+    - name: 掛尾町
+      yomi: かけおまち
+      machiaza_id: 162019-0155000
+    - name: 黒瀬
+      yomi: くろせ
+      machiaza_id: 162019-0226000
+    - name: 黒瀬北町1丁目
+      yomi: くろせきたまち1
+      machiaza_id: 162019-0227001
+    - name: 黒瀬北町2丁目
+      yomi: くろせきたまち2
+      machiaza_id: 162019-0227002
+    - name: 新根塚町1丁目
+      yomi: しんねづかまち1
+      machiaza_id: 162019-0310001
+    - name: 新根塚町2丁目
+      yomi: しんねづかまち2
+      machiaza_id: 162019-0310002
+    - name: 新根塚町3丁目
+      yomi: しんねづかまち3
+      machiaza_id: 162019-0310003
+    - name: 太郎丸西町1丁目
+      yomi: たろうまるにしまち1
+      machiaza_id: 162019-0364001
+    - name: 太郎丸西町2丁目
+      yomi: たろうまるにしまち2
+      machiaza_id: 162019-0364002
+    - name: 布瀬本町
+      yomi: ぬのせほんまち
+      machiaza_id: 162019-0482000
+    - name: 布瀬町南1丁目
+      yomi: ぬのせまちみなみ1
+      machiaza_id: 162019-0485001
+    - name: 布瀬町南2丁目
+      yomi: ぬのせまちみなみ2
+      machiaza_id: 162019-0485002
+    - name: 布瀬町南3丁目
+      yomi: ぬのせまちみなみ3
+      machiaza_id: 162019-0485003
+    - name: 根塚町1丁目
+      yomi: ねづかまち1
+      machiaza_id: 162019-0489001
+    - name: 根塚町2丁目
+      yomi: ねづかまち2
+      machiaza_id: 162019-0489002
+    - name: 根塚町3丁目
+      yomi: ねづかまち3
+      machiaza_id: 162019-0489003
+    - name: 根塚町4丁目
+      yomi: ねづかまち4
+      machiaza_id: 162019-0489004
+    - name: 二口町1丁目
+      yomi: ふたくちまち1
+      machiaza_id: 162019-0560001
+    - name: 二口町2丁目
+      yomi: ふたくちまち2
+      machiaza_id: 162019-0560002
+    - name: 二口町3丁目
+      yomi: ふたくちまち3
+      machiaza_id: 162019-0560003
+    - name: 二口町4丁目
+      yomi: ふたくちまち4
+      machiaza_id: 162019-0560004
+    - name: 二口町5丁目
+      yomi: ふたくちまち5
+      machiaza_id: 162019-0560005
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/420/8e02.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - FR
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 1
+    days:
+      - FR
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-08
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-08
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-29
+    category: plastic
+    note: カレンダー実日付

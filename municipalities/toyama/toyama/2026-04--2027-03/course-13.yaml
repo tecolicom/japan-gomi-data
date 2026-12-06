@@ -1,0 +1,117 @@
+metadata:
+  city: toyama
+  course: "13"
+  course_name_ja: 蜷川
+  areas:
+    - name: 赤田
+      yomi: あかだ
+      machiaza_id: 162019-0007000
+    - name: 赤田新町
+      yomi: あかだしんまち
+      machiaza_id: 162019-0000642
+    - name: 朝菜町1丁目
+      yomi: あさなちょう1
+    - name: 朝菜町2丁目
+      yomi: あさなちょう2
+    - name: 朝菜町3丁目
+      yomi: あさなちょう3
+    - name: 朝菜町4丁目
+      yomi: あさなちょう4
+    - name: 朝菜町5丁目
+      yomi: あさなちょう5
+    - name: 朝菜町6丁目
+      yomi: あさなちょう6
+    - name: 石田
+      yomi: いしだ
+      machiaza_id: 162019-0039000
+    - name: 掛尾町
+      yomi: かけおまち
+      machiaza_id: 162019-0155000
+    - name: 上袋
+      yomi: かみふくろ
+      machiaza_id: 162019-0184000
+    - name: 黒崎
+      yomi: くろさき
+      machiaza_id: 162019-0225000
+    - name: 小杉
+      yomi: こすぎ
+      machiaza_id: 162019-0238000
+    - name: 下堀
+      yomi: しもほり
+      machiaza_id: 162019-0289000
+    - name: 新堀町
+      yomi: しんぼりちょう
+      machiaza_id: 162019-0000441
+    - name: 蜷川
+      yomi: にながわ
+      machiaza_id: 162019-0477000
+    - name: 布市
+      yomi: ぬのいち
+      machiaza_id: 162019-0479000
+    - name: 布市新町
+      yomi: ぬのいちしんまち
+      machiaza_id: 162019-0480000
+    - name: 二俣
+      yomi: ふたまた
+      machiaza_id: 162019-0561000
+    - name: 二俣新町
+      yomi: ふたまたしんまち
+      machiaza_id: 162019-0562000
+    - name: 堀
+      yomi: ほり
+      machiaza_id: 162019-0676000
+    - name: 堀川町
+      yomi: ほりかわまち
+      machiaza_id: 162019-0680000
+    - name: 八日町
+      yomi: ようかまち
+      machiaza_id: 162019-1004000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/426/8e13.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - WE
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 1
+    days:
+      - WE
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

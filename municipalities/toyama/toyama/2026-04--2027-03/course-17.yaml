@@ -1,0 +1,145 @@
+metadata:
+  city: toyama
+  course: "17"
+  course_name_ja: 古沢・老田・池多
+  areas:
+    - name: 池多
+      yomi: いけだ
+      machiaza_id: 162019-0033000
+    - name: 願海寺
+      yomi: がんかいじ
+      machiaza_id: 162019-0195000
+    - name: 願海寺新町
+      yomi: がんかいじしんまち
+      machiaza_id: 162019-0000677
+    - name: 北押川
+      yomi: きたおしかわ
+      machiaza_id: 162019-0196000
+    - name: 北代
+      yomi: きただい
+      machiaza_id: 162019-0198000
+    - name: 境野新
+      yomi: さかいのしん
+      machiaza_id: 162019-0249000
+    - name: 坂下新
+      yomi: さかしたしん
+      machiaza_id: 162019-0252000
+    - name: 三熊
+      yomi: さんのくま
+      machiaza_id: 162019-0260000
+    - name: 杉谷
+      yomi: すぎたに
+      machiaza_id: 162019-0316000
+    - name: 栃谷
+      yomi: とちだに
+      machiaza_id: 162019-0399000
+    - name: 中老田
+      yomi: なかおいだ
+      machiaza_id: 162019-0421000
+    - name: 西押川
+      yomi: にしおしかわ
+      machiaza_id: 162019-0455000
+    - name: 西金屋
+      yomi: にしかなや
+      machiaza_id: 162019-0457000
+    - name: 西二俣
+      yomi: にしふたまた
+      machiaza_id: 162019-0475000
+    - name: 野々上
+      yomi: ののうえ
+      machiaza_id: 162019-0498000
+    - name: 東老田
+      yomi: ひがしおいだ
+      machiaza_id: 162019-0528000
+    - name: 平岡
+      yomi: ひらおか
+      machiaza_id: 162019-0546000
+    - name: 開ヶ丘
+      yomi: ひらきがおか
+      machiaza_id: 162019-0548000
+    - name: 古沢
+      yomi: ふるさわ
+      machiaza_id: 162019-0671000
+    - name: 山本
+      yomi: やまもと
+      machiaza_id: 162019-1001000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/430/8e17.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - MO
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - MO
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - MO
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-11-16
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-11-16
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-11-23
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-11-23
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-03-22
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-03-22
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-03-29
+    category: paper
+    note: カレンダー実日付

@@ -1,0 +1,126 @@
+metadata:
+  city: toyama
+  course: "10"
+  course_name_ja: 安野屋
+  areas:
+    - name: 磯部町1丁目
+      yomi: いそべまち1
+      machiaza_id: 162019-0043001
+    - name: 鹿島町1丁目
+      yomi: かしまちょう1
+      machiaza_id: 162019-0156001
+    - name: 鹿島町2丁目
+      yomi: かしまちょう2
+      machiaza_id: 162019-0156002
+    - name: 七軒町
+      yomi: しちけんまち
+      machiaza_id: 162019-0265000
+    - name: 芝園町1丁目
+      yomi: しばぞのちょう1
+      machiaza_id: 162019-0266001
+    - name: 芝園町2丁目
+      yomi: しばぞのちょう2
+      machiaza_id: 162019-0266002
+    - name: 芝園町3丁目
+      yomi: しばぞのちょう3
+      machiaza_id: 162019-0266003
+    - name: 諏訪川原1丁目
+      yomi: すわのかわら1
+      machiaza_id: 162019-0323001
+    - name: 諏訪川原2丁目
+      yomi: すわのかわら2
+      machiaza_id: 162019-0323002
+    - name: 諏訪川原3丁目
+      yomi: すわのかわら3
+      machiaza_id: 162019-0323003
+    - name: 土居原町
+      yomi: どいはらまち
+      machiaza_id: 162019-0393000
+    - name: 平吹町
+      yomi: ひらきまち
+      machiaza_id: 162019-0549000
+    - name: 舟橋北町
+      yomi: ふなはしきたまち
+      machiaza_id: 162019-0667000
+    - name: 舟橋南町
+      yomi: ふなはしみなみちょう
+      machiaza_id: 162019-0668000
+    - name: 安野屋町1丁目
+      yomi: やすのやちょう1
+      machiaza_id: 162019-0810001
+    - name: 安野屋町2丁目
+      yomi: やすのやちょう2
+      machiaza_id: 162019-0810002
+    - name: 安野屋町3丁目
+      yomi: やすのやちょう3
+      machiaza_id: 162019-0810003
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/423/8e10.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - FR
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 1
+    days:
+      - FR
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-07-31
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-08-07
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-07
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-08
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-08
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-29
+    category: plastic
+    note: カレンダー実日付

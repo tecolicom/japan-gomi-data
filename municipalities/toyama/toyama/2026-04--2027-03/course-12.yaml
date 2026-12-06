@@ -1,0 +1,231 @@
+metadata:
+  city: toyama
+  course: "12"
+  course_name_ja: 柳町・清水町
+  areas:
+    - name: 旭町
+      yomi: あさひまち
+      machiaza_id: 162019-0014000
+    - name: 泉町1丁目
+      yomi: いずみちょう1
+      machiaza_id: 162019-0042001
+    - name: 泉町2丁目
+      yomi: いずみちょう2
+      machiaza_id: 162019-0042002
+    - name: 稲荷園町
+      yomi: いなりそのまち
+      machiaza_id: 162019-0048000
+    - name: 稲荷町1丁目
+      yomi: いなりまち1
+      machiaza_id: 162019-0049001
+    - name: 稲荷町2丁目
+      yomi: いなりまち2
+      machiaza_id: 162019-0049002
+    - name: 稲荷町3丁目
+      yomi: いなりまち3
+      machiaza_id: 162019-0049003
+    - name: 稲荷町4丁目
+      yomi: いなりまち4
+      machiaza_id: 162019-0049004
+    - name: 稲荷元町1丁目
+      yomi: いなりもとまち1
+      machiaza_id: 162019-0050001
+    - name: 稲荷元町2丁目
+      yomi: いなりもとまち2
+      machiaza_id: 162019-0050002
+    - name: 稲荷元町3丁目
+      yomi: いなりもとまち3
+      machiaza_id: 162019-0050003
+    - name: 大泉北町
+      yomi: おおいずみきたまち
+      machiaza_id: 162019-0102000
+    - name: 大泉東町1丁目
+      yomi: おおいずみひがしまち1
+      machiaza_id: 162019-0104001
+    - name: 大泉町3丁目
+      yomi: おおいずみまち3
+      machiaza_id: 162019-0106003
+    - name: 於保多町
+      yomi: おおたまち
+      machiaza_id: 162019-0116000
+    - name: 音羽町1丁目
+      yomi: おとわちょう1
+      machiaza_id: 162019-0144001
+    - name: 音羽町2丁目
+      yomi: おとわちょう2
+      machiaza_id: 162019-0144002
+    - name: 雄山町
+      yomi: おやまちょう
+      machiaza_id: 162019-0148000
+    - name: 北新町1丁目
+      yomi: きたしんまち1
+      machiaza_id: 162019-0197001
+    - name: 北新町2丁目
+      yomi: きたしんまち2
+      machiaza_id: 162019-0197002
+    - name: 清水中町
+      yomi: しみずなかまち
+      machiaza_id: 162019-0268000
+    - name: 清水町1丁目
+      yomi: しみずまち1
+      machiaza_id: 162019-0269001
+    - name: 清水町2丁目
+      yomi: しみずまち2
+      machiaza_id: 162019-0269002
+    - name: 清水町3丁目
+      yomi: しみずまち3
+      machiaza_id: 162019-0269003
+    - name: 清水町4丁目
+      yomi: しみずまち4
+      machiaza_id: 162019-0269004
+    - name: 清水町5丁目
+      yomi: しみずまち5
+      machiaza_id: 162019-0269005
+    - name: 清水町6丁目
+      yomi: しみずまち6
+      machiaza_id: 162019-0269006
+    - name: 清水町7丁目
+      yomi: しみずまち7
+      machiaza_id: 162019-0269007
+    - name: 清水町8丁目
+      yomi: しみずまち8
+      machiaza_id: 162019-0269008
+    - name: 清水町9丁目
+      yomi: しみずまち9
+      machiaza_id: 162019-0269009
+    - name: 館出町1丁目
+      yomi: たちいでまち1
+      machiaza_id: 162019-0349001
+    - name: 館出町2丁目
+      yomi: たちいでまち2
+      machiaza_id: 162019-0349002
+    - name: 千歳町3丁目
+      yomi: ちとせまち3
+      machiaza_id: 162019-0366003
+    - name: 西公文名町
+      yomi: にしくもんみょうまち
+      machiaza_id: 162019-0458000
+    - name: 東田地方町1丁目
+      yomi: ひがしでんぢがたまち1
+      machiaza_id: 162019-0532001
+    - name: 東田地方町2丁目
+      yomi: ひがしでんぢがたまち2
+      machiaza_id: 162019-0532002
+    - name: 東町1丁目
+      yomi: ひがしまち1
+      machiaza_id: 162019-0537001
+    - name: 東町2丁目
+      yomi: ひがしまち2
+      machiaza_id: 162019-0537002
+    - name: 東町3丁目
+      yomi: ひがしまち3
+      machiaza_id: 162019-0537003
+    - name: 緑町1丁目
+      yomi: みどりちょう1
+      machiaza_id: 162019-0778001
+    - name: 緑町2丁目
+      yomi: みどりちょう2
+      machiaza_id: 162019-0778002
+    - name: 向川原町
+      yomi: むこうがわらまち
+      machiaza_id: 162019-0797000
+    - name: 元町1丁目
+      yomi: もとまち1
+      machiaza_id: 162019-0800001
+    - name: 柳町1丁目
+      yomi: やなぎまち1
+      machiaza_id: 162019-0973001
+    - name: 柳町2丁目
+      yomi: やなぎまち2
+      machiaza_id: 162019-0973002
+    - name: 柳町3丁目
+      yomi: やなぎまち3
+      machiaza_id: 162019-0973003
+    - name: 柳町4丁目
+      yomi: やなぎまち4
+      machiaza_id: 162019-0973004
+    - name: 弥生町1丁目
+      yomi: やよいちょう1
+      machiaza_id: 162019-1003001
+    - name: 弥生町2丁目
+      yomi: やよいちょう2
+      machiaza_id: 162019-1003002
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/425/8e12.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - FR
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 2
+    days:
+      - FR
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-08-07
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-07
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-08-14
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-14
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-08
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-08
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-15
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-15
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-29
+    category: plastic
+    note: カレンダー実日付

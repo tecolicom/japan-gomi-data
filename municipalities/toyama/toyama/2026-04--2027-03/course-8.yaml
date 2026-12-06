@@ -1,0 +1,189 @@
+metadata:
+  city: toyama
+  course: "8"
+  course_name_ja: 岩瀬
+  areas:
+    - name: 岩瀬赤田町
+      yomi: いわせあかだまち
+      machiaza_id: 162019-0063000
+    - name: 岩瀬赤田町1区
+      yomi: いわせあかだまち1
+      machiaza_id: 162019-0063000
+    - name: 岩瀬赤田町2区
+      yomi: いわせあかだまち2
+      machiaza_id: 162019-0063000
+    - name: 岩瀬天池町
+      yomi: いわせあまいけちょう
+      machiaza_id: 162019-0064000
+    - name: 岩瀬荒木町
+      yomi: いわせあらきまち
+      machiaza_id: 162019-0000420
+    - name: 岩瀬池田町
+      yomi: いわせいけだまち
+      machiaza_id: 162019-0065000
+    - name: 岩瀬入船町
+      yomi: いわせいりふねちょう
+      machiaza_id: 162019-0066000
+    - name: 岩瀬梅本町
+      yomi: いわせうめもとちょう
+      machiaza_id: 162019-0067000
+    - name: 岩瀬大町
+      yomi: いわせおおまち
+      machiaza_id: 162019-0000407
+    - name: 岩瀬御蔵町
+      yomi: いわせおくらまち
+      machiaza_id: 162019-0068000
+    - name: 岩瀬表町
+      yomi: いわせおもてまち
+      machiaza_id: 162019-0069000
+    - name: 岩瀬祇園町
+      yomi: いわせぎおんまち
+      machiaza_id: 162019-0000417
+    - name: 岩瀬古志町
+      yomi: いわせこしまち
+      machiaza_id: 162019-0070000
+    - name: 岩瀬古志町1区
+      yomi: いわせこしまち1
+      machiaza_id: 162019-0070000
+    - name: 岩瀬幸町
+      yomi: いわせさいわいちょう
+      machiaza_id: 162019-0000410
+    - name: 岩瀬堺町
+      yomi: いわせさかいまち
+      machiaza_id: 162019-0000406
+    - name: 岩瀬新町1区
+      yomi: いわせしんまち1
+    - name: 岩瀬新町2区
+      yomi: いわせしんまち2
+    - name: 岩瀬神明町
+      yomi: いわせしんめいちょう
+      machiaza_id: 162019-0000418
+    - name: 岩瀬諏訪町
+      yomi: いわせすわまち
+      machiaza_id: 162019-0071000
+    - name: 岩瀬高畠町
+      yomi: いわせたかばたけまち
+      machiaza_id: 162019-0072000
+    - name: 岩瀬天神町
+      yomi: いわせてんじんまち
+      machiaza_id: 162019-0073000
+    - name: 岩瀬天神町1区
+      yomi: いわせてんじんまち1
+      machiaza_id: 162019-0073000
+    - name: 岩瀬天神町2区
+      yomi: いわせてんじんまち2
+      machiaza_id: 162019-0073000
+    - name: 岩瀬土場町
+      yomi: いわせどばまち
+      machiaza_id: 162019-0000405
+    - name: 岩瀬仲町
+      yomi: いわせなかちょう
+      machiaza_id: 162019-0000403
+    - name: 岩瀬新川町1区
+      yomi: いわせにいかわちょう1
+    - name: 岩瀬新川町2区
+      yomi: いわせにいかわちょう2
+    - name: 岩瀬萩浦町
+      yomi: いわせはぎうらまち
+      machiaza_id: 162019-0074000
+    - name: 岩瀬白山町
+      yomi: いわせはくさんまち
+      machiaza_id: 162019-0075000
+    - name: 岩瀬白山町1区
+      yomi: いわせはくさんまち1
+      machiaza_id: 162019-0075000
+    - name: 岩瀬白山町2区
+      yomi: いわせはくさんまち2
+      machiaza_id: 162019-0075000
+    - name: 岩瀬福来町
+      yomi: いわせふくらいまち
+      machiaza_id: 162019-0000419
+    - name: 岩瀬文化町
+      yomi: いわせぶんかまち
+      machiaza_id: 162019-0076000
+    - name: 岩瀬松原町
+      yomi: いわせまつばらちょう
+      machiaza_id: 162019-0078000
+    - name: 岩瀬港町
+      yomi: いわせみなとまち
+      machiaza_id: 162019-0079000
+    - name: 海岸通新町
+      yomi: かいがんどおりしんまち
+      machiaza_id: 162019-0000567
+    - name: 加古町
+      yomi: かこまち
+      machiaza_id: 162019-0000232
+    - name: 西宮
+      yomi: にしみや
+      machiaza_id: 162019-0476000
+    - name: 東岩瀬町
+      yomi: ひがしいわせまち
+      machiaza_id: 162019-0526000
+    - name: 東岩瀬村
+      yomi: ひがしいわせむら
+      machiaza_id: 162019-0527000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/421/8e08.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TU
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 1
+    days:
+      - TU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-12
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-12
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

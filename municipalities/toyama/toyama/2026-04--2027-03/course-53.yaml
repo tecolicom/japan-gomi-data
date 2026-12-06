@@ -1,0 +1,180 @@
+metadata:
+  city: toyama
+  course: "53"
+  course_name_ja: 倉垣・四方
+  areas:
+    - name: 打出
+      yomi: うちいで
+      machiaza_id: 162019-0085000
+    - name: 打出新
+      yomi: うちいでしん
+      machiaza_id: 162019-0086000
+    - name: つばめ野1丁目
+      yomi: つばめの1
+      machiaza_id: 162019-0383001
+    - name: つばめ野2丁目
+      yomi: つばめの2
+      machiaza_id: 162019-0383002
+    - name: つばめ野3丁目
+      yomi: つばめの3
+      machiaza_id: 162019-0383003
+    - name: 布目
+      yomi: ぬのめ
+      machiaza_id: 162019-0486000
+    - name: 布目旭
+      yomi: ぬのめあさひ
+      machiaza_id: 162019-0000430
+    - name: 布目北
+      yomi: ぬのめきた
+      machiaza_id: 162019-0487000
+    - name: 布目新町
+      yomi: ぬのめしんまち
+      machiaza_id: 162019-0000429
+    - name: 布目西
+      yomi: ぬのめにし
+      machiaza_id: 162019-0488000
+    - name: 布目東町
+      yomi: ぬのめひがしまち
+      machiaza_id: 162019-0000431
+    - name: 布目緑町
+      yomi: ぬのめみどりまち
+      machiaza_id: 162019-0000432
+    - name: 布目南町
+      yomi: ぬのめみなみまち
+      machiaza_id: 162019-0000428
+    - name: 四方
+      yomi: よかた
+      machiaza_id: 162019-1005000
+    - name: 四方荒屋
+      yomi: よかたあらや
+      machiaza_id: 162019-1006000
+    - name: 四方一番町
+      yomi: よかたいちばんまち
+      machiaza_id: 162019-1007000
+    - name: 四方江代町
+      yomi: よかたえだいまち
+      machiaza_id: 162019-0000275
+    - name: 四方恵比須町
+      yomi: よかたえびすまち
+      machiaza_id: 162019-1008000
+    - name: 四方北窪
+      yomi: よかたきたくぼ
+      machiaza_id: 162019-1009000
+    - name: 四方新
+      yomi: よかたしん
+      machiaza_id: 162019-1010000
+    - name: 四方新出町
+      yomi: よかたしんでまち
+      machiaza_id: 162019-1011000
+    - name: 四方神明町
+      yomi: よかたしんめいまち
+      machiaza_id: 162019-1012000
+    - name: 四方田町
+      yomi: よかたたまち
+      machiaza_id: 162019-1013000
+    - name: 四方茶園町
+      yomi: よかたちやえんまち
+      machiaza_id: 162019-0000276
+    - name: 四方西岩瀬
+      yomi: よかたにしいわせ
+      machiaza_id: 162019-1014000
+    - name: 四方西野割町
+      yomi: よかたにしのわりまち
+      machiaza_id: 162019-0000278
+    - name: 四方西港町
+      yomi: よかたにしみなとまち
+      machiaza_id: 162019-0000277
+    - name: 四方二番町
+      yomi: よかたにばんまち
+      machiaza_id: 162019-1015000
+    - name: 四方野割町
+      yomi: よかたのわりまち
+      machiaza_id: 162019-1016000
+    - name: 四方東野割町
+      yomi: よかたひがしのわりまち
+      machiaza_id: 162019-0000274
+    - name: 四方東港町
+      yomi: よかたひがしみなとまち
+      machiaza_id: 162019-0000273
+    - name: 四方港町
+      yomi: よかたみなとまち
+      machiaza_id: 162019-1017000
+    - name: 四方南町
+      yomi: よかたみなみちょう
+      machiaza_id: 162019-0000272
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/466/8e53.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 2
+    days:
+      - TU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-12
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-12
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-05-19
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-19
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-08-11
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-11
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-08-18
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-18
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

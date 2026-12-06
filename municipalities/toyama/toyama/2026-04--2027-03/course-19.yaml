@@ -1,0 +1,381 @@
+metadata:
+  city: toyama
+  course: "19"
+  course_name_ja: 水橋中部・水橋西部・水橋東部・三郷・上条
+  areas:
+    - name: 水橋朝日町
+      yomi: みずはしあさひまち
+      machiaza_id: 162019-0000538
+    - name: 水橋荒町
+      yomi: みずはしあらまち
+      machiaza_id: 162019-0000549
+    - name: 水橋池田舘
+      yomi: みずはしいけだたち
+      machiaza_id: 162019-0712000
+    - name: 水橋池田町
+      yomi: みずはしいけだまち
+      machiaza_id: 162019-0713000
+    - name: 水橋石政
+      yomi: みずはしいしまさ
+      machiaza_id: 162019-0714000
+    - name: 水橋石割
+      yomi: みずはしいしわり
+      machiaza_id: 162019-0715000
+    - name: 水橋伊勢屋
+      yomi: みずはしいせや
+      machiaza_id: 162019-0716000
+    - name: 水橋伊勢領
+      yomi: みずはしいせりょう
+      machiaza_id: 162019-0717000
+    - name: 水橋市江
+      yomi: みずはしいちえ
+      machiaza_id: 162019-0718000
+    - name: 水橋市江新町
+      yomi: みずはしいちえしんまち
+      machiaza_id: 162019-0000530
+    - name: 水橋市田袋
+      yomi: みずはしいちだぶくろ
+      machiaza_id: 162019-0719000
+    - name: 水橋稲荷町
+      yomi: みずはしいなりまち
+      machiaza_id: 162019-0000546
+    - name: 水橋今町
+      yomi: みずはしいままち
+      machiaza_id: 162019-0000520
+    - name: 水橋入江
+      yomi: みずはしいりえ
+      machiaza_id: 162019-0720000
+    - name: 水橋印田町
+      yomi: みずはしいんでんまち
+      machiaza_id: 162019-0000521
+    - name: 水橋魚躬
+      yomi: みずはしうおのみ
+      machiaza_id: 162019-0721000
+    - name: 水橋駅前
+      yomi: みずはしえきまえ
+      machiaza_id: 162019-0000555
+    - name: 水橋大町
+      yomi: みずはしおおまち
+      machiaza_id: 162019-0722000
+    - name: 水橋沖
+      yomi: みずはしおき
+      machiaza_id: 162019-0723000
+    - name: 水橋肘崎
+      yomi: みずはしかいなざき
+      machiaza_id: 162019-0724000
+    - name: 水橋開発
+      yomi: みずはしかいほつ
+      machiaza_id: 162019-0725000
+    - name: 水橋開発町
+      yomi: みずはしかいほつまち
+      machiaza_id: 162019-0726000
+    - name: 水橋鏡田
+      yomi: みずはしかがみだ
+      machiaza_id: 162019-0727000
+    - name: 水橋堅田
+      yomi: みずはしかただ
+      machiaza_id: 162019-0728000
+    - name: 水橋金尾
+      yomi: みずはしかなお
+      machiaza_id: 162019-0729000
+    - name: 水橋金尾新
+      yomi: みずはしかなおしん
+      machiaza_id: 162019-0730000
+    - name: 水橋金広
+      yomi: みずはしかねひろ
+      machiaza_id: 162019-0731000
+    - name: 水橋上桜木
+      yomi: みずはしかみさくらぎ
+      machiaza_id: 162019-0732000
+    - name: 水橋上砂子坂
+      yomi: みずはしかみすなござか
+      machiaza_id: 162019-0733000
+    - name: 水橋上的場
+      yomi: みずはしかみまとば
+      machiaza_id: 162019-0000514
+    - name: 水橋川原町
+      yomi: みずはしかわらまち
+      machiaza_id: 162019-0734000
+    - name: 水橋北馬場
+      yomi: みずはしきたばんば
+      machiaza_id: 162019-0735000
+    - name: 水橋狐塚
+      yomi: みずはしきつねづか
+      machiaza_id: 162019-0736000
+    - name: 水橋小池
+      yomi: みずはしこいけ
+      machiaza_id: 162019-0737000
+    - name: 水橋恋塚
+      yomi: みずはしこいづか
+      machiaza_id: 162019-0738000
+    - name: 水橋小出
+      yomi: みずはしこいで
+      machiaza_id: 162019-0739000
+    - name: 水橋小出裏坪
+      yomi: みずはしこいでうらつぼ
+      machiaza_id: 162019-0000529
+    - name: 水橋小出表坪
+      yomi: みずはしこいでおもてつぼ
+      machiaza_id: 162019-0000528
+    - name: 水橋小出上屋
+      yomi: みずはしこいでじょうや
+      machiaza_id: 162019-0000526
+    - name: 水橋小出東町
+      yomi: みずはしこいでひがしまち
+      machiaza_id: 162019-0000527
+    - name: 水橋高志園町
+      yomi: みずはしこしぞのちょう
+      machiaza_id: 162019-0000556
+    - name: 水橋五郎丸
+      yomi: みずはしごろうまる
+      machiaza_id: 162019-0740000
+    - name: 水橋桜木
+      yomi: みずはしさくらぎ
+      machiaza_id: 162019-0741000
+    - name: 水橋佐野竹
+      yomi: みずはしさのたけ
+      machiaza_id: 162019-0742000
+    - name: 水橋山王町
+      yomi: みずはしさんのうまち
+      machiaza_id: 162019-0743000
+    - name: 水橋下段
+      yomi: みずはししただん
+      machiaza_id: 162019-0744000
+    - name: 水橋柴草
+      yomi: みずはししばくさ
+      machiaza_id: 162019-0745000
+    - name: 水橋清水堂
+      yomi: みずはししみずどう
+      machiaza_id: 162019-0746000
+    - name: 水橋下砂子坂
+      yomi: みずはししもすなござか
+      machiaza_id: 162019-0747000
+    - name: 水橋下砂子坂新
+      yomi: みずはししもすなござかしん
+      machiaza_id: 162019-0748000
+    - name: 水橋小路
+      yomi: みずはししょうじ
+      machiaza_id: 162019-0750000
+    - name: 水橋昭和町
+      yomi: みずはししようわまち
+      machiaza_id: 162019-0000537
+    - name: 水橋新大町
+      yomi: みずはししんおおまち
+      machiaza_id: 162019-0000533
+    - name: 水橋新舘町
+      yomi: みずはししんたちまち
+      machiaza_id: 162019-0000535
+    - name: 水橋新堂町
+      yomi: みずはししんどうまち
+      machiaza_id: 162019-0000532
+    - name: 水橋新保
+      yomi: みずはししんぼ
+      machiaza_id: 162019-0752000
+    - name: 水橋新保新町
+      yomi: みずはししんぼしんまち
+      machiaza_id: 162019-0000531
+    - name: 水橋新堀
+      yomi: みずはししんぼり
+      machiaza_id: 162019-0753000
+    - name: 水橋新町
+      yomi: みずはししんまち
+      machiaza_id: 162019-0000534
+    - name: 水橋地蔵町
+      yomi: みずはしじぞうまち
+      machiaza_id: 162019-0000522
+    - name: 水橋常願寺
+      yomi: みずはしじょうがんじ
+      machiaza_id: 162019-0749000
+    - name: 水橋上条新町
+      yomi: みずはしじょうじょうしんまち
+      machiaza_id: 162019-0751000
+    - name: 水橋専光寺
+      yomi: みずはしせんこうじ
+      machiaza_id: 162019-0754000
+    - name: 水橋大正
+      yomi: みずはしたいしょう
+      machiaza_id: 162019-0755000
+    - name: 水橋大正南部
+      yomi: みずはしたいしようなんぶ
+      machiaza_id: 162019-0000524
+    - name: 水橋大正北部
+      yomi: みずはしたいしようほくぶ
+      machiaza_id: 162019-0000523
+    - name: 水橋大正町
+      yomi: みずはしたいしようまち
+      machiaza_id: 162019-0000525
+    - name: 水橋高月
+      yomi: みずはしたかつき
+      machiaza_id: 162019-0756000
+    - name: 水橋高寺
+      yomi: みずはしたかでら
+      machiaza_id: 162019-0757000
+    - name: 水橋高堂
+      yomi: みずはしたかどう
+      machiaza_id: 162019-0758000
+    - name: 水橋舘町
+      yomi: みずはしたちまち
+      machiaza_id: 162019-0759000
+    - name: 水橋立山町
+      yomi: みずはしたてやまちょう
+      machiaza_id: 162019-0000547
+    - name: 水橋田伏
+      yomi: みずはしたぶせ
+      machiaza_id: 162019-0760000
+    - name: 水橋田町
+      yomi: みずはしたまち
+      machiaza_id: 162019-0000544
+    - name: 水橋辻ヶ堂
+      yomi: みずはしつじがどう
+      machiaza_id: 162019-0761000
+    - name: 水橋中大町
+      yomi: みずはしなかおおまち
+      machiaza_id: 162019-0000516
+    - name: 水橋中新町
+      yomi: みずはしなかしんまち
+      machiaza_id: 162019-0000517
+    - name: 水橋中出町
+      yomi: みずはしなかでまち
+      machiaza_id: 162019-0000515
+    - name: 水橋中馬場
+      yomi: みずはしなかばんば
+      machiaza_id: 162019-0762000
+    - name: 水橋中町
+      yomi: みずはしなかまち
+      machiaza_id: 162019-0763000
+    - name: 水橋中村
+      yomi: みずはしなかむら
+      machiaza_id: 162019-0764000
+    - name: 水橋中村栄町
+      yomi: みずはしなかむらさかえまち
+      machiaza_id: 162019-0000519
+    - name: 水橋中村新町
+      yomi: みずはしなかむらしんまち
+      machiaza_id: 162019-0000518
+    - name: 水橋中村町
+      yomi: みずはしなかむらまち
+      machiaza_id: 162019-0765000
+    - name: 水橋西大町
+      yomi: みずはしにしおおまち
+      machiaza_id: 162019-0000551
+    - name: 水橋西天神町
+      yomi: みずはしにしてんじんまち
+      machiaza_id: 162019-0000552
+    - name: 水橋西出町
+      yomi: みずはしにしでまち
+      machiaza_id: 162019-0000550
+    - name: 水橋西浜町
+      yomi: みずはしにしはままち
+      machiaza_id: 162019-0000553
+    - name: 水橋入部町
+      yomi: みずはしにゅうぶまち
+      machiaza_id: 162019-0766000
+    - name: 水橋畠等
+      yomi: みずはしはたけら
+      machiaza_id: 162019-0767000
+    - name: 水橋畠等町
+      yomi: みずはしはたけらまち
+      machiaza_id: 162019-0000545
+    - name: 水橋花の井町
+      yomi: みずはしはなのいちょう
+      machiaza_id: 162019-0000548
+    - name: 水橋浜町
+      yomi: みずはしはままち
+      machiaza_id: 162019-0000543
+    - name: 水橋番頭名
+      yomi: みずはしばんどうみょう
+      machiaza_id: 162019-0768000
+    - name: 水橋東舘町
+      yomi: みずはしひがしたちまち
+      machiaza_id: 162019-0000542
+    - name: 水橋東天神町
+      yomi: みずはしひがしてんじんまち
+      machiaza_id: 162019-0000540
+    - name: 水橋東出町
+      yomi: みずはしひがしでまち
+      machiaza_id: 162019-0000539
+    - name: 水橋東浜町
+      yomi: みずはしひがしはままち
+      machiaza_id: 162019-0000541
+    - name: 水橋平榎
+      yomi: みずはしひらえのき
+      machiaza_id: 162019-0769000
+    - name: 水橋平塚
+      yomi: みずはしひらつか
+      machiaza_id: 162019-0770000
+    - name: 水橋二杉
+      yomi: みずはしふたすぎ
+      machiaza_id: 162019-0771000
+    - name: 水橋二ッ屋
+      yomi: みずはしふたつや
+      machiaza_id: 162019-1056000
+    - name: 水橋曲淵
+      yomi: みずはしまがりぶち
+      machiaza_id: 162019-0773000
+    - name: 水橋町
+      yomi: みずはしまち
+      machiaza_id: 162019-0774000
+    - name: 水橋町袋
+      yomi: みずはしまちぶくろ
+      machiaza_id: 162019-0775000
+    - name: 水橋的場
+      yomi: みずはしまとば
+      machiaza_id: 162019-0776000
+    - name: 水橋明治町
+      yomi: みずはしめいじちょう
+      machiaza_id: 162019-0000536
+    - name: 水橋柳寺
+      yomi: みずはしやなぎでら
+      machiaza_id: 162019-0777000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/432/8e19.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TH
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - MO
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - MO
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - MO
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

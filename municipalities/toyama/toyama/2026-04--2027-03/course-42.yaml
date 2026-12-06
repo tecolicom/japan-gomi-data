@@ -1,0 +1,140 @@
+metadata:
+  city: toyama
+  course: "42"
+  course_name_ja: 大長谷地区
+  areas:
+    - name: 八尾町新屋
+      yomi: やつおまちあらや
+      machiaza_id: 162019-0816000
+    - name: 八尾町庵杉
+      yomi: やつおまちいおりすぎ
+      machiaza_id: 162019-0000197
+    - name: 八尾町庵谷
+      yomi: やつおまちいおりだに
+      machiaza_id: 162019-0817000
+    - name: 八尾町内名
+      yomi: やつおまちうちみょう
+      machiaza_id: 162019-0828000
+    - name: 八尾町上牧
+      yomi: やつおまちかみまき
+      machiaza_id: 162019-0852000
+    - name: 八尾町切詰
+      yomi: やつおまちきりづめ
+      machiaza_id: 162019-0857000
+    - name: 八尾町栗須
+      yomi: やつおまちくりす
+      machiaza_id: 162019-0860000
+    - name: 八尾町島地
+      yomi: やつおまちしまじ
+      machiaza_id: 162019-0874000
+    - name: 八尾町下島
+      yomi: やつおまちしもしま
+      machiaza_id: 162019-0876000
+    - name: 八尾町清水
+      yomi: やつおまちしょうず
+      machiaza_id: 162019-0881000
+    - name: 八尾町清花
+      yomi: やつおまちしようはな
+      machiaza_id: 162019-0000209
+    - name: 八尾町新東
+      yomi: やつおまちしんとう
+      machiaza_id: 162019-0000199
+    - name: 八尾町杉平
+      yomi: やつおまちすがだいら
+      machiaza_id: 162019-0885000
+    - name: 八尾町高野
+      yomi: やつおまちたかの
+      machiaza_id: 162019-0897000
+    - name: 八尾町田頭
+      yomi: やつおまちたのかしら
+      machiaza_id: 162019-0906000
+    - name: 八尾町栃折
+      yomi: やつおまちとちおり
+      machiaza_id: 162019-0909000
+    - name: 八尾町中栗
+      yomi: やつおまちなかくり
+      machiaza_id: 162019-0000185
+    - name: 八尾町中島
+      yomi: やつおまちなかじま
+      machiaza_id: 162019-0912000
+    - name: 八尾町中山
+      yomi: やつおまちなかやま
+      machiaza_id: 162019-0915000
+    - name: 八尾町西原
+      yomi: やつおまちにしがはら
+      machiaza_id: 162019-0917000
+    - name: 八尾町西高田
+      yomi: やつおまちにしたかた
+      machiaza_id: 162019-0000222
+    - name: 八尾町花房
+      yomi: やつおまちはなぶさ
+      machiaza_id: 162019-0928000
+    - name: 八尾町東原
+      yomi: やつおまちひがしはら
+      machiaza_id: 162019-0933000
+    - name: 八尾町水無
+      yomi: やつおまちみずなし
+      machiaza_id: 162019-0949000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/455/8e42.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - MO
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - MO
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TH
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - MO
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - TH
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

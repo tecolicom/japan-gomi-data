@@ -1,0 +1,220 @@
+metadata:
+  city: toyama
+  course: "35"
+  course_name_ja: 上滝地区・大山地区・大庄地区の一部（花崎・上大浦・中大浦・下大浦）
+  areas:
+    - name: 赤倉
+      yomi: あかくら
+      machiaza_id: 162019-0006000
+    - name: 新町
+      yomi: あらまち
+      machiaza_id: 162019-0022000
+    - name: 有峰
+      yomi: ありみね
+      machiaza_id: 162019-0026000
+    - name: 粟巣野
+      yomi: あわすの
+      machiaza_id: 162019-0000101
+    - name: 安蔵
+      yomi: あんぞう
+      machiaza_id: 162019-0028000
+    - name: 大山上野
+      yomi: おおやまうわの
+      machiaza_id: 162019-0128000
+    - name: 大山北新町
+      yomi: おおやまきたしんまち
+      machiaza_id: 162019-0129000
+    - name: 大山松木
+      yomi: おおやままつのき
+      machiaza_id: 162019-0131000
+    - name: 岡田
+      yomi: おかだ
+      machiaza_id: 162019-0132000
+    - name: 小原
+      yomi: おはら
+      machiaza_id: 162019-0145000
+    - name: 小見
+      yomi: おみ
+      machiaza_id: 162019-0147000
+    - name: 小見亀谷入会
+      yomi: おみかめがいいりあい
+      machiaza_id: 162019-1078000
+    - name: 小見和田入会
+      yomi: おみわだいりあい
+      machiaza_id: 162019-1079000
+    - name: 隠土
+      yomi: おんど
+      machiaza_id: 162019-0150000
+    - name: 上大浦
+      yomi: かみおおうら
+      machiaza_id: 162019-0175000
+    - name: 上新町
+      yomi: かみしんまち
+      machiaza_id: 162019-0000123
+    - name: 上滝
+      yomi: かみだき
+      machiaza_id: 162019-0182000
+    - name: 上滝東新町
+      yomi: かみだきひがししんまち
+      machiaza_id: 162019-0000125
+    - name: 上滝東町
+      yomi: かみだきひがしまち
+      machiaza_id: 162019-0000126
+    - name: 上滝緑町
+      yomi: かみだきみどりまち
+      machiaza_id: 162019-0000127
+    - name: 亀谷
+      yomi: かめがい
+      machiaza_id: 162019-0192000
+    - name: 河内
+      yomi: かわち
+      machiaza_id: 162019-0193000
+    - name: 川端町
+      yomi: かわはたまち
+      machiaza_id: 162019-0000423
+    - name: 才覚地
+      yomi: さいかくち
+      machiaza_id: 162019-0248000
+    - name: 下大浦
+      yomi: しもおおうら
+      machiaza_id: 162019-0274000
+    - name: 新曙町
+      yomi: しんあけぼのちょう
+      machiaza_id: 162019-0000456
+    - name: 新上野
+      yomi: しんうわの
+      machiaza_id: 162019-0000439
+    - name: 新栄町
+      yomi: しんさかえまち
+      machiaza_id: 162019-0000457
+    - name: 手出
+      yomi: ていで
+      machiaza_id: 162019-0386000
+    - name: 中大浦
+      yomi: なかおおうら
+      machiaza_id: 162019-0422000
+    - name: 中滝
+      yomi: なかだき
+      machiaza_id: 162019-0435000
+    - name: 中滝団地
+      yomi: なかだきだんち
+      machiaza_id: 162019-0000161
+    - name: 中地山
+      yomi: なかちやま
+      machiaza_id: 162019-0436000
+    - name: 中地山亀谷入会
+      yomi: なかちやまかめがいいりあい
+      machiaza_id: 162019-1081000
+    - name: 中ノ寺団地
+      yomi: なかのでらだんち
+      machiaza_id: 162019-0000160
+    - name: 中番
+      yomi: なかのばん
+      machiaza_id: 162019-0443000
+    - name: 中町
+      yomi: なかまち
+      machiaza_id: 162019-0000162
+    - name: 長瀬
+      yomi: ながせ
+    - name: 西小俣
+      yomi: にしおまた
+      machiaza_id: 162019-0456000
+    - name: 花崎
+      yomi: はなさき
+      machiaza_id: 162019-0513000
+    - name: 原
+      yomi: はら
+      machiaza_id: 162019-0519000
+    - name: 東小俣
+      yomi: ひがしおまた
+      machiaza_id: 162019-0530000
+    - name: 本宮
+      yomi: ほんぐう
+      machiaza_id: 162019-0682000
+    - name: 本宮はなきり
+      yomi: ほんぐうはなきり
+      machiaza_id: 162019-0000486
+    - name: 牧
+      yomi: まき
+      machiaza_id: 162019-0693000
+    - name: 水須
+      yomi: みすず
+      machiaza_id: 162019-0711000
+    - name: 三室荒屋
+      yomi: みむろあらや
+      machiaza_id: 162019-0787000
+    - name: 文珠寺
+      yomi: もんじゅじ
+      machiaza_id: 162019-0807000
+    - name: 六間町
+      yomi: ろつけんまち
+      machiaza_id: 162019-0000231
+    - name: 和田
+      yomi: わだ
+      machiaza_id: 162019-1030000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/448/8e35.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - FR
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences: &a1
+      - 2
+      - 4
+    days: &a2
+      - WE
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences: *a1
+    days: *a2
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - TU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-29
+    category: plastic
+    note: カレンダー実日付

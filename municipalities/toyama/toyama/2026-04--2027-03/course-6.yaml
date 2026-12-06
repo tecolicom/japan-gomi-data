@@ -1,0 +1,138 @@
+metadata:
+  city: toyama
+  course: "6"
+  course_name_ja: 月岡
+  areas:
+    - name: 青柳
+      yomi: あおやなぎ
+      machiaza_id: 162019-0003000
+    - name: 大井
+      yomi: おおい
+      machiaza_id: 162019-0100000
+    - name: 開発
+      yomi: かいほつ
+      machiaza_id: 162019-0152000
+    - name: 上今町
+      yomi: かみいままち
+      machiaza_id: 162019-0174000
+    - name: 上千俵町
+      yomi: かみせんびょうまち
+      machiaza_id: 162019-0181000
+    - name: 上布目
+      yomi: かみぬのめ
+      machiaza_id: 162019-0183000
+    - name: 月岡西緑町
+      yomi: つきおかにしみどりちょう
+      machiaza_id: 162019-0376000
+    - name: 月岡東緑町1丁目
+      yomi: つきおかひがしみどりちょう1
+      machiaza_id: 162019-0377001
+    - name: 月岡東緑町2丁目
+      yomi: つきおかひがしみどりちょう2
+      machiaza_id: 162019-0377002
+    - name: 月岡東緑町3丁目
+      yomi: つきおかひがしみどりちょう3
+      machiaza_id: 162019-0377003
+    - name: 月岡東緑町4丁目
+      yomi: つきおかひがしみどりちょう4
+      machiaza_id: 162019-0377004
+    - name: 月岡町1丁目
+      yomi: つきおかまち1
+      machiaza_id: 162019-0378001
+    - name: 月岡町2丁目
+      yomi: つきおかまち2
+      machiaza_id: 162019-0378002
+    - name: 月岡町3丁目
+      yomi: つきおかまち3
+      machiaza_id: 162019-0378003
+    - name: 月岡町4丁目
+      yomi: つきおかまち4
+      machiaza_id: 162019-0378004
+    - name: 月岡町5丁目
+      yomi: つきおかまち5
+      machiaza_id: 162019-0378005
+    - name: 月岡町6丁目
+      yomi: つきおかまち6
+      machiaza_id: 162019-0378006
+    - name: 月岡町7丁目
+      yomi: つきおかまち7
+      machiaza_id: 162019-0378007
+    - name: 月見町1丁目
+      yomi: つきみちょう1
+      machiaza_id: 162019-0379001
+    - name: 月見町2丁目
+      yomi: つきみちょう2
+      machiaza_id: 162019-0379002
+    - name: 月見町3丁目
+      yomi: つきみちょう3
+      machiaza_id: 162019-0379003
+    - name: 月見町4丁目
+      yomi: つきみちょう4
+      machiaza_id: 162019-0379004
+    - name: 月見町5丁目
+      yomi: つきみちょう5
+      machiaza_id: 162019-0379005
+    - name: 月見町6丁目
+      yomi: つきみちょう6
+      machiaza_id: 162019-0379006
+    - name: 月見町7丁目
+      yomi: つきみちょう7
+      machiaza_id: 162019-0379007
+    - name: 中布目
+      yomi: なかぬのめ
+      machiaza_id: 162019-0439000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/418/8e06.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - TU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

@@ -1,0 +1,133 @@
+metadata:
+  city: toyama
+  course: "25"
+  course_name_ja: 堀川南
+  areas:
+    - name: 今泉
+      yomi: いまいずみ
+      machiaza_id: 162019-0054000
+    - name: 太田南町
+      yomi: おおたみなみちょう
+      machiaza_id: 162019-0117000
+    - name: 大町
+      yomi: おおまち
+      machiaza_id: 162019-0126000
+    - name: 大町1区南部
+      yomi: おおまち1なんぶ
+      machiaza_id: 162019-0126000
+    - name: 大町南台
+      yomi: おおまちみなみだい
+      machiaza_id: 162019-0000306
+    - name: 上新保
+      yomi: かみしんぼ
+      machiaza_id: 162019-0180000
+    - name: 上堀町
+      yomi: かみほりまち
+      machiaza_id: 162019-0000112
+    - name: 上堀南町
+      yomi: かみほりみなみちょう
+      machiaza_id: 162019-0189000
+    - name: 清住町
+      yomi: きよずみちょう
+      machiaza_id: 162019-0000568
+    - name: 下堀
+      yomi: しもほり
+      machiaza_id: 162019-0289000
+    - name: 堀
+      yomi: ほり
+      machiaza_id: 162019-0676000
+    - name: 堀川天山町
+      yomi: ほりかわてんざんまち
+      machiaza_id: 162019-0000290
+    - name: 堀川本郷
+      yomi: ほりかわほんごう
+      machiaza_id: 162019-0679000
+    - name: 堀川町
+      yomi: ほりかわまち
+      machiaza_id: 162019-0680000
+    - name: 本郷新
+      yomi: ほんごうしん
+      machiaza_id: 162019-0685000
+    - name: 本郷町
+      yomi: ほんごうまち
+      machiaza_id: 162019-0690000
+    - name: 本郷町1区
+      yomi: ほんごうまち1
+      machiaza_id: 162019-0690000
+    - name: 本郷町2区
+      yomi: ほんごうまち2
+      machiaza_id: 162019-0690000
+    - name: 本郷町3区
+      yomi: ほんごうまち3
+      machiaza_id: 162019-0690000
+    - name: 本郷町4区
+      yomi: ほんごうまち4
+      machiaza_id: 162019-0690000
+    - name: 本郷町5区
+      yomi: ほんごうまち5
+      machiaza_id: 162019-0690000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/438/8e25.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - WE
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - WE
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-09-23
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-09-23
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-09-30
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

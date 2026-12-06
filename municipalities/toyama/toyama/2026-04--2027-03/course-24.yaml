@@ -1,0 +1,130 @@
+metadata:
+  city: toyama
+  course: "24"
+  course_name_ja: 寒江
+  areas:
+    - name: 大塚
+      yomi: おおつか
+      machiaza_id: 162019-0118000
+    - name: 大塚西
+      yomi: おおつかにし
+      machiaza_id: 162019-0120000
+    - name: 大塚東
+      yomi: おおつかひがし
+      machiaza_id: 162019-0121000
+    - name: 北二ツ屋
+      yomi: きたふたつや
+      machiaza_id: 162019-0204000
+    - name: 呉羽野田
+      yomi: くれはのだ
+      machiaza_id: 162019-0221000
+    - name: 中沖
+      yomi: なかおき
+      machiaza_id: 162019-0426000
+    - name: 野口
+      yomi: のぐち
+      machiaza_id: 162019-0491000
+    - name: 野口南部
+      yomi: のぐちなんぶ
+      machiaza_id: 162019-0492000
+    - name: 野口北部
+      yomi: のぐちほくぶ
+      machiaza_id: 162019-0493000
+    - name: 野町
+      yomi: のまち
+      machiaza_id: 162019-0499000
+    - name: 本郷
+      yomi: ほんごう
+      machiaza_id: 162019-0683000
+    - name: 本郷西部
+      yomi: ほんごうせいぶ
+      machiaza_id: 162019-0686000
+    - name: 本郷中部
+      yomi: ほんごうちゅうぶ
+      machiaza_id: 162019-0687000
+    - name: 本郷東部
+      yomi: ほんごうとうぶ
+      machiaza_id: 162019-0688000
+    - name: 本郷北部
+      yomi: ほんごうほくぶ
+      machiaza_id: 162019-0689000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/437/8e24.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - MO
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - MO
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - MO
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-11-16
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-11-16
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-11-23
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-11-23
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-03-22
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-03-22
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-03-29
+    category: paper
+    note: カレンダー実日付

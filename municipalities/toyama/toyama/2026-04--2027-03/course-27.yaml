@@ -1,0 +1,128 @@
+metadata:
+  city: toyama
+  course: "27"
+  course_name_ja: 牛ヶ増・笹津・春日長走・下タ林・幸町・稲代
+  areas:
+    - name: 稲代
+      yomi: いなしろ
+      machiaza_id: 162019-0047000
+    - name: 稲代1区
+      yomi: いなしろ1
+      machiaza_id: 162019-0047000
+    - name: 稲代2区
+      yomi: いなしろ2
+      machiaza_id: 162019-0047000
+    - name: 牛ケ増
+      yomi: うしがませ
+      machiaza_id: 162019-0080000
+    - name: 春日
+      yomi: かすが
+      machiaza_id: 162019-0157000
+    - name: 春日長走
+      yomi: かすがながしり
+      machiaza_id: 162019-0000466
+    - name: 幸町1区
+      yomi: さいわいちょう1
+    - name: 幸町2区
+      yomi: さいわいちょう2
+    - name: 笹津
+      yomi: ささづ
+      machiaza_id: 162019-0258000
+    - name: 笹津1区
+      yomi: ささづ1
+      machiaza_id: 162019-0258000
+    - name: 笹津2区
+      yomi: ささづ2
+      machiaza_id: 162019-0258000
+    - name: 笹津3区
+      yomi: ささづ3
+      machiaza_id: 162019-0258000
+    - name: 笹津4区
+      yomi: ささづ4
+      machiaza_id: 162019-0258000
+    - name: 笹津5区
+      yomi: ささづ5
+      machiaza_id: 162019-0258000
+    - name: 笹津6区
+      yomi: ささづ6
+      machiaza_id: 162019-0258000
+    - name: 笹津7区
+      yomi: ささづ7
+      machiaza_id: 162019-0258000
+    - name: 下タ林
+      yomi: したばやし
+    - name: 長走
+      yomi: ながしり
+      machiaza_id: 162019-0431000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/440/8e27.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    occurrences: &a1
+      - 1
+      - 2
+      - 3
+      - 4
+    days: &a2
+      - TU
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences: *a1
+    days: *a2
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - WE
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-09-23
+    cancelled: true
+    note: 収集なし
+  - date: 2026-09-30
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
