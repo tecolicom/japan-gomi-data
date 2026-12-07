@@ -145,7 +145,7 @@ fetch('ics/index.csv').then(r => r.text()).then(text => {
         ${areas ? `<p class="areas">対象地区: ${areas}</p>` : ''}
         <div class="acts">
           <a href="${webcal}">カレンダーに追加</a>
-          <a class="ghost" href="calendar.html?c=${slug}">カレンダーを見る</a>
+          <a class="ghost" href="cal/${slug}/">カレンダーを見る</a>
           <button class="ghost" data-url="${d.ics}">URL をコピー</button>
         </div></div>`;
     }).join('') || '';

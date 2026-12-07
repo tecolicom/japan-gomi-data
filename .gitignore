@@ -16,3 +16,4 @@ tools/pdf-extractor/moroyama-town/cache/
 __pycache__/
 .DS_Store
 /ics/
+/cal/
