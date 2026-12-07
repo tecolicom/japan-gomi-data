@@ -9,6 +9,7 @@ metadata:
     - name: 太田
       yomi: おおた
       machiaza_id: 162019-0113000
+      note: 町内の一部（地区により異なる）
     - name: 太田北区
       yomi: おおたきたく
       machiaza_id: 162019-0000308
@@ -21,6 +22,7 @@ metadata:
     - name: 太田南町
       yomi: おおたみなみちょう
       machiaza_id: 162019-0117000
+      note: 町内の一部（地区により異なる）
     - name: 大場
       yomi: おおば
       machiaza_id: 162019-0125000
@@ -28,7 +30,7 @@ metadata:
       yomi: おおみやちょう
       machiaza_id: 162019-0127000
     - name: 昭和新町
-      yomi: しようわしんまち
+      yomi: しょうわしんまち
       machiaza_id: 162019-0000467
     - name: 新名
       yomi: しんみょう
@@ -37,15 +39,20 @@ metadata:
       yomi: しんよこうちまち
       machiaza_id: 162019-0000459
     - name: 城ヶ丘1区
-      yomi: じょうがおか1
+      yomi: じょうがおか1く
+      machiaza_id: 162019-0000281
     - name: 城ヶ丘2区
-      yomi: じょうがおか2
+      yomi: じょうがおか2く
+      machiaza_id: 162019-0000282
     - name: 城ヶ丘3区
-      yomi: じょうがおか3
+      yomi: じょうがおか3く
+      machiaza_id: 162019-0000283
     - name: 城ヶ丘4区
-      yomi: じょうがおか4
+      yomi: じょうがおか4く
+      machiaza_id: 162019-0000284
     - name: 城ヶ丘5区
-      yomi: じょうがおか5
+      yomi: じょうがおか5く
+      machiaza_id: 162019-0000285
     - name: 城新町
       yomi: じょうしんまち
       machiaza_id: 162019-0000288
@@ -68,11 +75,14 @@ metadata:
       yomi: にしのばん
       machiaza_id: 162019-0472000
     - name: 西番第1
-      yomi: にしのばん1
+      yomi: にしのばんだい1
+      machiaza_id: 162019-0000632
     - name: 西番第2
-      yomi: にしのばん2
+      yomi: にしのばんだい2
+      machiaza_id: 162019-0000633
     - name: 西番第3
-      yomi: にしのばん3
+      yomi: にしのばんだい3
+      machiaza_id: 162019-0000634
     - name: 八川
       yomi: はちかわ
       machiaza_id: 162019-0504000
@@ -80,11 +90,14 @@ metadata:
       yomi: よこうち
       machiaza_id: 162019-1018000
     - name: 横内第1
-      yomi: よこうち1
+      yomi: よこうちだい1
+      machiaza_id: 162019-0000511
     - name: 横内第2
-      yomi: よこうち2
+      yomi: よこうちだい2
+      machiaza_id: 162019-0000512
     - name: 横内第3
-      yomi: よこうち3
+      yomi: よこうちだい3
+      machiaza_id: 162019-0000513
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

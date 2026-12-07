@@ -36,6 +36,7 @@ metadata:
     - name: 土居原町
       yomi: どいはらまち
       machiaza_id: 162019-0393000
+      note: 町内の一部（地区により異なる）
     - name: 平吹町
       yomi: ひらきまち
       machiaza_id: 162019-0549000

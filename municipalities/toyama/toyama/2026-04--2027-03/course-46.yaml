@@ -15,36 +15,38 @@ metadata:
     - name: 婦中町上轡田
       yomi: ふちゅうまちかみくつわだ
       machiaza_id: 162019-0578000
+      note: 町内の一部（地区により異なる）
+    - name: 婦中町希来里
+      yomi: ふちゅうまちきらり
+      machiaza_id: 162019-0000338
     - name: 婦中町笹倉
       yomi: ふちゅうまちささくら
       machiaza_id: 162019-0590000
-    - name: 婦中町笹倉1区
-      yomi: ふちゅうまちささくら1
-      machiaza_id: 162019-0590000
     - name: 婦中町笹倉13区
-      yomi: ふちゅうまちささくら13
-      machiaza_id: 162019-0590000
+      yomi: ふちゅうまちささくら13く
+      machiaza_id: 162019-0000353
+    - name: 婦中町笹倉1区
+      yomi: ふちゅうまちささくら1く
+      machiaza_id: 162019-0000355
     - name: 婦中町笹倉2区
-      yomi: ふちゅうまちささくら2
-      machiaza_id: 162019-0590000
+      yomi: ふちゅうまちささくら2く
+      machiaza_id: 162019-0000356
     - name: 婦中町笹倉3区
-      yomi: ふちゅうまちささくら3
-      machiaza_id: 162019-0590000
+      yomi: ふちゅうまちささくら3く
+      machiaza_id: 162019-0000357
     - name: 婦中町笹倉4区
-      yomi: ふちゅうまちささくら4
-      machiaza_id: 162019-0590000
+      yomi: ふちゅうまちささくら4く
+      machiaza_id: 162019-0000358
     - name: 婦中町笹倉5区
-      yomi: ふちゅうまちささくら5
-      machiaza_id: 162019-0590000
-    - name: 婦中町笹倉8区・11区
-      yomi: ふちゅうまちささくら811
-      machiaza_id: 162019-0590000
+      yomi: ふちゅうまちささくら5く
+      machiaza_id: 162019-0000359
     - name: 婦中町清水島
       yomi: ふちゅうまちしみずじま
       machiaza_id: 162019-0596000
     - name: 婦中町下井沢
       yomi: ふちゅうまちしもいさわ
       machiaza_id: 162019-0597000
+      note: 町内の一部（地区により異なる）
     - name: 婦中町十五丁
       yomi: ふちゅうまちじゅうごちょう
       machiaza_id: 162019-0603000
@@ -52,20 +54,20 @@ metadata:
       yomi: ふちゅうまちすなごだ
       machiaza_id: 162019-0604000
     - name: 婦中町砂子田1区
-      yomi: ふちゅうまちすなごだ1
-      machiaza_id: 162019-0604000
+      yomi: ふちゅうまちすなごだ1く
+      machiaza_id: 162019-0000346
     - name: 婦中町砂子田2区
-      yomi: ふちゅうまちすなごだ2
-      machiaza_id: 162019-0604000
+      yomi: ふちゅうまちすなごだ2く
+      machiaza_id: 162019-0000347
     - name: 婦中町砂子田3区
-      yomi: ふちゅうまちすなごだ3
-      machiaza_id: 162019-0604000
+      yomi: ふちゅうまちすなごだ3く
+      machiaza_id: 162019-0000348
     - name: 婦中町砂子田4区
-      yomi: ふちゅうまちすなごだ4
-      machiaza_id: 162019-0604000
+      yomi: ふちゅうまちすなごだ4く
+      machiaza_id: 162019-0000349
     - name: 婦中町砂子田5区
-      yomi: ふちゅうまちすなごだ5
-      machiaza_id: 162019-0604000
+      yomi: ふちゅうまちすなごだ5く
+      machiaza_id: 162019-0000350
     - name: 婦中町添島
       yomi: ふちゅうまちそえじま
       machiaza_id: 162019-0606000
@@ -97,20 +99,20 @@ metadata:
       yomi: ふちゅうまちはやほし
       machiaza_id: 162019-0635000
     - name: 婦中町速星1区
-      yomi: ふちゅうまちはやほし1
-      machiaza_id: 162019-0635000
+      yomi: ふちゅうまちはやほし1く
+      machiaza_id: 162019-0000367
     - name: 婦中町速星2区
-      yomi: ふちゅうまちはやほし2
-      machiaza_id: 162019-0635000
+      yomi: ふちゅうまちはやほし2く
+      machiaza_id: 162019-0000368
     - name: 婦中町速星3区
-      yomi: ふちゅうまちはやほし3
-      machiaza_id: 162019-0635000
+      yomi: ふちゅうまちはやほし3く
+      machiaza_id: 162019-0000369
     - name: 婦中町速星4区
-      yomi: ふちゅうまちはやほし4
-      machiaza_id: 162019-0635000
+      yomi: ふちゅうまちはやほし4く
+      machiaza_id: 162019-0000370
     - name: 婦中町速星5区
-      yomi: ふちゅうまちはやほし5
-      machiaza_id: 162019-0635000
+      yomi: ふちゅうまちはやほし5く
+      machiaza_id: 162019-0000371
     - name: 婦中町響の杜
       yomi: ふちゅうまちひびきのもり
       machiaza_id: 162019-0638000
@@ -132,9 +134,9 @@ metadata:
     - name: 婦中町持田
       yomi: ふちゅうまちもちでん
       machiaza_id: 162019-0654000
-    - name: 婦中町希来里
-      yomi: ふちゆうまちきらり
-      machiaza_id: 162019-0000338
+    - name: 婦中町笹倉8区・11区
+      yomi: ふちゆうまちささくら8く11く
+      machiaza_id: 162019-0000362
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

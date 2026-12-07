@@ -18,6 +18,7 @@ metadata:
     - name: 新根塚町1丁目
       yomi: しんねづかまち1
       machiaza_id: 162019-0310001
+      note: 町内の一部（地区により異なる）
     - name: 千石町1丁目
       yomi: せんごくまち1
       machiaza_id: 162019-0328001
@@ -39,6 +40,7 @@ metadata:
     - name: 土居原町
       yomi: どいはらまち
       machiaza_id: 162019-0393000
+      note: 町内の一部（地区により異なる）
     - name: 長柄町1丁目
       yomi: ながえまち1
       machiaza_id: 162019-0420001

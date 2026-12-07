@@ -6,24 +6,25 @@ metadata:
     - name: 北代
       yomi: きただい
       machiaza_id: 162019-0198000
+      note: 町内の一部（地区により異なる）
     - name: 北代1区
-      yomi: きただい1
-      machiaza_id: 162019-0198000
+      yomi: きただい1く
+      machiaza_id: 162019-0000233
     - name: 北代2区
-      yomi: きただい2
-      machiaza_id: 162019-0198000
+      yomi: きただい2く
+      machiaza_id: 162019-0000234
     - name: 北代3区
-      yomi: きただい3
-      machiaza_id: 162019-0198000
+      yomi: きただい3く
+      machiaza_id: 162019-0000235
     - name: 北代4区
-      yomi: きただい4
-      machiaza_id: 162019-0198000
+      yomi: きただい4く
+      machiaza_id: 162019-0000236
     - name: 北代5区
-      yomi: きただい5
-      machiaza_id: 162019-0198000
+      yomi: きただい5く
+      machiaza_id: 162019-0000237
     - name: 北代6区
-      yomi: きただい6
-      machiaza_id: 162019-0198000
+      yomi: きただい6く
+      machiaza_id: 162019-0000238
     - name: 北代新
       yomi: きただいしん
       machiaza_id: 162019-0199000

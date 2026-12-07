@@ -153,12 +153,26 @@ def extract_towns(cache):
             h3 = re.sub(r'<[^>]+>', '', m.group(1)).strip()
             seg = part[:3000]
             districts = []
-            for href in re.findall(r'href="([^"]+)"', seg):
+            seen = set()
+            for am in re.finditer(r'href="([^"]+)"', seg):
                 # 索引ページ (1010233 配下) からの相対リンクを絶対パスへ直す
                 path = urllib.parse.urlparse(
-                    urllib.parse.urljoin('https://www.city.toyama.lg.jp/kurashi/gomi/1010228/1010232/1010233/x.html', href)).path
-                if path in path_to_num and path_to_num[path] not in districts:
-                    districts.append(path_to_num[path])
+                    urllib.parse.urljoin('https://www.city.toyama.lg.jp/kurashi/gomi/1010228/1010232/1010233/x.html', am.group(1))).path
+                if path not in path_to_num or path_to_num[path] in seen:
+                    continue
+                num = path_to_num[path]
+                seen.add(num)
+                # リンクの直後には「カレンダー番号（NN）」と続き、地区を限定する
+                # 注記 (（5・6区、泉町）等) が括弧で付くことがある
+                close = seg.find('</a>', am.end())
+                after = seg[close + 4:] if close >= 0 else ''
+                nxt = after.find('<a ')
+                tail = re.sub(r'<[^>]+>', '', after[:nxt if nxt >= 0 else 200])
+                qm = re.match(r'\s*カレンダー番号\s*[（(]\s*\d*\s*[）)]\s*[（(]([^）)]*)[）)]', tail)
+                entry = {'num': num}
+                if qm and qm.group(1).strip():
+                    entry['qualifier'] = qm.group(1).strip()
+                districts.append(entry)
             towns.append({'h3': h3, 'districts': districts})
     return towns
 

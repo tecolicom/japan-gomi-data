@@ -9,6 +9,7 @@ metadata:
     - name: 八尾町井田新
       yomi: やつおまちいだしん
       machiaza_id: 162019-0820000
+      note: 上井田新
     - name: 八尾町奥田
       yomi: やつおまちおくだ
       machiaza_id: 162019-0838000
@@ -69,6 +70,7 @@ metadata:
     - name: 八尾町水谷
       yomi: やつおまちみずたに
       machiaza_id: 162019-0948000
+      note: 町内の一部（地区により異なる）
     - name: 八尾町三田
       yomi: やつおまちみた
       machiaza_id: 162019-0950000

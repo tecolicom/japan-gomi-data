@@ -54,6 +54,7 @@ metadata:
     - name: 音羽町2丁目
       yomi: おとわちょう2
       machiaza_id: 162019-0144002
+      note: 町内の一部（地区により異なる）
     - name: 雄山町
       yomi: おやまちょう
       machiaza_id: 162019-0148000

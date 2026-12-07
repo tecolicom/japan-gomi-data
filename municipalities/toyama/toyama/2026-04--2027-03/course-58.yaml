@@ -6,6 +6,7 @@ metadata:
     - name: 上野新町
       yomi: うわのしんまち
       machiaza_id: 162019-0093000
+      note: 町内の一部（地区により異なる）
     - name: 海岸通
       yomi: かいがんどおり
       machiaza_id: 162019-0151000
@@ -27,6 +28,7 @@ metadata:
     - name: 田畑
       yomi: たばた
       machiaza_id: 162019-0357000
+      note: 町内の一部（地区により異なる）
     - name: 田畑新町
       yomi: たばたしんまち
       machiaza_id: 162019-0000574

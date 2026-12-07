@@ -15,9 +15,11 @@ metadata:
     - name: 太田
       yomi: おおた
       machiaza_id: 162019-0113000
+      note: 町内の一部（地区により異なる）
     - name: 公文名
       yomi: くもんみょう
       machiaza_id: 162019-0218000
+      note: 町内の一部（地区により異なる）
     - name: 高原本町
       yomi: たかはらほんまち
       machiaza_id: 162019-0000682
@@ -27,12 +29,14 @@ metadata:
     - name: 高屋敷
       yomi: たかやしき
       machiaza_id: 162019-0346000
+      note: 町内の一部（地区により異なる）
     - name: 高屋敷1区
-      yomi: たかやしき1
-      machiaza_id: 162019-0346000
+      yomi: たかやしき1く
+      machiaza_id: 162019-0000690
     - name: 天正寺
       yomi: てんしょうじ
       machiaza_id: 162019-0391000
+      note: 町内の一部（地区により異なる）
     - name: 中市
       yomi: なかいち
       machiaza_id: 162019-0414000
@@ -45,33 +49,40 @@ metadata:
     - name: 中川原
       yomi: なかがわら
       machiaza_id: 162019-0427000
+      note: 町内の一部（地区により異なる）
     - name: 中川原新町
       yomi: なかがわらしんまち
       machiaza_id: 162019-0428000
     - name: 長江本町
       yomi: ながえほんまち
       machiaza_id: 162019-0419000
+      note: 町内の一部（地区により異なる）
     - name: 西公文名
-      yomi: にしくもんみよう
+      yomi: にしくもんみょう
       machiaza_id: 162019-1059000
     - name: 東石金町
       yomi: ひがしいしがねまち
       machiaza_id: 162019-0524000
+      note: 町内の一部（地区により異なる）
     - name: 不二越本町2丁目
       yomi: ふじこしほんまち2
       machiaza_id: 162019-0553002
+      note: 町内の一部（地区により異なる）
     - name: 不二越町
       yomi: ふじこしまち
       machiaza_id: 162019-0554000
+      note: 町内の一部（地区により異なる）
     - name: 本郷町
       yomi: ほんごうまち
       machiaza_id: 162019-0690000
+      note: 町内の一部（地区により異なる）
     - name: 山室
       yomi: やまむろ
       machiaza_id: 162019-0998000
+      note: 町内の一部（地区により異なる）
     - name: 山室2区
-      yomi: やまむろ2
-      machiaza_id: 162019-0998000
+      yomi: やまむろ2く
+      machiaza_id: 162019-0000393
     - name: 山室向陽台
       yomi: やまむろこうようだい
       machiaza_id: 162019-0000394

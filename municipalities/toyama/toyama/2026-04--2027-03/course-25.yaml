@@ -6,15 +6,18 @@ metadata:
     - name: 今泉
       yomi: いまいずみ
       machiaza_id: 162019-0054000
+      note: 町内の一部（地区により異なる）
     - name: 太田南町
       yomi: おおたみなみちょう
       machiaza_id: 162019-0117000
+      note: 町内の一部（地区により異なる）
     - name: 大町
       yomi: おおまち
       machiaza_id: 162019-0126000
+      note: 町内の一部（地区により異なる）
     - name: 大町1区南部
-      yomi: おおまち1なんぶ
-      machiaza_id: 162019-0126000
+      yomi: おおまち1くなんぶ
+      machiaza_id: 162019-0000304
     - name: 大町南台
       yomi: おおまちみなみだい
       machiaza_id: 162019-0000306
@@ -33,9 +36,11 @@ metadata:
     - name: 下堀
       yomi: しもほり
       machiaza_id: 162019-0289000
+      note: 町内の一部（地区により異なる）
     - name: 堀
       yomi: ほり
       machiaza_id: 162019-0676000
+      note: 町内の一部（地区により異なる）
     - name: 堀川天山町
       yomi: ほりかわてんざんまち
       machiaza_id: 162019-0000290
@@ -45,27 +50,30 @@ metadata:
     - name: 堀川町
       yomi: ほりかわまち
       machiaza_id: 162019-0680000
+      note: 町内の一部（地区により異なる）
     - name: 本郷新
       yomi: ほんごうしん
       machiaza_id: 162019-0685000
+      note: 町内の一部（地区により異なる）
     - name: 本郷町
       yomi: ほんごうまち
       machiaza_id: 162019-0690000
+      note: 町内の一部（地区により異なる）
     - name: 本郷町1区
-      yomi: ほんごうまち1
-      machiaza_id: 162019-0690000
+      yomi: ほんごうまち1く
+      machiaza_id: 162019-0000487
     - name: 本郷町2区
-      yomi: ほんごうまち2
-      machiaza_id: 162019-0690000
+      yomi: ほんごうまち2く
+      machiaza_id: 162019-0000488
     - name: 本郷町3区
-      yomi: ほんごうまち3
-      machiaza_id: 162019-0690000
+      yomi: ほんごうまち3く
+      machiaza_id: 162019-0000489
     - name: 本郷町4区
-      yomi: ほんごうまち4
-      machiaza_id: 162019-0690000
+      yomi: ほんごうまち4く
+      machiaza_id: 162019-0000490
     - name: 本郷町5区
-      yomi: ほんごうまち5
-      machiaza_id: 162019-0690000
+      yomi: ほんごうまち5く
+      machiaza_id: 162019-0000491
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

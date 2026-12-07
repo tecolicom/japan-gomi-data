@@ -42,6 +42,7 @@ metadata:
     - name: 上野新町
       yomi: うわのしんまち
       machiaza_id: 162019-0093000
+      note: 町内の一部（地区により異なる）
     - name: 興人町
       yomi: こうじんまち
       machiaza_id: 162019-0232000
@@ -93,6 +94,7 @@ metadata:
     - name: 豊田
       yomi: とよた
       machiaza_id: 162019-0408000
+      note: 町内の一部（地区により異なる）
     - name: 豊田本町1丁目
       yomi: とよたほんまち1
       machiaza_id: 162019-0409001

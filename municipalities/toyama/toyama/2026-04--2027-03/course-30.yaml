@@ -6,18 +6,19 @@ metadata:
     - name: 上大久保
       yomi: かみおおくぼ
       machiaza_id: 162019-0176000
+      note: 町内の一部（地区により異なる）
     - name: 上大久保1区
-      yomi: かみおおくぼ1
-      machiaza_id: 162019-0176000
+      yomi: かみおおくぼ1く
+      machiaza_id: 162019-0000114
     - name: 上大久保2区
-      yomi: かみおおくぼ2
-      machiaza_id: 162019-0176000
+      yomi: かみおおくぼ2く
+      machiaza_id: 162019-0000115
     - name: 上大久保3区
-      yomi: かみおおくぼ3
-      machiaza_id: 162019-0176000
+      yomi: かみおおくぼ3く
+      machiaza_id: 162019-0000116
     - name: 上大久保4区
-      yomi: かみおおくぼ4
-      machiaza_id: 162019-0176000
+      yomi: かみおおくぼ4く
+      machiaza_id: 162019-0000117
     - name: 上大久保北新町
       yomi: かみおおくぼきたしんまち
       machiaza_id: 162019-0000113
@@ -30,33 +31,34 @@ metadata:
     - name: 高内
       yomi: たかうち
       machiaza_id: 162019-0337000
+      note: 1区
     - name: 高内1区
-      yomi: たかうち1
-      machiaza_id: 162019-0337000
+      yomi: たかうち1く
+      machiaza_id: 162019-0000679
     - name: 西大沢
       yomi: にしおおさわ
       machiaza_id: 162019-0454000
     - name: 西大沢1区
-      yomi: にしおおさわ1
-      machiaza_id: 162019-0454000
+      yomi: にしおおさわ1く
+      machiaza_id: 162019-0000628
     - name: 西大沢2区
-      yomi: にしおおさわ2
-      machiaza_id: 162019-0454000
+      yomi: にしおおさわ2く
+      machiaza_id: 162019-0000629
     - name: 西大沢3区
-      yomi: にしおおさわ3
-      machiaza_id: 162019-0454000
+      yomi: にしおおさわ3く
+      machiaza_id: 162019-0000630
     - name: 八木山
       yomi: やきやま
       machiaza_id: 162019-0808000
     - name: 八木山1区
-      yomi: やきやま1
-      machiaza_id: 162019-0808000
+      yomi: やきやま1く
+      machiaza_id: 162019-0000228
     - name: 八木山2区
-      yomi: やきやま2
-      machiaza_id: 162019-0808000
+      yomi: やきやま2く
+      machiaza_id: 162019-0000229
     - name: 八木山3区
-      yomi: やきやま3
-      machiaza_id: 162019-0808000
+      yomi: やきやま3く
+      machiaza_id: 162019-0000230
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

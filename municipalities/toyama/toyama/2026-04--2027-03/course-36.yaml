@@ -103,6 +103,7 @@ metadata:
     - name: 中番
       yomi: なかのばん
       machiaza_id: 162019-0443000
+      note: 町内の一部（地区により異なる）
     - name: 長棟
       yomi: ながと
       machiaza_id: 162019-0438000
@@ -122,23 +123,23 @@ metadata:
       yomi: ひがしふくさわ
       machiaza_id: 162019-0536000
     - name: 東福沢1区
-      yomi: ひがしふくさわ1
-      machiaza_id: 162019-0536000
+      yomi: ひがしふくさわ1く
+      machiaza_id: 162019-0000498
     - name: 東福沢2区
-      yomi: ひがしふくさわ2
-      machiaza_id: 162019-0536000
+      yomi: ひがしふくさわ2く
+      machiaza_id: 162019-0000499
     - name: 東福沢3区
-      yomi: ひがしふくさわ3
-      machiaza_id: 162019-0536000
+      yomi: ひがしふくさわ3く
+      machiaza_id: 162019-0000500
     - name: 東福沢4区
-      yomi: ひがしふくさわ4
-      machiaza_id: 162019-0536000
+      yomi: ひがしふくさわ4く
+      machiaza_id: 162019-0000501
     - name: 東福沢5区
-      yomi: ひがしふくさわ5
-      machiaza_id: 162019-0536000
+      yomi: ひがしふくさわ5く
+      machiaza_id: 162019-0000502
     - name: 東福沢7区
-      yomi: ひがしふくさわ7
-      machiaza_id: 162019-0536000
+      yomi: ひがしふくさわ7く
+      machiaza_id: 162019-0000504
     - name: 東福沢住宅団地
       yomi: ひがしふくさわじゅうたくだんち
       machiaza_id: 162019-0000497

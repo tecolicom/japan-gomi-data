@@ -6,15 +6,18 @@ metadata:
     - name: 高屋敷
       yomi: たかやしき
       machiaza_id: 162019-0346000
+      note: 町内の一部（地区により異なる）
     - name: 高屋敷2区
-      yomi: たかやしき2
-      machiaza_id: 162019-0346000
+      yomi: たかやしき2く
+      machiaza_id: 162019-0000691
     - name: 天正寺
       yomi: てんしょうじ
       machiaza_id: 162019-0391000
+      note: 町内の一部（地区により異なる）
     - name: 中川原
       yomi: なかがわら
       machiaza_id: 162019-0427000
+      note: 町内の一部（地区により異なる）
     - name: 中川原台1丁目
       yomi: なかがわらだい1
       machiaza_id: 162019-0429001
@@ -31,11 +34,14 @@ metadata:
       yomi: ひがしながれすぎ
       machiaza_id: 162019-0535000
     - name: 不二栄町1区
-      yomi: ふじさかえまち1
+      yomi: ふじさかえまち1く
+      machiaza_id: 162019-0000141
     - name: 不二栄町2区
-      yomi: ふじさかえまち2
+      yomi: ふじさかえまち2く
+      machiaza_id: 162019-0000142
     - name: 不二栄町3区
-      yomi: ふじさかえまち3
+      yomi: ふじさかえまち3く
+      machiaza_id: 162019-0000143
     - name: 古寺
       yomi: ふるでら
       machiaza_id: 162019-0672000
@@ -57,6 +63,7 @@ metadata:
     - name: 山室
       yomi: やまむろ
       machiaza_id: 162019-0998000
+      note: 町内の一部（地区により異なる）
     - name: 山室荒屋
       yomi: やまむろあらや
       machiaza_id: 162019-0999000

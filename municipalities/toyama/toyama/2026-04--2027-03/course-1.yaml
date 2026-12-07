@@ -19,17 +19,17 @@ metadata:
       yomi: かなや
       machiaza_id: 162019-0160000
     - name: 金屋1区
-      yomi: かなや1
-      machiaza_id: 162019-0160000
+      yomi: かなや1く
+      machiaza_id: 162019-0000648
     - name: 金屋2区
-      yomi: かなや2
-      machiaza_id: 162019-0160000
+      yomi: かなや2く
+      machiaza_id: 162019-0000649
     - name: 金屋3区
-      yomi: かなや3
-      machiaza_id: 162019-0160000
+      yomi: かなや3く
+      machiaza_id: 162019-0000650
     - name: 金屋4区
-      yomi: かなや4
-      machiaza_id: 162019-0160000
+      yomi: かなや4く
+      machiaza_id: 162019-0000651
     - name: 駒見
       yomi: こまみ
       machiaza_id: 162019-0246000
@@ -40,35 +40,35 @@ metadata:
       yomi: ごふく
       machiaza_id: 162019-0244000
     - name: 五福10区
-      yomi: ごふく10
-      machiaza_id: 162019-0244000
+      yomi: ごふく10く
+      machiaza_id: 162019-0000163
     - name: 五福1区の1
-      yomi: ごふく1の1
-      machiaza_id: 162019-0244000
+      yomi: ごふく1くの1
+      machiaza_id: 162019-0000171
     - name: 五福1区の2
-      yomi: ごふく1の2
-      machiaza_id: 162019-0244000
+      yomi: ごふく1くの2
+      machiaza_id: 162019-0000172
     - name: 五福2区
-      yomi: ごふく2
-      machiaza_id: 162019-0244000
+      yomi: ごふく2く
+      machiaza_id: 162019-0000164
     - name: 五福3区
-      yomi: ごふく3
-      machiaza_id: 162019-0244000
+      yomi: ごふく3く
+      machiaza_id: 162019-0000165
     - name: 五福4区
-      yomi: ごふく4
-      machiaza_id: 162019-0244000
+      yomi: ごふく4く
+      machiaza_id: 162019-0000166
     - name: 五福5区
-      yomi: ごふく5
-      machiaza_id: 162019-0244000
+      yomi: ごふく5く
+      machiaza_id: 162019-0000167
     - name: 五福6区
-      yomi: ごふく6
-      machiaza_id: 162019-0244000
+      yomi: ごふく6く
+      machiaza_id: 162019-0000168
     - name: 五福8区
-      yomi: ごふく8
-      machiaza_id: 162019-0244000
+      yomi: ごふく8く
+      machiaza_id: 162019-0000169
     - name: 五福9区
-      yomi: ごふく9
-      machiaza_id: 162019-0244000
+      yomi: ごふく9く
+      machiaza_id: 162019-0000170
     - name: 五福新町
       yomi: ごふくしんまち
       machiaza_id: 162019-0000173
@@ -84,6 +84,7 @@ metadata:
     - name: 下野
       yomi: しもの
       machiaza_id: 162019-0284000
+      note: 町内の一部（地区により異なる）
     - name: 下野新
       yomi: しものしん
       machiaza_id: 162019-0285000
@@ -97,20 +98,20 @@ metadata:
       yomi: てらまち
       machiaza_id: 162019-0389000
     - name: 寺町1区
-      yomi: てらまち1
-      machiaza_id: 162019-0389000
+      yomi: てらまち1く
+      machiaza_id: 162019-0000380
     - name: 寺町2区
-      yomi: てらまち2
-      machiaza_id: 162019-0389000
+      yomi: てらまち2く
+      machiaza_id: 162019-0000381
     - name: 寺町3区
-      yomi: てらまち3
-      machiaza_id: 162019-0389000
+      yomi: てらまち3く
+      machiaza_id: 162019-0000382
     - name: 寺町4区
-      yomi: てらまち4
-      machiaza_id: 162019-0389000
+      yomi: てらまち4く
+      machiaza_id: 162019-0000383
     - name: 寺町6区
-      yomi: てらまち6
-      machiaza_id: 162019-0389000
+      yomi: てらまち6く
+      machiaza_id: 162019-0000384
     - name: 寺町けや木台
       yomi: てらまちけやきだい
       machiaza_id: 162019-0390000
@@ -121,14 +122,14 @@ metadata:
       yomi: ひよどりじま
       machiaza_id: 162019-0543000
     - name: 鵯島1区
-      yomi: ひよどりじま1
-      machiaza_id: 162019-0543000
+      yomi: ひよどりじま1く
+      machiaza_id: 162019-0000696
     - name: 鵯島2区
-      yomi: ひよどりじま2
-      machiaza_id: 162019-0543000
+      yomi: ひよどりじま2く
+      machiaza_id: 162019-0000697
     - name: 鵯島3区
-      yomi: ひよどりじま3
-      machiaza_id: 162019-0543000
+      yomi: ひよどりじま3く
+      machiaza_id: 162019-0000698
     - name: ひよどり南台
       yomi: ひよどりみなみだい
       machiaza_id: 162019-0544000

@@ -15,6 +15,7 @@ metadata:
     - name: 石田
       yomi: いしだ
       machiaza_id: 162019-0039000
+      note: 町内の一部（地区により異なる）
     - name: 石田万葉台
       yomi: いしだまんようだい
       machiaza_id: 162019-0000576
@@ -58,11 +59,14 @@ metadata:
       yomi: たつお
       machiaza_id: 162019-0350000
     - name: 辰尾新町1区
-      yomi: たつおしんまち1
+      yomi: たつおしんまち1く
+      machiaza_id: 162019-0000643
     - name: 辰尾新町2区
-      yomi: たつおしんまち2
+      yomi: たつおしんまち2く
+      machiaza_id: 162019-0000644
     - name: 辰尾新町3区
-      yomi: たつおしんまち3
+      yomi: たつおしんまち3く
+      machiaza_id: 162019-0000645
     - name: 珠泉西町
       yomi: たまいずみにしまち
       machiaza_id: 162019-0359000

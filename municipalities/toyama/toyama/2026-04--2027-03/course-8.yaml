@@ -7,11 +7,11 @@ metadata:
       yomi: いわせあかだまち
       machiaza_id: 162019-0063000
     - name: 岩瀬赤田町1区
-      yomi: いわせあかだまち1
-      machiaza_id: 162019-0063000
+      yomi: いわせあかだまち1く
+      machiaza_id: 162019-0000421
     - name: 岩瀬赤田町2区
-      yomi: いわせあかだまち2
-      machiaza_id: 162019-0063000
+      yomi: いわせあかだまち2く
+      machiaza_id: 162019-0000422
     - name: 岩瀬天池町
       yomi: いわせあまいけちょう
       machiaza_id: 162019-0064000
@@ -43,8 +43,8 @@ metadata:
       yomi: いわせこしまち
       machiaza_id: 162019-0070000
     - name: 岩瀬古志町1区
-      yomi: いわせこしまち1
-      machiaza_id: 162019-0070000
+      yomi: いわせこしまち1く
+      machiaza_id: 162019-0000404
     - name: 岩瀬幸町
       yomi: いわせさいわいちょう
       machiaza_id: 162019-0000410
@@ -52,9 +52,11 @@ metadata:
       yomi: いわせさかいまち
       machiaza_id: 162019-0000406
     - name: 岩瀬新町1区
-      yomi: いわせしんまち1
+      yomi: いわせしんまち1く
+      machiaza_id: 162019-0000413
     - name: 岩瀬新町2区
-      yomi: いわせしんまち2
+      yomi: いわせしんまち2く
+      machiaza_id: 162019-0000414
     - name: 岩瀬神明町
       yomi: いわせしんめいちょう
       machiaza_id: 162019-0000418
@@ -68,11 +70,11 @@ metadata:
       yomi: いわせてんじんまち
       machiaza_id: 162019-0073000
     - name: 岩瀬天神町1区
-      yomi: いわせてんじんまち1
-      machiaza_id: 162019-0073000
+      yomi: いわせてんじんまち1く
+      machiaza_id: 162019-0000408
     - name: 岩瀬天神町2区
-      yomi: いわせてんじんまち2
-      machiaza_id: 162019-0073000
+      yomi: いわせてんじんまち2く
+      machiaza_id: 162019-0000409
     - name: 岩瀬土場町
       yomi: いわせどばまち
       machiaza_id: 162019-0000405
@@ -80,9 +82,11 @@ metadata:
       yomi: いわせなかちょう
       machiaza_id: 162019-0000403
     - name: 岩瀬新川町1区
-      yomi: いわせにいかわちょう1
+      yomi: いわせにいかわちょう1く
+      machiaza_id: 162019-0000411
     - name: 岩瀬新川町2区
-      yomi: いわせにいかわちょう2
+      yomi: いわせにいかわちょう2く
+      machiaza_id: 162019-0000412
     - name: 岩瀬萩浦町
       yomi: いわせはぎうらまち
       machiaza_id: 162019-0074000
@@ -90,11 +94,11 @@ metadata:
       yomi: いわせはくさんまち
       machiaza_id: 162019-0075000
     - name: 岩瀬白山町1区
-      yomi: いわせはくさんまち1
-      machiaza_id: 162019-0075000
+      yomi: いわせはくさんまち1く
+      machiaza_id: 162019-0000415
     - name: 岩瀬白山町2区
-      yomi: いわせはくさんまち2
-      machiaza_id: 162019-0075000
+      yomi: いわせはくさんまち2く
+      machiaza_id: 162019-0000416
     - name: 岩瀬福来町
       yomi: いわせふくらいまち
       machiaza_id: 162019-0000419

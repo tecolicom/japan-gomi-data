@@ -15,6 +15,7 @@ metadata:
     - name: 小泉町
       yomi: こいずみちょう
       machiaza_id: 162019-0230000
+      note: 町内の一部（地区により異なる）
     - name: 小泉町中部
       yomi: こいずみちょうちゆうぶ
       machiaza_id: 162019-0000386
@@ -33,9 +34,11 @@ metadata:
     - name: 西中野本町
       yomi: にしなかのほんまち
       machiaza_id: 162019-0469000
+      note: 町内の一部（地区により異なる）
     - name: 西中野町1丁目
       yomi: にしなかのまち1
       machiaza_id: 162019-0470001
+      note: 町内の一部（地区により異なる）
     - name: 西中野町2丁目
       yomi: にしなかのまち2
       machiaza_id: 162019-0470002
@@ -51,6 +54,7 @@ metadata:
     - name: 堀川小泉町
       yomi: ほりかわこいずみちょう
       machiaza_id: 162019-0678000
+      note: 町内の一部（地区により異なる）
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

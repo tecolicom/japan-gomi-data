@@ -31,7 +31,8 @@ metadata:
       yomi: はまくろさき
       machiaza_id: 162019-0517000
     - name: 浜黒崎第1区
-      yomi: はまくろさき1
+      yomi: はまくろさきだい1く
+      machiaza_id: 162019-0000562
     - name: 浜黒崎浜通り
       yomi: はまくろさきはまどおり
       machiaza_id: 162019-0000560
@@ -45,9 +46,11 @@ metadata:
       yomi: ひかたえ
       machiaza_id: 162019-0538000
     - name: 日方江第1区
-      yomi: ひかたえ1
+      yomi: ひかたえだい1く
+      machiaza_id: 162019-0000461
     - name: 日方江第2区
-      yomi: ひかたえ2
+      yomi: ひかたえだい2く
+      machiaza_id: 162019-0000462
     - name: 平榎
       yomi: ひらえのき
       machiaza_id: 162019-0545000

@@ -111,6 +111,7 @@ metadata:
     - name: 中番
       yomi: なかのばん
       machiaza_id: 162019-0443000
+      note: 町内の一部（地区により異なる）
     - name: 中町
       yomi: なかまち
       machiaza_id: 162019-0000162
@@ -147,7 +148,7 @@ metadata:
       yomi: もんじゅじ
       machiaza_id: 162019-0807000
     - name: 六間町
-      yomi: ろつけんまち
+      yomi: ろっけんまち
       machiaza_id: 162019-0000231
     - name: 和田
       yomi: わだ

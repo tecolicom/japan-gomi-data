@@ -16,7 +16,7 @@ metadata:
       yomi: くれはきふねまき
       machiaza_id: 162019-0000270
     - name: 呉羽昭和町
-      yomi: くれはしようわまち
+      yomi: くれはしょうわまち
       machiaza_id: 162019-0000264
     - name: 呉羽新富田町
       yomi: くれはしんとみたまち
@@ -69,12 +69,12 @@ metadata:
     - name: 高木南
       yomi: たかぎみなみ
       machiaza_id: 162019-0341000
+    - name: 茶屋新町
+      yomi: ちゃやしんまち
+      machiaza_id: 162019-0000600
     - name: 茶屋町
       yomi: ちゃやまち
       machiaza_id: 162019-0369000
-    - name: 茶屋新町
-      yomi: ちややしんまち
-      machiaza_id: 162019-0000600
     - name: 花木
       yomi: はなのき
       machiaza_id: 162019-0515000

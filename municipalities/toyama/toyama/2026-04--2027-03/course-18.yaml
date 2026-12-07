@@ -12,6 +12,7 @@ metadata:
     - name: 飯野
       yomi: いいの
       machiaza_id: 162019-0031000
+      note: 町内の一部（地区により異なる）
     - name: 上赤江
       yomi: かみあかえ
       machiaza_id: 162019-0170000
@@ -24,9 +25,11 @@ metadata:
     - name: 上飯野
       yomi: かみいいの
       machiaza_id: 162019-0172000
+      note: 町内の一部（地区により異なる）
     - name: 上冨居
       yomi: かみふご
       machiaza_id: 162019-0186000
+      note: 町内の一部（地区により異なる）
     - name: 上冨居1丁目
       yomi: かみふご1
       machiaza_id: 162019-0186001
@@ -69,6 +72,7 @@ metadata:
     - name: 豊田
       yomi: とよた
       machiaza_id: 162019-0408000
+      note: 町内の一部（地区により異なる）
     - name: 中冨居
       yomi: なかふご
       machiaza_id: 162019-0444000

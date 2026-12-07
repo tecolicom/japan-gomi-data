@@ -15,6 +15,7 @@ metadata:
     - name: 荒川
       yomi: あらかわ
       machiaza_id: 162019-0019000
+      note: 町内の一部（地区により異なる）
     - name: 荒川1丁目
       yomi: あらかわ1
       machiaza_id: 162019-0019001
@@ -36,6 +37,7 @@ metadata:
     - name: 飯野
       yomi: いいの
       machiaza_id: 162019-0031000
+      note: 町内の一部（地区により異なる）
     - name: 一本木
       yomi: いっぽんぎ
       machiaza_id: 162019-0046000
@@ -45,6 +47,7 @@ metadata:
     - name: 上飯野
       yomi: かみいいの
       machiaza_id: 162019-0172000
+      note: 町内の一部（地区により異なる）
     - name: 上飯野新町1丁目
       yomi: かみいいのしんまち1
       machiaza_id: 162019-0173001
@@ -63,6 +66,7 @@ metadata:
     - name: 上冨居
       yomi: かみふご
       machiaza_id: 162019-0186000
+      note: 町内の一部（地区により異なる）
     - name: 経堂
       yomi: きょうどう
       machiaza_id: 162019-0208000
@@ -78,6 +82,7 @@ metadata:
     - name: 経堂4丁目
       yomi: きょうどう4
       machiaza_id: 162019-0208004
+      note: 町内の一部（地区により異なる）
     - name: 経堂新町
       yomi: きょうどうしんまち
       machiaza_id: 162019-0209000
@@ -100,15 +105,20 @@ metadata:
       yomi: しんじょうぎんざ3
       machiaza_id: 162019-0300003
     - name: 新庄北部第1
-      yomi: しんじょうほくぶ1
+      yomi: しんじょうほくぶだい1
+      machiaza_id: 162019-0000444
     - name: 新庄北部第2
-      yomi: しんじょうほくぶ2
+      yomi: しんじょうほくぶだい2
+      machiaza_id: 162019-0000445
     - name: 新庄北部第3
-      yomi: しんじょうほくぶ3
+      yomi: しんじょうほくぶだい3
+      machiaza_id: 162019-0000446
     - name: 新庄北部第4
-      yomi: しんじょうほくぶ4
+      yomi: しんじょうほくぶだい4
+      machiaza_id: 162019-0000447
     - name: 新庄北部第5
-      yomi: しんじょうほくぶ5
+      yomi: しんじょうほくぶだい5
+      machiaza_id: 162019-0000448
     - name: 新庄本町1丁目
       yomi: しんじょうほんまち1
       machiaza_id: 162019-0301001
@@ -121,26 +131,31 @@ metadata:
     - name: 新庄町
       yomi: しんじょうまち
       machiaza_id: 162019-0303000
+      note: 町内の一部（地区により異なる）
     - name: 新庄町1丁目
       yomi: しんじょうまち1
       machiaza_id: 162019-0303001
-    - name: 新庄町第1
-      yomi: しんじょうまち1
     - name: 新庄町2丁目
       yomi: しんじょうまち2
       machiaza_id: 162019-0303002
-    - name: 新庄町第2
-      yomi: しんじょうまち2
     - name: 新庄町3丁目
       yomi: しんじょうまち3
       machiaza_id: 162019-0303003
-    - name: 新庄町第3
-      yomi: しんじょうまち3
     - name: 新庄町4丁目
       yomi: しんじょうまち4
       machiaza_id: 162019-0303004
+    - name: 新庄町第1
+      yomi: しんじょうまちだい1
+      machiaza_id: 162019-0000450
+    - name: 新庄町第2
+      yomi: しんじょうまちだい2
+      machiaza_id: 162019-0000451
+    - name: 新庄町第3
+      yomi: しんじょうまちだい3
+      machiaza_id: 162019-0000452
     - name: 新庄町第4
-      yomi: しんじょうまち4
+      yomi: しんじょうまちだい4
+      machiaza_id: 162019-0000453
     - name: 新園町
       yomi: しんそのまち
       machiaza_id: 162019-0000440
@@ -165,6 +180,7 @@ metadata:
     - name: 手屋
       yomi: たや
       machiaza_id: 162019-0362000
+      note: 町内の一部（地区により異なる）
     - name: 手屋1丁目
       yomi: たや1
       machiaza_id: 162019-0362001
@@ -178,28 +194,33 @@ metadata:
       yomi: ときわだい
       machiaza_id: 162019-0397000
     - name: 常盤台2区
-      yomi: ときわだい2
-      machiaza_id: 162019-0397000
+      yomi: ときわだい2く
+      machiaza_id: 162019-0000434
     - name: 富岡町
       yomi: とみおかちょう
       machiaza_id: 162019-0401000
+      note: 町内の一部（地区により異なる）
     - name: 中野新
       yomi: なかのしん
       machiaza_id: 162019-0441000
     - name: 長江東町1丁目
       yomi: ながえひがしまち1
       machiaza_id: 162019-0418001
+      note: 町内の一部（地区により異なる）
     - name: 西新庄
       yomi: にししんじょう
       machiaza_id: 162019-0463000
     - name: 宮成新
       yomi: みやなりしん
       machiaza_id: 162019-0792000
+      note: 町内の一部（地区により異なる）
     - name: 向新庄
       yomi: むかいしんじょう
       machiaza_id: 162019-0795000
+      note: 町内の一部（地区により異なる）
     - name: 向新庄第4
-      yomi: むかいしんじょう4
+      yomi: むかいしんじょうだい4
+      machiaza_id: 162019-0000250
     - name: 向新庄町1丁目
       yomi: むかいしんじょうまち1
       machiaza_id: 162019-0796001
@@ -209,6 +230,7 @@ metadata:
     - name: 向新庄町3丁目
       yomi: むかいしんじょうまち3
       machiaza_id: 162019-0796003
+      note: 町内の一部（地区により異なる）
     - name: 向新庄町4丁目
       yomi: むかいしんじょうまち4
       machiaza_id: 162019-0796004

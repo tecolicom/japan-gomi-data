@@ -14,15 +14,16 @@ metadata:
       machiaza_id: 162019-0140000
     - name: カーボン2区
       yomi: かーぼん2く
+      machiaza_id: 162019-0000241
     - name: 坂本
       yomi: さかもと
       machiaza_id: 162019-0253000
     - name: 坂本1区
-      yomi: さかもと1
-      machiaza_id: 162019-0253000
+      yomi: さかもと1く
+      machiaza_id: 162019-0000279
     - name: 坂本2区
-      yomi: さかもと2
-      machiaza_id: 162019-0253000
+      yomi: さかもと2く
+      machiaza_id: 162019-0000280
     - name: 寺家
       yomi: じけ
       machiaza_id: 162019-0263000

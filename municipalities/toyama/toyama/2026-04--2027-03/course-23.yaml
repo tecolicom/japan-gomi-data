@@ -6,6 +6,7 @@ metadata:
     - name: 今泉
       yomi: いまいずみ
       machiaza_id: 162019-0054000
+      note: 町内の一部（地区により異なる）
     - name: 今泉北部町
       yomi: いまいずみほくぶまち
       machiaza_id: 162019-0056000
@@ -13,10 +14,10 @@ metadata:
       yomi: おおいずみ
       machiaza_id: 162019-0101000
     - name: 大泉1区南部
-      yomi: おおいずみ1なんぶ
-      machiaza_id: 162019-0101000
+      yomi: おおいずみ1くなんぶ
+      machiaza_id: 162019-0000299
     - name: 大泉中部
-      yomi: おおいずみちゆうぶ
+      yomi: おおいずみちゅうぶ
       machiaza_id: 162019-0000297
     - name: 大泉東部
       yomi: おおいずみとうぶ
@@ -42,30 +43,34 @@ metadata:
     - name: 大町
       yomi: おおまち
       machiaza_id: 162019-0126000
+      note: 町内の一部（地区により異なる）
     - name: 大町1区西部
-      yomi: おおまち1せいぶ
-      machiaza_id: 162019-0126000
+      yomi: おおまち1くせいぶ
+      machiaza_id: 162019-0000305
     - name: 大町1区中部
-      yomi: おおまち1ちゅうぶ
-      machiaza_id: 162019-0126000
+      yomi: おおまち1くちゆうぶ
+      machiaza_id: 162019-0000302
     - name: 大町1区北部
-      yomi: おおまち1ほくぶ
-      machiaza_id: 162019-0126000
+      yomi: おおまち1くほくぶ
+      machiaza_id: 162019-0000303
     - name: 大町2区
-      yomi: おおまち2
-      machiaza_id: 162019-0126000
+      yomi: おおまち2く
+      machiaza_id: 162019-0000301
     - name: 掛尾栄町
       yomi: かけおさかえまち
       machiaza_id: 162019-0154000
     - name: 掛尾町
       yomi: かけおまち
       machiaza_id: 162019-0155000
+      note: 町内の一部（地区により異なる）
     - name: 公文名
       yomi: くもんみょう
       machiaza_id: 162019-0218000
+      note: 町内の一部（地区により異なる）
     - name: 小泉町
       yomi: こいずみちょう
       machiaza_id: 162019-0230000
+      note: 町内の一部（地区により異なる）
     - name: 小泉町東部
       yomi: こいずみちょうとうぶ
       machiaza_id: 162019-0000389
@@ -76,11 +81,11 @@ metadata:
       yomi: たろうまる
       machiaza_id: 162019-0363000
     - name: 太郎丸1区
-      yomi: たろうまる1
-      machiaza_id: 162019-0363000
+      yomi: たろうまる1く
+      machiaza_id: 162019-0000310
     - name: 太郎丸2区
-      yomi: たろうまる2
-      machiaza_id: 162019-0363000
+      yomi: たろうまる2く
+      machiaza_id: 162019-0000311
     - name: 太郎丸本町1丁目
       yomi: たろうまるほんまち1
       machiaza_id: 162019-0365001
@@ -99,9 +104,11 @@ metadata:
     - name: 西中野本町
       yomi: にしなかのほんまち
       machiaza_id: 162019-0469000
+      note: 町内の一部（地区により異なる）
     - name: 西中野町1丁目
       yomi: にしなかのまち1
       machiaza_id: 162019-0470001
+      note: 町内の一部（地区により異なる）
     - name: 東中野町1丁目
       yomi: ひがしなかのまち1
       machiaza_id: 162019-0534001
@@ -114,24 +121,27 @@ metadata:
     - name: 堀川小泉町
       yomi: ほりかわこいずみちょう
       machiaza_id: 162019-0678000
+      note: 町内の一部（地区により異なる）
     - name: 堀川小泉町1丁目
       yomi: ほりかわこいずみちょう1
       machiaza_id: 162019-0678001
     - name: 堀川小泉町1区
-      yomi: ほりかわこいずみちょう1
-      machiaza_id: 162019-0678000
+      yomi: ほりかわこいずみちょう1く
+      machiaza_id: 162019-0000291
     - name: 堀川小泉町2丁目
       yomi: ほりかわこいずみちょう2
       machiaza_id: 162019-0678002
     - name: 堀川小泉町2区
-      yomi: ほりかわこいずみちょう2
-      machiaza_id: 162019-0678000
+      yomi: ほりかわこいずみちょう2く
+      machiaza_id: 162019-0000292
     - name: 堀川町
       yomi: ほりかわまち
       machiaza_id: 162019-0680000
+      note: 町内の一部（地区により異なる）
     - name: 本郷新
       yomi: ほんごうしん
       machiaza_id: 162019-0685000
+      note: 町内の一部（地区により異なる）
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

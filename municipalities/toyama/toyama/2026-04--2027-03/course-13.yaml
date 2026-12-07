@@ -10,23 +10,31 @@ metadata:
       yomi: あかだしんまち
       machiaza_id: 162019-0000642
     - name: 朝菜町1丁目
-      yomi: あさなちょう1
+      yomi: あさなちょう1ちょうめ
+      machiaza_id: 162019-0000479
     - name: 朝菜町2丁目
-      yomi: あさなちょう2
+      yomi: あさなちょう2ちょうめ
+      machiaza_id: 162019-0000480
     - name: 朝菜町3丁目
-      yomi: あさなちょう3
+      yomi: あさなちょう3ちょうめ
+      machiaza_id: 162019-0000481
     - name: 朝菜町4丁目
-      yomi: あさなちょう4
+      yomi: あさなちょう4ちょうめ
+      machiaza_id: 162019-0000482
     - name: 朝菜町5丁目
-      yomi: あさなちょう5
+      yomi: あさなちょう5ちょうめ
+      machiaza_id: 162019-0000483
     - name: 朝菜町6丁目
-      yomi: あさなちょう6
+      yomi: あさなちょう6ちょうめ
+      machiaza_id: 162019-0000484
     - name: 石田
       yomi: いしだ
       machiaza_id: 162019-0039000
+      note: 町内の一部（地区により異なる）
     - name: 掛尾町
       yomi: かけおまち
       machiaza_id: 162019-0155000
+      note: 町内の一部（地区により異なる）
     - name: 上袋
       yomi: かみふくろ
       machiaza_id: 162019-0184000
@@ -39,6 +47,7 @@ metadata:
     - name: 下堀
       yomi: しもほり
       machiaza_id: 162019-0289000
+      note: 町内の一部（地区により異なる）
     - name: 新堀町
       yomi: しんぼりちょう
       machiaza_id: 162019-0000441
@@ -60,9 +69,11 @@ metadata:
     - name: 堀
       yomi: ほり
       machiaza_id: 162019-0676000
+      note: 町内の一部（地区により異なる）
     - name: 堀川町
       yomi: ほりかわまち
       machiaza_id: 162019-0680000
+      note: 町内の一部（地区により異なる）
     - name: 八日町
       yomi: ようかまち
       machiaza_id: 162019-1004000

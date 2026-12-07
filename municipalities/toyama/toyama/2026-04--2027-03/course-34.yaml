@@ -16,17 +16,18 @@ metadata:
       yomi: かみふたすぎ
       machiaza_id: 162019-0188000
     - name: 上二杉1区
-      yomi: かみふたすぎ1
-      machiaza_id: 162019-0188000
+      yomi: かみふたすぎ1く
+      machiaza_id: 162019-0000109
     - name: 上二杉2区
-      yomi: かみふたすぎ2
-      machiaza_id: 162019-0188000
+      yomi: かみふたすぎ2く
+      machiaza_id: 162019-0000110
     - name: 上二杉3区
-      yomi: かみふたすぎ3
-      machiaza_id: 162019-0188000
+      yomi: かみふたすぎ3く
+      machiaza_id: 162019-0000111
     - name: 長附
       yomi: ながつき
       machiaza_id: 162019-0437000
+      note: 南花園町
     - name: 西塩野
       yomi: にししおの
       machiaza_id: 162019-0462000

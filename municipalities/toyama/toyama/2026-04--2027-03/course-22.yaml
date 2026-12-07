@@ -9,6 +9,7 @@ metadata:
     - name: 荒川
       yomi: あらかわ
       machiaza_id: 162019-0019000
+      note: 町内の一部（地区により異なる）
     - name: 石金1丁目
       yomi: いしがね1
       machiaza_id: 162019-0034001
@@ -45,12 +46,14 @@ metadata:
     - name: 音羽町2丁目
       yomi: おとわちょう2
       machiaza_id: 162019-0144002
+      note: 町内の一部（地区により異なる）
     - name: 金代
       yomi: かなだい
       machiaza_id: 162019-0159000
     - name: 経堂4丁目
       yomi: きょうどう4
       machiaza_id: 162019-0208004
+      note: 町内の一部（地区により異なる）
     - name: 栄新町
       yomi: さかえしんまち
       machiaza_id: 162019-0250000
@@ -75,6 +78,7 @@ metadata:
     - name: 新庄町
       yomi: しんじょうまち
       machiaza_id: 162019-0303000
+      note: 町内の一部（地区により異なる）
     - name: 住吉町1丁目
       yomi: すみよしちょう1
       machiaza_id: 162019-0322001
@@ -93,9 +97,11 @@ metadata:
     - name: 天正寺
       yomi: てんしょうじ
       machiaza_id: 162019-0391000
+      note: 町内の一部（地区により異なる）
     - name: 富岡町
       yomi: とみおかちょう
       machiaza_id: 162019-0401000
+      note: 町内の一部（地区により異なる）
     - name: 長江
       yomi: ながえ
       machiaza_id: 162019-0416000
@@ -103,8 +109,8 @@ metadata:
       yomi: ながえ1
       machiaza_id: 162019-0416001
     - name: 長江1区
-      yomi: ながえ1
-      machiaza_id: 162019-0416000
+      yomi: ながえ1く
+      machiaza_id: 162019-0000659
     - name: 長江2丁目
       yomi: ながえ2
       machiaza_id: 162019-0416002
@@ -132,6 +138,7 @@ metadata:
     - name: 長江東町1丁目
       yomi: ながえひがしまち1
       machiaza_id: 162019-0418001
+      note: 町内の一部（地区により異なる）
     - name: 長江東町2丁目
       yomi: ながえひがしまち2
       machiaza_id: 162019-0418002
@@ -141,6 +148,7 @@ metadata:
     - name: 長江本町
       yomi: ながえほんまち
       machiaza_id: 162019-0419000
+      note: 町内の一部（地区により異なる）
     - name: 西長江1丁目
       yomi: にしながえ1
       machiaza_id: 162019-0467001
@@ -159,6 +167,7 @@ metadata:
     - name: 東石金町
       yomi: ひがしいしがねまち
       machiaza_id: 162019-0524000
+      note: 町内の一部（地区により異なる）
     - name: 日俣
       yomi: ひまた
       machiaza_id: 162019-0541000
@@ -171,9 +180,11 @@ metadata:
     - name: 不二越本町2丁目
       yomi: ふじこしほんまち2
       machiaza_id: 162019-0553002
+      note: 町内の一部（地区により異なる）
     - name: 不二越町
       yomi: ふじこしまち
       machiaza_id: 162019-0554000
+      note: 町内の一部（地区により異なる）
     - name: 藤代町
       yomi: ふじしろちょう
       machiaza_id: 162019-0000617
@@ -216,9 +227,11 @@ metadata:
     - name: 向新庄
       yomi: むかいしんじょう
       machiaza_id: 162019-0795000
+      note: 町内の一部（地区により異なる）
     - name: 向新庄町3丁目
       yomi: むかいしんじょうまち3
       machiaza_id: 162019-0796003
+      note: 町内の一部（地区により異なる）
     - name: 元町2丁目
       yomi: もとまち2
       machiaza_id: 162019-0800002

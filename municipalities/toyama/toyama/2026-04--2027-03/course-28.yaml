@@ -6,33 +6,35 @@ metadata:
     - name: 高内
       yomi: たかうち
       machiaza_id: 162019-0337000
+      note: 2区
     - name: 高内2区
-      yomi: たかうち2
-      machiaza_id: 162019-0337000
+      yomi: たかうち2く
+      machiaza_id: 162019-0000680
     - name: 長附
       yomi: ながつき
       machiaza_id: 162019-0437000
+      note: 1～7区
     - name: 長附1区
-      yomi: ながつき1
-      machiaza_id: 162019-0437000
+      yomi: ながつき1く
+      machiaza_id: 162019-0000667
     - name: 長附2区
-      yomi: ながつき2
-      machiaza_id: 162019-0437000
+      yomi: ながつき2く
+      machiaza_id: 162019-0000668
     - name: 長附3区
-      yomi: ながつき3
-      machiaza_id: 162019-0437000
+      yomi: ながつき3く
+      machiaza_id: 162019-0000669
     - name: 長附4区
-      yomi: ながつき4
-      machiaza_id: 162019-0437000
+      yomi: ながつき4く
+      machiaza_id: 162019-0000670
     - name: 長附5区
-      yomi: ながつき5
-      machiaza_id: 162019-0437000
+      yomi: ながつき5く
+      machiaza_id: 162019-0000671
     - name: 長附6区
-      yomi: ながつき6
-      machiaza_id: 162019-0437000
+      yomi: ながつき6く
+      machiaza_id: 162019-0000672
     - name: 長附7区
-      yomi: ながつき7
-      machiaza_id: 162019-0437000
+      yomi: ながつき7く
+      machiaza_id: 162019-0000673
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

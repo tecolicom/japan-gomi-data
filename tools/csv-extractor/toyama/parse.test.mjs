@@ -1,7 +1,7 @@
 // 富山市 parse.mjs の単体テスト (node --test)。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseOccurrences, headerToRules, gridToCategories, computeOverrides, parseTownH3 } from './parse.mjs';
+import { parseOccurrences, headerToRules, gridToCategories, computeOverrides, parseTownH3, buildAreas } from './parse.mjs';
 
 test('parseOccurrences: リスト・範囲・単独', () => {
   assert.deepEqual(parseOccurrences('第2・4'), [2, 4]);
@@ -52,9 +52,9 @@ test('headerToRules: 規則の無い品目は一致する規則を共有する',
     { name: '燃やせないごみ（不燃）', freq: '月2回収集', nth: '第1・3', dow: '水' },
   ];
   const grid = new Map();
-  for (let d = new Date('2026-04-01T00:00:00'); d < new Date('2027-04-01T00:00:00'); d.setDate(d.getDate() + 1)) {
-    const occ = Math.floor((d.getDate() - 1) / 7) + 1;
-    if (d.getDay() === 3 && (occ === 1 || occ === 3)) {
+  for (let d = new Date(Date.UTC(2026, 3, 1)); d < new Date(Date.UTC(2027, 3, 1)); d.setUTCDate(d.getUTCDate() + 1)) {
+    const occ = Math.floor((d.getUTCDate() - 1) / 7) + 1;
+    if (d.getUTCDay() === 3 && (occ === 1 || occ === 3)) {
       grid.set(d.toISOString().slice(0, 10), new Set(['non_burnable', 'beverage_can']));
     }
   }
@@ -73,9 +73,9 @@ test('computeOverrides: 全休・再定義・月次打ち消し', () => {
   ];
   // 規則どおりのグリッドを全面生成してから、3 か所だけ実日付の事情を入れる
   const grid = new Map();
-  for (let d = new Date('2026-04-01T00:00:00'); d < new Date('2027-04-01T00:00:00'); d.setDate(d.getDate() + 1)) {
+  for (let d = new Date(Date.UTC(2026, 3, 1)); d < new Date(Date.UTC(2027, 3, 1)); d.setUTCDate(d.getUTCDate() + 1)) {
     const iso = d.toISOString().slice(0, 10);
-    const dow = d.getDay(), occ = Math.floor((d.getDate() - 1) / 7) + 1;
+    const dow = d.getUTCDay(), occ = Math.floor((d.getUTCDate() - 1) / 7) + 1;
     const cats = new Set();
     if (dow === 1 || dow === 4) cats.add('burnable');
     if (dow === 2 && occ <= 4) cats.add('plastic');
@@ -102,11 +102,11 @@ test('computeOverrides: 月次品目が消えて週次だけ残る日は categor
     { category: 'paper', pattern: 'monthly_nth', occurrences: [4], days: ['MO'] },
   ];
   const grid = new Map();
-  for (let d = new Date('2026-04-01T00:00:00'); d < new Date('2027-04-01T00:00:00'); d.setDate(d.getDate() + 1)) {
-    if (d.getDay() !== 1) continue;
+  for (let d = new Date(Date.UTC(2026, 3, 1)); d < new Date(Date.UTC(2027, 3, 1)); d.setUTCDate(d.getUTCDate() + 1)) {
+    if (d.getUTCDay() !== 1) continue;
     const iso = d.toISOString().slice(0, 10);
     const cats = new Set(['burnable']);
-    if (Math.floor((d.getDate() - 1) / 7) + 1 === 4) cats.add('paper');
+    if (Math.floor((d.getUTCDate() - 1) / 7) + 1 === 4) cats.add('paper');
     grid.set(iso, cats);
   }
   grid.get('2026-11-23').delete('paper'); // 勤労感謝の日: 可燃はあるが紙は前週へ
@@ -136,9 +136,44 @@ test('parseTownH3: 基本・丁目・複合読み・区分割・読みなし', (
   assert.deepEqual(parseTownH3('呉羽（くれは）つつじが丘（おか）'), { name: '呉羽つつじが丘', yomi: 'くれはつつじがおか' });
   assert.deepEqual(parseTownH3('桜谷（さくらだに）みどり町（ちょう）一丁目'), { name: '桜谷みどり町1丁目', yomi: 'さくらだにみどりちょう1' });
   assert.deepEqual(parseTownH3('上飯野新町五丁目（かみいいのしんまちごちょうめ）'), { name: '上飯野新町5丁目', yomi: 'かみいいのしんまち5' });
-  assert.deepEqual(parseTownH3('有明町（ありあけちょう）1区'), { name: '有明町1区', yomi: 'ありあけちょう1' });
+  assert.deepEqual(parseTownH3('有明町（ありあけちょう）1区'), { name: '有明町1区', yomi: 'ありあけちょう1く' });
   assert.deepEqual(parseTownH3('大泉（おおいずみ）1区南部（なんぶ）'), { name: '大泉1区南部', yomi: 'おおいずみ1なんぶ' });
   assert.deepEqual(parseTownH3('小見亀谷入会'), { name: '小見亀谷入会', yomi: null });
   assert.deepEqual(parseTownH3('グリーンコア（ぐりーんこあ）大山（おおやま）'), { name: 'グリーンコア大山', yomi: 'ぐりーんこあおおやま' });
   assert.deepEqual(parseTownH3('カーボン2区'), { name: 'カーボン2区', yomi: 'かーぼん2く' });
+});
+
+test('parseTownH3: カタカナの語は読みに入り、表記のカナは入れない', () => {
+  // 括弧の読みが後ろの漢字だけを指す場合、カタカナの語は自分が読みになる
+  assert.deepEqual(parseTownH3('婦中町（ふちゅうまち）パークタウン西本郷（にしほんごう）'),
+    { name: '婦中町パークタウン西本郷', yomi: 'ふちゅうまちぱーくたうんにしほんごう' });
+  // 秋ヶ島の ヶ は漢字表記の一部で、読みは括弧側にある
+  assert.deepEqual(parseTownH3('秋ヶ島（あきがしま）'), { name: '秋ヶ島', yomi: 'あきがしま' });
+});
+
+test('buildAreas: 小字の固有 ID・qualifier の note・小書き仮名の読み', () => {
+  const towns = [
+    { h3: '高内（たかうち）', districts: [{ num: 30, qualifier: '1区' }, { num: 28, qualifier: '2区' }] },
+    { h3: '高内（たかうち）1区', districts: [{ num: 30 }] },
+    { h3: '昭和新町（しょうわしんまち）', districts: [{ num: 1 }] },
+    { h3: '日方江（ひかたえ）第1区', districts: [{ num: 2 }] },
+  ];
+  const abrKoaza = [
+    { name: '高内1区', kana: 'たかうち1く', lg: '162019', id: '0001001' },
+    { name: '日方江第１区', kana: 'ひかたえだい１く', lg: '162019', id: '0001002' },
+  ];
+  const abrTowns = [
+    { oaza: '昭和新町', kana: 'しようわしんまち', lg: '162019', id: '0002001' },
+  ];
+  const { byDistrict, diag } = buildAreas(towns, abrTowns, abrKoaza);
+  // 複数地区の町には索引の限定文言が note に入る
+  assert.equal(byDistrict.get(30).find((a) => a.name === '高内').note, '1区');
+  assert.equal(byDistrict.get(28).find((a) => a.name === '高内').note, '2区');
+  // 区分割は親町でなく小字の固有 ID が付く
+  assert.equal(byDistrict.get(30).find((a) => a.name === '高内1区').machiaza_id, '162019-0001001');
+  // 全角数字の小字名も NFKC で揃えて当たる
+  assert.equal(byDistrict.get(2).find((a) => a.name === '日方江第1区').machiaza_id, '162019-0001002');
+  // 小書き仮名の大小だけの違いは索引の読みを採る
+  assert.equal(byDistrict.get(1).find((a) => a.name === '昭和新町').yomi, 'しょうわしんまち');
+  assert.equal(diag.smallKanaFixed, 1);
 });

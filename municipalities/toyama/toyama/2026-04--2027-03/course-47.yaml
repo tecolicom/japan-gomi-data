@@ -9,6 +9,9 @@ metadata:
     - name: 婦中町上野
       yomi: ふちゅうまちうわの
       machiaza_id: 162019-0572000
+    - name: 婦中町大構
+      yomi: ふちゅうまちおおがまえ
+      machiaza_id: 162019-0000336
     - name: 婦中町大瀬谷
       yomi: ふちゅうまちおおせだに
       machiaza_id: 162019-0573000
@@ -18,6 +21,9 @@ metadata:
     - name: 婦中町皆杓
       yomi: ふちゅうまちかいじゃく
       machiaza_id: 162019-0575000
+    - name: 婦中町かたかご台
+      yomi: ふちゅうまちかたかごだい
+      machiaza_id: 162019-0000331
     - name: 婦中町上井沢
       yomi: ふちゅうまちかみいさわ
       machiaza_id: 162019-0577000
@@ -32,6 +38,12 @@ metadata:
     - name: 婦中町河原町
       yomi: ふちゅうまちかわらまち
       machiaza_id: 162019-0582000
+    - name: 婦中町外南
+      yomi: ふちゅうまちがいなん
+      machiaza_id: 162019-0000335
+    - name: 婦中町外北
+      yomi: ふちゅうまちがいほく
+      machiaza_id: 162019-0000334
     - name: 婦中町北上瀬
       yomi: ふちゅうまちきたかみぜ
       machiaza_id: 162019-0583000
@@ -47,24 +59,37 @@ metadata:
     - name: 婦中町三瀬
       yomi: ふちゅうまちさんのせ
       machiaza_id: 162019-0592000
+    - name: 婦中町三瀬・高山
+      yomi: ふちゅうまちさんのせ・たかやま
+      machiaza_id: 162019-0000314
     - name: 婦中町島田
       yomi: ふちゅうまちしまだ
       machiaza_id: 162019-0594000
     - name: 婦中町下井沢
       yomi: ふちゅうまちしもいさわ
       machiaza_id: 162019-0597000
+      note: 町内の一部（地区により異なる）
     - name: 婦中町下瀬
       yomi: ふちゅうまちしもぜ
       machiaza_id: 162019-0600000
     - name: 婦中町下吉川
       yomi: ふちゅうまちしもよしかわ
       machiaza_id: 162019-0602000
+    - name: 婦中町外中
+      yomi: ふちゅうまちそとなか
+      machiaza_id: 162019-0000333
     - name: 婦中町外輪野
       yomi: ふちゅうまちそとわの
       machiaza_id: 162019-0607000
     - name: 婦中町高田
       yomi: ふちゅうまちたかた
       machiaza_id: 162019-0609000
+    - name: 婦中町高日附
+      yomi: ふちゅうまちたかひづき
+      machiaza_id: 162019-0611000
+    - name: 婦中町高日附学園台
+      yomi: ふちゅうまちたかひづきがくえんだい
+      machiaza_id: 162019-0000376
     - name: 婦中町高山
       yomi: ふちゅうまちたかやま
       machiaza_id: 162019-0612000
@@ -76,6 +101,21 @@ metadata:
       machiaza_id: 162019-0616000
     - name: 婦中町千里グリーンハイツ
       yomi: ふちゅうまちちさとぐりーんはいつ
+    - name: 婦中町千里西部
+      yomi: ふちゅうまちちさとせいぶ
+      machiaza_id: 162019-0000330
+    - name: 婦中町千里団地
+      yomi: ふちゅうまちちさとだんち
+      machiaza_id: 162019-0000328
+    - name: 婦中町千里東部
+      yomi: ふちゅうまちちさととうぶ
+      machiaza_id: 162019-0000329
+    - name: 婦中町千里南部
+      yomi: ふちゅうまちちさとなんぶ
+      machiaza_id: 162019-0000327
+    - name: 婦中町千里北部
+      yomi: ふちゅうまちちさとほくぶ
+      machiaza_id: 162019-0000326
     - name: 婦中町富川
       yomi: ふちゅうまちとみかわ
       machiaza_id: 162019-0621000
@@ -85,21 +125,52 @@ metadata:
     - name: 婦中町道島
       yomi: ふちゅうまちどうじま
       machiaza_id: 162019-0619000
+    - name: 婦中町道島・上野
+      yomi: ふちゅうまちどうじま・うわの
+      machiaza_id: 162019-0000372
+    - name: 婦中町中保屋
+      yomi: ふちゅうまちなかほや
+      machiaza_id: 162019-0000320
     - name: 婦中町長沢
       yomi: ふちゅうまちながさわ
       machiaza_id: 162019-0624000
+      note: 町内の一部（地区により異なる）
+    - name: 婦中町西上
+      yomi: ふちゅうまちにしかみ
+      machiaza_id: 162019-0000365
+    - name: 婦中町八下
+      yomi: ふちゅうまちはちした
+      machiaza_id: 162019-0000323
     - name: 婦中町東谷
       yomi: ふちゅうまちひがしたに
       machiaza_id: 162019-0636000
+    - name: 婦中町東山
+      yomi: ふちゅうまちひがしやま
+      machiaza_id: 162019-0000344
+    - name: 婦中町扶養
+      yomi: ふちゅうまちふよう
+      machiaza_id: 162019-0000343
     - name: 婦中町鉾木
       yomi: ふちゅうまちほこのき
       machiaza_id: 162019-0643000
+    - name: 婦中町細谷
+      yomi: ふちゅうまちほそたに
+      machiaza_id: 162019-0000363
+    - name: 婦中町円山
+      yomi: ふちゅうまちまるやま
+      machiaza_id: 162019-0000324
     - name: 婦中町鶚谷
       yomi: ふちゅうまちみさごだに
       machiaza_id: 162019-0647000
+    - name: 婦中町瑞穂
+      yomi: ふちゅうまちみずほ
+      machiaza_id: 162019-0000345
     - name: 婦中町三屋
       yomi: ふちゅうまちみつや
       machiaza_id: 162019-0648000
+    - name: 婦中町三和
+      yomi: ふちゅうまちみつわ
+      machiaza_id: 162019-0000313
     - name: 婦中町南下瀬
       yomi: ふちゅうまちみなみしもぜ
       machiaza_id: 162019-0649000
@@ -112,84 +183,16 @@ metadata:
     - name: 婦中町余川
       yomi: ふちゅうまちよかわ
       machiaza_id: 162019-0658000
+      note: 町内の一部（地区により異なる）
+    - name: 婦中町余川西
+      yomi: ふちゅうまちよかわにし
+      machiaza_id: 162019-0000322
     - name: 婦中町吉住
       yomi: ふちゅうまちよしずみ
       machiaza_id: 162019-0660000
     - name: 婦中町吉谷
       yomi: ふちゅうまちよしたに
       machiaza_id: 162019-0661000
-    - name: 婦中町大構
-      yomi: ふちゆうまちおおがまえ
-      machiaza_id: 162019-0000336
-    - name: 婦中町かたかご台
-      yomi: ふちゆうまちかたかごだい
-      machiaza_id: 162019-0000331
-    - name: 婦中町外南
-      yomi: ふちゆうまちがいなん
-      machiaza_id: 162019-0000335
-    - name: 婦中町外北
-      yomi: ふちゆうまちがいほく
-      machiaza_id: 162019-0000334
-    - name: 婦中町三瀬・高山
-      yomi: ふちゆうまちさんのせ・たかやま
-      machiaza_id: 162019-0000314
-    - name: 婦中町外中
-      yomi: ふちゆうまちそとなか
-      machiaza_id: 162019-0000333
-    - name: 婦中町高日附
-      yomi: ふちゆうまちたかひづき
-      machiaza_id: 162019-0611000
-    - name: 婦中町高日附学園台
-      yomi: ふちゆうまちたかひづきがくえんだい
-      machiaza_id: 162019-0000376
-    - name: 婦中町千里西部
-      yomi: ふちゆうまちちさとせいぶ
-      machiaza_id: 162019-0000330
-    - name: 婦中町千里団地
-      yomi: ふちゆうまちちさとだんち
-      machiaza_id: 162019-0000328
-    - name: 婦中町千里東部
-      yomi: ふちゆうまちちさととうぶ
-      machiaza_id: 162019-0000329
-    - name: 婦中町千里南部
-      yomi: ふちゆうまちちさとなんぶ
-      machiaza_id: 162019-0000327
-    - name: 婦中町千里北部
-      yomi: ふちゆうまちちさとほくぶ
-      machiaza_id: 162019-0000326
-    - name: 婦中町道島・上野
-      yomi: ふちゆうまちどうじま・うわの
-      machiaza_id: 162019-0000372
-    - name: 婦中町中保屋
-      yomi: ふちゆうまちなかほや
-      machiaza_id: 162019-0000320
-    - name: 婦中町西上
-      yomi: ふちゆうまちにしかみ
-      machiaza_id: 162019-0000365
-    - name: 婦中町八下
-      yomi: ふちゆうまちはちした
-      machiaza_id: 162019-0000323
-    - name: 婦中町東山
-      yomi: ふちゆうまちひがしやま
-      machiaza_id: 162019-0000344
-    - name: 婦中町扶養
-      yomi: ふちゆうまちふよう
-      machiaza_id: 162019-0000343
-    - name: 婦中町細谷
-      yomi: ふちゆうまちほそたに
-      machiaza_id: 162019-0000363
-    - name: 婦中町円山
-      yomi: ふちゆうまちまるやま
-      machiaza_id: 162019-0000324
-    - name: 婦中町瑞穂
-      yomi: ふちゆうまちみずほ
-      machiaza_id: 162019-0000345
-    - name: 婦中町三和
-      yomi: ふちゆうまちみつわ
-      machiaza_id: 162019-0000313
-    - name: 婦中町余川西
-      yomi: ふちゆうまちよかわにし
-      machiaza_id: 162019-0000322
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

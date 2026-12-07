@@ -9,6 +9,7 @@ metadata:
     - name: 掛尾町
       yomi: かけおまち
       machiaza_id: 162019-0155000
+      note: 町内の一部（地区により異なる）
     - name: 黒瀬
       yomi: くろせ
       machiaza_id: 162019-0226000
@@ -21,6 +22,7 @@ metadata:
     - name: 新根塚町1丁目
       yomi: しんねづかまち1
       machiaza_id: 162019-0310001
+      note: 町内の一部（地区により異なる）
     - name: 新根塚町2丁目
       yomi: しんねづかまち2
       machiaza_id: 162019-0310002

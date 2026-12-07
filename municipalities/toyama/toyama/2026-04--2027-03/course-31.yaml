@@ -6,12 +6,13 @@ metadata:
     - name: 上大久保
       yomi: かみおおくぼ
       machiaza_id: 162019-0176000
+      note: 5・6区、泉町
     - name: 上大久保5区
-      yomi: かみおおくぼ5
-      machiaza_id: 162019-0176000
+      yomi: かみおおくぼ5く
+      machiaza_id: 162019-0000118
     - name: 上大久保6区
-      yomi: かみおおくぼ6
-      machiaza_id: 162019-0176000
+      yomi: かみおおくぼ6く
+      machiaza_id: 162019-0000119
     - name: 上大久保泉町
       yomi: かみおおくぼいずみちょう
       machiaza_id: 162019-0000122
@@ -21,15 +22,16 @@ metadata:
     - name: 下大久保
       yomi: しもおおくぼ
       machiaza_id: 162019-0275000
+      note: 町内の一部（地区により異なる）
     - name: 下大久保1区
-      yomi: しもおおくぼ1
-      machiaza_id: 162019-0275000
+      yomi: しもおおくぼ1く
+      machiaza_id: 162019-0000129
     - name: 下大久保2区
-      yomi: しもおおくぼ2
-      machiaza_id: 162019-0275000
+      yomi: しもおおくぼ2く
+      machiaza_id: 162019-0000130
     - name: 下大久保3区
-      yomi: しもおおくぼ3
-      machiaza_id: 162019-0275000
+      yomi: しもおおくぼ3く
+      machiaza_id: 162019-0000131
     - name: 下大久保新町
       yomi: しもおおくぼしんまち
       machiaza_id: 162019-0000135

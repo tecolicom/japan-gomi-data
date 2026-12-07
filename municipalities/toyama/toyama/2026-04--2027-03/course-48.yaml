@@ -9,6 +9,9 @@ metadata:
     - name: 婦中町上新屋
       yomi: ふちゅうまちかみあらや
       machiaza_id: 162019-0576000
+    - name: 婦中町上友坂
+      yomi: ふちゅうまちかみともさか
+      machiaza_id: 162019-0000316
     - name: 婦中町下条
       yomi: ふちゅうまちげじょう
       machiaza_id: 162019-0586000
@@ -18,6 +21,9 @@ metadata:
     - name: 婦中町地角
       yomi: ふちゅうまちじかく
       machiaza_id: 162019-0593000
+    - name: 婦中町総野
+      yomi: ふちゅうまちそうの
+      machiaza_id: 162019-0000364
     - name: 婦中町田屋
       yomi: ふちゅうまちたや
       machiaza_id: 162019-0615000
@@ -37,17 +43,17 @@ metadata:
       yomi: ふちゅうまちひろた
       machiaza_id: 162019-0639000
     - name: 婦中町広田1区
-      yomi: ふちゅうまちひろた1
-      machiaza_id: 162019-0639000
+      yomi: ふちゅうまちひろた1く
+      machiaza_id: 162019-0000339
     - name: 婦中町広田2区
-      yomi: ふちゅうまちひろた2
-      machiaza_id: 162019-0639000
+      yomi: ふちゅうまちひろた2く
+      machiaza_id: 162019-0000340
     - name: 婦中町広田3区
-      yomi: ふちゅうまちひろた3
-      machiaza_id: 162019-0639000
+      yomi: ふちゅうまちひろた3く
+      machiaza_id: 162019-0000341
     - name: 婦中町広田4区
-      yomi: ふちゅうまちひろた4
-      machiaza_id: 162019-0639000
+      yomi: ふちゅうまちひろた4く
+      machiaza_id: 162019-0000342
     - name: 婦中町古沢
       yomi: ふちゅうまちふるさわ
       machiaza_id: 162019-0641000
@@ -57,27 +63,22 @@ metadata:
     - name: 婦中町余川
       yomi: ふちゅうまちよかわ
       machiaza_id: 162019-0658000
+      note: 町内の一部（地区により異なる）
+    - name: 婦中町余川東
+      yomi: ふちゅうまちよかわひがし
+      machiaza_id: 162019-0000321
     - name: 婦中町横野
       yomi: ふちゅうまちよこの
       machiaza_id: 162019-0659000
     - name: 婦中町上下条
       yomi: ふちゆうまちかみげじょう
       machiaza_id: 162019-0000315
-    - name: 婦中町上友坂
-      yomi: ふちゆうまちかみともさか
-      machiaza_id: 162019-0000316
     - name: 婦中町下友坂
       yomi: ふちゆうまちしたともさか
       machiaza_id: 162019-0000319
     - name: 婦中町下下条
       yomi: ふちゆうまちしもげじょう
       machiaza_id: 162019-0000318
-    - name: 婦中町総野
-      yomi: ふちゆうまちそうの
-      machiaza_id: 162019-0000364
-    - name: 婦中町余川東
-      yomi: ふちゆうまちよかわひがし
-      machiaza_id: 162019-0000321
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

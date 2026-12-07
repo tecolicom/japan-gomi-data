@@ -15,6 +15,7 @@ metadata:
     - name: 婦中町上轡田
       yomi: ふちゅうまちかみくつわだ
       machiaza_id: 162019-0578000
+      note: 町内の一部（地区により異なる）
     - name: 婦中町上田島
       yomi: ふちゅうまちかみたじま
       machiaza_id: 162019-0580000
@@ -24,6 +25,12 @@ metadata:
     - name: 婦中町小長沢
       yomi: ふちゅうまちこながさわ
       machiaza_id: 162019-0588000
+    - name: 婦中町雇用促進下坂倉
+      yomi: ふちゅうまちこようそくしんしもさかくら
+      machiaza_id: 162019-0000374
+    - name: 婦中町雇用促進西本郷
+      yomi: ふちゅうまちこようそくしんにしほんごう
+      machiaza_id: 162019-0000375
     - name: 婦中町島本郷
       yomi: ふちゅうまちしまほんごう
       machiaza_id: 162019-0595000
@@ -48,8 +55,10 @@ metadata:
     - name: 婦中町長沢
       yomi: ふちゅうまちながさわ
       machiaza_id: 162019-0624000
-    - name: 婦中町パークタウン西本郷
-      yomi: ふちゅうまちにしほんごう
+      note: 町内の一部（地区により異なる）
+    - name: 婦中町長沢団地
+      yomi: ふちゅうまちながさわだんち
+      machiaza_id: 162019-0000373
     - name: 婦中町西本郷
       yomi: ふちゅうまちにしほんごう
       machiaza_id: 162019-0629000
@@ -59,15 +68,23 @@ metadata:
     - name: 婦中町羽根新
       yomi: ふちゅうまちはねしん
       machiaza_id: 162019-0633000
+    - name: 婦中町パークタウン西本郷
+      yomi: ふちゅうまちぱーくたうんにしほんごう
     - name: 婦中町東本郷
       yomi: ふちゅうまちひがしほんごう
       machiaza_id: 162019-0637000
+    - name: 婦中町ひまわり台
+      yomi: ふちゅうまちひまわりだい
+      machiaza_id: 162019-0000332
     - name: 婦中町分田
       yomi: ふちゅうまちぶんでん
       machiaza_id: 162019-0642000
     - name: 婦中町宮ケ島
       yomi: ふちゅうまちみやがしま
       machiaza_id: 162019-0650000
+    - name: 婦中町宮ケ島団地
+      yomi: ふちゅうまちみやがしまだんち
+      machiaza_id: 162019-0000337
     - name: 婦中町宮ケ谷
       yomi: ふちゅうまちみやがたに
     - name: 婦中町夢ケ丘
@@ -76,21 +93,6 @@ metadata:
     - name: 婦中町蓮花寺
       yomi: ふちゅうまちれんげじ
       machiaza_id: 162019-0662000
-    - name: 婦中町雇用促進下坂倉
-      yomi: ふちゆうまちこようそくしんしもさかくら
-      machiaza_id: 162019-0000374
-    - name: 婦中町雇用促進西本郷
-      yomi: ふちゆうまちこようそくしんにしほんごう
-      machiaza_id: 162019-0000375
-    - name: 婦中町長沢団地
-      yomi: ふちゆうまちながさわだんち
-      machiaza_id: 162019-0000373
-    - name: 婦中町ひまわり台
-      yomi: ふちゆうまちひまわりだい
-      machiaza_id: 162019-0000332
-    - name: 婦中町宮ケ島団地
-      yomi: ふちゆうまちみやがしまだんち
-      machiaza_id: 162019-0000337
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度

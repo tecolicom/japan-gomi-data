@@ -18,9 +18,11 @@ metadata:
     - name: 田畑
       yomi: たばた
       machiaza_id: 162019-0357000
+      note: 町内の一部（地区により異なる）
     - name: 手屋
       yomi: たや
       machiaza_id: 162019-0362000
+      note: 町内の一部（地区により異なる）
     - name: 道正
       yomi: どうしょう
       machiaza_id: 162019-0395000
@@ -31,17 +33,23 @@ metadata:
       yomi: のなかしん
       machiaza_id: 162019-0497000
     - name: 針原新町1区
-      yomi: はりわらしんまち1
+      yomi: はりわらしんまち1く
+      machiaza_id: 162019-0000652
     - name: 針原新町2区
-      yomi: はりわらしんまち2
+      yomi: はりわらしんまち2く
+      machiaza_id: 162019-0000653
     - name: 針原新町3区
-      yomi: はりわらしんまち3
+      yomi: はりわらしんまち3く
+      machiaza_id: 162019-0000654
     - name: 針原新町4区南部
-      yomi: はりわらしんまち4なんぶ
+      yomi: はりわらしんまち4くなんぶ
+      machiaza_id: 162019-0000657
     - name: 針原新町4区北部
-      yomi: はりわらしんまち4ほくぶ
+      yomi: はりわらしんまち4くほくぶ
+      machiaza_id: 162019-0000656
     - name: 針原新町5区
-      yomi: はりわらしんまち5
+      yomi: はりわらしんまち5く
+      machiaza_id: 162019-0000655
     - name: 針原中
       yomi: はりわらなか
       machiaza_id: 162019-1054000
@@ -69,8 +77,9 @@ metadata:
     - name: 宮成新
       yomi: みやなりしん
       machiaza_id: 162019-0792000
+      note: 町内の一部（地区により異なる）
     - name: 宮成中部
-      yomi: みやなりちゆうぶ
+      yomi: みやなりちゅうぶ
       machiaza_id: 162019-0000377
     - name: 宮町
       yomi: みやまち

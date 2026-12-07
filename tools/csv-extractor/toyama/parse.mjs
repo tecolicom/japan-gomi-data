@@ -210,13 +210,23 @@ export function parseTownH3(h3) {
   while (rest) {
     const m = rest.match(/^([^（）]*)(?:（([^）]*)）)?/);
     const text = m[1];
-    // 括弧外テキストの読み寄与: 読み括弧が後続する部分はひらがな・数字だけ
-    // (カタカナ部分の読みは括弧側にある)。後続しない部分はカタカナもひらがな化して入れる
-    yomi += m[2] !== undefined
-      ? text.replace(/[^ぁ-ん0-9]/g, '')
-      : text.replace(/[^ぁ-んァ-ヶー0-9]/g, '')
-        .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
-    if (m[2] !== undefined) yomi += m[2];
+    // 括弧外テキストの読み寄与: 漢字は読みが括弧側にあるので落とすが、
+    // ひらがなと、カタカナの語 (2 文字以上の連続) はそれ自体が読みになる
+    // (カタカナはひらがな化して入れる)。ヶ・ケ のような 1 文字のカタカナは
+    // 漢字表記の一部 (秋ヶ島の ヶ) で、読みは括弧側にあるので入れない。
+    // ただしカタカナの語の読みが括弧と一致する場合は括弧がその読みなので
+    // 二重に入れない (グリーンコア（ぐりーんこあ）型)。
+    const textYomi = text
+      .replace(/[ァ-ヶー]+/g, (run) => (run.length >= 2
+        ? run.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+        : ''))
+      .replace(/[^ぁ-んー0-9]/g, '');
+    if (m[2] !== undefined) {
+      if (textYomi && textYomi !== m[2]) yomi += textYomi;
+      yomi += m[2];
+    } else {
+      yomi += textYomi;
+    }
     rest = rest.slice(m[0].length);
     if (!m[0]) break;
   }
@@ -224,12 +234,22 @@ export function parseTownH3(h3) {
     yomi = yomi.replace(CHOME_READING, String(chomeNum));
     if (!yomi.endsWith(String(chomeNum))) yomi += String(chomeNum);
   }
+  // 〜N区 で終わる町名の読みは「〜Nく」 (区の読みが数字の後ろに付く)
+  if (/\d区$/.test(name) && yomi && !yomi.endsWith('く')) yomi += 'く';
   return { name, yomi };
 }
 
 // 索引の町名群 + ABR → 地区番号 → areas。
-// ABR の引き方: (1) 大字・町名 + 丁目番号 (2) 区分割の親町 (machiaza_id を共有)
-// (3) 小字 (同名が 1 件だけのとき)。読みは ABR を正とし、引けない町は索引の読みを使う。
+// ABR の引き方: (1) 大字・町名 + 丁目番号 (2) 小字 (名前を NFKC + ケ/ヶ で
+// 揃えて一意に当たるとき。区分割の固有 ID もここで当たる) (3) 区分割の親町
+// (machiaza_id を共有)。読みは ABR を正とするが、違いが小書き仮名の大小だけ
+// なら索引の読みを使う (ABR 側に拗音・促音の誤りがあるため)。
+// 複数地区にまたがる町には note を付ける: 索引に地区を限定する文言
+// (qualifier) があればそれを、無ければ「町内の一部（地区により異なる）」。
+const normKey = (s) => (s || '').normalize('NFKC').replace(/ヶ/g, 'ケ').replace(/ヵ/g, 'カ');
+const foldSmallKana = (s) => (s || '').replace(/[ぁぃぅぇぉゃゅょっゎ]/g,
+  (c) => 'あいうえおやゆよつわ'['ぁぃぅぇぉゃゅょっゎ'.indexOf(c)]);
+
 export function buildAreas(towns, abrTowns, abrKoaza) {
   const oazaByKey = new Map(); // `${oaza}|${chome_number ?? ''}` -> {id, kana}
   for (const t of abrTowns) {
@@ -240,11 +260,12 @@ export function buildAreas(towns, abrTowns, abrKoaza) {
   }
   const koazaByName = new Map();
   for (const t of abrKoaza) {
-    if (!koazaByName.has(t.name)) koazaByName.set(t.name, []);
-    koazaByName.get(t.name).push({ id: `${t.lg}-${t.id}`, kana: t.kana });
+    const key = normKey(t.name);
+    if (!koazaByName.has(key)) koazaByName.set(key, []);
+    koazaByName.get(key).push({ id: `${t.lg}-${t.id}`, kana: (t.kana || '').normalize('NFKC') });
   }
   const byDistrict = new Map();
-  const diag = { oaza: 0, kuParent: 0, koaza: 0, indexOnly: 0, yomiDiffs: [] };
+  const diag = { oaza: 0, kuParent: 0, koaza: 0, indexOnly: 0, yomiDiffs: [], smallKanaFixed: 0 };
   for (const town of towns) {
     const { name, yomi: indexYomi } = parseTownH3(town.h3);
     let hit = null, how = null;
@@ -253,25 +274,42 @@ export function buildAreas(towns, abrTowns, abrKoaza) {
       hit = oazaByKey.get(`${chome[1]}|${chome[2]}`); how = 'oaza';
     } else if (oazaByKey.has(`${name}|`)) {
       hit = oazaByKey.get(`${name}|`); how = 'oaza';
+    } else if (koazaByName.get(normKey(name))?.length === 1) {
+      hit = koazaByName.get(normKey(name))[0]; how = 'koaza';
     } else {
       const ku = name.match(/^(.*?)(\d+)区/);
       if (ku && oazaByKey.has(`${ku[1]}|`)) {
         hit = oazaByKey.get(`${ku[1]}|`); how = 'kuParent';
-      } else if (koazaByName.get(name)?.length === 1) {
-        hit = koazaByName.get(name)[0]; how = 'koaza';
       }
     }
-    const area = { name };
-    // 区分割の area は ABR の読みが親町名だけ (区番号を含まない) ため、
-    // 読みは索引側 (区番号を含む) を使い、machiaza_id だけ ABR から借りる
-    const yomi = how === 'kuParent' ? (indexYomi || hit?.kana) : (hit?.kana || indexYomi);
-    if (yomi) area.yomi = yomi;
-    if (hit) area.machiaza_id = hit.id;
-    if (hit && how !== 'kuParent' && indexYomi && hit.kana && hit.kana !== indexYomi) {
-      diag.yomiDiffs.push({ name, abr: hit.kana, index: indexYomi });
+    // 読みの決定: 区分割で親町を借りた場合は索引側 (区番号を含む)。
+    // それ以外は ABR を正とするが、小書き仮名の大小だけの違いなら索引を採る
+    let yomi;
+    if (how === 'kuParent') {
+      yomi = indexYomi || hit?.kana;
+    } else if (hit?.kana) {
+      if (indexYomi && foldSmallKana(indexYomi) === hit.kana && indexYomi !== hit.kana) {
+        yomi = indexYomi;
+        diag.smallKanaFixed++;
+      } else {
+        yomi = hit.kana;
+        if (indexYomi && hit.kana !== indexYomi) {
+          diag.yomiDiffs.push({ name, abr: hit.kana, index: indexYomi });
+        }
+      }
+    } else {
+      yomi = indexYomi;
     }
     diag[how || 'indexOnly']++;
-    for (const num of town.districts) {
+    const multi = town.districts.length > 1;
+    for (const d of town.districts) {
+      const num = typeof d === 'object' ? d.num : d;
+      const area = { name };
+      if (yomi) area.yomi = yomi;
+      if (hit) area.machiaza_id = hit.id;
+      const qualifier = typeof d === 'object' ? d.qualifier : null;
+      if (qualifier) area.note = qualifier;
+      else if (multi) area.note = '町内の一部（地区により異なる）';
       if (!byDistrict.has(num)) byDistrict.set(num, []);
       // 市の索引が同じ町名を同じ地区に二重に載せる例がある (婦中町細谷)。
       // 同名・同地区は 1 area に畳む (違う町が同名で衝突したら build の検査が拾う)

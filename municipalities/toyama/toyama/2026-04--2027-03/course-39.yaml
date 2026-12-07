@@ -12,6 +12,7 @@ metadata:
     - name: 八尾町上新町
       yomi: やつおまちかみしんまち
       machiaza_id: 162019-0849000
+      note: 町内の一部（地区により異なる）
     - name: 八尾町諏訪町
       yomi: やつおまちすわまち
       machiaza_id: 162019-0889000
@@ -21,6 +22,7 @@ metadata:
     - name: 八尾町西新町
       yomi: やつおまちにししんまち
       machiaza_id: 162019-0921000
+      note: 町内の一部（地区により異なる）
     - name: 八尾町東新町
       yomi: やつおまちひがししんまち
       machiaza_id: 162019-0931000

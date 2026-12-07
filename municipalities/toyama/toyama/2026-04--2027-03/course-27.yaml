@@ -7,11 +7,11 @@ metadata:
       yomi: いなしろ
       machiaza_id: 162019-0047000
     - name: 稲代1区
-      yomi: いなしろ1
-      machiaza_id: 162019-0047000
+      yomi: いなしろ1く
+      machiaza_id: 162019-0000580
     - name: 稲代2区
-      yomi: いなしろ2
-      machiaza_id: 162019-0047000
+      yomi: いなしろ2く
+      machiaza_id: 162019-0000581
     - name: 牛ケ増
       yomi: うしがませ
       machiaza_id: 162019-0080000
@@ -22,33 +22,35 @@ metadata:
       yomi: かすがながしり
       machiaza_id: 162019-0000466
     - name: 幸町1区
-      yomi: さいわいちょう1
+      yomi: さいわいちょう1く
+      machiaza_id: 162019-0000435
     - name: 幸町2区
-      yomi: さいわいちょう2
+      yomi: さいわいちょう2く
+      machiaza_id: 162019-0000436
     - name: 笹津
       yomi: ささづ
       machiaza_id: 162019-0258000
     - name: 笹津1区
-      yomi: ささづ1
-      machiaza_id: 162019-0258000
+      yomi: ささづ1く
+      machiaza_id: 162019-0000584
     - name: 笹津2区
-      yomi: ささづ2
-      machiaza_id: 162019-0258000
+      yomi: ささづ2く
+      machiaza_id: 162019-0000585
     - name: 笹津3区
-      yomi: ささづ3
-      machiaza_id: 162019-0258000
+      yomi: ささづ3く
+      machiaza_id: 162019-0000586
     - name: 笹津4区
-      yomi: ささづ4
-      machiaza_id: 162019-0258000
+      yomi: ささづ4く
+      machiaza_id: 162019-0000587
     - name: 笹津5区
-      yomi: ささづ5
-      machiaza_id: 162019-0258000
+      yomi: ささづ5く
+      machiaza_id: 162019-0000588
     - name: 笹津6区
-      yomi: ささづ6
-      machiaza_id: 162019-0258000
+      yomi: ささづ6く
+      machiaza_id: 162019-0000589
     - name: 笹津7区
-      yomi: ささづ7
-      machiaza_id: 162019-0258000
+      yomi: ささづ7く
+      machiaza_id: 162019-0000590
     - name: 下タ林
       yomi: したばやし
     - name: 長走

@@ -24,6 +24,7 @@ metadata:
     - name: 八尾町上新町
       yomi: やつおまちかみしんまち
       machiaza_id: 162019-0849000
+      note: 産業道路沿線
     - name: 八尾町北谷
       yomi: やつおまちきただに
       machiaza_id: 162019-0854000
@@ -51,6 +52,7 @@ metadata:
     - name: 八尾町下笹原
       yomi: やつおまちしもささはら
       machiaza_id: 162019-0875000
+      note: 町内の一部（地区により異なる）
     - name: 八尾町新杉
       yomi: やつおまちしんすぎ
       machiaza_id: 162019-0000198
@@ -63,6 +65,7 @@ metadata:
     - name: 八尾町西新町
       yomi: やつおまちにししんまち
       machiaza_id: 162019-0921000
+      note: 産業道路沿線
     - name: 八尾町西町
       yomi: やつおまちにしまち
       machiaza_id: 162019-0922000

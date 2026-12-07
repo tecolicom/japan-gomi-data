@@ -60,6 +60,7 @@ metadata:
     - name: 八尾町下笹原
       yomi: やつおまちしもささはら
       machiaza_id: 162019-0875000
+      note: 町内の一部（地区により異なる）
     - name: 八尾町下田池
       yomi: やつおまちしもたいけ
       machiaza_id: 162019-0877000

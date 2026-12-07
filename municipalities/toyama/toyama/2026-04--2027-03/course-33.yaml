@@ -12,15 +12,16 @@ metadata:
     - name: 下大久保
       yomi: しもおおくぼ
       machiaza_id: 162019-0275000
+      note: 町内の一部（地区により異なる）
     - name: 下大久保4区
-      yomi: しもおおくぼ4
-      machiaza_id: 162019-0275000
+      yomi: しもおおくぼ4く
+      machiaza_id: 162019-0000132
     - name: 下大久保5区
-      yomi: しもおおくぼ5
-      machiaza_id: 162019-0275000
+      yomi: しもおおくぼ5く
+      machiaza_id: 162019-0000133
     - name: 下大久保6区
-      yomi: しもおおくぼ6
-      machiaza_id: 162019-0275000
+      yomi: しもおおくぼ6く
+      machiaza_id: 162019-0000134
     - name: 下大久保若葉台
       yomi: しもおおくぼわかばだい
       machiaza_id: 162019-0000138
