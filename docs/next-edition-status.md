@@ -10,8 +10,13 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
 
 ## 公開を検出 — 収録の候補
 
-次の版らしいリンクが一次ソースに出ている。 (2 自治体)
+次の版らしいリンクが一次ソースに出ている。 (3 自治体)
 
+- **fujimino** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度 地域収集カレンダー
+  - 2026~2027Recyclables&Garbage Separation Calendar(A-zone) (PD → https://www.city.fujimino.saitama.jp/material/files/group/19/2026Aarea.pdf
+  - 2026~2027Recyclables&Garbage Separation Calendar(B-zone) (PD → https://www.city.fujimino.saitama.jp/material/files/group/19/2026Barea.pdf
+  - 2026~2027Recyclables&Garbage Separation Calendar(C-zone) (PD → https://www.city.fujimino.saitama.jp/material/files/group/19/2026Carea.pdf
+  - 2026~2027Recyclables&Garbage Separation Calendar(D-zone) (PD → https://www.city.fujimino.saitama.jp/material/files/group/19/2026Darea.pdf
 - **kawaguchi** (saitama) — 収録 `2026-01--2026-12` (2026-12 末)
   - 令和9年 地区1(PDFファイル:585.1KB) → https://www.city.kawaguchi.lg.jp/material/files/group/94/R91.pdf
   - 令和9年 地区2(PDFファイル:589.2KB) → https://www.city.kawaguchi.lg.jp/material/files/group/94/92.pdf
@@ -30,14 +35,16 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
 
 ## 監視先がページでない — 要設定
 
-監視先が CSV / PDF / テキスト等でリンクを持たないため、次の版が出ても検出できない。survey.yaml の `schedule_url` を、そのファイルが置かれている**案内ページ**に直すこと。 (1 自治体)
+監視先が CSV / PDF / テキスト等でリンクを持たないため、次の版が出ても検出できない。survey.yaml の `schedule_url` を、そのファイルが置かれている**案内ページ**に直すこと。 (2 自治体)
 
+- **tokyo-ota** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
+  - リンク無し — https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
 - **tsurugashima** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - リンク無し — https://www.city.tsurugashima.lg.jp/kurashi-tetsuduki/gomi-recycle/bunbetsu-calendar/
 
 ## 未検出
 
-次の版はまだ見当たらない。 (36 自治体)
+次の版はまだ見当たらない。 (37 自治体)
 
 - **arakawa** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.city.arakawa.tokyo.jp/portal/gomi/index.html
@@ -67,6 +74,8 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
   - 探した年: 2027 / 令和9 — https://www.town.kamifurano.hokkaido.jp/index.php?id=333
 - **kawasaki** (kanagawa) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.city.kawasaki.jp/kurashi/category/261-0-0-0-0-0-0-0-0-0.html
+- **koshigaya** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度版
+  - 探した年: 2027 / 令和9 — https://www.city.koshigaya.saitama.jp/kurashi_shisei/kurashi/gomi_recycle/gomicalendar/gomishuushuukarenda.html
 - **koto** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度版 地区別 資源回収・ごみ収集日一覧
   - 探した年: 2027 / 令和9 — https://www.city.koto.lg.jp/388010/kurashi/gomi/kate/43735.html
 - **kurashiki** (okayama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
