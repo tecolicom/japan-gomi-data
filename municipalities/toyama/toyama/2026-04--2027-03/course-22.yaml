@@ -1,0 +1,298 @@
+metadata:
+  city: toyama
+  course: "22"
+  course_name_ja: 東部・藤ノ木
+  areas:
+    - name: 朝日
+      yomi: あさひ
+      machiaza_id: 162019-0013000
+    - name: 荒川
+      yomi: あらかわ
+      machiaza_id: 162019-0019000
+      note: 町内の一部（地区により異なる）
+    - name: 石金1丁目
+      yomi: いしがね1
+      machiaza_id: 162019-0034001
+    - name: 石金2丁目
+      yomi: いしがね2
+      machiaza_id: 162019-0034002
+    - name: 石金3丁目
+      yomi: いしがね3
+      machiaza_id: 162019-0034003
+    - name: 荏原新町
+      yomi: えばらしんまち
+      machiaza_id: 162019-0097000
+    - name: 大江干
+      yomi: おおえぼし
+      machiaza_id: 162019-0107000
+    - name: 大江干新町
+      yomi: おおえぼししんまち
+      machiaza_id: 162019-0108000
+    - name: 大島1丁目
+      yomi: おおしま1
+      machiaza_id: 162019-0110001
+    - name: 大島2丁目
+      yomi: おおしま2
+      machiaza_id: 162019-0110002
+    - name: 大島3丁目
+      yomi: おおしま3
+      machiaza_id: 162019-0110003
+    - name: 大島4丁目
+      yomi: おおしま4
+      machiaza_id: 162019-0110004
+    - name: 大島新町
+      yomi: おおしましんまち
+      machiaza_id: 162019-0000296
+    - name: 音羽町2丁目
+      yomi: おとわちょう2
+      machiaza_id: 162019-0144002
+      note: 町内の一部（地区により異なる）
+    - name: 金代
+      yomi: かなだい
+      machiaza_id: 162019-0159000
+    - name: 経堂4丁目
+      yomi: きょうどう4
+      machiaza_id: 162019-0208004
+      note: 町内の一部（地区により異なる）
+    - name: 栄新町
+      yomi: さかえしんまち
+      machiaza_id: 162019-0250000
+    - name: 栄町1丁目
+      yomi: さかえまち1
+      machiaza_id: 162019-0251001
+    - name: 栄町2丁目
+      yomi: さかえまち2
+      machiaza_id: 162019-0251002
+    - name: 栄町3丁目
+      yomi: さかえまち3
+      machiaza_id: 162019-0251003
+    - name: 清水元町
+      yomi: しみずもとまち
+      machiaza_id: 162019-0270000
+    - name: 新金代1丁目
+      yomi: しんかなだい1
+      machiaza_id: 162019-0296001
+    - name: 新金代2丁目
+      yomi: しんかなだい2
+      machiaza_id: 162019-0296002
+    - name: 新庄町
+      yomi: しんじょうまち
+      machiaza_id: 162019-0303000
+      note: 町内の一部（地区により異なる）
+    - name: 住吉町1丁目
+      yomi: すみよしちょう1
+      machiaza_id: 162019-0322001
+    - name: 住吉町2丁目
+      yomi: すみよしちょう2
+      machiaza_id: 162019-0322002
+    - name: 中間島
+      yomi: ちゅうげんじま
+      machiaza_id: 162019-0372000
+    - name: 中間島1丁目
+      yomi: ちゅうげんじま1
+      machiaza_id: 162019-0372001
+    - name: 中間島2丁目
+      yomi: ちゅうげんじま2
+      machiaza_id: 162019-0372002
+    - name: 天正寺
+      yomi: てんしょうじ
+      machiaza_id: 162019-0391000
+      note: 町内の一部（地区により異なる）
+    - name: 富岡町
+      yomi: とみおかちょう
+      machiaza_id: 162019-0401000
+      note: 町内の一部（地区により異なる）
+    - name: 長江
+      yomi: ながえ
+      machiaza_id: 162019-0416000
+    - name: 長江1丁目
+      yomi: ながえ1
+      machiaza_id: 162019-0416001
+    - name: 長江1区
+      yomi: ながえ1く
+      machiaza_id: 162019-0000659
+    - name: 長江2丁目
+      yomi: ながえ2
+      machiaza_id: 162019-0416002
+    - name: 長江3丁目
+      yomi: ながえ3
+      machiaza_id: 162019-0416003
+    - name: 長江4丁目
+      yomi: ながえ4
+      machiaza_id: 162019-0416004
+    - name: 長江5丁目
+      yomi: ながえ5
+      machiaza_id: 162019-0416005
+    - name: 長江新町1丁目
+      yomi: ながえしんまち1
+      machiaza_id: 162019-0417001
+    - name: 長江新町2丁目
+      yomi: ながえしんまち2
+      machiaza_id: 162019-0417002
+    - name: 長江新町3丁目
+      yomi: ながえしんまち3
+      machiaza_id: 162019-0417003
+    - name: 長江新町4丁目
+      yomi: ながえしんまち4
+      machiaza_id: 162019-0417004
+    - name: 長江東町1丁目
+      yomi: ながえひがしまち1
+      machiaza_id: 162019-0418001
+      note: 町内の一部（地区により異なる）
+    - name: 長江東町2丁目
+      yomi: ながえひがしまち2
+      machiaza_id: 162019-0418002
+    - name: 長江東町3丁目
+      yomi: ながえひがしまち3
+      machiaza_id: 162019-0418003
+    - name: 長江本町
+      yomi: ながえほんまち
+      machiaza_id: 162019-0419000
+      note: 町内の一部（地区により異なる）
+    - name: 西長江1丁目
+      yomi: にしながえ1
+      machiaza_id: 162019-0467001
+    - name: 西長江2丁目
+      yomi: にしながえ2
+      machiaza_id: 162019-0467002
+    - name: 西長江3丁目
+      yomi: にしながえ3
+      machiaza_id: 162019-0467003
+    - name: 西長江4丁目
+      yomi: にしながえ4
+      machiaza_id: 162019-0467004
+    - name: 西長江本町
+      yomi: にしながえほんまち
+      machiaza_id: 162019-0468000
+    - name: 東石金町
+      yomi: ひがしいしがねまち
+      machiaza_id: 162019-0524000
+      note: 町内の一部（地区により異なる）
+    - name: 日俣
+      yomi: ひまた
+      machiaza_id: 162019-0541000
+    - name: 開
+      yomi: ひらき
+      machiaza_id: 162019-0547000
+    - name: 不二越本町1丁目
+      yomi: ふじこしほんまち1
+      machiaza_id: 162019-0553001
+    - name: 不二越本町2丁目
+      yomi: ふじこしほんまち2
+      machiaza_id: 162019-0553002
+      note: 町内の一部（地区により異なる）
+    - name: 不二越町
+      yomi: ふじこしまち
+      machiaza_id: 162019-0554000
+      note: 町内の一部（地区により異なる）
+    - name: 藤代町
+      yomi: ふじしろちょう
+      machiaza_id: 162019-0000617
+    - name: 藤木
+      yomi: ふじのき
+      machiaza_id: 162019-0555000
+    - name: 藤木県営住宅
+      yomi: ふじのきけんえいじゅうたく
+      machiaza_id: 162019-0000620
+    - name: 藤木新
+      yomi: ふじのきしん
+      machiaza_id: 162019-0556000
+    - name: 藤木新町
+      yomi: ふじのきしんまち
+      machiaza_id: 162019-0557000
+    - name: 藤の木園町
+      yomi: ふじのきそのまち
+      machiaza_id: 162019-0558000
+    - name: 藤の木台1丁目
+      yomi: ふじのきだい1
+      machiaza_id: 162019-0559001
+    - name: 藤の木台2丁目
+      yomi: ふじのきだい2
+      machiaza_id: 162019-0559002
+    - name: 藤の木台3丁目
+      yomi: ふじのきだい3
+      machiaza_id: 162019-0559003
+    - name: 藤木中町
+      yomi: ふじのきなかまち
+      machiaza_id: 162019-0000619
+    - name: 藤の木緑台
+      yomi: ふじのきみどりだい
+      machiaza_id: 162019-0000621
+    - name: 藤見町
+      yomi: ふじみちょう
+      machiaza_id: 162019-0000622
+    - name: 町新
+      yomi: まちしん
+      machiaza_id: 162019-0697000
+    - name: 向新庄
+      yomi: むかいしんじょう
+      machiaza_id: 162019-0795000
+      note: 町内の一部（地区により異なる）
+    - name: 向新庄町3丁目
+      yomi: むかいしんじょうまち3
+      machiaza_id: 162019-0796003
+      note: 町内の一部（地区により異なる）
+    - name: 元町2丁目
+      yomi: もとまち2
+      machiaza_id: 162019-0800002
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/435/8e22.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TH
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 2
+    days:
+      - TH
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-08-13
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-13
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-08-20
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-20
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

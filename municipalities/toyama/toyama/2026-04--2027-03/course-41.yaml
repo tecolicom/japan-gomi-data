@@ -1,0 +1,120 @@
+metadata:
+  city: toyama
+  course: "41"
+  course_name_ja: 保内地区（福島・水谷望岳台・妙川寺市住・八尾コーポ）
+  areas:
+    - name: 八尾町福島
+      yomi: やつおまちふくじま
+      machiaza_id: 162019-0940000
+    - name: 八尾町福島3丁目
+      yomi: やつおまちふくじま3
+      machiaza_id: 162019-0940003
+    - name: 八尾町福島4丁目
+      yomi: やつおまちふくじま4
+      machiaza_id: 162019-0940004
+    - name: 八尾町福島5丁目
+      yomi: やつおまちふくじま5
+      machiaza_id: 162019-0940005
+    - name: 八尾町福島6丁目
+      yomi: やつおまちふくじま6
+      machiaza_id: 162019-0940006
+    - name: 八尾町福島7丁目
+      yomi: やつおまちふくじま7
+      machiaza_id: 162019-0940007
+    - name: 八尾町福島上野
+      yomi: やつおまちふくじまうわの
+      machiaza_id: 162019-0000211
+    - name: 八尾町福島上野市営住宅
+      yomi: やつおまちふくじまうわのしえいじゅうたく
+      machiaza_id: 162019-0000212
+    - name: 八尾町福島第一
+      yomi: やつおまちふくじまだい1
+      machiaza_id: 162019-0000215
+    - name: 八尾町福島第二
+      yomi: やつおまちふくじまだい2
+      machiaza_id: 162019-0000217
+    - name: 八尾町福島第三
+      yomi: やつおまちふくじまだい3
+      machiaza_id: 162019-0000216
+    - name: 八尾町福島第四
+      yomi: やつおまちふくじまだい4
+      machiaza_id: 162019-0000218
+    - name: 八尾町福島元村
+      yomi: やつおまちふくじまもとむら
+      machiaza_id: 162019-0000213
+    - name: 八尾町水谷
+      yomi: やつおまちみずたに
+      machiaza_id: 162019-0948000
+      note: 町内の一部（地区により異なる）
+    - name: 八尾町水谷望岳台
+      yomi: やつおまちみずたにぼうがくだい
+      machiaza_id: 162019-0000205
+    - name: 八尾町妙川寺市営住宅
+      yomi: やつおまちみようせんじしえいじゅうたく
+      machiaza_id: 162019-0000192
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/454/8e41.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TH
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TH
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - MO
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - MO
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 2
+    days:
+      - MO
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

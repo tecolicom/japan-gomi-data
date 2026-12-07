@@ -1,0 +1,152 @@
+metadata:
+  city: toyama
+  course: "56"
+  course_name_ja: 山室
+  areas:
+    - name: 青葉町
+      yomi: あおばちょう
+      machiaza_id: 162019-0000675
+    - name: 秋吉
+      yomi: あきよし
+      machiaza_id: 162019-0009000
+    - name: 秋吉新町
+      yomi: あきよししんまち
+      machiaza_id: 162019-0010000
+    - name: 太田
+      yomi: おおた
+      machiaza_id: 162019-0113000
+      note: 町内の一部（地区により異なる）
+    - name: 公文名
+      yomi: くもんみょう
+      machiaza_id: 162019-0218000
+      note: 町内の一部（地区により異なる）
+    - name: 高原本町
+      yomi: たかはらほんまち
+      machiaza_id: 162019-0000682
+    - name: 高原町
+      yomi: たかはらまち
+      machiaza_id: 162019-0000683
+    - name: 高屋敷
+      yomi: たかやしき
+      machiaza_id: 162019-0346000
+      note: 町内の一部（地区により異なる）
+    - name: 高屋敷1区
+      yomi: たかやしき1く
+      machiaza_id: 162019-0000690
+    - name: 天正寺
+      yomi: てんしょうじ
+      machiaza_id: 162019-0391000
+      note: 町内の一部（地区により異なる）
+    - name: 中市
+      yomi: なかいち
+      machiaza_id: 162019-0414000
+    - name: 中市1丁目
+      yomi: なかいち1
+      machiaza_id: 162019-0414001
+    - name: 中市2丁目
+      yomi: なかいち2
+      machiaza_id: 162019-0414002
+    - name: 中川原
+      yomi: なかがわら
+      machiaza_id: 162019-0427000
+      note: 町内の一部（地区により異なる）
+    - name: 中川原新町
+      yomi: なかがわらしんまち
+      machiaza_id: 162019-0428000
+    - name: 長江本町
+      yomi: ながえほんまち
+      machiaza_id: 162019-0419000
+      note: 町内の一部（地区により異なる）
+    - name: 西公文名
+      yomi: にしくもんみょう
+      machiaza_id: 162019-1059000
+    - name: 東石金町
+      yomi: ひがしいしがねまち
+      machiaza_id: 162019-0524000
+      note: 町内の一部（地区により異なる）
+    - name: 不二越本町2丁目
+      yomi: ふじこしほんまち2
+      machiaza_id: 162019-0553002
+      note: 町内の一部（地区により異なる）
+    - name: 不二越町
+      yomi: ふじこしまち
+      machiaza_id: 162019-0554000
+      note: 町内の一部（地区により異なる）
+    - name: 本郷町
+      yomi: ほんごうまち
+      machiaza_id: 162019-0690000
+      note: 町内の一部（地区により異なる）
+    - name: 山室
+      yomi: やまむろ
+      machiaza_id: 162019-0998000
+      note: 町内の一部（地区により異なる）
+    - name: 山室2区
+      yomi: やまむろ2く
+      machiaza_id: 162019-0000393
+    - name: 山室向陽台
+      yomi: やまむろこうようだい
+      machiaza_id: 162019-0000394
+    - name: 山室新町
+      yomi: やまむろしんまち
+      machiaza_id: 162019-0000395
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/018/348/8e56.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TH
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - TH
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-08-20
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-20
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-08-27
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-27
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

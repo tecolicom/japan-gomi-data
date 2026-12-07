@@ -1,0 +1,161 @@
+metadata:
+  city: toyama
+  course: "60"
+  course_name_ja: 西田地方
+  areas:
+    - name: 相生町
+      yomi: あいおいちょう
+      machiaza_id: 162019-0001000
+    - name: 磯部町2丁目
+      yomi: いそべまち2
+      machiaza_id: 162019-0043002
+    - name: 磯部町3丁目
+      yomi: いそべまち3
+      machiaza_id: 162019-0043003
+    - name: 磯部町4丁目
+      yomi: いそべまち4
+      machiaza_id: 162019-0043004
+    - name: 新根塚町1丁目
+      yomi: しんねづかまち1
+      machiaza_id: 162019-0310001
+      note: 町内の一部（地区により異なる）
+    - name: 千石町1丁目
+      yomi: せんごくまち1
+      machiaza_id: 162019-0328001
+    - name: 千石町2丁目
+      yomi: せんごくまち2
+      machiaza_id: 162019-0328002
+    - name: 千石町3丁目
+      yomi: せんごくまち3
+      machiaza_id: 162019-0328003
+    - name: 千石町4丁目
+      yomi: せんごくまち4
+      machiaza_id: 162019-0328004
+    - name: 千石町5丁目
+      yomi: せんごくまち5
+      machiaza_id: 162019-0328005
+    - name: 千石町6丁目
+      yomi: せんごくまち6
+      machiaza_id: 162019-0328006
+    - name: 土居原町
+      yomi: どいはらまち
+      machiaza_id: 162019-0393000
+      note: 町内の一部（地区により異なる）
+    - name: 長柄町1丁目
+      yomi: ながえまち1
+      machiaza_id: 162019-0420001
+    - name: 長柄町2丁目
+      yomi: ながえまち2
+      machiaza_id: 162019-0420002
+    - name: 長柄町3丁目
+      yomi: ながえまち3
+      machiaza_id: 162019-0420003
+    - name: 西四十物町
+      yomi: にしあいもんちょう
+      machiaza_id: 162019-0451000
+    - name: 西山王町
+      yomi: にしさんのうまち
+      machiaza_id: 162019-0461000
+    - name: 西田地方町1丁目
+      yomi: にしでんぢがたまち1
+      machiaza_id: 162019-0466001
+    - name: 西田地方町2丁目
+      yomi: にしでんぢがたまち2
+      machiaza_id: 162019-0466002
+    - name: 西田地方町3丁目
+      yomi: にしでんぢがたまち3
+      machiaza_id: 162019-0466003
+    - name: 布瀬町1丁目
+      yomi: ぬのせまち1
+      machiaza_id: 162019-0484001
+    - name: 布瀬町2丁目
+      yomi: ぬのせまち2
+      machiaza_id: 162019-0484002
+    - name: 旅籠町
+      yomi: はたごまち
+      machiaza_id: 162019-0502000
+    - name: 花園町1丁目
+      yomi: はなぞのちょう1
+      machiaza_id: 162019-0514001
+    - name: 花園町2丁目
+      yomi: はなぞのちょう2
+      machiaza_id: 162019-0514002
+    - name: 花園町3丁目
+      yomi: はなぞのちょう3
+      machiaza_id: 162019-0514003
+    - name: 花園町4丁目
+      yomi: はなぞのちょう4
+      machiaza_id: 162019-0514004
+    - name: 堀端町
+      yomi: ほりはたまち
+      machiaza_id: 162019-0681000
+    - name: 桃井町1丁目
+      yomi: もものいちょう1
+      machiaza_id: 162019-0801001
+    - name: 桃井町2丁目
+      yomi: もものいちょう2
+      machiaza_id: 162019-0801002
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/018/346/8e60.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - FR
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - FR
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-22
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-22
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-29
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-29
+    category: paper
+    note: カレンダー実日付

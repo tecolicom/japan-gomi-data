@@ -1,0 +1,159 @@
+metadata:
+  city: toyama
+  course: "49"
+  course_name_ja: 山田地域
+  areas:
+    - name: 山田赤目谷
+      yomi: やまだあかめだに
+      machiaza_id: 162019-0976000
+    - name: 山田居舟
+      yomi: やまだいぶね
+      machiaza_id: 162019-0977000
+    - name: 山田今山田
+      yomi: やまだいまやまだ
+      machiaza_id: 162019-0978000
+    - name: 山田大山
+      yomi: やまだおおやま
+      machiaza_id: 162019-0000399
+    - name: 山田鎌倉
+      yomi: やまだかまくら
+      machiaza_id: 162019-0979000
+    - name: 山田上中瀬
+      yomi: やまだかみなかのせ
+      machiaza_id: 162019-0000396
+    - name: 山田北山
+      yomi: やまだきたやま
+      machiaza_id: 162019-0980000
+    - name: 山田高清水
+      yomi: やまだこうしみず
+      machiaza_id: 162019-0981000
+    - name: 山田小島
+      yomi: やまだこじま
+      machiaza_id: 162019-0982000
+    - name: 山田小谷
+      yomi: やまだこだに
+      machiaza_id: 162019-0983000
+    - name: 山田清水
+      yomi: やまだしょうず
+      machiaza_id: 162019-0984000
+    - name: 山田白井谷
+      yomi: やまだしろいだに
+      machiaza_id: 162019-0985000
+    - name: 山田城山
+      yomi: やまだじょうやま
+      machiaza_id: 162019-0000398
+    - name: 山田宿坊
+      yomi: やまだすくぼう
+      machiaza_id: 162019-0986000
+    - name: 山田数納
+      yomi: やまだすのう
+      machiaza_id: 162019-0987000
+    - name: 山田沢連
+      yomi: やまだそうれ
+      machiaza_id: 162019-0000401
+    - name: 山田竹の内
+      yomi: やまだたけのうち
+      machiaza_id: 162019-0000402
+    - name: 山田谷
+      yomi: やまだたに
+      machiaza_id: 162019-0988000
+    - name: 山田中瀬
+      yomi: やまだなかのせ
+      machiaza_id: 162019-0989000
+    - name: 山田中村
+      yomi: やまだなかむら
+      machiaza_id: 162019-0990000
+    - name: 山田鍋谷
+      yomi: やまだなべたに
+      machiaza_id: 162019-0991000
+    - name: 山田沼又
+      yomi: やまだぬまのまた
+      machiaza_id: 162019-0992000
+    - name: 山田深道
+      yomi: やまだふかどう
+      machiaza_id: 162019-0993000
+    - name: 山田前田
+      yomi: やまだまえだ
+      machiaza_id: 162019-0000397
+    - name: 山田牧
+      yomi: やまだまき
+      machiaza_id: 162019-0994000
+    - name: 山田柳川
+      yomi: やまだやないご
+      machiaza_id: 162019-0000400
+    - name: 山田湯
+      yomi: やまだゆ
+      machiaza_id: 162019-0995000
+    - name: 山田若狭
+      yomi: やまだわかさ
+      machiaza_id: 162019-0996000
+    - name: 山田若土
+      yomi: やまだわかづち
+      machiaza_id: 162019-0997000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/462/8e49.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TU
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - WE
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - MO
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-06-26
+      - 2026-08-28
+      - 2026-11-27
+      - 2026-12-25
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

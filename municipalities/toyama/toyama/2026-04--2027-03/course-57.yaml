@@ -1,0 +1,221 @@
+metadata:
+  city: toyama
+  course: "57"
+  course_name_ja: 奥田北・豊田
+  areas:
+    - name: 粟島町1丁目
+      yomi: あわじままち1
+      machiaza_id: 162019-0027001
+    - name: 粟島町2丁目
+      yomi: あわじままち2
+      machiaza_id: 162019-0027002
+    - name: 粟島町3丁目
+      yomi: あわじままち3
+      machiaza_id: 162019-0027003
+    - name: 犬島1丁目
+      yomi: いぬじま1
+      machiaza_id: 162019-0051001
+    - name: 犬島2丁目
+      yomi: いぬじま2
+      machiaza_id: 162019-0051002
+    - name: 犬島3丁目
+      yomi: いぬじま3
+      machiaza_id: 162019-0051003
+    - name: 犬島4丁目
+      yomi: いぬじま4
+      machiaza_id: 162019-0051004
+    - name: 犬島5丁目
+      yomi: いぬじま5
+      machiaza_id: 162019-0051005
+    - name: 犬島6丁目
+      yomi: いぬじま6
+      machiaza_id: 162019-0051006
+    - name: 犬島7丁目
+      yomi: いぬじま7
+      machiaza_id: 162019-0051007
+    - name: 犬島新町1丁目
+      yomi: いぬじましんまち1
+      machiaza_id: 162019-0052001
+    - name: 犬島新町2丁目
+      yomi: いぬじましんまち2
+      machiaza_id: 162019-0052002
+    - name: 上野新町
+      yomi: うわのしんまち
+      machiaza_id: 162019-0093000
+      note: 町内の一部（地区により異なる）
+    - name: 興人町
+      yomi: こうじんまち
+      machiaza_id: 162019-0232000
+    - name: 下新北町
+      yomi: しもしんきたまち
+      machiaza_id: 162019-0278000
+    - name: 下新西町
+      yomi: しもしんにしちょう
+      machiaza_id: 162019-0279000
+    - name: 下新日曹町
+      yomi: しもしんにっそうまち
+      machiaza_id: 162019-0280000
+    - name: 下新本町
+      yomi: しもしんほんまち
+      machiaza_id: 162019-0281000
+    - name: 下冨居1丁目
+      yomi: しもふご1
+      machiaza_id: 162019-0287001
+    - name: 下冨居2丁目
+      yomi: しもふご2
+      machiaza_id: 162019-0287002
+    - name: 城川原1丁目
+      yomi: じょうがわら1
+      machiaza_id: 162019-0290001
+    - name: 城川原2丁目
+      yomi: じょうがわら2
+      machiaza_id: 162019-0290002
+    - name: 城川原3丁目
+      yomi: じょうがわら3
+      machiaza_id: 162019-0290003
+    - name: 高園町
+      yomi: たかぞのちょう
+      machiaza_id: 162019-0343000
+    - name: 千代田町
+      yomi: ちよだまち
+      machiaza_id: 162019-0373000
+    - name: 豊丘町
+      yomi: とよおかちょう
+      machiaza_id: 162019-0403000
+    - name: 豊島町
+      yomi: とよしまちょう
+      machiaza_id: 162019-0405000
+    - name: 豊城新町
+      yomi: とよしろしんまち
+      machiaza_id: 162019-0406000
+    - name: 豊城町
+      yomi: とよしろちょう
+      machiaza_id: 162019-0407000
+    - name: 豊田
+      yomi: とよた
+      machiaza_id: 162019-0408000
+      note: 町内の一部（地区により異なる）
+    - name: 豊田本町1丁目
+      yomi: とよたほんまち1
+      machiaza_id: 162019-0409001
+    - name: 豊田本町2丁目
+      yomi: とよたほんまち2
+      machiaza_id: 162019-0409002
+    - name: 豊田本町3丁目
+      yomi: とよたほんまち3
+      machiaza_id: 162019-0409003
+    - name: 豊田本町4丁目
+      yomi: とよたほんまち4
+      machiaza_id: 162019-0409004
+    - name: 豊田町1丁目
+      yomi: とよたまち1
+      machiaza_id: 162019-0410001
+    - name: 豊田町2丁目
+      yomi: とよたまち2
+      machiaza_id: 162019-0410002
+    - name: 豊若町1丁目
+      yomi: とよわかちょう1
+      machiaza_id: 162019-0411001
+    - name: 豊若町2丁目
+      yomi: とよわかちょう2
+      machiaza_id: 162019-0411002
+    - name: 豊若町3丁目
+      yomi: とよわかちょう3
+      machiaza_id: 162019-0411003
+    - name: 中島1丁目
+      yomi: なかじま1
+      machiaza_id: 162019-0430001
+    - name: 中島2丁目
+      yomi: なかじま2
+      machiaza_id: 162019-0430002
+    - name: 中島3丁目
+      yomi: なかじま3
+      machiaza_id: 162019-0430003
+    - name: 中島4丁目
+      yomi: なかじま4
+      machiaza_id: 162019-0430004
+    - name: 中島5丁目
+      yomi: なかじま5
+      machiaza_id: 162019-0430005
+    - name: 松若町
+      yomi: まつわかちょう
+      machiaza_id: 162019-0706000
+    - name: 水落
+      yomi: みずおち
+      machiaza_id: 162019-1032000
+    - name: 米田
+      yomi: よねだ
+      machiaza_id: 162019-1026000
+    - name: 米田すずかけ台1丁目
+      yomi: よねだすずかけだい1
+      machiaza_id: 162019-1027001
+    - name: 米田すずかけ台2丁目
+      yomi: よねだすずかけだい2
+      machiaza_id: 162019-1027002
+    - name: 米田すずかけ台3丁目
+      yomi: よねだすずかけだい3
+      machiaza_id: 162019-1027003
+    - name: 米田町1丁目
+      yomi: よねだまち1
+      machiaza_id: 162019-1028001
+    - name: 米田町2丁目
+      yomi: よねだまち2
+      machiaza_id: 162019-1028002
+    - name: 米田町3丁目
+      yomi: よねだまち3
+      machiaza_id: 162019-1028003
+    - name: 緑陽町
+      yomi: りよくようちょう
+      machiaza_id: 162019-0000591
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/470/8e57.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - MO
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - MO
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - MO
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

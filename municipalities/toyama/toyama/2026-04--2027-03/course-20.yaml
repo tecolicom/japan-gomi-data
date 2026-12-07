@@ -1,0 +1,321 @@
+metadata:
+  city: toyama
+  course: "20"
+  course_name_ja: 新庄・新庄北
+  areas:
+    - name: 綾田町1丁目
+      yomi: あいでんまち1
+      machiaza_id: 162019-0002001
+    - name: 綾田町2丁目
+      yomi: あいでんまち2
+      machiaza_id: 162019-0002002
+    - name: 綾田町3丁目
+      yomi: あいでんまち3
+      machiaza_id: 162019-0002003
+    - name: 荒川
+      yomi: あらかわ
+      machiaza_id: 162019-0019000
+      note: 町内の一部（地区により異なる）
+    - name: 荒川1丁目
+      yomi: あらかわ1
+      machiaza_id: 162019-0019001
+    - name: 荒川2丁目
+      yomi: あらかわ2
+      machiaza_id: 162019-0019002
+    - name: 荒川3丁目
+      yomi: あらかわ3
+      machiaza_id: 162019-0019003
+    - name: 荒川4丁目
+      yomi: あらかわ4
+      machiaza_id: 162019-0019004
+    - name: 荒川5丁目
+      yomi: あらかわ5
+      machiaza_id: 162019-0019005
+    - name: 荒川新町
+      yomi: あらかわしんまち
+      machiaza_id: 162019-0020000
+    - name: 飯野
+      yomi: いいの
+      machiaza_id: 162019-0031000
+      note: 町内の一部（地区により異なる）
+    - name: 一本木
+      yomi: いっぽんぎ
+      machiaza_id: 162019-0046000
+    - name: 荏原
+      yomi: えばら
+      machiaza_id: 162019-0000603
+    - name: 上飯野
+      yomi: かみいいの
+      machiaza_id: 162019-0172000
+      note: 町内の一部（地区により異なる）
+    - name: 上飯野新町1丁目
+      yomi: かみいいのしんまち1
+      machiaza_id: 162019-0173001
+    - name: 上飯野新町2丁目
+      yomi: かみいいのしんまち2
+      machiaza_id: 162019-0173002
+    - name: 上飯野新町3丁目
+      yomi: かみいいのしんまち3
+      machiaza_id: 162019-0173003
+    - name: 上飯野新町4丁目
+      yomi: かみいいのしんまち4
+      machiaza_id: 162019-0173004
+    - name: 上飯野新町5丁目
+      yomi: かみいいのしんまち5
+      machiaza_id: 162019-0173005
+    - name: 上冨居
+      yomi: かみふご
+      machiaza_id: 162019-0186000
+      note: 町内の一部（地区により異なる）
+    - name: 経堂
+      yomi: きょうどう
+      machiaza_id: 162019-0208000
+    - name: 経堂1丁目
+      yomi: きょうどう1
+      machiaza_id: 162019-0208001
+    - name: 経堂2丁目
+      yomi: きょうどう2
+      machiaza_id: 162019-0208002
+    - name: 経堂3丁目
+      yomi: きょうどう3
+      machiaza_id: 162019-0208003
+    - name: 経堂4丁目
+      yomi: きょうどう4
+      machiaza_id: 162019-0208004
+      note: 町内の一部（地区により異なる）
+    - name: 経堂新町
+      yomi: きょうどうしんまち
+      machiaza_id: 162019-0209000
+    - name: 金泉寺
+      yomi: きんせんじ
+      machiaza_id: 162019-0211000
+    - name: 五本榎
+      yomi: ごほんえのき
+      machiaza_id: 162019-0245000
+    - name: 新庄北町
+      yomi: しんじょうきたまち
+      machiaza_id: 162019-0299000
+    - name: 新庄銀座1丁目
+      yomi: しんじょうぎんざ1
+      machiaza_id: 162019-0300001
+    - name: 新庄銀座2丁目
+      yomi: しんじょうぎんざ2
+      machiaza_id: 162019-0300002
+    - name: 新庄銀座3丁目
+      yomi: しんじょうぎんざ3
+      machiaza_id: 162019-0300003
+    - name: 新庄北部第1
+      yomi: しんじょうほくぶだい1
+      machiaza_id: 162019-0000444
+    - name: 新庄北部第2
+      yomi: しんじょうほくぶだい2
+      machiaza_id: 162019-0000445
+    - name: 新庄北部第3
+      yomi: しんじょうほくぶだい3
+      machiaza_id: 162019-0000446
+    - name: 新庄北部第4
+      yomi: しんじょうほくぶだい4
+      machiaza_id: 162019-0000447
+    - name: 新庄北部第5
+      yomi: しんじょうほくぶだい5
+      machiaza_id: 162019-0000448
+    - name: 新庄本町1丁目
+      yomi: しんじょうほんまち1
+      machiaza_id: 162019-0301001
+    - name: 新庄本町2丁目
+      yomi: しんじょうほんまち2
+      machiaza_id: 162019-0301002
+    - name: 新庄本町3丁目
+      yomi: しんじょうほんまち3
+      machiaza_id: 162019-0301003
+    - name: 新庄町
+      yomi: しんじょうまち
+      machiaza_id: 162019-0303000
+      note: 町内の一部（地区により異なる）
+    - name: 新庄町1丁目
+      yomi: しんじょうまち1
+      machiaza_id: 162019-0303001
+    - name: 新庄町2丁目
+      yomi: しんじょうまち2
+      machiaza_id: 162019-0303002
+    - name: 新庄町3丁目
+      yomi: しんじょうまち3
+      machiaza_id: 162019-0303003
+    - name: 新庄町4丁目
+      yomi: しんじょうまち4
+      machiaza_id: 162019-0303004
+    - name: 新庄町第1
+      yomi: しんじょうまちだい1
+      machiaza_id: 162019-0000450
+    - name: 新庄町第2
+      yomi: しんじょうまちだい2
+      machiaza_id: 162019-0000451
+    - name: 新庄町第3
+      yomi: しんじょうまちだい3
+      machiaza_id: 162019-0000452
+    - name: 新庄町第4
+      yomi: しんじょうまちだい4
+      machiaza_id: 162019-0000453
+    - name: 新園町
+      yomi: しんそのまち
+      machiaza_id: 162019-0000440
+    - name: 双代町
+      yomi: そうたいまち
+      machiaza_id: 162019-0335000
+    - name: 田中町1丁目
+      yomi: たなかまち1
+      machiaza_id: 162019-0352001
+    - name: 田中町2丁目
+      yomi: たなかまち2
+      machiaza_id: 162019-0352002
+    - name: 田中町3丁目
+      yomi: たなかまち3
+      machiaza_id: 162019-0352003
+    - name: 田中町4丁目
+      yomi: たなかまち4
+      machiaza_id: 162019-0352004
+    - name: 田中町5丁目
+      yomi: たなかまち5
+      machiaza_id: 162019-0352005
+    - name: 手屋
+      yomi: たや
+      machiaza_id: 162019-0362000
+      note: 町内の一部（地区により異なる）
+    - name: 手屋1丁目
+      yomi: たや1
+      machiaza_id: 162019-0362001
+    - name: 手屋2丁目
+      yomi: たや2
+      machiaza_id: 162019-0362002
+    - name: 手屋3丁目
+      yomi: たや3
+      machiaza_id: 162019-0362003
+    - name: 常盤台
+      yomi: ときわだい
+      machiaza_id: 162019-0397000
+    - name: 常盤台2区
+      yomi: ときわだい2く
+      machiaza_id: 162019-0000434
+    - name: 富岡町
+      yomi: とみおかちょう
+      machiaza_id: 162019-0401000
+      note: 町内の一部（地区により異なる）
+    - name: 中野新
+      yomi: なかのしん
+      machiaza_id: 162019-0441000
+    - name: 長江東町1丁目
+      yomi: ながえひがしまち1
+      machiaza_id: 162019-0418001
+      note: 町内の一部（地区により異なる）
+    - name: 西新庄
+      yomi: にししんじょう
+      machiaza_id: 162019-0463000
+    - name: 宮成新
+      yomi: みやなりしん
+      machiaza_id: 162019-0792000
+      note: 町内の一部（地区により異なる）
+    - name: 向新庄
+      yomi: むかいしんじょう
+      machiaza_id: 162019-0795000
+      note: 町内の一部（地区により異なる）
+    - name: 向新庄第4
+      yomi: むかいしんじょうだい4
+      machiaza_id: 162019-0000250
+    - name: 向新庄町1丁目
+      yomi: むかいしんじょうまち1
+      machiaza_id: 162019-0796001
+    - name: 向新庄町2丁目
+      yomi: むかいしんじょうまち2
+      machiaza_id: 162019-0796002
+    - name: 向新庄町3丁目
+      yomi: むかいしんじょうまち3
+      machiaza_id: 162019-0796003
+      note: 町内の一部（地区により異なる）
+    - name: 向新庄町4丁目
+      yomi: むかいしんじょうまち4
+      machiaza_id: 162019-0796004
+    - name: 向新庄町5丁目
+      yomi: むかいしんじょうまち5
+      machiaza_id: 162019-0796005
+    - name: 向新庄町6丁目
+      yomi: むかいしんじょうまち6
+      machiaza_id: 162019-0796006
+    - name: 向新庄町7丁目
+      yomi: むかいしんじょうまち7
+      machiaza_id: 162019-0796007
+    - name: 向新庄町8丁目
+      yomi: むかいしんじょうまち8
+      machiaza_id: 162019-0796008
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/433/8e20.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - MO
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - MO
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 1
+    days:
+      - MO
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-11
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-11
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-04
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-04
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-18
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-18
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-18
+    category: paper
+    note: カレンダー実日付

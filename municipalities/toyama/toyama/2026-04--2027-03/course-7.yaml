@@ -1,0 +1,178 @@
+metadata:
+  city: toyama
+  course: "7"
+  course_name_ja: 熊野
+  areas:
+    - name: 青柳新
+      yomi: あおやなぎしん
+      machiaza_id: 162019-0004000
+    - name: 悪王寺
+      yomi: あくおうじ
+      machiaza_id: 162019-0011000
+    - name: 安養寺
+      yomi: あんようじ
+      machiaza_id: 162019-0029000
+    - name: 石田
+      yomi: いしだ
+      machiaza_id: 162019-0039000
+      note: 町内の一部（地区により異なる）
+    - name: 石田万葉台
+      yomi: いしだまんようだい
+      machiaza_id: 162019-0000576
+    - name: 上野
+      yomi: うわの
+      machiaza_id: 162019-0090000
+    - name: 上野寿町
+      yomi: うわのことぶきちょう
+      machiaza_id: 162019-0091000
+    - name: 上野南町
+      yomi: うわのみなみまち
+      machiaza_id: 162019-0000128
+    - name: 江本
+      yomi: えのもと
+      machiaza_id: 162019-0096000
+    - name: 上熊野
+      yomi: かみくまの
+      machiaza_id: 162019-0177000
+    - name: 上栄
+      yomi: かみさかえ
+      machiaza_id: 162019-0178000
+    - name: 経力
+      yomi: きょうりき
+      machiaza_id: 162019-0210000
+    - name: 小中
+      yomi: こなか
+      machiaza_id: 162019-0240000
+    - name: 島田
+      yomi: しまだ
+      machiaza_id: 162019-0267000
+    - name: 下熊野
+      yomi: しもくまの
+      machiaza_id: 162019-0277000
+    - name: 杉瀬
+      yomi: すぎせ
+      machiaza_id: 162019-0315000
+    - name: 千俵町
+      yomi: せんびょうまち
+      machiaza_id: 162019-0332000
+    - name: 辰尾
+      yomi: たつお
+      machiaza_id: 162019-0350000
+    - name: 辰尾新町1区
+      yomi: たつおしんまち1く
+      machiaza_id: 162019-0000643
+    - name: 辰尾新町2区
+      yomi: たつおしんまち2く
+      machiaza_id: 162019-0000644
+    - name: 辰尾新町3区
+      yomi: たつおしんまち3く
+      machiaza_id: 162019-0000645
+    - name: 珠泉西町
+      yomi: たまいずみにしまち
+      machiaza_id: 162019-0359000
+    - name: 珠泉東町
+      yomi: たまいずみひがしまち
+      machiaza_id: 162019-0360000
+    - name: 月岡新
+      yomi: つきおかしん
+      machiaza_id: 162019-0375000
+    - name: 林崎
+      yomi: はやしざき
+      machiaza_id: 162019-0518000
+    - name: 牧田
+      yomi: まきだ
+      machiaza_id: 162019-0694000
+    - name: 南金屋
+      yomi: みなみかなや
+      machiaza_id: 162019-0781000
+    - name: 宮保
+      yomi: みやのほ
+      machiaza_id: 162019-0793000
+    - name: 森田
+      yomi: もりた
+      machiaza_id: 162019-0805000
+    - name: 吉岡
+      yomi: よしおか
+      machiaza_id: 162019-1021000
+    - name: 若竹町1丁目
+      yomi: わかたけちょう1
+      machiaza_id: 162019-1029001
+    - name: 若竹町2丁目
+      yomi: わかたけちょう2
+      machiaza_id: 162019-1029002
+    - name: 若竹町3丁目
+      yomi: わかたけちょう3
+      machiaza_id: 162019-1029003
+    - name: 若竹町4丁目
+      yomi: わかたけちょう4
+      machiaza_id: 162019-1029004
+    - name: 若竹町5丁目
+      yomi: わかたけちょう5
+      machiaza_id: 162019-1029005
+    - name: 若竹町6丁目
+      yomi: わかたけちょう6
+      machiaza_id: 162019-1029006
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/419/8e07.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - WE
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 2
+    days:
+      - WE
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-08-12
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-12
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-08-19
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-19
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

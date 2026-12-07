@@ -1,0 +1,136 @@
+metadata:
+  city: toyama
+  course: "15"
+  course_name_ja: 新保
+  areas:
+    - name: 秋ヶ島
+      yomi: あきがしま
+      machiaza_id: 162019-0008000
+    - name: 押上
+      yomi: おしあげ
+      machiaza_id: 162019-0142000
+    - name: 上栗山
+      yomi: かみくりやま
+      machiaza_id: 162019-0000124
+    - name: 上八日町
+      yomi: かみようかまち
+      machiaza_id: 162019-0191000
+    - name: 経田
+      yomi: きょうでん
+      machiaza_id: 162019-0206000
+    - name: 栗山
+      yomi: くりやま
+      machiaza_id: 162019-0219000
+    - name: 才覚寺
+      yomi: さいかくじ
+      machiaza_id: 162019-0247000
+    - name: 下栗山
+      yomi: しもくりやま
+      machiaza_id: 162019-0000139
+    - name: 新保
+      yomi: しんぼ
+      machiaza_id: 162019-0312000
+    - name: 惣在寺
+      yomi: そうざいじ
+      machiaza_id: 162019-0334000
+    - name: 塚原
+      yomi: つかはら
+      machiaza_id: 162019-0374000
+    - name: 任海
+      yomi: とうみ
+      machiaza_id: 162019-0396000
+    - name: 友杉
+      yomi: ともすぎ
+      machiaza_id: 162019-0402000
+    - name: 南央町
+      yomi: なんおうちょう
+      machiaza_id: 162019-0449000
+    - name: 西荒屋
+      yomi: にしあらやや
+      machiaza_id: 162019-0452000
+    - name: 萩原
+      yomi: はぎはら
+      machiaza_id: 162019-0500000
+    - name: 福居
+      yomi: ふくい
+      machiaza_id: 162019-0550000
+    - name: 別名
+      yomi: べつみょう
+      machiaza_id: 162019-0674000
+    - name: 南栗山
+      yomi: みなみくりやま
+      machiaza_id: 162019-0782000
+    - name: 南中田
+      yomi: みなみなかだ
+      machiaza_id: 162019-0785000
+    - name: 吉倉
+      yomi: よしくら
+      machiaza_id: 162019-1022000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/428/8e15.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - WE
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 2
+    days:
+      - WE
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-08-12
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-12
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-08-19
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-19
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

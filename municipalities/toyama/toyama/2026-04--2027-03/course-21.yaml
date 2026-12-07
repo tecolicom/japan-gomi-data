@@ -1,0 +1,124 @@
+metadata:
+  city: toyama
+  course: "21"
+  course_name_ja: 山室中部
+  areas:
+    - name: 高屋敷
+      yomi: たかやしき
+      machiaza_id: 162019-0346000
+      note: 町内の一部（地区により異なる）
+    - name: 高屋敷2区
+      yomi: たかやしき2く
+      machiaza_id: 162019-0000691
+    - name: 天正寺
+      yomi: てんしょうじ
+      machiaza_id: 162019-0391000
+      note: 町内の一部（地区により異なる）
+    - name: 中川原
+      yomi: なかがわら
+      machiaza_id: 162019-0427000
+      note: 町内の一部（地区により異なる）
+    - name: 中川原台1丁目
+      yomi: なかがわらだい1
+      machiaza_id: 162019-0429001
+    - name: 中川原台2丁目
+      yomi: なかがわらだい2
+      machiaza_id: 162019-0429002
+    - name: 流杉
+      yomi: ながれすぎ
+      machiaza_id: 162019-0447000
+    - name: 西野新
+      yomi: にしのしん
+      machiaza_id: 162019-0471000
+    - name: 東流杉
+      yomi: ひがしながれすぎ
+      machiaza_id: 162019-0535000
+    - name: 不二栄町1区
+      yomi: ふじさかえまち1く
+      machiaza_id: 162019-0000141
+    - name: 不二栄町2区
+      yomi: ふじさかえまち2く
+      machiaza_id: 162019-0000142
+    - name: 不二栄町3区
+      yomi: ふじさかえまち3く
+      machiaza_id: 162019-0000143
+    - name: 古寺
+      yomi: ふるでら
+      machiaza_id: 162019-0672000
+    - name: 古寺新町
+      yomi: ふるでらしんまち
+      machiaza_id: 162019-0000244
+    - name: 町村
+      yomi: まちむら
+      machiaza_id: 162019-0701000
+    - name: 町村1丁目
+      yomi: まちむら1
+      machiaza_id: 162019-0701001
+    - name: 町村2丁目
+      yomi: まちむら2
+      machiaza_id: 162019-0701002
+    - name: 松ヶ丘
+      yomi: まつがおか
+      machiaza_id: 162019-0000506
+    - name: 山室
+      yomi: やまむろ
+      machiaza_id: 162019-0998000
+      note: 町内の一部（地区により異なる）
+    - name: 山室荒屋
+      yomi: やまむろあらや
+      machiaza_id: 162019-0999000
+    - name: 山室荒屋新町
+      yomi: やまむろあらやしんまち
+      machiaza_id: 162019-1000000
+    - name: 若葉台
+      yomi: わかばだい
+      machiaza_id: 162019-0000599
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/434/8e21.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TH
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - TH
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

@@ -1,0 +1,226 @@
+metadata:
+  city: toyama
+  course: "36"
+  course_name_ja: 福沢地区・大庄地区（花崎・上大浦・中大浦・下大浦を除く）
+  areas:
+    - name: 青葉台
+      yomi: あおばだい
+      machiaza_id: 162019-0000674
+    - name: 旭ヶ丘
+      yomi: あさひがおか
+      machiaza_id: 162019-0000463
+    - name: 明日美野
+      yomi: あすみの
+      machiaza_id: 162019-0000464
+    - name: 石渕
+      yomi: いしぶち
+      machiaza_id: 162019-0040000
+    - name: 芋平
+      yomi: いもひら
+      machiaza_id: 162019-0000102
+    - name: 馬瀬
+      yomi: うまのせ
+    - name: 大栗
+      yomi: おおぐり
+      machiaza_id: 162019-0109000
+    - name: 大清水
+      yomi: おおしみず
+      machiaza_id: 162019-0111000
+    - name: 大双嶺
+      yomi: おおぞうれ
+      machiaza_id: 162019-0112000
+    - name: 大山布目
+      yomi: おおやまぬのめ
+      machiaza_id: 162019-0130000
+    - name: 奥山
+      yomi: おくのやま
+      machiaza_id: 162019-0139000
+    - name: 小佐波
+      yomi: おざなみ
+      machiaza_id: 162019-0141000
+    - name: 小谷
+      yomi: おたに
+      machiaza_id: 162019-0143000
+    - name: 小原屋
+      yomi: おはらや
+      machiaza_id: 162019-0146000
+    - name: 折谷
+      yomi: おりたに
+      machiaza_id: 162019-0149000
+    - name: 風見台
+      yomi: かざみだい
+      machiaza_id: 162019-0000678
+    - name: 楜ケ原
+      yomi: くるみがはら
+      machiaza_id: 162019-0220000
+    - name: 桑原
+      yomi: くわはら
+      machiaza_id: 162019-0228000
+    - name: グリーンコア大山
+      yomi: ぐりーんこあおおやま
+      machiaza_id: 162019-0000295
+    - name: 小坂
+      yomi: こかさ
+      machiaza_id: 162019-0235000
+    - name: 下双嶺
+      yomi: しもそうれい
+      machiaza_id: 162019-0283000
+    - name: 下番
+      yomi: しものばん
+      machiaza_id: 162019-0286000
+    - name: 下番新町
+      yomi: しものばんしんまち
+      machiaza_id: 162019-0000140
+    - name: 砂見
+      yomi: すなみ
+      machiaza_id: 162019-0319000
+    - name: 瀬戸
+      yomi: せと
+    - name: 千長原
+      yomi: せんながはら
+      machiaza_id: 162019-0330000
+    - name: 善名
+      yomi: ぜんな
+      machiaza_id: 162019-0329000
+    - name: 田畠
+      yomi: たばたけ
+      machiaza_id: 162019-0358000
+    - name: たばたけ寿町
+      yomi: たばたけことぶきちょう
+      machiaza_id: 162019-0000385
+    - name: つくし野
+      yomi: つくしの
+      machiaza_id: 162019-0000647
+    - name: 津毛
+      yomi: つげ
+      machiaza_id: 162019-0000557
+    - name: 津羽見
+      yomi: つわみ
+      machiaza_id: 162019-0385000
+    - name: 殿様林
+      yomi: とのさまばやし
+      machiaza_id: 162019-0000104
+    - name: 中番
+      yomi: なかのばん
+      machiaza_id: 162019-0443000
+      note: 町内の一部（地区により異なる）
+    - name: 長棟
+      yomi: ながと
+      machiaza_id: 162019-0438000
+    - name: 花みず木台
+      yomi: はなみずきだい
+      machiaza_id: 162019-0000595
+    - name: 日尾
+      yomi: ひお
+      machiaza_id: 162019-0523000
+    - name: 東黒牧
+      yomi: ひがしくろまき
+      machiaza_id: 162019-0531000
+    - name: 東黒牧上野
+      yomi: ひがしくろまきうわの
+      machiaza_id: 162019-0000105
+    - name: 東福沢
+      yomi: ひがしふくさわ
+      machiaza_id: 162019-0536000
+    - name: 東福沢1区
+      yomi: ひがしふくさわ1く
+      machiaza_id: 162019-0000498
+    - name: 東福沢2区
+      yomi: ひがしふくさわ2く
+      machiaza_id: 162019-0000499
+    - name: 東福沢3区
+      yomi: ひがしふくさわ3く
+      machiaza_id: 162019-0000500
+    - name: 東福沢4区
+      yomi: ひがしふくさわ4く
+      machiaza_id: 162019-0000501
+    - name: 東福沢5区
+      yomi: ひがしふくさわ5く
+      machiaza_id: 162019-0000502
+    - name: 東福沢7区
+      yomi: ひがしふくさわ7く
+      machiaza_id: 162019-0000504
+    - name: 東福沢住宅団地
+      yomi: ひがしふくさわじゅうたくだんち
+      machiaza_id: 162019-0000497
+    - name: 火土呂
+      yomi: ひどろ
+      machiaza_id: 162019-0000103
+    - name: 福沢団地
+      yomi: ふくさわだんち
+      machiaza_id: 162019-0000579
+    - name: 福沢中央住宅
+      yomi: ふくさわちゆうおうじゅうたく
+      machiaza_id: 162019-0000578
+    - name: 牧野
+      yomi: まきの
+      machiaza_id: 162019-0695000
+    - name: 馬瀬口
+      yomi: ませぐち
+      machiaza_id: 162019-0696000
+    - name: 南大場
+      yomi: みなみおおば
+      machiaza_id: 162019-0780000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/449/8e36.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - MO
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TH
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences: &a1
+      - 1
+      - 3
+    days: &a2
+      - WE
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences: *a1
+    days: *a2
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 2
+    days:
+      - TH
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

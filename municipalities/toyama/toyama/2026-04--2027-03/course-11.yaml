@@ -1,0 +1,112 @@
+metadata:
+  city: toyama
+  course: "11"
+  course_name_ja: 星井町
+  areas:
+    - name: 太田口通り1丁目
+      yomi: おおたぐちどおり1
+      machiaza_id: 162019-0115001
+    - name: 太田口通り2丁目
+      yomi: おおたぐちどおり2
+      machiaza_id: 162019-0115002
+    - name: 太田口通り3丁目
+      yomi: おおたぐちどおり3
+      machiaza_id: 162019-0115003
+    - name: 小泉町
+      yomi: こいずみちょう
+      machiaza_id: 162019-0230000
+      note: 町内の一部（地区により異なる）
+    - name: 小泉町中部
+      yomi: こいずみちょうちゆうぶ
+      machiaza_id: 162019-0000386
+    - name: 小泉町北部
+      yomi: こいずみちょうほくぶ
+      machiaza_id: 162019-0000387
+    - name: 山王町
+      yomi: さんのうまち
+      machiaza_id: 162019-0259000
+    - name: 中野新町1丁目
+      yomi: なかのしんまち1
+      machiaza_id: 162019-0442001
+    - name: 中野新町2丁目
+      yomi: なかのしんまち2
+      machiaza_id: 162019-0442002
+    - name: 西中野本町
+      yomi: にしなかのほんまち
+      machiaza_id: 162019-0469000
+      note: 町内の一部（地区により異なる）
+    - name: 西中野町1丁目
+      yomi: にしなかのまち1
+      machiaza_id: 162019-0470001
+      note: 町内の一部（地区により異なる）
+    - name: 西中野町2丁目
+      yomi: にしなかのまち2
+      machiaza_id: 162019-0470002
+    - name: 星井町1丁目
+      yomi: ほしいちょう1
+      machiaza_id: 162019-0675001
+    - name: 星井町2丁目
+      yomi: ほしいちょう2
+      machiaza_id: 162019-0675002
+    - name: 星井町3丁目
+      yomi: ほしいちょう3
+      machiaza_id: 162019-0675003
+    - name: 堀川小泉町
+      yomi: ほりかわこいずみちょう
+      machiaza_id: 162019-0678000
+      note: 町内の一部（地区により異なる）
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/424/8e11.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - FR
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - FR
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-29
+    category: plastic
+    note: カレンダー実日付

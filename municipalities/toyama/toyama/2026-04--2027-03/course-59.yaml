@@ -1,0 +1,159 @@
+metadata:
+  city: toyama
+  course: "59"
+  course_name_ja: 呉羽
+  areas:
+    - name: 追分茶屋
+      yomi: おいわけちゃや
+      machiaza_id: 162019-0099000
+    - name: 呉羽苑
+      yomi: くれはえん
+      machiaza_id: 162019-0000269
+    - name: 呉羽川西
+      yomi: くれはかわにし
+      machiaza_id: 162019-0000262
+    - name: 呉羽貴舟巻
+      yomi: くれはきふねまき
+      machiaza_id: 162019-0000270
+    - name: 呉羽昭和町
+      yomi: くれはしょうわまち
+      machiaza_id: 162019-0000264
+    - name: 呉羽新富田町
+      yomi: くれはしんとみたまち
+      machiaza_id: 162019-0000263
+    - name: 呉羽つつじが丘
+      yomi: くれはつつじがおか
+      machiaza_id: 162019-0000257
+    - name: 呉羽富田町
+      yomi: くれはとみたまち
+      machiaza_id: 162019-0000261
+    - name: 呉羽中の町
+      yomi: くれはなかのちょう
+      machiaza_id: 162019-0000258
+    - name: 呉羽東町
+      yomi: くれはひがしまち
+      machiaza_id: 162019-0000266
+    - name: 呉羽姫本
+      yomi: くれはひめもと
+      machiaza_id: 162019-0000260
+    - name: 呉羽本町
+      yomi: くれはほんまち
+      machiaza_id: 162019-0000265
+    - name: 呉羽町
+      yomi: くれはまち
+      machiaza_id: 162019-0222000
+    - name: 呉羽町北
+      yomi: くれはまちきた
+      machiaza_id: 162019-0223000
+    - name: 呉羽丸富町
+      yomi: くれはまるとみちょう
+      machiaza_id: 162019-0000259
+    - name: 呉羽水上町
+      yomi: くれはみずかみちょう
+      machiaza_id: 162019-0000267
+    - name: 呉羽三ツ塚
+      yomi: くれはみつづか
+      machiaza_id: 162019-0000256
+    - name: 住吉
+      yomi: すみよし
+      machiaza_id: 162019-0321000
+    - name: 高木
+      yomi: たかぎ
+      machiaza_id: 162019-0338000
+    - name: 高木西
+      yomi: たかぎにし
+      machiaza_id: 162019-0339000
+    - name: 高木東
+      yomi: たかぎひがし
+      machiaza_id: 162019-0340000
+    - name: 高木南
+      yomi: たかぎみなみ
+      machiaza_id: 162019-0341000
+    - name: 茶屋新町
+      yomi: ちゃやしんまち
+      machiaza_id: 162019-0000600
+    - name: 茶屋町
+      yomi: ちゃやまち
+      machiaza_id: 162019-0369000
+    - name: 花木
+      yomi: はなのき
+      machiaza_id: 162019-0515000
+    - name: 吉作
+      yomi: よしづくり
+      machiaza_id: 162019-1023000
+    - name: 吉作新町
+      yomi: よしづくりしんまち
+      machiaza_id: 162019-0000245
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/011/996/8e59.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - WE
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - MO
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - MO
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - MO
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-11-16
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-11-16
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-11-23
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-11-23
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-03-22
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-03-22
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-03-29
+    category: paper
+    note: カレンダー実日付

@@ -1,0 +1,99 @@
+metadata:
+  city: toyama
+  course: "33"
+  course_name_ja: 大久保新町・下大久保若葉台・中大久保・塩・神通・下大久保4～6区・若草町
+  areas:
+    - name: 大久保新町
+      yomi: おおくぼしんまち
+      machiaza_id: 162019-0000294
+    - name: 塩
+      yomi: しお
+      machiaza_id: 162019-0262000
+    - name: 下大久保
+      yomi: しもおおくぼ
+      machiaza_id: 162019-0275000
+      note: 町内の一部（地区により異なる）
+    - name: 下大久保4区
+      yomi: しもおおくぼ4く
+      machiaza_id: 162019-0000132
+    - name: 下大久保5区
+      yomi: しもおおくぼ5く
+      machiaza_id: 162019-0000133
+    - name: 下大久保6区
+      yomi: しもおおくぼ6く
+      machiaza_id: 162019-0000134
+    - name: 下大久保若葉台
+      yomi: しもおおくぼわかばだい
+      machiaza_id: 162019-0000138
+    - name: 神通
+      yomi: じんづう
+      machiaza_id: 162019-0306000
+    - name: 中大久保
+      yomi: なかおおくぼ
+      machiaza_id: 162019-0423000
+    - name: 若草町
+      yomi: わかくさまち
+      machiaza_id: 162019-0000598
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/446/8e33.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TH
+  - category: plastic
+    pattern: monthly_nth
+    occurrences: &a1
+      - 1
+      - 2
+      - 3
+      - 4
+    days: &a2
+      - MO
+  - category: pet_bottle
+    pattern: monthly_nth
+    occurrences: *a1
+    days: *a2
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - WE
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

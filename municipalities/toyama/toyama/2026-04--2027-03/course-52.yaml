@@ -1,0 +1,138 @@
+metadata:
+  city: toyama
+  course: "52"
+  course_name_ja: 針原
+  areas:
+    - name: 楠木
+      yomi: くすのき
+      machiaza_id: 162019-0215000
+    - name: 小西
+      yomi: こにし
+      machiaza_id: 162019-0241000
+    - name: 下飯野
+      yomi: しもいいの
+      machiaza_id: 162019-0273000
+    - name: 高島
+      yomi: たかしま
+      machiaza_id: 162019-0342000
+    - name: 田畑
+      yomi: たばた
+      machiaza_id: 162019-0357000
+      note: 町内の一部（地区により異なる）
+    - name: 手屋
+      yomi: たや
+      machiaza_id: 162019-0362000
+      note: 町内の一部（地区により異なる）
+    - name: 道正
+      yomi: どうしょう
+      machiaza_id: 162019-0395000
+    - name: 野中
+      yomi: のなか
+      machiaza_id: 162019-0496000
+    - name: 野中新
+      yomi: のなかしん
+      machiaza_id: 162019-0497000
+    - name: 針原新町1区
+      yomi: はりわらしんまち1く
+      machiaza_id: 162019-0000652
+    - name: 針原新町2区
+      yomi: はりわらしんまち2く
+      machiaza_id: 162019-0000653
+    - name: 針原新町3区
+      yomi: はりわらしんまち3く
+      machiaza_id: 162019-0000654
+    - name: 針原新町4区南部
+      yomi: はりわらしんまち4くなんぶ
+      machiaza_id: 162019-0000657
+    - name: 針原新町4区北部
+      yomi: はりわらしんまち4くほくぶ
+      machiaza_id: 162019-0000656
+    - name: 針原新町5区
+      yomi: はりわらしんまち5く
+      machiaza_id: 162019-0000655
+    - name: 針原中
+      yomi: はりわらなか
+      machiaza_id: 162019-1054000
+    - name: 針原中町
+      yomi: はりわらなかまち
+      machiaza_id: 162019-0521000
+    - name: 東ヶ丘
+      yomi: ひがしがおか
+      machiaza_id: 162019-0000492
+    - name: 町袋
+      yomi: まちぶくろ
+      machiaza_id: 162019-0699000
+    - name: 三上
+      yomi: みかみ
+      machiaza_id: 162019-0709000
+    - name: 宮条
+      yomi: みやじょう
+      machiaza_id: 162019-0789000
+    - name: 宮園町
+      yomi: みやぞのちょう
+      machiaza_id: 162019-0790000
+    - name: 宮成
+      yomi: みやなり
+      machiaza_id: 162019-0791000
+    - name: 宮成新
+      yomi: みやなりしん
+      machiaza_id: 162019-0792000
+      note: 町内の一部（地区により異なる）
+    - name: 宮成中部
+      yomi: みやなりちゅうぶ
+      machiaza_id: 162019-0000377
+    - name: 宮町
+      yomi: みやまち
+      machiaza_id: 162019-0794000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/465/8e52.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 2
+      - 4
+    days:
+      - TU
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 4
+    days:
+      - TU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし

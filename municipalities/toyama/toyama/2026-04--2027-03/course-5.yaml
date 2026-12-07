@@ -1,0 +1,131 @@
+metadata:
+  city: toyama
+  course: "5"
+  course_name_ja: 神明
+  areas:
+    - name: 有明町1区
+      yomi: ありあけちょう1く
+      machiaza_id: 162019-0000476
+    - name: 有明町2区
+      yomi: ありあけちょう2く
+      machiaza_id: 162019-0000477
+    - name: 有明町3区
+      yomi: ありあけちょう3く
+      machiaza_id: 162019-0000478
+    - name: 有沢
+      yomi: ありさわ
+      machiaza_id: 162019-0024000
+    - name: 有沢新町
+      yomi: ありさわしんまち
+      machiaza_id: 162019-0025000
+    - name: 久郷
+      yomi: くごう
+      machiaza_id: 162019-0213000
+    - name: 下野
+      yomi: しもの
+      machiaza_id: 162019-0284000
+      note: 町内の一部（地区により異なる）
+    - name: 庄高田
+      yomi: しょうたかた
+      machiaza_id: 162019-0291000
+    - name: 高田
+      yomi: たかた
+      machiaza_id: 162019-0344000
+    - name: 羽根
+      yomi: はね
+      machiaza_id: 162019-0516000
+    - name: 羽根1区
+      yomi: はね1く
+      machiaza_id: 162019-0000592
+    - name: 羽根2区
+      yomi: はね2く
+      machiaza_id: 162019-0000593
+    - name: 羽根3区
+      yomi: はね3く
+      machiaza_id: 162019-0000594
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.toyama.lg.jp/_res/projects/default_project/_page_/001/005/417/8e05.xlsx
+    extracted_at: 2026-12-06
+    extracted_by: Muse Spark
+    verified_by: "Muse Spark(自己検証: 一次ソース Excel のヘッダ規則とグリッド実日付を全60地区・通年で突合。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+    days:
+      - TU
+  - category: glass_bottle
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - TU
+  - category: beverage_can
+    pattern: monthly_nth
+    occurrences:
+      - 1
+      - 3
+    days:
+      - FR
+  - category: paper
+    pattern: monthly_nth
+    occurrences:
+      - 3
+    days:
+      - TU
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-19
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-19
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-05-26
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-26
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-08-18
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-18
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-08-25
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-08-25
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
