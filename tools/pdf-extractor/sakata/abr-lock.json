@@ -1,0 +1,8 @@
+{
+  "path": "data/abr/mt_town_fullset_pref06.csv.zip",
+  "member": "mt_town_fullset_pref06.csv",
+  "fetched": "2026-12-02",
+  "source": "https://data.address-br.digital.go.jp/mt_town_fullset/pref/mt_town_fullset_pref06.csv.zip",
+  "sha256": "0a1eb98e8391e0ace09bc8a511be7ee87fd4ea9f33e29751c2281804bef15e13",
+  "towns": 2138
+}

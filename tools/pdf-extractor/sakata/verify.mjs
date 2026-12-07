@@ -5,23 +5,29 @@ import { parse } from 'yaml';
 import { diffRange } from '../../_lib/verify.mjs';
 import { expandRange, periodDates } from '../../_lib/schedule.mjs';
 import { HERE, OUT, PERIOD, readJson, categories, extract } from './common.mjs';
+import { checkRaw, checkDocs, checkSamples, DATES, SLUGS } from './coverage.mjs';
+import { runGuardTests } from './guard-tests.mjs';
 const raw = extract();
+checkRaw(raw);
 const samples = readJson(join(HERE,'visual-samples.json'));
+const expectedVisualDays = checkSamples(samples);
 let visualDays = 0;
 for (const [slug,months] of Object.entries(samples)) for (const [month,cats] of Object.entries(months)) {
-  for (const [date,actual] of Object.entries(raw[slug]).filter(([d])=>d.startsWith(month))) {
+  for (const [date,actual] of DATES.filter(d=>d.startsWith(month)).map(d=>[d,raw[slug][d]])) {
     const expected = Object.keys(cats).filter(c=>cats[c].includes(Number(date.slice(-2)))).sort().join('') || '-';
     assert.equal(actual,expected,`${slug} ${date}: visual PDF transcription`);
     visualDays++;
   }
 }
+assert.equal(visualDays,expectedVisualDays);
 let days = 0, pairs = 0;
 const docs = readdirSync(join(OUT,PERIOD)).filter(f=>f.endsWith('.yaml')).map(f=>parse(readFileSync(join(OUT,PERIOD,f),'utf8')));
-assert.equal(docs.length,21);
+checkDocs(docs);
 for (const doc of docs) {
   const id = doc.metadata.course;
-  const slug = Object.keys(raw).find(s=>Number(s.match(/\d+$/)[0])===Number(id));
-  const expected = slug ? new Map(Object.entries(raw[slug]).map(([d,c])=>[d,categories(c)])) : new Map(periodDates(PERIOD).map(d=>[d,[1,4].includes(new Date(`${d}T00:00:00`).getDay())?['burnable','paper']:[]]));
+  const island = id === 'tobishima';
+  const slug = island ? null : SLUGS[Number(id)-1];
+  const expected = !island ? new Map(Object.entries(raw[slug]).map(([d,c])=>[d,categories(c)])) : new Map(periodDates(PERIOD).map(d=>[d,[1,4].includes(new Date(`${d}T00:00:00`).getDay())?['burnable','paper']:[]]));
   assert.deepEqual(diffRange(PERIOD,doc.rules,doc.overrides,expected),[],`re-expansion course ${id}`);
   days += expected.size;
   pairs += [...expected.values()].reduce((n,c)=>n+c.length,0);
@@ -35,4 +41,6 @@ const added = structuredClone(base); added.rules.push({category:'paper',pattern:
 assert(diffRange(PERIOD,added.rules,added.overrides,expected).length>0);
 const wrong = structuredClone(base); wrong.rules.find(r=>r.category==='paper').category='plastic';
 assert(diffRange(PERIOD,wrong.rules,wrong.overrides,expected).length>0);
-console.log(JSON.stringify({courses:docs.length,areas:docs.reduce((n,d)=>n+d.metadata.areas.length,0),visualDays,visualMismatches:0,reexpandedDays:days,dateCategoryPairs:pairs,mutationTests:3,independentSource:false},null,2));
+assert.equal(days,7665,'re-expansion day coverage');
+const guardTests = runGuardTests({raw,samples,docs});
+console.log(JSON.stringify({guardTests,courses:docs.length,areas:docs.reduce((n,d)=>n+d.metadata.areas.length,0),visualDays,visualMismatches:0,reexpandedDays:days,dateCategoryPairs:pairs,mutationTests:3,independentSource:false},null,2));

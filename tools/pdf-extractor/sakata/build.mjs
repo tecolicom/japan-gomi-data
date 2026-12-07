@@ -1,5 +1,6 @@
 import { join } from 'node:path';
-import { writeAbrTownJson } from '../../_lib/abr.mjs';
+import { loadPinnedAbr } from './pinned-abr.mjs';
+import { checkRaw, checkSources, checkDocs } from './coverage.mjs';
 import { courseDoc, writeCourses } from '../../_lib/emit.mjs';
 import { classifyRules } from '../../_lib/classify.mjs';
 import { periodDates, cancelledOverrides } from '../../_lib/schedule.mjs';
@@ -9,8 +10,10 @@ import { HERE, OUT, PERIOD, CAT_ORDER, readJson, categories, extract } from './c
 const extractedAt = process.env.EXTRACTED_AT;
 if (!extractedAt) throw new Error('EXTRACTED_AT is required');
 const sources = readJson(join(HERE,'cache/sources.json'));
-const towns = await writeAbrTownJson({pref:'06',lgPrefix:'06204',cacheDir:join(HERE,'cache')});
+checkSources(sources);
+const towns = loadPinnedAbr();
 const raw = extract();
+checkRaw(raw);
 const dates = periodDates(PERIOD);
 const docs = sources.map(s => {
   const island = s.slug.endsWith('tobishima');
@@ -24,4 +27,5 @@ const docs = sources.map(s => {
     verified_by:island?'GPT-6（公式PDFの月・木曜ステーション排出の記載を目視確認。船の中継予定日は対象外）':'GPT-6（公式PDF画素抽出の再展開全日一致、全20地区の8月等を同一PDFの目視転記と照合。独立ソース照合ではない。詳細はextractor README）'
   },rules,overrides});
 });
+checkDocs(docs);
 console.log(`generated ${writeCourses(OUT,PERIOD,docs)} courses / ${docs.reduce((n,d)=>n+d.metadata.areas.length,0)} areas`);
