@@ -23,6 +23,13 @@ const labelOf = (cat, taxOv) => taxOv?.[cat]?.label ?? vocab[cat]?.label ?? cat;
 const muniDir = join(ROOT, 'municipalities');
 const OUT = join(ROOT, 'ics');
 if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
+// cal/<handle>/<slug>/index.html — コースごとの収集カレンダーのページ (パスがパーマリンク)。
+// 描画は assets/calendar.{css,js} に共通化し、ここでは薄い HTML だけを書く
+// (全国 5 万コース規模でも 1 ページ約 2 KB に収める)。
+const CAL_OUT = join(ROOT, 'cal');
+if (existsSync(CAL_OUT)) rmSync(CAL_OUT, { recursive: true, force: true });
+const CAL_TEMPLATE = readFileSync(join(ROOT, 'scripts/calendar-page.html'), 'utf8');
+const htmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // municipalities/<県>/<handle>/ の2階層。handle は leaf 名。ics/ 出力は handle フラット。
 const isDir = (p) => statSync(p).isDirectory();
@@ -35,7 +42,8 @@ for (const pref of readdirSync(muniDir).filter((p) => isDir(join(muniDir, p)))) 
 }
 let count = 0;
 const indexRows = []; // 自治体コードから探せる一覧 (ics/index.csv)
-const ICS_BASE = 'https://tecolicom.github.io/japan-gomi-data/ics';
+const SITE = 'https://tecolicom.github.io/japan-gomi-data';
+const ICS_BASE = `${SITE}/ics`;
 for (const { handle, dir, pref } of handles) {
   // survey.yaml のみの「調査済み・未収録」ディレクトリは配信対象外
   if (!existsSync(join(dir, 'meta.yaml'))) continue;
@@ -149,6 +157,22 @@ for (const { handle, dir, pref } of handles) {
         })),
       } : {}),
     }) + '\n');
+    if (!/^[a-z0-9-]+$/.test(handle) || !/^[a-z0-9-]+$/.test(slug)) {
+      throw new Error(`パスに使えない handle / course: ${handle}/${slug}`);
+    }
+    const calTitle = `${meta.name_ja} ${rec.courseNameJa ? `${rec.course} (${rec.courseNameJa})` : `コース ${rec.course}`}`;
+    const calDesc = rec.areas.length
+      ? `対象地区: ${rec.areas.slice(0, 8).join('、')}${rec.areas.length > 8 ? ` ほか (${rec.areas.length} 区域)` : ''}`
+      : `${meta.name_ja} のごみ収集カレンダー`;
+    const calDir = join(CAL_OUT, handle, slug);
+    mkdirSync(calDir, { recursive: true });
+    writeFileSync(join(calDir, 'index.html'), CAL_TEMPLATE
+      .replaceAll('{{COURSE}}', () => `${handle}/${slug}`)
+      .replaceAll('{{ROOT}}', () => '../../../')
+      .replaceAll('{{SITE}}', () => SITE)
+      .replaceAll('{{URL}}', () => `${SITE}/cal/${handle}/${slug}/`)
+      .replaceAll('{{TITLE}}', () => htmlEsc(calTitle))
+      .replaceAll('{{DESC}}', () => htmlEsc(calDesc)));
     indexRows.push({
       code: meta.code, pref, handle, name_ja: meta.name_ja,
       course: rec.course, course_name_ja: rec.courseNameJa,

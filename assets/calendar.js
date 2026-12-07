@@ -1,0 +1,134 @@
+// 収集カレンダーの描画。cal/<handle>/<course>/index.html (build-ics.mjs が生成) から読み込む。
+// ページは <base href> でサイトの根を指すので、ここの相対パスはサイトの根から解決される。
+const q = document.documentElement.dataset.course || '';
+const err = (m) => { const e = document.getElementById('err'); e.textContent = m; e.hidden = false;
+  document.getElementById('title').textContent = '収集カレンダー'; };
+if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
+  err('コースが指定されていません。トップページから「カレンダーを見る」で開いてください。');
+} else fetch(`ics/${q}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+  const label = d.course_name_ja ? `${d.course} (${d.course_name_ja})` : `コース ${d.course}`;
+  document.getElementById('title').textContent = `${d.city} ${label}`;
+  document.title = `${d.city} ${label} の収集カレンダー — japan-gomi-data`;
+  if (d.areas && d.areas.length) document.getElementById('areas').textContent = '対象地区: ' + d.areas.join('、');
+  const ics = new URL(`ics/${q}.ics`, document.baseURI).href;
+  document.getElementById('webcal').href = ics.replace(/^https:/, 'webcal:');
+  document.getElementById('copy').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(ics); this.textContent = 'コピーしました'; }
+    catch { prompt('この URL をコピーしてください', ics); }
+    setTimeout(() => { this.textContent = '購読 URL をコピー'; }, 1500);
+  });
+  if (d.source_url) {
+    const s = document.getElementById('source');
+    s.href = d.source_url;
+    s.textContent = /\.pdf(\?|$)/i.test(d.source_url) ? '元PDFを見る' : '元データを見る';
+    s.hidden = false;
+  }
+  if (d.yaml_path) {
+    const y = document.getElementById('yaml');
+    y.href = `https://github.com/tecolicom/japan-gomi-data/blob/main/${d.yaml_path}`;
+    y.hidden = false;
+  }
+  document.getElementById('acts').hidden = false;
+
+  // 収録期間。一次ソースが裏付ける範囲そのもので、自治体ごとに異なる
+  // (4月起点 / 10月起点 / 暦年 / 半期)。この範囲の外は展開していない。
+  const per = parsePeriod(d.period);
+  if (per) {
+    document.getElementById('period').textContent =
+      `収録期間: ${per.fromJa}〜${per.toJa} (この範囲の外は一次ソースの裏付けが無いため収録していません)`;
+    document.getElementById('period').hidden = false;
+  }
+
+  // 収集の有無が確定できない区間。黙って空白にすると「収集なし」に見えるため明示する。
+  const unknown = d.unknown || [];
+  document.getElementById('unknotes').innerHTML = unknown.map((u) =>
+    `<p class="unknote">⚠️ <b>${esc(jaDate(u.from))}〜${esc(jaDate(u.to))} は収集日が確定していません。</b>` +
+    `自治体の告知をご確認ください。<br><span class="why">${esc(u.reason)}</span></p>`).join('');
+  const isUnknown = (iso) => unknown.some((u) => u.from <= iso && iso <= u.to);
+
+  function parsePeriod(p) {
+    const m = /^(\d{4})-(\d{2})--(\d{4})-(\d{2})$/.exec(p || '');
+    return m ? { fromJa: `${m[1]}年${+m[2]}月`, toJa: `${m[3]}年${+m[4]}月` } : null;
+  }
+  function jaDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    return m ? `${m[1]}年${+m[2]}月${+m[3]}日` : iso;
+  }
+
+  const days = d.days;
+  // 表示する月は収録期間から作る。収集日の有無から導くと、収集ゼロの月や
+  // 丸ごと unknown の月が黙って抜け落ちてしまう。
+  const months = monthsOf(d.period) || [...new Set(Object.keys(days).map((k) => k.slice(0, 7)))].sort();
+  if (!months.length) return err('収集日データがありません。');
+
+  function monthsOf(p) {
+    const m = /^(\d{4})-(\d{2})--(\d{4})-(\d{2})$/.exec(p || '');
+    if (!m) return null;
+    const out = [];
+    for (let y = +m[1], mo = +m[2]; y < +m[3] || (y === +m[3] && mo <= +m[4]); mo === 12 ? (mo = 1, y++) : mo++)
+      out.push(`${y}-${String(mo).padStart(2, '0')}`);
+    return out;
+  }
+  // 凡例
+  document.getElementById('legend').innerHTML = Object.values(d.labels).map((l) =>
+    `<span><span class="chip" style="background:${l.color}">${esc(l.short)}</span>${esc(l.label)}</span>`).join('');
+
+  let idx = 0;
+  const today = new Date();
+  const tkey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+  const ti = months.indexOf(tkey);
+  if (ti >= 0) idx = ti;
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function monthTable(mi) {
+    const [y, m] = months[mi].split('-').map(Number);
+    const first = new Date(y, m - 1, 1), ndays = new Date(y, m, 0).getDate();
+    let html = '<table><thead><tr>' +
+      ['日','月','火','水','木','金','土'].map((w, i) =>
+        `<th class="${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</th>`).join('') +
+      '</tr></thead><tbody><tr>';
+    let col = 0;
+    for (let i = 0; i < first.getDay(); i++, col++) html += '<td class="empty"></td>';
+    for (let day = 1; day <= ndays; day++) {
+      if (col === 7) { html += '</tr><tr>'; col = 0; }
+      const iso = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const dow = (first.getDay() + day - 1) % 7;
+      const cats = days[iso] || [];
+      const unk = isUnknown(iso);
+      html += `<td${unk ? ' class="unk" title="収集日が確定していません。自治体の告知をご確認ください"' : ''}>` +
+        `<div class="dnum ${dow === 0 ? 'sun' : dow === 6 ? 'sat' : ''}">${day}</div>` +
+        (cats.length ? `<div class="chips">${cats.map((c) => {
+          const l = d.labels[c] || { short: c, label: c, color: '#888' };
+          return `<span class="chip" style="background:${l.color}" title="${esc(l.label)}">${esc(l.short)}</span>`;
+        }).join('')}</div>` : '') + '</td>';
+      col++;
+    }
+    for (; col < 7; col++) html += '<td class="empty"></td>';
+    return html + '</tr></tbody></table>';
+  }
+  let yearMode = false;
+  const grid = document.getElementById('grid');
+  function render() {
+    if (yearMode) {
+      grid.className = 'year';
+      grid.innerHTML = months.map((mk, mi) => {
+        const [y, m] = mk.split('-').map(Number);
+        return `<div><h3>${y}年${m}月</h3>${monthTable(mi)}</div>`;
+      }).join('');
+    } else {
+      const [y, m] = months[idx].split('-').map(Number);
+      document.getElementById('mtitle').textContent = `${y}年${m}月`;
+      document.getElementById('prev').disabled = idx === 0;
+      document.getElementById('next').disabled = idx === months.length - 1;
+      grid.className = '';
+      grid.innerHTML = monthTable(idx);
+    }
+    document.getElementById('calnav').hidden = yearMode;
+    document.getElementById('toggle').textContent = yearMode ? '月ごとに表示' : '1年分を表示';
+  }
+  document.getElementById('prev').addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+  document.getElementById('next').addEventListener('click', () => { if (idx < months.length - 1) { idx++; render(); } });
+  document.getElementById('toggle').addEventListener('click', () => { yearMode = !yearMode; render(); });
+  document.getElementById('viewtoggle').hidden = false;
+  render();
+}).catch(() => err('カレンダーデータの読み込みに失敗しました (再読み込みしてください)。'));

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja" data-course="{{COURSE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="{{ROOT}}">
+<title>{{TITLE}} の収集カレンダー — japan-gomi-data</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{TITLE}} の収集カレンダー">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{SITE}}/docs/images/social-preview.png">
+<link rel="stylesheet" href="assets/calendar.css">
+</head>
+<body>
+<main>
+<header class="top">
+  <p class="crumb"><a href="./">japan-gomi-data</a> › 収集カレンダー</p>
+  <h1 id="title">{{TITLE}}</h1>
+  <p class="areas" id="areas"></p>
+  <p class="period" id="period" hidden></p>
+  <div class="acts" id="acts" hidden>
+    <a id="webcal" href="#">カレンダーに追加</a>
+    <button class="ghost" id="copy">購読 URL をコピー</button>
+    <a id="source" class="ghost" href="#" target="_blank" rel="noopener" hidden>元データを見る</a>
+    <a id="yaml" class="ghost" href="#" target="_blank" rel="noopener" hidden>収録データ (YAML)</a>
+  </div>
+</header>
+
+<div id="unknotes"></div>
+
+<p id="err" hidden></p>
+
+<div class="viewtoggle" id="viewtoggle" hidden><button id="toggle">1年分を表示</button></div>
+<div class="calnav" id="calnav" hidden>
+  <button id="prev">← 前月</button>
+  <h2 id="mtitle"></h2>
+  <button id="next">翌月 →</button>
+</div>
+<div id="grid"></div>
+<div class="legend" id="legend"></div>
+
+<footer>
+  <p>このカレンダーは収録データ (YAML) から機械生成したもので、カレンダー購読 (.ics) と同一の内容です。
+  自治体の公式カレンダーとの突き合わせ確認にお使いください。誤りに気づいた場合は
+  <a href="https://github.com/tecolicom/japan-gomi-data/issues">GitHub Issues</a> へどうぞ。</p>
+</footer>
+</main>
+<script src="assets/calendar.js"></script>
+</body>
+</html>
