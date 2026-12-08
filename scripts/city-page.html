@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja" data-city="{{HANDLE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="{{ROOT}}">
+<title>{{CITY}}のごみ収集カレンダー — japan-gomi-data</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{CITY}}のごみ収集カレンダー">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{SITE}}/docs/images/social-preview.png">
+<link rel="stylesheet" href="assets/calendar.css">
+</head>
+<body>
+<main>
+<header class="top">
+  <p class="crumb"><a href="./">japan-gomi-data</a> › {{CITY}}</p>
+  <h1>{{CITY}}のごみ収集カレンダー</h1>
+  <p class="areas">収集コース {{NCOURSES}}</p>
+</header>
+
+<div class="find"{{SEARCHABLE}}>
+  <label for="q">町名で探す</label>
+  <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+  <p class="hint" id="qhint">町名の一部か読み (ひらがな) を入れると、その町のコースに絞り込みます。</p>
+</div>
+
+<p id="err" hidden></p>
+<div id="list"></div>
+
+<footer>
+  <p id="official" hidden></p>
+  <p>収集日は自治体の公式発表から機械生成したもので、カレンダー購読 (.ics) と同一の内容です。誤りに気づいた場合は
+  <a href="https://github.com/tecolicom/japan-gomi-data/issues">GitHub Issues</a> へどうぞ。</p>
+</footer>
+</main>
+<script src="assets/city.js"></script>
+</body>
+</html>

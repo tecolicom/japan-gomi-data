@@ -29,6 +29,9 @@ if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
 const CAL_OUT = join(ROOT, 'cal');
 if (existsSync(CAL_OUT)) rmSync(CAL_OUT, { recursive: true, force: true });
 const CAL_TEMPLATE = readFileSync(join(ROOT, 'scripts/calendar-page.html'), 'utf8');
+// cal/<handle>/index.html — 自治体のページ。町名からコースを探せる。描画は assets/city.js、
+// データは ics/<handle>/courses.json (コースと町名・読み)
+const CITY_TEMPLATE = readFileSync(join(ROOT, 'scripts/city-page.html'), 'utf8');
 const htmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // municipalities/<県>/<handle>/ の2階層。handle は leaf 名。ics/ 出力は handle フラット。
@@ -89,6 +92,8 @@ for (const { handle, dir, pref } of handles) {
         // (course 値は course-<値>.yaml のファイル名とそのまま一致する)
         period: m.period, yamlPath: `municipalities/${pref}/${handle}/${entry}/${f}`,
         areas: (m.areas || []).map((a) => a.name),
+        // 自治体ページの町名検索用 (読みでも引けるようにする)
+        areaDetail: (m.areas || []).map((a) => [a.name, a.yomi ?? '', a.note ?? '']),
         // 照合用の一次ソース URL (コース別 PDF を優先。無ければ自治体の掲載ページ)
         sourceUrl: m.source?.pdf_url || m.source?.source_url || meta.source?.schedule_url || '',
       });
@@ -118,7 +123,9 @@ for (const { handle, dir, pref } of handles) {
       bySlug.set(slug, rec);
     }
   }
+  const cityCourses = [];
   for (const [slug, rec] of bySlug) {
+    if (slug === 'courses') throw new Error(`${handle}: course "courses" は ics/<handle>/courses.json と衝突する`);
     const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//tecoli//gomi//JP', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     L.push(`X-WR-CALNAME:${esc('ゴミ収集 ' + rec.courseLabel)}`);
     L.push('X-WR-TIMEZONE:Asia/Tokyo');
@@ -170,6 +177,8 @@ for (const { handle, dir, pref } of handles) {
       .replaceAll('{{COURSE}}', () => `${handle}/${slug}`)
       .replaceAll('{{ROOT}}', () => '../../../')
       .replaceAll('{{SITE}}', () => SITE)
+      .replaceAll('{{HANDLE}}', () => handle)
+      .replaceAll('{{CITY}}', () => htmlEsc(meta.name_ja))
       .replaceAll('{{URL}}', () => `${SITE}/cal/${handle}/${slug}/`)
       .replaceAll('{{TITLE}}', () => htmlEsc(calTitle))
       .replaceAll('{{DESC}}', () => htmlEsc(calDesc)));
@@ -179,8 +188,30 @@ for (const { handle, dir, pref } of handles) {
       areas: rec.areas.join('；'),
       ics: `${ICS_BASE}/${handle}/${slug}.ics`,
     });
+    cityCourses.push({ course: rec.course, slug, name: rec.courseNameJa, areas: rec.areaDetail });
     count++;
   }
+  if (!cityCourses.length) continue;
+  cityCourses.sort((a, b) => a.course.localeCompare(b.course, 'ja', { numeric: true }));
+  writeFileSync(join(OUT, handle, 'courses.json'), JSON.stringify({
+    city: meta.name_ja, pref, handle, code: meta.code,
+    official_url: meta.source?.index_url || '',
+    courses: cityCourses,
+  }) + '\n');
+  // 町名で探す欄は、コース名と別に町名が収録されているときだけ出す
+  // (鶴ヶ島のように areas がコース名と同じ「A地区」だけの自治体では探しようがない)
+  const searchable = cityCourses.some((c) => c.areas.some(([n]) => n !== c.name));
+  const cityDesc = `${meta.name_ja}のごみ収集日。町名から収集コースを探して、カレンダーで見る・購読する (${cityCourses.length} コース)`;
+  mkdirSync(join(CAL_OUT, handle), { recursive: true });
+  writeFileSync(join(CAL_OUT, handle, 'index.html'), CITY_TEMPLATE
+    .replaceAll('{{HANDLE}}', () => handle)
+    .replaceAll('{{ROOT}}', () => '../../')
+    .replaceAll('{{SITE}}', () => SITE)
+    .replaceAll('{{URL}}', () => `${SITE}/cal/${handle}/`)
+    .replaceAll('{{CITY}}', () => htmlEsc(meta.name_ja))
+    .replaceAll('{{NCOURSES}}', () => String(cityCourses.length))
+    .replaceAll('{{SEARCHABLE}}', () => (searchable ? '' : ' hidden'))
+    .replaceAll('{{DESC}}', () => htmlEsc(cityDesc)));
 }
 // ics/index.csv — 自治体コード・handle・町名からコースと ICS URL を引ける一覧
 const csvEsc = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
