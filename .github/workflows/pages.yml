@@ -22,9 +22,18 @@ jobs:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
       - run: npm run build:ics
+      # 公開するものだけを _site に集める。リポジトリ全体を上げると node_modules や
+      # tools まで公開され、Pages の容量 (1 GB) も使う。
+      # ページを足したら、ここにも足す (外から参照されている URL を切らないこと)。
+      - name: assemble site
+        run: |
+          mkdir -p _site/docs
+          cp index.html calendar.html _site/
+          cp -r assets cal ics _site/
+          cp -r docs/images _site/docs/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v5
