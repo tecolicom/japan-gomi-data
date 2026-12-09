@@ -1,0 +1,48 @@
+code: "06204"
+handle: sakata
+name_ja: 酒田市
+source_type: pdf
+schedule_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/index.html
+calendar_urls:
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s01.files/2026gomi1.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s02.files/2026gomi2.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s03.files/2026gomi3.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s04.files/2026gomi4.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s05.files/2026gomi5.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s06.files/2026gomi6.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s07.files/2026gomi7.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s08.files/2026gomi8.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s09.files/2026gomi9.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s10.files/2026gomi10.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s11.files/2026gomi11.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s12.files/2026gomi12.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s13.files/2026gomi13.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s14.files/2026gomi14.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s15.files/2026gomi15.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_y16.files/2026gomi16.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_y17.files/2026gomi17.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_m18.files/2026gomi18.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_h19.files/2026gomi19.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_h20.files/2026gomi20.pdf
+  - https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_tobishima.files/2026gomitobishima.pdf
+verify_sources: []
+license: unknown
+difficulty: 4
+granularity: dates
+district_unit: 本土の地区番号1〜20と飛島地区
+district_count_approx: 21
+yearend: calendar-explicit
+surveyed_at: 2026-12-05
+notes: |-
+  【調査完了・未収録 2026-12-05】Codex (GPT-6)。レジストリ lookupMunicipality(酒田市) で handle=sakata / code=06204 を確認。対象期間は令和8年4月〜令和9年3月。
+  全21地区の公式ページを列挙し、リンク先PDFを全件取得・pdfplumberで検査した。21ファイルすべて1ページ、chars=0 / lines=0 / rects=0 / curves=0 / images=1。紙面全体が単一画像であり、アウトライン文字やベクタ罫線を持つPDFとは異なる。検索エンジンのOCR抽出文は原PDFの文字層を示す証拠ではない。
+  公式サイトのテキスト版・CSV・Excel検索とオープンデータ入口を調査したが、収集日程の機械可読な代替ソースは見つからなかった。ごみ排出量CSVは年間統計であり日程ではない。独立した日付レベルの照合ソースも未発見。見つからないことを不存在の断定とはしない。
+  住所から検索ページのHTMLには町丁目から地区ページへの対応がある。丁目を分割する例、※印付きの例外、地区単位の集合がある。地区番号1は旭新町・駅東1〜2丁目・浜田2丁目・東泉町1〜6丁目。町丁目への完全な展開とABR照合は未実施。
+  地区番号1の目視では5月の紙類資源を13日に変更する注記、1月1日は収集休みの注記がある。固定曜日から通年を推定してはいけない。
+  飛島のPDFは月・木曜朝8時までのステーション排出と、船の中継予定日および前日までの粗大ごみ置き場への排出を区別する。中継予定日を住民の収集日として配信してはいけない。し尿収集も掲載されるがごみ種別の正典に追加しない。
+  本土の資源物は飲料缶・びん・スプレー缶・金属等の同日収集。廃食用油はもやすごみと同日で正典に専用カテゴリが無いため、実装時は同日ラベルまたは除外を検討する。今回はtaxonomyも日程も生成していない。
+  通常の市PDFであり、オープンデータ入口のCC BY表記をこのPDFへ自動適用しない。将来収録する場合は日程の事実データを抽出し、紙面や説明文を丸ごと再配布しない。
+  AGENTS.md「ソースが機械可読でない…作らずに survey.yaml だけ残して終わる」と追加スキルPhase 1の画像PDF撤退条件に従い、日程収録は見送った。画像からOCRや全数目視転記をして確定日程として扱わない。調査再実行用のツールは tools/pdf-extractor/sakata/ に残す。
+  再開条件: 市から文字・ベクタ情報を保持したPDF、Excel/CSV、日付付きテキストを入手するか、画像抽出を許容する上流方針と独立検証手段を確立する。自治体への問い合わせ・第三者サービス取得は行っていない。
+  【再検討 2026-12-05】前段の画像PDFを理由とする撤退判断は早すぎたため撤回。Zennの秩父色抽出記事とトリアージ再評価記事、秩父広域・飯能・門真の実装を参照。地区1の4・5月を暦と固定座標+画素色で試作し、開発用の目視転記61日枠（27収集日）に一致。週行間隔と日祝赤数字の誤認を修正した後の較正結果であり、独立評価ではない。全地区・全期間、6週分割、飛島の意味分離、未知色停止は未検証。画像からの決定的抽出を検討中として日程は未収録のまま。詳細と再現コードは tools/pdf-extractor/sakata/README.md と probe-colors.py。
+  【収録 2026-12-06】色と暦による抽出を完成。本土20地区の全日付と、飛島の月・木曜ステーション排出のみの計21コース・180地域を収録。対象期間2026-04--2027-03。全20地区の8月・1月等1,574日枠を同一PDFの目視転記と照合し不一致0、再展開7,665日枠・4,585日付カテゴリ組で不一致0。独立ソース照合ではなく信頼度数値は付けない。新版・未知の配色は入力SHA-256の不一致で停止し再較正を要求。船便の中継予定日・し尿はICSから除外。広栄町三丁目の地区表記の矛盾、郡鏡と郡境の表記差はmeta.yamlに記録。前段の未収録・未検証の記述は調査時点の履歴であり、本段が現在の状態。
