@@ -1,12 +1,14 @@
 metadata:
   city: sakata
   course: "11"
-  course_name_ja: 地区番号11
+  course_name_ja: 相生町1〜2丁目・一番町・上本町・幸町1〜2丁目・新井田町・本町1〜3丁目・浜田1丁目・本楯地区
   areas:
     - name: 相生町一丁目
       machiaza_id: 062049-0001001
+      yomi: あいおいちょう1
     - name: 相生町二丁目
       machiaza_id: 062049-0001002
+      yomi: あいおいちょう2
     - name: 一番町
       machiaza_id: 062049-0045000
       yomi: いちばんちょう
@@ -15,20 +17,27 @@ metadata:
       yomi: かみほんちょう
     - name: 幸町一丁目
       machiaza_id: 062049-0117001
+      yomi: さいわいちょう1
     - name: 幸町二丁目
       machiaza_id: 062049-0117002
+      yomi: さいわいちょう2
     - name: 新井田町
       machiaza_id: 062049-0178000
       yomi: にいだちょう
     - name: 本町一丁目
       machiaza_id: 062049-0213001
+      yomi: ほんちょう1
     - name: 本町二丁目
       machiaza_id: 062049-0213002
+      yomi: ほんちょう2
     - name: 本町三丁目
       machiaza_id: 062049-0213003
+      yomi: ほんちょう3
     - name: 浜田一丁目
       machiaza_id: 062049-0187001
+      yomi: はまだ1
     - name: 本楯地区
+      yomi: もとたてちく
   period: 2026-04--2027-03
   source:
     source_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s11.html

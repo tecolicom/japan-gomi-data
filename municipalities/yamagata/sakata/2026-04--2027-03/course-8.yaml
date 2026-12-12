@@ -1,32 +1,44 @@
 metadata:
   city: sakata
   course: "8"
-  course_name_ja: 地区番号8
+  course_name_ja: 曙町1〜2丁目・東町1丁目・こあら1〜3丁目・新橋2〜5丁目・日の出町1〜2丁目・四ツ興野
   areas:
     - name: 曙町一丁目
       machiaza_id: 062049-0005001
+      yomi: あけぼのちょう1
     - name: 曙町二丁目
       machiaza_id: 062049-0005002
+      yomi: あけぼのちょう2
     - name: 東町一丁目
       machiaza_id: 062049-0037001
+      yomi: あずまちょう1
     - name: こあら一丁目
       machiaza_id: 062049-0106001
+      yomi: こあら1
     - name: こあら二丁目
       machiaza_id: 062049-0106002
+      yomi: こあら2
     - name: こあら三丁目
       machiaza_id: 062049-0106003
+      yomi: こあら3
     - name: 新橋二丁目
       machiaza_id: 062049-0136002
+      yomi: しんばし2
     - name: 新橋三丁目
       machiaza_id: 062049-0136003
+      yomi: しんばし3
     - name: 新橋四丁目
       machiaza_id: 062049-0136004
+      yomi: しんばし4
     - name: 新橋五丁目
       machiaza_id: 062049-0136005
+      yomi: しんばし5
     - name: 日の出町一丁目
       machiaza_id: 062049-0197001
+      yomi: ひのでちょう1
     - name: 日の出町二丁目
       machiaza_id: 062049-0197002
+      yomi: ひのでちょう2
     - name: 四ツ興野
       machiaza_id: 062049-0245000
       yomi: よつごや

@@ -1,7 +1,7 @@
 metadata:
   city: sakata
   course: "3"
-  course_name_ja: 地区番号3
+  course_name_ja: 泉町・北千日町・住吉町・千日町・西野町・光ケ丘1丁目・ゆたか1〜3丁目・田村・芦原・大割・下西割・上割（西荒瀬）・酒井新田（水口）
   areas:
     - name: 泉町
       machiaza_id: 062049-0042000
@@ -20,12 +20,16 @@ metadata:
       yomi: にしのまち
     - name: 光ケ丘一丁目
       machiaza_id: 062049-0195001
+      yomi: ひかりがおか1
     - name: ゆたか一丁目
       machiaza_id: 062049-0241001
+      yomi: ゆたか1
     - name: ゆたか二丁目
       machiaza_id: 062049-0241002
+      yomi: ゆたか2
     - name: ゆたか三丁目
       machiaza_id: 062049-0241003
+      yomi: ゆたか3
     - name: 田村（西荒瀬）
     - name: 芦原（西荒瀬）
     - name: 大割（西荒瀬）

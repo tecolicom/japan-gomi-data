@@ -1,12 +1,14 @@
 metadata:
   city: sakata
   course: "20"
-  course_name_ja: 地区番号20
+  course_name_ja: 郡鏡・飛鳥・砂越・砂越緑町
   areas:
     - name: 郡鏡
       note: 地区別ページ・PDFの原表記。住所別検索ページでは「平田地区郡境」と表記される。
     - name: 飛鳥
+      yomi: あすか
     - name: 砂越
+      yomi: さごし
     - name: 砂越緑町
   period: 2026-04--2027-03
   source:

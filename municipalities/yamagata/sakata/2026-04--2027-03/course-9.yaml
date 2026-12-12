@@ -1,20 +1,26 @@
 metadata:
   city: sakata
   course: "9"
-  course_name_ja: 地区番号9
+  course_name_ja: 北新橋1〜2丁目・新橋1丁目・富士見町1〜3丁目
   areas:
     - name: 北新橋一丁目
       machiaza_id: 062049-0093001
+      yomi: きたしんばし1
     - name: 北新橋二丁目
       machiaza_id: 062049-0093002
+      yomi: きたしんばし2
     - name: 新橋一丁目
       machiaza_id: 062049-0136001
+      yomi: しんばし1
     - name: 富士見町一丁目
       machiaza_id: 062049-0205001
+      yomi: ふじみちょう1
     - name: 富士見町二丁目
       machiaza_id: 062049-0205002
+      yomi: ふじみちょう2
     - name: 富士見町三丁目
       machiaza_id: 062049-0205003
+      yomi: ふじみちょう3
   period: 2026-04--2027-03
   source:
     source_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s09.html

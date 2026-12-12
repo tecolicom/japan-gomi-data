@@ -23,6 +23,12 @@ assert.equal(visualDays,expectedVisualDays);
 let days = 0, pairs = 0;
 const docs = readdirSync(join(OUT,PERIOD)).filter(f=>f.endsWith('.yaml')).map(f=>parse(readFileSync(join(OUT,PERIOD,f),'utf8')));
 checkDocs(docs);
+const courseNames = readJson(join(HERE,'course-names.json'));
+for (const doc of docs.filter(d=>d.metadata.course!=='tobishima')) assert.equal(doc.metadata.course_name_ja,courseNames[doc.metadata.course],'PDF header course name');
+const areas = docs.flatMap(d=>d.metadata.areas);
+assert.equal(areas.filter(a=>a.yomi).length,159,'ABR reading coverage');
+for (const [name,yomi] of [['駅東一丁目','えきひがし1'],['砂越','さごし'],['飛島地区','とびしまちく']]) assert.equal(areas.find(a=>a.name===name)?.yomi,yomi);
+assert.equal(areas.find(a=>a.name==='郡鏡').yomi,undefined,'Do not guess the disputed name');
 for (const doc of docs) {
   const id = doc.metadata.course;
   const island = id === 'tobishima';
@@ -36,10 +42,13 @@ for (const doc of docs) {
 const base = docs.find(d=>d.metadata.course==='20');
 const expected = expandRange(PERIOD,base.rules,base.overrides);
 const removed = structuredClone(base); removed.rules = removed.rules.filter(r=>r.category!=='paper');
+assert.notDeepEqual(removed.rules,base.rules,'removed: mutation changed the rules');
 assert(diffRange(PERIOD,removed.rules,removed.overrides,expected).length>0);
 const added = structuredClone(base); added.rules.push({category:'paper',pattern:'weekly',days:['SU']});
+assert.notDeepEqual(added.rules,base.rules,'added: mutation changed the rules');
 assert(diffRange(PERIOD,added.rules,added.overrides,expected).length>0);
 const wrong = structuredClone(base); wrong.rules.find(r=>r.category==='paper').category='plastic';
+assert.notDeepEqual(wrong.rules,base.rules,'wrong: mutation changed the rules');
 assert(diffRange(PERIOD,wrong.rules,wrong.overrides,expected).length>0);
 assert.equal(days,7665,'re-expansion day coverage');
 const guardTests = runGuardTests({raw,samples,docs});

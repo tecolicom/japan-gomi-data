@@ -4,6 +4,7 @@ metadata:
   course_name_ja: 飛島地区（ステーション収集のみ）
   areas:
     - name: 飛島地区
+      yomi: とびしまちく
   period: 2026-04--2027-03
   source:
     source_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_tobishima.html

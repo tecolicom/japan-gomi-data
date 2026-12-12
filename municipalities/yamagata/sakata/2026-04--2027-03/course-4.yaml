@@ -1,30 +1,38 @@
 metadata:
   city: sakata
   course: "4"
-  course_name_ja: 地区番号4
+  course_name_ja: 入船町・山居町1〜2丁目・千石町1〜2丁目・高見台1〜2丁目・堤町・若竹町1〜2丁目・若原町
   areas:
     - name: 入船町
       machiaza_id: 062049-0046000
       yomi: いりふねちょう
     - name: 山居町一丁目
       machiaza_id: 062049-0126001
+      yomi: さんきょまち1
     - name: 山居町二丁目
       machiaza_id: 062049-0126002
+      yomi: さんきょまち2
     - name: 千石町一丁目
       machiaza_id: 062049-0142001
+      yomi: せんごくちょう1
     - name: 千石町二丁目
       machiaza_id: 062049-0142002
+      yomi: せんごくちょう2
     - name: 高見台一丁目
       machiaza_id: 062049-0147001
+      yomi: たかみだい1
     - name: 高見台二丁目
       machiaza_id: 062049-0147002
+      yomi: たかみだい2
     - name: 堤町
       machiaza_id: 062049-0157000
       yomi: つつみちょう
     - name: 若竹町一丁目
       machiaza_id: 062049-0248001
+      yomi: わかたけちょう1
     - name: 若竹町二丁目
       machiaza_id: 062049-0248002
+      yomi: わかたけちょう2
     - name: 若原町
       machiaza_id: 062049-0250000
       yomi: わかはらちょう

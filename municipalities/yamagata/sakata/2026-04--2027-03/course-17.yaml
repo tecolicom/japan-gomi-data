@@ -1,9 +1,10 @@
 metadata:
   city: sakata
   course: "17"
-  course_name_ja: 地区番号17
+  course_name_ja: 観音寺・大沢
   areas:
     - name: 観音寺
+      yomi: かんのんじ
     - name: 大沢地区
   period: 2026-04--2027-03
   source:
