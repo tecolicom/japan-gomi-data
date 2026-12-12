@@ -80,3 +80,6 @@ footer { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--line);
 .course .hit { font-weight: bold; color: var(--ink); }
 .course small { font-size: 12px; }
 details.areas summary { cursor: pointer; }
+/* 利用者向けの備考 (notices) と拠点収集 */
+.notice { margin: 8px 0 0; padding: 7px 11px; border-left: 3px solid var(--sub); font-size: 13.5px; }
+.chip.site { outline: 2px dashed #fff; outline-offset: -3px; }

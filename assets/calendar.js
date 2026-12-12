@@ -40,11 +40,20 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   }
 
   // 収集の有無が確定できない区間。黙って空白にすると「収集なし」に見えるため明示する。
+  // categories を持つ区間は「その品目だけ」不明 (他の品目は表に出ている)。日のマスは塗らない。
   const unknown = d.unknown || [];
+  const labelOf = (c) => (d.labels[c] || { label: c }).label;
   document.getElementById('unknotes').innerHTML = unknown.map((u) =>
-    `<p class="unknote">⚠️ <b>${esc(jaDate(u.from))}〜${esc(jaDate(u.to))} は収集日が確定していません。</b>` +
-    `自治体の告知をご確認ください。<br><span class="why">${esc(u.reason)}</span></p>`).join('');
-  const isUnknown = (iso) => unknown.some((u) => u.from <= iso && iso <= u.to);
+    `<p class="unknote">⚠️ <b>${esc(jaDate(u.from))}〜${esc(jaDate(u.to))} は` +
+    `${u.categories ? esc(u.categories.map(labelOf).join('、')) + 'の' : ''}収集日が確定していません。</b>` +
+    `自治体の告知をご確認ください。<br><span class="why">${esc(u.reason)}</span></p>`).join('') +
+    // 利用者向けの備考 (コースと町全体)。categories 付きは品目名を添える
+    (d.notices || []).map((n) => `<p class="notice">※ ${n.categories ? `<b>${esc(n.categories.map(labelOf).join('、'))}:</b> ` : ''}` +
+      `${esc(n.text)}</p>`).join('');
+  const isUnknown = (iso) => unknown.some((u) => !u.categories && u.from <= iso && iso <= u.to);
+  // 拠点収集の品目 (日付 → category の集合)。チップに 📍 を付け、場所を title に出す
+  const siteOf = (iso, c) => (d.sites?.[iso] || []).find((s) => s.categories.includes(c));
+  const dayNotes = d.day_notes || {};
 
   function parsePeriod(p) {
     const m = /^(\d{4})-(\d{2})--(\d{4})-(\d{2})$/.exec(p || '');
@@ -79,7 +88,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   const ti = months.indexOf(tkey);
   if (ti >= 0) idx = ti;
 
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function monthTable(mi) {
     const [y, m] = months[mi].split('-').map(Number);
     const first = new Date(y, m - 1, 1), ndays = new Date(y, m, 0).getDate();
@@ -95,11 +104,15 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
       const dow = (first.getDay() + day - 1) % 7;
       const cats = days[iso] || [];
       const unk = isUnknown(iso);
-      html += `<td${unk ? ' class="unk" title="収集日が確定していません。自治体の告知をご確認ください"' : ''}>` +
+      const tip = unk ? '収集日が確定していません。自治体の告知をご確認ください' : (dayNotes[iso] || []).join('\n');
+      html += `<td${unk ? ' class="unk"' : ''}${tip ? ` title="${esc(tip)}"` : ''}>` +
         `<div class="dnum ${dow === 0 ? 'sun' : dow === 6 ? 'sat' : ''}">${day}</div>` +
         (cats.length ? `<div class="chips">${cats.map((c) => {
           const l = d.labels[c] || { short: c, label: c, color: '#888' };
-          return `<span class="chip" style="background:${l.color}" title="${esc(l.label)}">${esc(l.short)}</span>`;
+          const s = siteOf(iso, c);
+          return s
+            ? `<span class="chip site" style="background:${l.color}" title="${esc(`${l.label} (拠点: ${s.name}${s.hours ? ` ${s.hours}` : ''})`)}">📍${esc(l.short)}</span>`
+            : `<span class="chip" style="background:${l.color}" title="${esc(l.label)}">${esc(l.short)}</span>`;
         }).join('')}</div>` : '') + '</td>';
       col++;
     }

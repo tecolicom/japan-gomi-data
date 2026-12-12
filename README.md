@@ -53,6 +53,8 @@ handle は自治体の **lg.jp ドメイン**(`<種別>.<値>.lg.jp`、J-LIS/JPR
     **この範囲の外は展開しない** (裏付けの無い日付を作らないための境界)。範囲内でも収集の有無が
     一次ソースから確定できない区間は `unknown_periods` で宣言する — 休止を書かないことは
     「収集あり」の断定になってしまうため、断定も推測もせずに欠落を記録する。
+  - **利用者向けの備考・品目ごとの休止と不明・拠点での収集** (書き方は下の「course YAML の書き方 (例外と備考)」):
+    公式資料で分からない点は推測で埋めず、「不明」のまま備考に書いて公開する。
   - **⚠ 規則をそのまま使う利用者への注意: 同じ handle に収録期間が 2 つあるときは、期間で切り分けてから使う。**
     `course-*.yaml` が持つのは日付ではなく規則 (`weekly MO` 等) なので、2 期間ぶんの `rules` を
     1 つの配列に**連結すると、重なった月の日付が両方の規則に当たってカテゴリが混ざる**。
@@ -71,6 +73,48 @@ handle は自治体の **lg.jp ドメイン**(`<種別>.<値>.lg.jp`、J-LIS/JPR
 - `tools/txt-extractor/` — 自治体配布のテキスト版カレンダー (日付入り通年) からの抽出パイプライン
 - `tools/_lib/` — extractor 共通部品 (曜日/第n回目パース・categoriesOn 正典展開・コース畳み込み・照合と rule of three・レジストリ)。build-ics も同じ展開を使う
 - `tools/_template/` — 新自治体 extractor の雛形 (コピーして使う)
+
+### course YAML の書き方 (例外と備考)
+
+`schema/schedule.schema.json` / `schema/meta.schema.json` が正典。展開の解釈は `tools/_lib/schedule.mjs` の
+`dayDetail()` が唯一の実装で、build-ics と各 verify が共有する。
+
+```yaml
+# meta.yaml — 町全体の備考 (categories を付けると、その品目の収集日にだけ出る)
+notices:
+  - 祝日も通常どおり収集します (年末年始を除く)
+  - { text: 乾電池は収集日の定めがありません。役場へお問い合わせください, categories: [hazardous] }
+
+# course-*.yaml
+metadata:
+  areas:
+    - { name: 飯沼, note: 所属コースは公式資料から分からない (市へ問い合わせ中) }   # 地区の備考
+  notices:                                   # コースの備考 (meta.yaml の notices と同じ形)
+    - { text: カンは第1火曜, categories: [beverage_can] }
+rules:
+  - category: hazardous                      # 拠点での収集 (集会所・倉庫・支所など)
+    pattern: monthly_specific
+    dates: [2026-06-14, 2026-11-14]
+    site: { name: 付知町リサイクル倉庫, address: ..., hours: 8:30〜11:30 }
+    note: 有害ごみは年2回                   # その規則で収集する日の備考
+overrides:
+  - { date: 2026-11-03, cancelled: true, categories: [burnable], note: 祝日は可燃ごみの収集なし }  # 品目だけ休止
+  - { date: 2027-01-01, cancelled: true }    # 丸ごと休止 (従来どおり)
+unknown_periods:
+  - { from: 2026-12-29, to: 2027-01-03, reason: ..., categories: [burnable] }  # 品目だけ不明
+```
+
+- **備考の行き先**: `meta.yaml notices` (町全体・品目) / `metadata.notices` (コース) / `areas[].note` (地区) /
+  `rules[].note` と `overrides[].note` (その日) は、公開カレンダー (.ics) の各予定の `DESCRIPTION` に出る。
+  `meta.yaml` の `notes` は保守者向けで、公開しない。
+- **品目だけの休止** `overrides[].categories` は `cancelled: true` と組で書く。その品目を除いた残りは通常どおり
+  (monthly も落とさない)。`categories` の無い `cancelled: true` は従来どおりその日を丸ごと休止する。
+- **品目だけの不明** `unknown_periods[].categories` は、その品目を展開せず照合 (`diffRange`) からも外す。
+  他の品目は通常どおり展開する。.ics には品目名つきの案内 (⚠️) を別の予定として置く。
+- **拠点での収集** `rules[].site` は、ステーション (集積所) ではなく決まった場所へ持ち込む収集日。
+  照合 (`categoriesOn` / `expandRange`) では普通の収集日として数え、.ics では場所ごとに別の予定
+  (`📍 有害ごみ (付知町リサイクル倉庫)`、`LOCATION` に場所、`DESCRIPTION` に受付時間) にする。
+  コースの畳み込み (`signatureKey`) は拠点名が違えば別の日程として扱う。
 
 ### areas の読み(yomi)・町字ID ソース
 
@@ -169,7 +213,9 @@ ken_all で補完されるのは読みのみ。cache は `.gitignore` 対象な�
 - 鯖江市 — `sabae` (4コース) ※**未検証**(福井県OD の曜日データ由来。実際の収集日と照合できる公式カレンダーが無い)
 
 ## 検証
-`npm ci && npm test` で全データを schema + 語彙 + 相互整合で検証する。
+`npm ci && npm test` で全データを schema + 語彙 + 相互整合で検証し、`tools/` と `scripts/` の `*.test.mjs` を
+**すべて** UTC と Asia/Tokyo の 2 つのタイムゾーンで回す (`scripts/test-units.mjs` が集める。テストを足したら列挙は要らない)。
+extractor のテストで `cache/` (git 管理外) を読むものは、cache が無いと skip する。
 `npm run build:ics` で全日イベントの .ics を `ics/<handle>/` へ生成する。生成物はリポジトリに含めず、GitHub Pages のデプロイ時に生成して配信する (CI はビルド成功のみ検証)。
 
 ## 出典・免責
@@ -194,6 +240,11 @@ course 単位の取得メタは各 `course-*.yaml` の `metadata.source`(`pdf_ur
 - 例: 飯能 A-1 → `webcal://tecolicom.github.io/japan-gomi-data/ics/hanno/a1.ics`
 
 course-slug は小文字化 + 最初のハイフン除去 (A-1→a1)。
+
+予定の中身: ステーション収集は `🗑 可燃ごみ、…`、拠点での収集は `📍 有害ごみ (拠点名)` (場所ごとに別の予定。
+`LOCATION` に場所)、収集の有無が不明な区間は `⚠️ …自治体の告知をご確認ください`。
+備考 (町全体・コース・品目・地区・その日の注記) は各予定の `DESCRIPTION` に出る。
+同じ日のステーション収集と拠点収集は UID が別 (`…-<日付>` と `…-<日付>-site<n>`)。
 
 - **`ics/index.csv`** — 全コースの一覧表 (build:ics が生成)。列: 団体コード / 都道府県 / handle / 自治体名 /
   コース / コース名 / 対象地区 (「；」区切り) / ICS URL。**自治体コードや町名からコースを探すにはこれを引く**。

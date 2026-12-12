@@ -81,12 +81,19 @@
   実装は `tools/_lib/schedule.mjs` の `nthOfMonth`、日本語表記のパースは `tools/_lib/jp.mjs`
 - **「5 回目だけ無し」は `[1,2,3,4]` と書く** (除外構文が無いため)。現に使っている自治体は無い
 
-`overrides` は日付単位の例外。`tools/_lib/schedule.mjs` の `categoriesOn` が次のように扱う。
+`overrides` は日付単位の例外。`tools/_lib/schedule.mjs` の `dayDetail` (`categoriesOn` はその品目部分) が次のように扱う。
 
 | 書き方 | 効果 |
 |---|---|
 | `{date, cancelled: true}` | **その日は全休止**。category は見ない |
+| `{date, cancelled: true, categories}` | **その品目だけ休止**。残りは通常どおり (monthly も落とさない) |
 | `{date, category}` | **その日の monthly 系を丸ごと捨て**、weekly + この category を残す。複数品目があるなら**全部並べる** |
+
+`unknown_periods` に `categories` を付けると、その品目だけが「不明」になる (他の品目は展開する)。
+`rules[].site` を持つ規則は**拠点での収集** (ステーションではなく集会所・倉庫などへ持ち込む)。
+照合では普通の収集日として数え、.ics では別の予定 (📍) にする。
+**備考** (`notices` / `areas[].note` / `rules[].note` / `overrides[].note`) は利用者向けで .ics の DESCRIPTION に出る。
+`meta.yaml` の `notes` は保守者向けで公開しない。
 
 | 用語 | 意味 |
 |---|---|

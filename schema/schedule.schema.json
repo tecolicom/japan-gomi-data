@@ -48,6 +48,7 @@
                 "minLength": 1
               },
               "note": {
+                "description": "地区 (area) の注記。町名の補足 (番地の範囲など) と利用者向けの備考を兼ね、公開カレンダーにそのまま出る (例: 「所属コースは公式資料から不明」)",
                 "type": "string",
                 "minLength": 1
               },
@@ -117,6 +118,46 @@
               "maximum": 1
             }
           }
+        },
+        "notices": {
+          "description": "利用者向けの備考 (このコース)。公開カレンダー (ICS の DESCRIPTION 等) にそのまま出る。公式資料で分からない点は推測で埋めず「不明」と書いて公開する (例: 所属コースが資料から分からない町、日の定めが無い品目)。保守者向けのメモは meta.yaml の notes に書き、ここには書かない。文字列か {text, categories} で、categories を付けるとその品目の収集日にだけ出る",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "categories": {
+                    "description": "この備考を出す品目 (taxonomy の categories の部分集合)。省略すると全収集日に出る",
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            ]
+          }
         }
       }
     },
@@ -172,7 +213,33 @@
             }
           },
           "note": {
+            "description": "利用者向けの注記。この規則で収集する日の公開カレンダー (ICS の DESCRIPTION) に出る",
             "type": "string"
+          },
+          "site": {
+            "description": "拠点での収集。ステーション (集積所) ではなく、集会所・倉庫・支所など決まった場所へ住民が持ち込む収集日を表す。省略時はステーション収集。公開カレンダーでは別の予定 (📍) として出し、LOCATION に場所を入れる",
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "description": "拠点名 (一次ソースの表記。例「付知町リサイクル倉庫」)",
+                "type": "string",
+                "minLength": 1
+              },
+              "address": {
+                "description": "所在地。分かるときだけ",
+                "type": "string",
+                "minLength": 1
+              },
+              "hours": {
+                "description": "受付時間 (一次ソースの表記。例「8:30〜11:30」)。公開カレンダーは終日予定なので DESCRIPTION に出す",
+                "type": "string",
+                "minLength": 1
+              }
+            }
           }
         }
       }
@@ -200,9 +267,21 @@
             "type": "boolean"
           },
           "note": {
+            "description": "注記。休止しない品目が残る日と、category を足す日には公開カレンダーの DESCRIPTION に出る",
             "type": "string"
+          },
+          "categories": {
+            "description": "cancelled: true と組で使う。この品目だけを休止する (例: 祝日は可燃だけ休みでカン・ビンは収集)。省略すると、その日の収集を丸ごと休止",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
-        }
+        },
+        "description": "その日だけの例外。cancelled: true で休止 (categories を付けるとその品目だけ休止し、他の品目は通常どおり)。category を付けると「weekly + その category」で置き換える"
       }
     },
     "unknown_periods": {
@@ -234,6 +313,16 @@
           "source_url": {
             "type": "string",
             "format": "uri"
+          },
+          "categories": {
+            "description": "この品目だけ収集の有無が不明 (他の品目は通常どおり展開する)。省略すると区間内の全品目が不明",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         }
       }
