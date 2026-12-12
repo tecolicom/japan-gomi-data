@@ -1,12 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parsePage, cellsToSchedule } from './parse.mjs';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
+// cache/ は git 管理外 (make fetch で作る)。CI と fetch していない手元では skip する
+const noCache = (f) => (existsSync(join(HERE, 'cache', f)) ? false : `cache/${f} が無い (make fetch で取得)`);
 
-test('parsePage: 神奈川区あ〜えページの行と五十音前方補完', () => {
+test('parsePage: 神奈川区あ〜えページの行と五十音前方補完', { skip: noCache('kanagawa__a-e.html') }, () => {
   const html = readFileSync(join(HERE, 'cache/kanagawa__a-e.html'), 'utf8');
   const { rows, excluded } = parsePage(html);
   assert.equal(excluded.length, 0);
@@ -20,7 +22,7 @@ test('parsePage: 神奈川区あ〜えページの行と五十音前方補完', 
   assert.equal(asahigaoka.kana, 'あ');
 });
 
-test('parsePage: 南区は行ページの非公開町 (平楽) を除外リストに回す', () => {
+test('parsePage: 南区は行ページの非公開町 (平楽) を除外リストに回す', { skip: noCache('minami__hagyou.html') }, () => {
   const html = readFileSync(join(HERE, 'cache/minami__hagyou.html'), 'utf8');
   const { excluded } = parsePage(html);
   assert.deepEqual(excluded.map((e) => e.town), ['平楽']);

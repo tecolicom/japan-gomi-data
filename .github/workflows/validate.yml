@@ -9,5 +9,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      # 単体テストは scripts/test-units.mjs が UTC と Asia/Tokyo の両方で回す
       - run: npm test
       - run: npm run build:ics
+      # 配信物 (.ics / .json) が実行環境のタイムゾーンに依存しないこと。
+      # ランナーは UTC、利用者の手元は多くが Asia/Tokyo なので、両方で作って突き合わせる
+      - name: build:ics が TZ=Asia/Tokyo でも同じ結果になる
+        run: |
+          mv ics /tmp/ics-utc
+          TZ=Asia/Tokyo npm run build:ics
+          diff -r /tmp/ics-utc ics

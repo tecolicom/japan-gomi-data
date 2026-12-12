@@ -263,3 +263,72 @@ test('classifyRules: events が期間を覆っていなければ落とす', () =
   assert.throws(() => classifyRules({ dates, events: sparse, catOrder: ['burnable'] }),
     /events に .* が無い/);
 });
+
+// ---- 品目ごとの休止と不明 / 拠点収集 / 備考 ----
+import { dayDetail, expandDetail, unknownCategoriesOn, signatureKey } from './schedule.mjs';
+
+test('overrides: categories 付きの cancelled はその品目だけ休止する', () => {
+  // 片品村型: 祝日は可燃だけ休み、カン・ビンは収集。2026-11-03 (火) は文化の日
+  const rules = [
+    { category: 'burnable', pattern: 'weekly', days: ['TU', 'FR'] },
+    { category: 'beverage_can', pattern: 'monthly_nth', days: ['TU'], occurrences: [1] },
+  ];
+  const day = new Date(2026, 10, 3);
+  assert.deepEqual(categoriesOn(day, rules, []), ['burnable', 'beverage_can']);
+  const ov = [{ date: '2026-11-03', cancelled: true, categories: ['burnable'], note: '祝日は可燃ごみの収集なし' }];
+  // monthly (カン) は落とさない。品目だけの休止は「override の無い日」と同じ扱い
+  assert.deepEqual(categoriesOn(day, rules, ov), ['beverage_can']);
+  assert.deepEqual(dayDetail(day, rules, ov).notes, ['祝日は可燃ごみの収集なし']);
+  // 全品目を休止すれば収集なし
+  const all = [{ date: '2026-11-03', cancelled: true, categories: ['burnable', 'beverage_can'] }];
+  assert.deepEqual(categoriesOn(day, rules, all), []);
+  // categories の無い cancelled は従来どおり丸ごと休止
+  assert.deepEqual(categoriesOn(day, rules, [{ date: '2026-11-03', cancelled: true }]), []);
+  // 品目休止と category 追加が同じ日にあれば、追加の解釈 (weekly + category) のうえで休止を引く
+  const mix = [...ov, { date: '2026-11-03', category: 'hazardous' }];
+  assert.deepEqual(categoriesOn(day, rules, mix), ['hazardous']);
+});
+
+test('unknown_periods: categories 付きはその品目だけ不明にする', () => {
+  const rules = [
+    { category: 'burnable', pattern: 'weekly', days: ['TU'] },
+    { category: 'hazardous', pattern: 'weekly', days: ['TU'] },
+  ];
+  const unk = [{ from: '2026-11-01', to: '2026-11-30', reason: '乾電池の日は定めが無い', categories: ['hazardous'] }];
+  assert.equal(isUnknown('2026-11-03', unk), false); // 日全体は不明ではない
+  assert.deepEqual([...unknownCategoriesOn('2026-11-03', unk)], ['hazardous']);
+  const got = expandRange('2026-11--2026-12', rules, [], unk);
+  assert.deepEqual(got.get('2026-11-03'), ['burnable']);
+  assert.deepEqual(got.get('2026-12-01'), ['burnable', 'hazardous']); // 区間の外は通常どおり
+  // 照合でも不明な品目は数えない (ソースが主張しても欠落にしない)
+  const expected = new Map(got);
+  expected.set('2026-11-03', ['burnable', 'hazardous']);
+  assert.equal(diffRange('2026-11--2026-12', rules, [], expected, unk).length, 0);
+  // 不明でない品目の食い違いは検出する
+  expected.set('2026-11-10', ['hazardous']);
+  assert.equal(diffRange('2026-11--2026-12', rules, [], expected, unk).length, 1);
+});
+
+test('rule.site: 拠点収集を station と分けて返し、署名でも区別する', () => {
+  const site = { name: '付知町リサイクル倉庫', hours: '8:30〜11:30' };
+  const rules = [
+    { category: 'burnable', pattern: 'weekly', days: ['TU'], note: '朝8時30分まで' },
+    { category: 'hazardous', pattern: 'monthly_specific', dates: ['2026-11-03'], site, note: '年2回' },
+  ];
+  const dt = dayDetail(new Date(2026, 10, 3), rules, []);
+  assert.deepEqual(dt.categories, ['burnable', 'hazardous']); // 照合 (categoriesOn) には両方入る
+  assert.deepEqual(dt.station, ['burnable']);
+  assert.deepEqual(dt.sites, [{ category: 'hazardous', site, notes: ['年2回'] }]);
+  assert.deepEqual(dt.notes, ['朝8時30分まで']);
+  // site の無い規則の署名は従来と同じ文字列。site が違えば別コース
+  assert.equal(signatureKey([rules[0]]), 'burnable:TU::');
+  assert.notEqual(signatureKey([rules[1]]), signatureKey([{ ...rules[1], site: { name: '別の倉庫' } }]));
+  assert.equal(expandDetail('2026-11--2026-11', rules, [], []).get('2026-11-03').sites.length, 1);
+});
+
+test('courseDoc: notices は areas の後ろに置き、無ければ出さない', () => {
+  const base = { city: 'x', course: '1', areas: [], period: '2026-04--2027-03', source: { extracted_at: '2026-07-17' }, rules: [] };
+  assert.deepEqual(Object.keys(courseDoc({ ...base, notices: [] }).metadata), ['city', 'course', 'areas', 'period', 'source']);
+  assert.deepEqual(Object.keys(courseDoc({ ...base, notices: ['所属不明の町あり'] }).metadata),
+    ['city', 'course', 'areas', 'notices', 'period', 'source']);
+});

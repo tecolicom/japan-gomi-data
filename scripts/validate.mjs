@@ -71,8 +71,9 @@ for (const { handle, dir } of handles) {
     }
     fail(handle, 'meta.yaml がありません');
   }
-  else {
-    const meta = loadYaml(metaPath);
+  let meta = null;
+  if (existsSync(metaPath)) {
+    meta = loadYaml(metaPath);
     if (!metaV(meta)) fail(`${handle}/meta.yaml`, ajv.errorsText(metaV.errors));
     else if (meta.handle !== handle) fail(`${handle}/meta.yaml`, `handle "${meta.handle}" がディレクトリ名と不一致`);
   }
@@ -96,6 +97,12 @@ for (const { handle, dir } of handles) {
         }
       }
     }
+  }
+
+  // 利用者向けの備考 (meta.yaml notices) の categories は、その自治体の種別であること
+  const noticeCats = (ns) => (ns ?? []).flatMap((n) => (typeof n === 'string' ? [] : n.categories ?? []));
+  for (const c of noticeCats(meta?.notices)) {
+    if (!taxCats.has(c)) fail(`${handle}/meta.yaml`, `notices の category "${c}" が taxonomy に無い`);
   }
 
   // 品目辞典 (任意)。品目名から出し方を引く辞典で、収集日程とは別の資料。
@@ -203,6 +210,20 @@ for (const { handle, dir } of handles) {
       }
       for (const o of doc.overrides ?? []) {
         if (o.category != null && !taxCats.has(o.category)) fail(rel, `override category "${o.category}" が taxonomy に無い`);
+      }
+      // 品目だけの休止 (overrides.categories) は cancelled: true と組でしか意味を持たない。
+      // cancelled 無しで書くと「休止」とも「追加」とも読めるので落とす
+      for (const o of doc.overrides ?? []) {
+        if (!o.categories) continue;
+        if (o.cancelled !== true) fail(rel, `override ${iso(o.date)} の categories は cancelled: true と組で書く`);
+        if (o.category != null) fail(rel, `override ${iso(o.date)} に category と categories が両方ある (追加か休止か読めない)`);
+        for (const c of o.categories) if (!taxCats.has(c)) fail(rel, `override ${iso(o.date)} の categories "${c}" が taxonomy に無い`);
+      }
+      for (const u of doc.unknown_periods ?? []) {
+        for (const c of u.categories ?? []) if (!taxCats.has(c)) fail(rel, `unknown_periods の categories "${c}" が taxonomy に無い`);
+      }
+      for (const c of noticeCats(doc.metadata.notices)) {
+        if (!taxCats.has(c)) fail(rel, `notices の category "${c}" が taxonomy に無い`);
       }
     }
   }

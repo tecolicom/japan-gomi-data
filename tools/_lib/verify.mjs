@@ -1,6 +1,6 @@
 // 照合の共通部品: 期待日程との比較・確率的信頼度 (rule of three)・サンプリング。
 // 方法論は docs/opendata-sources.md「検証の考え方 (確率論的な信頼度)」を参照。
-import { expandRange, parsePeriod, isUnknown } from './schedule.mjs';
+import { expandRange, parsePeriod, isUnknown, unknownCategoriesOn } from './schedule.mjs';
 
 // 生成 course と「独立ソース由来の期待日程」を収録期間で比較する。
 // period: "YYYY-MM--YYYY-MM" / expected: Map<iso, string[]> (カテゴリ集合。順序不問)
@@ -14,7 +14,9 @@ export function diffRange(period, rules, overrides, expected, unknownPeriods) {
   const keys = new Set([...actual.keys(), ...[...expected.keys()].filter(inScope)]);
   const diffs = [];
   for (const k of [...keys].sort()) {
-    const a = new Set(actual.get(k) || []), e = new Set(expected.get(k) || []);
+    // 品目だけ不明な区間 (unknown_periods.categories) は、その品目を照合から外す
+    const unk = unknownCategoriesOn(k, unknownPeriods);
+    const a = new Set(actual.get(k) || []), e = new Set((expected.get(k) || []).filter((c) => !unk.has(c)));
     const miss = [...e].filter((c) => !a.has(c));
     const extra = [...a].filter((c) => !e.has(c));
     if (miss.length || extra.length) diffs.push({ date: k, missing: miss, extra });

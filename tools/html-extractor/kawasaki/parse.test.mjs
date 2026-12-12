@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseWeekly, parseMonthlyNth, parseTables } from './parse.mjs';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
+// cache/ は git 管理外 (make fetch で作る)。CI と fetch していない手元では skip する
+const noCache = (f) => (existsSync(join(HERE, 'cache', f)) ? false : `cache/${f} が無い (make fetch で取得)`);
 
 test('parseWeekly: 中黒区切り2曜日と単一曜日', () => {
   assert.deepEqual(parseWeekly('月曜・木曜'), ['MO', 'TH']);
@@ -17,7 +19,7 @@ test('parseMonthlyNth: 第n・n回目 曜', () => {
   assert.deepEqual(parseMonthlyNth('第2・4回目　火曜'), { occurrences: [2, 4], days: ['TU'] });
 });
 
-test('parseTables: 川崎区は1区・浅田の行を正しく拾う', () => {
+test('parseTables: 川崎区は1区・浅田の行を正しく拾う', { skip: noCache('kawasaki.html') }, () => {
   const html = readFileSync(join(HERE, 'cache/kawasaki.html'), 'utf8');
   const tables = parseTables(html);
   assert.equal(tables.length, 1, '川崎区ページは table 1つ');
@@ -32,7 +34,7 @@ test('parseTables: 川崎区は1区・浅田の行を正しく拾う', () => {
   assert.equal(asada.sodaiKanamono, '第2・4回目 火曜');
 });
 
-test('parseTables: 2区ページは区順に2 table (幸区35・中原区40)', () => {
+test('parseTables: 2区ページは区順に2 table (幸区35・中原区40)', { skip: noCache('saiwai-nakahara.html') }, () => {
   const html = readFileSync(join(HERE, 'cache/saiwai-nakahara.html'), 'utf8');
   const tables = parseTables(html);
   assert.equal(tables.length, 2);
