@@ -1,0 +1,71 @@
+metadata:
+  city: nakatsugawa
+  course: "15"
+  course_name_ja: 川上地区
+  areas:
+    - name: 川上
+      yomi: かわうえ
+      machiaza_id: 212067-0010000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.nakatsugawa.lg.jp/material/files/group/56/R8keihokutiku.pdf
+    extracted_at: 2026-12-12
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(中津川市「ごみ収集カレンダー」令和8年度 中津地区・恵北地区の年間表 PDF。数字がアウトライン図形のため、字の形を目で数字を付けた見本と比べて読む。expandRange 再展開で全365日を自己照合。英語版 PDF (別組版・テキスト層あり) と全コース全日で照合。年末年始は「年末年始業務のご案内」ページと照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_specific
+    dates:
+      - 2026-04-01
+      - 2026-05-06
+      - 2026-06-03
+      - 2026-07-01
+      - 2026-08-05
+      - 2026-09-02
+      - 2026-10-07
+      - 2026-11-04
+      - 2026-12-02
+      - 2027-01-06
+      - 2027-02-03
+      - 2027-03-03
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-04-06
+      - 2026-05-04
+      - 2026-06-01
+      - 2026-07-06
+      - 2026-08-03
+      - 2026-09-07
+      - 2026-10-05
+      - 2026-11-02
+      - 2026-12-07
+      - 2027-01-04
+      - 2027-02-01
+      - 2027-03-01
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-04-22
+      - 2026-07-22
+      - 2026-10-28
+      - 2027-01-27
+  - category: metal
+    pattern: monthly_specific
+    dates: *a1
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始休業 (燃えるごみ)
