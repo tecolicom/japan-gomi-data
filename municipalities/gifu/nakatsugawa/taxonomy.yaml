@@ -1,0 +1,49 @@
+# 中津川市。「ごみの出し方」リーフレット (令和8年度) の区分:
+#   燃えるごみ / 燃えないごみ / 資源ごみ (カン類・ビン類・ペットボトル類) / 有害ごみ /
+#   硬質ごみ (鉄塊類・パイプ類・電線・導線・鋼板類など) / 大型ごみ (申込制のため rules 対象外)
+# 年間表は 資源・硬質・有害 (中津地区) / 資源・硬質 (恵北地区) を 1 行にまとめ、同じ日に出す。
+# 資源ごみの 3 品目は正典語彙へ 1 対 1。硬質ごみは metal (金属ごみ) に当て、表示名を市の区分名にする。
+# スプレー缶・ガスライターは市の区分では「有害ごみ」に含まれるので、spray_can は立てない。
+# どの語彙も市の 1 区分にだけ対応するので、表示名がほかの区分の日に出ることはない。
+categories:
+  - burnable
+  - non_burnable
+  - pet_bottle
+  - beverage_can
+  - glass_bottle
+  - hazardous
+  - metal
+overrides:
+  burnable:
+    label: 燃えるごみ
+    short: 燃える
+  non_burnable:
+    label: 燃えないごみ
+    short: 燃えない
+  pet_bottle:
+    label: ペットボトル類
+    short: ペット
+  beverage_can:
+    label: カン類
+    short: カン
+  glass_bottle:
+    label: ビン類
+    short: ビン
+  hazardous:
+    label: 有害ごみ
+    short: 有害
+  metal:
+    label: 硬質ごみ
+    short: 硬質
+groups:
+  - label: 資源ごみ
+    short: 資源
+    members: [beverage_can, glass_bottle, pet_bottle]
+  - label: 資源・硬質・有害ごみ
+    short: 資源硬質有害
+    members: [beverage_can, glass_bottle, pet_bottle, metal, hazardous]
+    note: 中津地区 (コース 1〜12) の年間表の行の名前。恵北地区は有害ごみが別の日なので適用されない
+  - label: 資源・硬質ごみ
+    short: 資源硬質
+    members: [beverage_can, glass_bottle, pet_bottle, metal]
+    note: 恵北地区 (コース 13〜19) の年間表の行の名前
