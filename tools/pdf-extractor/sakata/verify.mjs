@@ -42,10 +42,13 @@ for (const doc of docs) {
 const base = docs.find(d=>d.metadata.course==='20');
 const expected = expandRange(PERIOD,base.rules,base.overrides);
 const removed = structuredClone(base); removed.rules = removed.rules.filter(r=>r.category!=='paper');
+assert.notDeepEqual(removed.rules,base.rules,'removed: mutation changed the rules');
 assert(diffRange(PERIOD,removed.rules,removed.overrides,expected).length>0);
 const added = structuredClone(base); added.rules.push({category:'paper',pattern:'weekly',days:['SU']});
+assert.notDeepEqual(added.rules,base.rules,'added: mutation changed the rules');
 assert(diffRange(PERIOD,added.rules,added.overrides,expected).length>0);
 const wrong = structuredClone(base); wrong.rules.find(r=>r.category==='paper').category='plastic';
+assert.notDeepEqual(wrong.rules,base.rules,'wrong: mutation changed the rules');
 assert(diffRange(PERIOD,wrong.rules,wrong.overrides,expected).length>0);
 assert.equal(days,7665,'re-expansion day coverage');
 const guardTests = runGuardTests({raw,samples,docs});
