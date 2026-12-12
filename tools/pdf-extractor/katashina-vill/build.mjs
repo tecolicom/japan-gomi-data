@@ -92,6 +92,9 @@ function areaOf(town) {
   if (parent) {
     const hit = abrRows.filter((r) => r.type === '3' && r.oaza === `大字${parent}` && r.koaza === `字${town}`);
     if (hit.length !== 1) throw new Error(`ABR: 大字${parent} 字${town} が ${hit.length} 件`);
+    // 注意: 群馬県版 ABR の小字のカナは小書き仮名を大きく書く (1,939 件中 1 件しか小書きが無い)。
+    // 登戸「ノボツト」・栗生「クリユウ」はそのせいで「のぼっと」「くりゅう」と思われるが、
+    // 公式の読みが確かめられないので ABR のまま使う (meta.yaml の注記)。
     const kana = stripPrefix(hit[0].koazaKana, 'アザ');
     if (hit[0].koazaKana && !kana) throw new Error(`ABR: 字${town} の読み "${hit[0].koazaKana}" が「アザ」で始まらない`);
     return { name: town, ...(kana ? { yomi: kata2hira(kana) } : {}), machiaza_id: `${LG_CODE}-${hit[0].id}`, note: `大字${parent}` };
