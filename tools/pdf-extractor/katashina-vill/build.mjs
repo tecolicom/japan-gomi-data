@@ -16,7 +16,7 @@ import { parseFootnotes, parseBurnable, parseNth, parseResource, parseHolidays, 
 import {
   CACHE, FILES, PERIOD, FISCAL_YEAR, EDITION_JA, SCHEDULE_PDF, SCHEDULE_PDF_SHA256, YEAREND_PAGE,
   RULE_LINES, YEAREND_BANNER, STATION_TABLE, STATION_FOOTNOTES, RESOURCE_HEADING, RESOURCE_DATES,
-  COLUMN_MAP, CAT_ORDER, courseOf, KOAZA_PARENT,
+  COLUMN_MAP, CAT_ORDER, courseOf, KOAZA_PARENT, YOMI_FIX,
 } from './sources.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -86,18 +86,30 @@ const abrRows = (() => {
 const oazaRows = abrRows.filter((r) => r.type === '1');
 if (oazaRows.length === 0) throw new Error('ABR に片品村の大字が無い');
 const stripPrefix = (s, p) => (s.startsWith(p) ? s.slice(p.length) : null);
+const foldSmallKana = (s) => s.replace(/[ぁぃぅぇぉゃゅょっゎ]/g,
+  (c) => 'あいうえおやゆよつわ'['ぁぃぅぇぉゃゅょっゎ'.indexOf(c)]);
+// YOMI_FIX のどれもが、日程表の行政区として実際に使われること
+for (const t of Object.keys(YOMI_FIX)) {
+  if (!STATION_TABLE.some((r) => r.towns.includes(t))) throw new Error(`YOMI_FIX: ${t} が日程表に無い`);
+}
 
 function areaOf(town) {
   const parent = KOAZA_PARENT[town];
   if (parent) {
     const hit = abrRows.filter((r) => r.type === '3' && r.oaza === `大字${parent}` && r.koaza === `字${town}`);
     if (hit.length !== 1) throw new Error(`ABR: 大字${parent} 字${town} が ${hit.length} 件`);
-    // 注意: 群馬県版 ABR の小字のカナは小書き仮名を大きく書く (1,939 件中 1 件しか小書きが無い)。
-    // 登戸「ノボツト」・栗生「クリユウ」はそのせいで「のぼっと」「くりゅう」と思われるが、
-    // 公式の読みが確かめられないので ABR のまま使う (meta.yaml の注記)。
+    // 群馬県版 ABR の小字のカナは小書き仮名を大きく書く (1,939 件中 1 件しか小書きが無い)。
+    // 小書きの大小だけが違う読みは YOMI_FIX で差し替える (根拠は sources.mjs と meta.yaml)。
     const kana = stripPrefix(hit[0].koazaKana, 'アザ');
     if (hit[0].koazaKana && !kana) throw new Error(`ABR: 字${town} の読み "${hit[0].koazaKana}" が「アザ」で始まらない`);
-    return { name: town, ...(kana ? { yomi: kata2hira(kana) } : {}), machiaza_id: `${LG_CODE}-${hit[0].id}`, note: `大字${parent}` };
+    let yomi = kana ? kata2hira(kana) : null;
+    if (YOMI_FIX[town]) {
+      if (!yomi || foldSmallKana(YOMI_FIX[town]) !== yomi) {
+        throw new Error(`YOMI_FIX: ${town} の "${YOMI_FIX[town]}" は ABR の "${yomi}" と小書き仮名の大小以外も違う`);
+      }
+      yomi = YOMI_FIX[town];
+    }
+    return { name: town, ...(yomi ? { yomi } : {}), machiaza_id: `${LG_CODE}-${hit[0].id}`, note: `大字${parent}` };
   }
   const hit = oazaRows.filter((r) => r.oaza === `大字${town}`);
   if (hit.length !== 1) throw new Error(`ABR: 大字${town} が ${hit.length} 件`);

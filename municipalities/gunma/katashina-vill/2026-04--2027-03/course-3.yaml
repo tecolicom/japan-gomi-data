@@ -4,7 +4,7 @@ metadata:
   course_name_ja: 3区
   areas:
     - name: 栗生
-      yomi: くりゆう
+      yomi: くりゅう
       machiaza_id: 104434-0011118
       note: 大字花咲
     - name: 栃久保
@@ -12,7 +12,7 @@ metadata:
       machiaza_id: 104434-0011150
       note: 大字花咲
     - name: 登戸
-      yomi: のぼつと
+      yomi: のぼっと
       machiaza_id: 104434-0011144
       note: 大字花咲
     - name: 針山
