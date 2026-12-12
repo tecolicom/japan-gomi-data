@@ -1,7 +1,7 @@
 metadata:
   city: sakata
   course: "12"
-  course_name_ja: 地区番号12
+  course_name_ja: 寿町・中央西町・中央東町・中町1〜3丁目・二番町・日吉町1〜2丁目・船場町1〜2丁目・中平田地区・上田地区
   areas:
     - name: 寿町
       machiaza_id: 062049-0112000
@@ -14,21 +14,28 @@ metadata:
       yomi: ちゅうおうひがしちょう
     - name: 中町一丁目
       machiaza_id: 062049-0174001
+      yomi: なかまち1
     - name: 中町二丁目
       machiaza_id: 062049-0174002
+      yomi: なかまち2
     - name: 中町三丁目
       machiaza_id: 062049-0174003
+      yomi: なかまち3
     - name: 二番町
       machiaza_id: 062049-0183000
       yomi: にばんちょう
     - name: 日吉町一丁目
       machiaza_id: 062049-0198001
+      yomi: ひよしちょう1
     - name: 日吉町二丁目
       machiaza_id: 062049-0198002
+      yomi: ひよしちょう2
     - name: 船場町一丁目
       machiaza_id: 062049-0206001
+      yomi: ふなばちょう1
     - name: 船場町二丁目
       machiaza_id: 062049-0206002
+      yomi: ふなばちょう2
     - name: 中平田地区
     - name: 上田地区
   period: 2026-04--2027-03

@@ -1,9 +1,10 @@
 metadata:
   city: sakata
   course: "14"
-  course_name_ja: 地区番号14
+  course_name_ja: 大町・東栄町・末広町・東大町1〜2丁目・東中の口町・緑町・若浜町
   areas:
     - name: 大町
+      yomi: おおまち
     - name: 東栄町
       machiaza_id: 062049-0163000
       yomi: とうえいちょう
@@ -12,8 +13,10 @@ metadata:
       yomi: すえひろちょう
     - name: 東大町一丁目
       machiaza_id: 062049-0192001
+      yomi: ひがしおおまち1
     - name: 東大町二丁目
       machiaza_id: 062049-0192002
+      yomi: ひがしおおまち2
     - name: 東中の口町
       machiaza_id: 062049-0193000
       yomi: ひがしなかのくちまち

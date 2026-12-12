@@ -1,25 +1,32 @@
 metadata:
   city: sakata
   course: "7"
-  course_name_ja: 地区番号7
+  course_name_ja: 上安町1〜3丁目・広栄町1〜2丁目・下安町・西荒瀬地区・新堀地区・広野地区・東平田地区
   areas:
     - name: 上安町一丁目
       machiaza_id: 062049-0082001
+      yomi: かみやすちょう1
     - name: 上安町二丁目
       machiaza_id: 062049-0082002
+      yomi: かみやすちょう2
     - name: 上安町三丁目
       machiaza_id: 062049-0082003
+      yomi: かみやすちょう3
     - name: 広栄町一丁目
       machiaza_id: 062049-0109001
+      yomi: こうえいちょう1
     - name: 広栄町二丁目
       machiaza_id: 062049-0109002
+      yomi: こうえいちょう2
     - name: 下安町
       machiaza_id: 062049-0132000
       yomi: しもやすちょう
     - name: 西荒瀬地区
       note: 地区3の田村・芦原・大割・下西割・上割および酒井新田（水口）を除く。公式の地区別ページも確認すること。
     - name: 新堀地区
+      yomi: にいぼりちく
     - name: 広野地区
+      yomi: ひろのちく
     - name: 東平田地区
   period: 2026-04--2027-03
   source:

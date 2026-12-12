@@ -1,29 +1,38 @@
 metadata:
   city: sakata
   course: "1"
-  course_name_ja: 地区番号1
+  course_name_ja: 旭新町・駅東1〜2丁目・浜田2丁目・東泉町1〜6丁目
   areas:
     - name: 旭新町
       machiaza_id: 062049-0028000
       yomi: あさひしんまち
     - name: 駅東一丁目
       machiaza_id: 062049-0049001
+      yomi: えきひがし1
     - name: 駅東二丁目
       machiaza_id: 062049-0049002
+      yomi: えきひがし2
     - name: 浜田二丁目
       machiaza_id: 062049-0187002
+      yomi: はまだ2
     - name: 東泉町一丁目
       machiaza_id: 062049-0191001
+      yomi: ひがしいずみちょう1
     - name: 東泉町二丁目
       machiaza_id: 062049-0191002
+      yomi: ひがしいずみちょう2
     - name: 東泉町三丁目
       machiaza_id: 062049-0191003
+      yomi: ひがしいずみちょう3
     - name: 東泉町四丁目
       machiaza_id: 062049-0191004
+      yomi: ひがしいずみちょう4
     - name: 東泉町五丁目
       machiaza_id: 062049-0191005
+      yomi: ひがしいずみちょう5
     - name: 東泉町六丁目
       machiaza_id: 062049-0191006
+      yomi: ひがしいずみちょう6
   period: 2026-04--2027-03
   source:
     source_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s01.html

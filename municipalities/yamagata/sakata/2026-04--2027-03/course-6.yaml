@@ -1,28 +1,39 @@
 metadata:
   city: sakata
   course: "6"
-  course_name_ja: 地区番号6
+  course_name_ja: 飯森山1〜3丁目・京田1丁目・錦町1〜5丁目・浜中地区・黒森地区・十坂地区
   areas:
     - name: 飯森山一丁目
       machiaza_id: 062049-0038001
+      yomi: いいもりやま1
     - name: 飯森山二丁目
       machiaza_id: 062049-0038002
+      yomi: いいもりやま2
     - name: 飯森山三丁目
       machiaza_id: 062049-0038003
+      yomi: いいもりやま3
     - name: 京田一丁目
       machiaza_id: 062049-0100001
+      yomi: きょうでん1
     - name: 錦町一丁目
       machiaza_id: 062049-0180001
+      yomi: にしきちょう1
     - name: 錦町二丁目
       machiaza_id: 062049-0180002
+      yomi: にしきちょう2
     - name: 錦町三丁目
       machiaza_id: 062049-0180003
+      yomi: にしきちょう3
     - name: 錦町四丁目
       machiaza_id: 062049-0180004
+      yomi: にしきちょう4
     - name: 錦町五丁目
       machiaza_id: 062049-0180005
+      yomi: にしきちょう5
     - name: 浜中地区
+      yomi: はまなかちく
     - name: 黒森地区
+      yomi: くろもりちく
     - name: 十坂地区
   period: 2026-04--2027-03
   source:

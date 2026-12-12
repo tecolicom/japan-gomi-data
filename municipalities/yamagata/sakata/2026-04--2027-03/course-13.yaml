@@ -1,24 +1,32 @@
 metadata:
   city: sakata
   course: "13"
-  course_name_ja: 地区番号13
+  course_name_ja: 亀ケ崎1〜7丁目・みずほ1丁目
   areas:
     - name: 亀ケ崎一丁目
       machiaza_id: 062049-0083001
+      yomi: かめがさき1
     - name: 亀ケ崎二丁目
       machiaza_id: 062049-0083002
+      yomi: かめがさき2
     - name: 亀ケ崎三丁目
       machiaza_id: 062049-0083003
+      yomi: かめがさき3
     - name: 亀ケ崎四丁目
       machiaza_id: 062049-0083004
+      yomi: かめがさき4
     - name: 亀ケ崎五丁目
       machiaza_id: 062049-0083005
+      yomi: かめがさき5
     - name: 亀ケ崎六丁目
       machiaza_id: 062049-0083006
+      yomi: かめがさき6
     - name: 亀ケ崎七丁目
       machiaza_id: 062049-0083007
+      yomi: かめがさき7
     - name: みずほ一丁目
       machiaza_id: 062049-0221001
+      yomi: みずほ1
   period: 2026-04--2027-03
   source:
     source_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s13.html

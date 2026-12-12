@@ -1,7 +1,7 @@
 metadata:
   city: sakata
   course: "2"
-  course_name_ja: 地区番号2
+  course_name_ja: 北浜町・古湊町・高砂1〜4丁目・浜松町・光ケ丘2〜5丁目・松美町・南遊佐地区
   areas:
     - name: 北浜町
       machiaza_id: 062049-0252000
@@ -11,23 +11,31 @@ metadata:
       yomi: こみなとちょう
     - name: 高砂一丁目
       machiaza_id: 062049-0146001
+      yomi: たかさご1
     - name: 高砂二丁目
       machiaza_id: 062049-0146002
+      yomi: たかさご2
     - name: 高砂三丁目
       machiaza_id: 062049-0146003
+      yomi: たかさご3
     - name: 高砂四丁目
       machiaza_id: 062049-0146004
+      yomi: たかさご4
     - name: 浜松町
       machiaza_id: 062049-0189000
       yomi: はままつちょう
     - name: 光ケ丘二丁目
       machiaza_id: 062049-0195002
+      yomi: ひかりがおか2
     - name: 光ケ丘三丁目
       machiaza_id: 062049-0195003
+      yomi: ひかりがおか3
     - name: 光ケ丘四丁目
       machiaza_id: 062049-0195004
+      yomi: ひかりがおか4
     - name: 光ケ丘五丁目
       machiaza_id: 062049-0195005
+      yomi: ひかりがおか5
     - name: 松美町
       machiaza_id: 062049-0218000
       yomi: まつみちょう

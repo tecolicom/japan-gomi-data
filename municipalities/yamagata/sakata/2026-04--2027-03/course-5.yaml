@@ -1,22 +1,29 @@
 metadata:
   city: sakata
   course: "5"
-  course_name_ja: 地区番号5
+  course_name_ja: 緑ケ丘1〜2丁目・宮野浦1〜3丁目・若宮町1〜2丁目
   areas:
     - name: 緑ケ丘一丁目
       machiaza_id: 062049-0222001
+      yomi: みどりがおか1
     - name: 緑ケ丘二丁目
       machiaza_id: 062049-0222002
+      yomi: みどりがおか2
     - name: 宮野浦一丁目
       machiaza_id: 062049-0230001
+      yomi: みやのうら1
     - name: 宮野浦二丁目
       machiaza_id: 062049-0230002
+      yomi: みやのうら2
     - name: 宮野浦三丁目
       machiaza_id: 062049-0230003
+      yomi: みやのうら3
     - name: 若宮町一丁目
       machiaza_id: 062049-0251001
+      yomi: わかみやちょう1
     - name: 若宮町二丁目
       machiaza_id: 062049-0251002
+      yomi: わかみやちょう2
   period: 2026-04--2027-03
   source:
     source_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s05.html

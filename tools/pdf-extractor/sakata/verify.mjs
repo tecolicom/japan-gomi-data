@@ -23,6 +23,12 @@ assert.equal(visualDays,expectedVisualDays);
 let days = 0, pairs = 0;
 const docs = readdirSync(join(OUT,PERIOD)).filter(f=>f.endsWith('.yaml')).map(f=>parse(readFileSync(join(OUT,PERIOD,f),'utf8')));
 checkDocs(docs);
+const courseNames = readJson(join(HERE,'course-names.json'));
+for (const doc of docs.filter(d=>d.metadata.course!=='tobishima')) assert.equal(doc.metadata.course_name_ja,courseNames[doc.metadata.course],'PDF header course name');
+const areas = docs.flatMap(d=>d.metadata.areas);
+assert.equal(areas.filter(a=>a.yomi).length,159,'ABR reading coverage');
+for (const [name,yomi] of [['駅東一丁目','えきひがし1'],['砂越','さごし'],['飛島地区','とびしまちく']]) assert.equal(areas.find(a=>a.name===name)?.yomi,yomi);
+assert.equal(areas.find(a=>a.name==='郡鏡').yomi,undefined,'Do not guess the disputed name');
 for (const doc of docs) {
   const id = doc.metadata.course;
   const island = id === 'tobishima';

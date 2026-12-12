@@ -26,7 +26,14 @@ export function districtAreas(here, slug, towns) {
     const matches = towns.filter(t => t.oaza === (m ? m[1] : name) && t.chome_number === (m ? KANJI.indexOf(m[2])+1 : null));
     if (matches.length === 1) {
       area.machiaza_id = `${matches[0].lg}-${matches[0].id}`;
-      if (matches[0].kana && !m) area.yomi = matches[0].kana;
+      if (matches[0].kana) area.yomi = matches[0].kana + (m ? String(KANJI.indexOf(m[2])+1) : '');
+    }
+    if (!area.yomi) {
+      // Multiple koaza may share one oaza reading; do not assign an ambiguous town ID.
+      const base = name.replace(/地区$/, '');
+      const candidates = towns.filter(t=>t.oaza===base && !t.chome_number);
+      const readings = [...new Set(candidates.map(t=>t.kana).filter(Boolean))];
+      if (readings.length===1 && candidates.every(t=>t.kana)) area.yomi = readings[0] + (name.endsWith('地区') ? 'ちく' : '');
     }
     return area;
   });

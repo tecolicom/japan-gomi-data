@@ -1,14 +1,19 @@
 metadata:
   city: sakata
   course: "19"
-  course_name_ja: 地区番号19
+  course_name_ja: 山元・田沢・中野俣・北俣・山谷・楢橋
   areas:
     - name: 山元
+      yomi: やまもと
     - name: 田沢
+      yomi: たざわ
     - name: 中野俣
     - name: 北俣
+      yomi: きたまた
     - name: 山谷
+      yomi: やまや
     - name: 楢橋
+      yomi: ならはし
   period: 2026-04--2027-03
   source:
     source_url: https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_h19.html

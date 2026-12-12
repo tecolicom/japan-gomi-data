@@ -1,28 +1,36 @@
 metadata:
   city: sakata
   course: "15"
-  course_name_ja: 地区番号15
+  course_name_ja: あきほ町・東町2丁目・大宮町1〜4丁目・こがね町1〜2丁目・仁助谷地・東大町3丁目・東両羽町・松原南・みずほ2丁目・遊摺部・両羽町
   areas:
     - name: あきほ町
       machiaza_id: 062049-0004000
       yomi: あきほちょう
     - name: 東町二丁目
       machiaza_id: 062049-0037002
+      yomi: あずまちょう2
     - name: 大宮町一丁目
       machiaza_id: 062049-0063001
+      yomi: おおみやちょう1
     - name: 大宮町二丁目
       machiaza_id: 062049-0063002
+      yomi: おおみやちょう2
     - name: 大宮町三丁目
       machiaza_id: 062049-0063003
+      yomi: おおみやちょう3
     - name: 大宮町四丁目
       machiaza_id: 062049-0063004
+      yomi: おおみやちょう4
     - name: こがね町一丁目
       machiaza_id: 062049-0111001
+      yomi: こがねちょう1
     - name: こがね町二丁目
       machiaza_id: 062049-0111002
+      yomi: こがねちょう2
     - name: 仁助谷地
     - name: 東大町三丁目
       machiaza_id: 062049-0192003
+      yomi: ひがしおおまち3
     - name: 東両羽町
       machiaza_id: 062049-0194000
       yomi: ひがしりょううちょう
@@ -31,7 +39,9 @@ metadata:
       yomi: まつばらみなみ
     - name: みずほ二丁目
       machiaza_id: 062049-0221002
+      yomi: みずほ2
     - name: 遊摺部
+      yomi: ゆするべ
     - name: 両羽町
       machiaza_id: 062049-0247000
       yomi: りょううちょう

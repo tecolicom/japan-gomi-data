@@ -1,10 +1,11 @@
 metadata:
   city: sakata
   course: "10"
-  course_name_ja: 地区番号10
+  course_name_ja: 大浜1丁目・御成町・北今町・北里町・北新町1〜2丁目・栄町・南新町1〜2丁目・南千日町・北平田地区
   areas:
     - name: 大浜一丁目
       machiaza_id: 062049-0060001
+      yomi: おおはま1
     - name: 御成町
       machiaza_id: 062049-0068000
       yomi: おなりちょう
@@ -16,15 +17,19 @@ metadata:
       yomi: きたざとちょう
     - name: 北新町一丁目
       machiaza_id: 062049-0094001
+      yomi: きたしんまち1
     - name: 北新町二丁目
       machiaza_id: 062049-0094002
+      yomi: きたしんまち2
     - name: 栄町
       machiaza_id: 062049-0120000
       yomi: さかえちょう
     - name: 南新町一丁目
       machiaza_id: 062049-0224001
+      yomi: みなみしんまち1
     - name: 南新町二丁目
       machiaza_id: 062049-0224002
+      yomi: みなみしんまち2
     - name: 南千日町
       machiaza_id: 062049-0225000
       yomi: みなみせんにちちょう
