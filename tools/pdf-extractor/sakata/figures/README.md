@@ -8,6 +8,7 @@
 |---|---|---|---|
 | sixth-week-august.png | [酒田地区番号1・令和8年度](https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s01.files/2026gomi1.pdf) | 2026年8月 | (0, 2360, 640, 2920) |
 | two-categories-october.png | [八幡地区番号17・令和8年度](https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_y17.files/2026gomi17.pdf) | 2026年10月と注記 | (1280, 2374, 1920, 2920) |
+| course-name-header.png | [酒田地区番号5・令和8年度](https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/gomi_cl_s05.files/2026gomi5.pdf) | 紙面上部の見出し | 150dpi で (0, 0, 2481, 212) を切り出し、幅 1600px に縮小 |
 
 ## 6週目の分割表示
 
@@ -20,3 +21,9 @@
 ![地区17の10月。21日は青と橙の双色で、下の注記にも資源物と紙類資源の同日収集とある](two-categories-october.png)
 
 10月21日は資源物と紙類資源をともに収集する。日付マークが1つでも単一カテゴリとは限らず、青・橙の両方を保持する。紙面下の注記も併せて引用した。
+
+## コース名の出典
+
+![地区5の紙面上部。地区番号5の右に収集地区名の欄があり、緑ケ丘1〜2丁目・宮野浦1〜3丁目・若宮町1〜2丁目とある](course-name-header.png)
+
+コース名は、紙面右上の「収集地区名」の欄から取った。地区番号だけでは住民が自分のコースを見分けにくいため。
