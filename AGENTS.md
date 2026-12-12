@@ -17,6 +17,7 @@ municipalities/<都道府県romaji>/<handle>/
   taxonomy.yaml          その自治体の種別語彙 (schema/categories.yaml の部分集合)
   facts.yaml             任意。利用者向けの読み物断片 (出典必須)
   bunbetsu-jiten.yaml    任意。品目辞典 (品目名 → 出し方)。日程とは別の資料
+  research/              任意。調査記録 (仕組みの手がかり・画像・検証の記録)。画像は CC BY 4.0 の対象外
   <収録期間>/course-*.yaml  日程本体
 ```
 
