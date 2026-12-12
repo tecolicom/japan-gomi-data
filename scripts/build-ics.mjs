@@ -5,7 +5,8 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, statSync, existsSy
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as yamlParse } from 'yaml';
-import { expandRange, PERIOD_RE, parsePeriod, iso, pad2 as pad } from '../tools/_lib/schedule.mjs';
+import { expandDetail, PERIOD_RE, parsePeriod, iso, pad2 as pad } from '../tools/_lib/schedule.mjs';
+import { fold, normNotices, noticesFor, description } from './ics-notes.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const loadYaml = (p) => yamlParse(readFileSync(p, 'utf8'), {
@@ -20,13 +21,15 @@ const vocab = loadYaml(join(ROOT, 'schema/categories.yaml')).categories;
 const labelOf = (cat, taxOv) => taxOv?.[cat]?.label ?? vocab[cat]?.label ?? cat;
 
 // (handle, slug) ごとに全年度の VEVENT を集約
-const muniDir = join(ROOT, 'municipalities');
-const OUT = join(ROOT, 'ics');
+// 入出力先はテスト (scripts/build-ics.test.mjs) が一時ディレクトリへ差し替える
+const muniDir = process.env.GOMI_MUNI_DIR || join(ROOT, 'municipalities');
+const OUT_BASE = process.env.GOMI_OUT_DIR || ROOT;
+const OUT = join(OUT_BASE, 'ics');
 if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
 // cal/<handle>/<slug>/index.html — コースごとの収集カレンダーのページ (パスがパーマリンク)。
 // 描画は assets/calendar.{css,js} に共通化し、ここでは薄い HTML だけを書く
 // (全国 5 万コース規模でも 1 ページ約 2 KB に収める)。
-const CAL_OUT = join(ROOT, 'cal');
+const CAL_OUT = join(OUT_BASE, 'cal');
 if (existsSync(CAL_OUT)) rmSync(CAL_OUT, { recursive: true, force: true });
 const CAL_TEMPLATE = readFileSync(join(ROOT, 'scripts/calendar-page.html'), 'utf8');
 // cal/<handle>/index.html — 自治体のページ。町名からコースを探せる。描画は assets/city.js、
@@ -52,6 +55,7 @@ for (const { handle, dir, pref } of handles) {
   if (!existsSync(join(dir, 'meta.yaml'))) continue;
   const meta = loadYaml(join(dir, 'meta.yaml'));
   const taxOv = (loadYaml(join(dir, 'taxonomy.yaml')).overrides) || {};
+  const cityNotices = normNotices(meta.notices);
   // slug -> { courseLabel, dtstamp, events: [{day,next,title}] }
   const bySlug = new Map();
 
@@ -97,27 +101,76 @@ for (const { handle, dir, pref } of handles) {
         // 照合用の一次ソース URL (コース別 PDF を優先。無ければ自治体の掲載ページ)
         sourceUrl: m.source?.pdf_url || m.source?.source_url || meta.source?.schedule_url || '',
       });
-      for (const [key, cats] of expandRange(m.period, rules, overrides, unknown)) {
+      // 備考: コース → 町全体の順。地区の注記は「どの町についての話か」を添えて全予定に出す
+      // (購読者は自分の町がどれかを知っている。所属コース不明などの注記を見落とさせない)
+      const notices = [...normNotices(m.notices), ...cityNotices];
+      const areaNotes = (m.areas || []).filter((a) => a.note).map((a) => `${a.name}: ${a.note}`);
+      rec.notices = notices;
+      for (const [key, dt] of expandDetail(m.period, rules, overrides, unknown)) {
         const d = new Date(key + 'T00:00:00');
-        rec.events.push({
-          day: ymd(d),
-          next: ymd(new Date(d.getTime() + 86400000)),
-          title: '🗑 ' + cats.map((c) => labelOf(c, taxOv)).join('、'),
-          cats,
-        });
+        const day = ymd(d), next = ymd(new Date(d.getTime() + 86400000));
+        // ステーション収集の予定。拠点収集が無い日は categories をそのまま使う
+        // (従来の SUMMARY と 1 文字も変えないため。categories は重複を含みうる)
+        const stationCats = dt.sites.length ? dt.station : dt.categories;
+        if (stationCats.length) {
+          rec.events.push({
+            day, next, cats: dt.categories,
+            title: '🗑 ' + stationCats.map((c) => labelOf(c, taxOv)).join('、'),
+            desc: description({ dayNotes: dt.notes, notices: noticesFor(notices, stationCats), areaNotes }),
+            dayNotes: dt.notes,
+          });
+        }
+        // 拠点収集は場所ごとに別の予定にする。ステーションに出してよい日と取り違えないよう、
+        // SUMMARY の記号 (📍) と場所名で区別し、LOCATION に場所を入れる
+        const bySite = new Map();
+        for (const e of dt.sites) {
+          if (!bySite.has(e.site.name)) bySite.set(e.site.name, { site: e.site, cats: [], notes: [] });
+          const g = bySite.get(e.site.name);
+          g.cats.push(e.category);
+          for (const n of e.notes) if (!g.notes.includes(n)) g.notes.push(n);
+        }
+        let n = 0;
+        for (const { site, cats, notes } of bySite.values()) {
+          n++;
+          rec.events.push({
+            day, next, uidSuffix: `-site${n}`,
+            cats: stationCats.length || n > 1 ? [] : dt.categories, // days (JSON) には 1 日 1 度だけ載せる
+            siteCats: cats, site,
+            title: `📍 ${cats.map((c) => labelOf(c, taxOv)).join('、')} (${site.name})`,
+            location: site.address ? `${site.name} ${site.address}` : site.name,
+            desc: description({
+              head: [
+                `拠点での収集です。集積所 (ステーション) ではなく、${site.name} へお持ちください。`,
+                ...(site.address ? [`所在地: ${site.address}`] : []),
+                ...(site.hours ? [`受付: ${site.hours}`] : []),
+              ],
+              dayNotes: notes, notices: noticesFor(notices, cats), areaNotes,
+            }),
+            dayNotes: notes,
+          });
+        }
       }
       // 不明区間は収集日を出さない代わりに、確認を促す案内を 1 件置く。
       // 黙って消すと「収集なし」に見えるため (収集ありの断定と同じ誤り)。
+      // 品目だけが不明な区間 (categories) は、その品目名を見出しに出す。
+      // 同じ日に通常の収集予定があるので UID を分ける。
+      let un = 0;
       for (const u of unknown) {
         const from = new Date(iso(u.from) + 'T00:00:00'), to = new Date(iso(u.to) + 'T00:00:00');
+        const partial = u.categories?.length ? u.categories : null;
         rec.events.push({
           day: ymd(from),
           next: ymd(new Date(to.getTime() + 86400000)),
           lastDay: ymd(to),
-          title: '⚠️ 収集日は自治体の告知をご確認ください',
+          uidSuffix: partial ? `-unknown${++un}` : '',
+          title: partial
+            ? `⚠️ ${partial.map((c) => labelOf(c, taxOv)).join('、')}の収集日は自治体の告知をご確認ください`
+            : '⚠️ 収集日は自治体の告知をご確認ください',
           cats: [],
           unknown: true,
+          unknownCats: partial,
           note: u.reason,
+          desc: description({ dayNotes: [u.reason], notices: partial ? noticesFor(notices, partial) : [], areaNotes }),
         });
       }
       bySlug.set(slug, rec);
@@ -131,11 +184,13 @@ for (const { handle, dir, pref } of handles) {
     L.push('X-WR-TIMEZONE:Asia/Tokyo');
     for (const ev of rec.events) {
       L.push('BEGIN:VEVENT');
-      L.push(`UID:gomi-${handle}-${rec.course}-${ev.day}@city.tecoli.com`);
+      L.push(`UID:gomi-${handle}-${rec.course}-${ev.day}${ev.uidSuffix ?? ''}@city.tecoli.com`);
       L.push(`DTSTAMP:${rec.dtstamp}`);
       L.push(`DTSTART;VALUE=DATE:${ev.day}`);
       L.push(`DTEND;VALUE=DATE:${ev.next}`);
       L.push(`SUMMARY:${esc(ev.title)}`);
+      if (ev.location) L.push(fold(`LOCATION:${esc(ev.location)}`));
+      if (ev.desc) L.push(fold(`DESCRIPTION:${esc(ev.desc)}`));
       L.push('END:VEVENT');
     }
     L.push('END:VCALENDAR');
@@ -143,7 +198,7 @@ for (const { handle, dir, pref } of handles) {
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, `${slug}.ics`), L.join('\r\n') + '\r\n');
     // 同名 .json — カレンダービュー (calendar.html) 用。日付→種別キーと自治体別ラベル・色
-    const usedCats = [...new Set(rec.events.flatMap((ev) => ev.cats))];
+    const usedCats = [...new Set(rec.events.flatMap((ev) => [...ev.cats, ...(ev.siteCats ?? []), ...(ev.unknownCats ?? [])]))];
     const isoDay = (y) => `${y.slice(0, 4)}-${y.slice(4, 6)}-${y.slice(6, 8)}`;
     writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({
       city: meta.name_ja, pref, handle,
@@ -161,8 +216,27 @@ for (const { handle, dir, pref } of handles) {
       ...(rec.events.some((ev) => ev.unknown) ? {
         unknown: rec.events.filter((ev) => ev.unknown).map((ev) => ({
           from: isoDay(ev.day), to: isoDay(ev.lastDay), reason: ev.note,
+          ...(ev.unknownCats ? { categories: ev.unknownCats } : {}),
         })),
       } : {}),
+      // 以下は該当するデータがあるときだけ出す (既存の .json を変えないため)
+      // 拠点収集: 日付 → [{categories, name, address?, hours?}]。days にも同じ品目が入っている
+      ...(rec.events.some((ev) => ev.site) ? {
+        sites: rec.events.filter((ev) => ev.site).reduce((acc, ev) => {
+          (acc[isoDay(ev.day)] ||= []).push({ categories: ev.siteCats, ...ev.site });
+          return acc;
+        }, {}),
+      } : {}),
+      // その日の注記 (rule.note / override.note)
+      ...(rec.events.some((ev) => !ev.unknown && ev.dayNotes?.length) ? {
+        day_notes: rec.events.filter((ev) => !ev.unknown && ev.dayNotes?.length).reduce((acc, ev) => {
+          const k = isoDay(ev.day);
+          acc[k] = [...new Set([...(acc[k] || []), ...ev.dayNotes])];
+          return acc;
+        }, {}),
+      } : {}),
+      // コースと町全体の備考 ({text, categories?})
+      ...(rec.notices?.length ? { notices: rec.notices } : {}),
     }) + '\n');
     if (!/^[a-z0-9-]+$/.test(handle) || !/^[a-z0-9-]+$/.test(slug)) {
       throw new Error(`パスに使えない handle / course: ${handle}/${slug}`);
