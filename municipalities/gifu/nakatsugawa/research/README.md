@@ -49,7 +49,7 @@
 | 06_tsukechi_jan_en_10.png | 同 英語版「Jan 10」 | 同上 (05 と対で使う) |
 | 07_ku_names_course4_5.png / 08_ku_names_course8.png | 自治会の区名の地区欄 | 住所に対応しない地区名の例 |
 
-画像の権利は [docs/research/README.md](../README.md#画像の権利) を参照 (中津川市の著作物。CC BY 4.0 の対象外)。
+**画像の権利:** `images/` の画像は中津川市の資料から描画・切り出したもので、著作権は中津川市にある。リポジトリの CC BY 4.0 の対象外。記事などに転載するときは市に確認する。
 
 ## 独立検証の記録
 - [verify-report.md](verify-report.md) — PR #14 の 19 コースを、公式資料から独立に作った正解表と照合した記録。
