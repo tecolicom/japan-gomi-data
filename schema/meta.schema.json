@@ -23,6 +23,30 @@
       "type": "array",
       "description": "運用ルールや来年更新時の注意 (人間可読)。可燃は休日も収集/資源は祝日休止 等、データだけでは表せない事項を残す",
       "items": { "type": "string" }
+    },
+    "notices": {
+      "type": "array",
+      "minItems": 1,
+      "description": "利用者向けの備考 (町全体。categories を付けると品目の備考)。公開カレンダー (ICS の DESCRIPTION 等) にそのまま出る。公式資料で分からない点は推測で埋めず「不明」と書いて公開する (例: 所属コースが資料から分からない町、日の定めが無い品目)。保守者向けのメモは notes に書き、ここには書かない。文字列か {text, categories} で、categories を付けるとその品目の収集日にだけ出る",
+      "items": {
+        "anyOf": [
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "categories": {
+                "type": "array", "minItems": 1, "uniqueItems": true,
+                "items": { "type": "string", "minLength": 1 },
+                "description": "この備考を出す品目 (taxonomy の categories の部分集合)。省略すると全収集日に出る"
+              },
+              "source_url": { "type": "string", "format": "uri" }
+            }
+          }
+        ]
+      }
     }
   }
 }
