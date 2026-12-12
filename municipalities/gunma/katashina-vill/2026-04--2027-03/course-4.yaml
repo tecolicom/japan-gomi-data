@@ -1,0 +1,82 @@
+metadata:
+  city: katashina-vill
+  course: "4"
+  course_name_ja: 4区
+  areas:
+    - name: 穴沢
+      yomi: あなざわ
+      machiaza_id: 104434-0013111
+      note: 大字東小川
+    - name: 上小川
+      yomi: かみおがわ
+      machiaza_id: 104434-0013124
+      note: 大字東小川
+    - name: 下小川
+      yomi: しもおがわ
+      machiaza_id: 104434-0013103
+      note: 大字東小川
+    - name: 中井
+      yomi: なかい
+      machiaza_id: 104434-0013136
+      note: 大字東小川
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 ゴミ・資源 収集日程表
+    source_url: https://www.vill.katashina.gunma.jp/gaiyou/kakuka/nourin/files/r8gominittei.pdf
+    extracted_at: 2026-12-12
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (画像 PDF の表を 2 系統で目視転記し、全セル一致を確かめた。規則を内閣府の祝日一覧と広報かたしな令和8年12月号の年末年始表で実日付に落とした。照合: 広報の年末年始表 6 日 × 8 地区で不一致 0、一般廃棄物処理実施計画の収集頻度と月ごとの回数で不一致 0、資源収集の見出しの規則と日付 12 個が一致。日程表と独立に日付を並べた資料は公開されていない。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days: &a1
+      - WE
+    occurrences: &a2
+      - 1
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: pet_bottle
+    pattern: monthly_nth
+    days: &a3
+      - SA
+    occurrences: &a4
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days: *a3
+    occurrences: *a4
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 祝日 (こどもの日) のため可燃ゴミは収集しない
+  - date: 2026-08-11
+    cancelled: true
+    note: 祝日 (山の日) のため可燃ゴミは収集しない
+  - date: 2026-11-03
+    cancelled: true
+    note: 祝日 (文化の日) のため可燃ゴミは収集しない
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始休止 (広報かたしな令和8年12月号)
+  - date: 2027-02-23
+    cancelled: true
+    note: 祝日 (天皇誕生日) のため可燃ゴミは収集しない
+unknown_periods:
+  - from: 2026-09-22
+    to: 2026-09-22
+    reason: 2026-09-22 は内閣府の一覧で「休日」(国民の休日・振替休日)。日程表は「可燃ゴミの収集日が祝日の場合は収集しません」とだけ書き、休日を含むかが一次ソースから確定できない
