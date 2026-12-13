@@ -26,6 +26,7 @@
 | ファイル | 何の正典か |
 |---|---|
 | `survey.yaml` | **調査記録**。一次ソースの所在・形式・罠。収録前に書き、収録後も残す |
+| `README.md` (front matter あり) | **調査記録の新形式** (移行中)。front matter に survey.yaml の項目、本文 (Markdown) に notes を書く。survey.yaml とは**どちらか一方**だけ置く。読み込みは `tools/_lib/survey.mjs` に 1 本化してある。今は中津川市・片品村だけ。方針の草案は PR #20 |
 | `meta.yaml` | **運用ルールと検証記録**。祝日・年末年始の扱い、確率的信頼度 |
 | `taxonomy.yaml` | **その自治体の語彙**。`schema/categories.yaml` の部分集合 + `groups` (市の呼称) |
 | `facts.yaml` | **読み物断片** (任意)。出典必須 |

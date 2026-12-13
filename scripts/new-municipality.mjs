@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lookupMunicipality } from '../tools/_lib/registry.mjs';
 import { PERIOD_RE } from '../tools/_lib/schedule.mjs';
+import { loadSurveyRecord } from '../tools/_lib/survey.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const KINDS = ['html', 'pdf', 'csv', 'txt', 'api'];
@@ -55,9 +56,8 @@ const prefDir = join(ROOT, 'municipalities', pref);
 if (existsSync(prefDir)) {
   const codes = new Set();
   for (const h of readdirSync(prefDir).filter((h) => statSync(join(prefDir, h)).isDirectory())) {
-    const sv = join(prefDir, h, 'survey.yaml');
-    if (!existsSync(sv)) continue;
-    const m = /^code:\s*'?(\d{2})/m.exec(readFileSync(sv, 'utf8'));
+    // 調査記録は README.md (front matter) か survey.yaml。どちらでも code を読む
+    const m = /^(\d{2})/.exec(String(loadSurveyRecord(join(prefDir, h))?.data?.code ?? ''));
     if (m) codes.add(m[1]);
   }
   const mine = String(reg.code).slice(0, 2);
@@ -70,8 +70,9 @@ if (existsSync(prefDir)) {
 const muniDir = join(ROOT, 'municipalities', pref, handle);
 mkdirSync(muniDir, { recursive: true });
 const surveyPath = join(muniDir, 'survey.yaml');
-if (existsSync(surveyPath)) {
-  console.log(`既存: ${surveyPath} (触らない — 調査済みの内容を読むこと)`);
+const existingSurvey = loadSurveyRecord(muniDir);
+if (existingSurvey) {
+  console.log(`既存: ${existingSurvey.path} (触らない — 調査済みの内容を読むこと)`);
 } else {
   writeFileSync(surveyPath,
     '# 収集日データの公開状況サーベイ (正典)。docs/triage/ はここから生成される。\n' +

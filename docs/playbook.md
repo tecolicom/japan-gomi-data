@@ -18,7 +18,7 @@
 
 ## 1. ソース調査 (30 分で見切る)
 
-**まず `municipalities/<県>/<handle>/survey.yaml` を見る** — triage 済みの自治体なら一次ソース URL・形式・粒度・
+**まず `municipalities/<県>/<handle>/survey.yaml` (新形式の町では `README.md` の front matter と本文) を見る** — triage 済みの自治体なら一次ソース URL・形式・粒度・
 罠・運用ルールが既に書いてある (調査の大半を省略できる)。無い自治体は以下の手順で調査し、
 結果を survey.yaml として書き残す (docs/triage/ の県別 YAML・CSV は `scripts/triage-csv.mjs` で再生成)。
 
