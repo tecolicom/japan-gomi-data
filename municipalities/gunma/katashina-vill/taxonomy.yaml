@@ -1,0 +1,39 @@
+# 片品村。日程表の列を正典語彙へ割り当てる (語彙追加なし)。
+#  可燃ゴミ = burnable
+#  カン・その他 (同じ日。袋は別々) = beverage_can (カン) / non_burnable (その他: 金属類・陶器類・化粧品のビン・割れたガラス)
+#  ビン (生ビン・その他のビン。コンテナに出す) = glass_bottle
+#  資源収集 (毎月第4土曜、地区の集会所などの拠点) = pet_bottle (ペットボトル) / paper (古紙類・紙パック)
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。どのラベルも、その語彙が出るすべての日に正しい。
+categories:
+  - burnable
+  - non_burnable
+  - beverage_can
+  - glass_bottle
+  - pet_bottle
+  - paper
+overrides:
+  burnable:
+    label: 可燃ゴミ
+    short: 可燃
+  non_burnable:
+    # 日程表の列名は「カン・その他」の「その他」。中身は分別表の「金属類のみ・陶器類のみ・化粧品のビン・割れたガラス」、
+    # 一般廃棄物処理実施計画の区分では「不燃ごみ」(金属類・陶器類・スプレー缶・化粧品用ビン・ガラス類)。
+    # 以前の表示名「その他 (金属・陶器・ガラス類)」はサイトの月表示の日付マスで切れたので短くした (2026-12-12)
+    label: その他（不燃）
+    short: その他
+  beverage_can:
+    label: カン
+    short: カン
+  glass_bottle:
+    label: ビン
+    short: ビン
+  paper:
+    label: 古紙類・紙パック
+    short: 古紙
+groups:
+  - label: カン・その他
+    members: [beverage_can, non_burnable]
+    note: 日程表の列名。同じ日に、カンとその他を別々の袋で出す
+  - label: 資源収集
+    members: [pet_bottle, paper]
+    note: 毎月第4土曜。ゴミステーションではなく、地区ごとの集会所などの拠点に出す
