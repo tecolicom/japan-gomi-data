@@ -6,4 +6,8 @@
 「rules + overrides を年度射影ではなく生成規則にする」という**現行スキーマを否定する内容**で、
 未実装のまま置かれている。これを現行方針と誤読して schema を変え始めないこと。
 
+2026-12-13 に、7 月以降の収録で分かったことを入れた改訂版
+`2026-12-13-meta-rule-format-revision.md` を足した (これも未採用)。被覆率の判定スクリプトは
+`meta-rule-coverage/` にある。
+
 採用済みの設計は `docs/` 直下にある (例: `docs/2026-08-10-contributor-onboarding-design.md`)。
