@@ -1,10 +1,10 @@
 // 「ごみの日データ 使いやすさスコア」を triage 台帳から算出する。
 // 規則は docs/opendata-quality-index.md が正典。unknown は保守値+estimated フラグ。
 // 使い方: node scripts/triage-score.mjs [--csv docs/triage/scores.csv]
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse as yamlParse } from 'yaml';
+import { loadSurveyRecord, surveyRow } from '../tools/_lib/survey.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 
@@ -70,14 +70,14 @@ function score(r) {
 }
 
 const MUNI = join(ROOT, 'municipalities');
-const { statSync, existsSync } = await import('node:fs');
+const { statSync } = await import('node:fs');
 const isDir = (p) => statSync(p).isDirectory();
 const rows = [];
 for (const pref of readdirSync(MUNI).filter((p) => isDir(join(MUNI, p)))) {
   for (const h of readdirSync(join(MUNI, pref)).filter((h) => isDir(join(MUNI, pref, h)))) {
-    const sp = join(MUNI, pref, h, 'survey.yaml');
-    if (!existsSync(sp)) continue;
-    const r = yamlParse(readFileSync(sp, 'utf8'));
+    const rec = loadSurveyRecord(join(MUNI, pref, h));
+    if (!rec) continue;
+    const r = surveyRow(rec);
     const s = score(r);
     rows.push({ pref, code: r.code, handle: r.handle, name_ja: r.name_ja, population: r.population,
                 source_type: r.source_type, ...s });

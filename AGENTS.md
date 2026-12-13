@@ -13,6 +13,7 @@
 ```
 municipalities/<都道府県romaji>/<handle>/
   survey.yaml            収集日データの公開状況サーベイ (収録前の調査記録。収録後も残す)
+  README.md              新形式の調査記録 (front matter = survey.yaml の項目、本文 = notes)。survey.yaml とどちらか一方
   meta.yaml              自治体メタ + 更新に必要な情報源 + 運用ルール + 検証記録
   taxonomy.yaml          その自治体の種別語彙 (schema/categories.yaml の部分集合)
   facts.yaml             任意。利用者向けの読み物断片 (出典必須)

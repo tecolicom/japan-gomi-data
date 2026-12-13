@@ -35,7 +35,7 @@ node -e "import('./tools/_lib/registry.mjs').then(async m => console.log(await m
    既存データが照合の基準になるので、停止点も承認項目も本書とは別になる。
    **2026-08-21 に skip は 0 になった。** 再び 0 でなくなったら放置しない。
 
-5. `municipalities/<pref>/<handle>/survey.yaml` があれば読む。
+5. `municipalities/<pref>/<handle>/survey.yaml` (新形式の町では `README.md`) があれば読む。
    **survey の記述を鵜呑みにしない。** 誤りは 4 件見つかっている。
 
    | survey の記述 | 実際 |
@@ -251,7 +251,7 @@ notes:
    **ラベルは、その語彙が出るすべての日に正しい名前にする。** 収集日の違う区分をまとめたなら、
    どちらか一方の名前を付けない (ふじみ野市は「プラスチック」「紙類」に直した)。区別が消えることは
    `meta.yaml` に書く
-3. `survey.yaml` に「【収録済 YYYY-MM-DD】…」を追記する。調べて分かった街の特徴も、
+3. `survey.yaml` に「【収録済 YYYY-MM-DD】…」を追記する (新形式の `README.md` の町では、冒頭の「収録」の行と「経緯」に 1 行足し、詳細は meta.yaml に書く)。調べて分かった街の特徴も、
    1 と同じく書いておく (撤退するときも同じ)
 4. **ここまでをコミットしてから**通す。`make regen` は build を実際に走らせるので、
    対象自治体に未コミットの変更があると実行を拒否する (作業を壊さないため)。

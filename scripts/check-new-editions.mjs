@@ -15,6 +15,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse as yamlParse } from 'yaml';
 import { parse as parseHtml } from 'node-html-parser';
+import { loadSurveyRecord } from '../tools/_lib/survey.mjs';
 
 const ROOT = 'municipalities';
 const OUT = process.argv.includes('--out')
@@ -52,11 +53,12 @@ async function resolveTarget(m) {
   let watchUrl = null;
   let source = 'survey.schedule_url';
   try {
-    const survey = yamlParse(await readFile(join(m.dir, 'survey.yaml'), 'utf-8'));
-    watchUrl = survey?.schedule_url ?? null;
+    // 調査記録は README.md (front matter) か survey.yaml (tools/_lib/survey.mjs)
+    watchUrl = loadSurveyRecord(m.dir)?.data?.schedule_url ?? null;
   } catch {
-    /* survey 無しは想定内 (sabae / kamifurano-town / kawasaki / yokohama) */
+    /* 読めない調査記録は validate が落とす。ここでは meta に回す */
   }
+  /* 調査記録無しは想定内 (sabae / kamifurano-town / kawasaki / yokohama) */
   if (!watchUrl) {
     // survey が無い自治体でも meta.yaml の index_url は案内ページを指している。
     // course の出典 (PDF/CSV 直リンク) へ落ちる前にこれを試す —

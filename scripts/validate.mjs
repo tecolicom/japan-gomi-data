@@ -5,6 +5,7 @@ import { parse as yamlParse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { PERIOD_RE, parsePeriod, iso } from '../tools/_lib/schedule.mjs';
+import { loadSurveyRecord } from '../tools/_lib/survey.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 // schema/*.json は $schema: draft/2020-12 を使うため Ajv2020 が必要 (plain Ajv は draft-07 のみ)
@@ -43,29 +44,42 @@ if (existsSync(muniDir)) {
 }
 
 let surveyOnly = 0;
+const surveyFormats = { readme: 0, yaml: 0 };
 for (const { handle, dir } of handles) {
 
   // survey.yaml は収録後も調査記録の正典として残る。下の分岐は「meta が無いとき」しか
   // 読まないため、収録済み自治体の survey.yaml は誰も検査していなかった
   // (notes への追記でコロン+空白を入れて YAML を壊したまま気づけなかった実例あり)。
   // 収録の有無によらず、構文と handle だけは必ず検査する。
-  const surveyPath = join(dir, 'survey.yaml');
+  // 調査記録は README.md (front matter + 本文、新形式) か survey.yaml (旧形式)。
+  // 読み込みは tools/_lib/survey.mjs に 1 本化してあり、両方ある・front matter に notes がある
+  // などの誤りはそこで throw する。
   let survey = null;
-  if (existsSync(surveyPath)) {
-    try {
-      survey = loadYaml(surveyPath);
-    } catch (e) {
-      fail(`${handle}/survey.yaml`, `YAML として読めません: ${String(e?.message ?? e).split('\n')[0]}`);
-    }
-    if (survey && survey.handle !== handle) {
-      fail(`${handle}/survey.yaml`, `handle "${survey.handle}" がディレクトリ名と不一致`);
+  try {
+    survey = loadSurveyRecord(dir);
+  } catch (e) {
+    fail(`${handle}/調査記録`, `読めません: ${String(e?.message ?? e).split('\n')[0]}`);
+  }
+  if (survey) {
+    surveyFormats[survey.format]++;
+    const f = `${handle}/${survey.format === 'readme' ? 'README.md' : 'survey.yaml'}`;
+    if (survey.data.handle !== handle) fail(f, `handle "${survey.data.handle}" がディレクトリ名と不一致`);
+    if (survey.format === 'readme') {
+      // 新形式は今回から。台帳の列に要る項目が欠けていないかだけ見る (旧形式は検査していなかった)
+      for (const k of ['code', 'handle', 'name_ja', 'source_type', 'schedule_url', 'surveyed_at']) {
+        if (survey.data[k] == null || survey.data[k] === '') fail(f, `front matter に ${k} がありません`);
+      }
+      if (survey.data.code != null && typeof survey.data.code !== 'string') {
+        fail(f, 'front matter の code は文字列にする (引用符で囲む)');
+      }
+      if (!survey.notes) fail(f, '本文 (調査記録) がありません');
     }
   }
 
-  // meta — 無い場合、survey.yaml だけの「調査済み・未収録」ディレクトリは許容する
+  // meta — 無い場合、調査記録だけの「調査済み・未収録」ディレクトリは許容する
   const metaPath = join(dir, 'meta.yaml');
   if (!existsSync(metaPath)) {
-    if (existsSync(surveyPath)) {
+    if (survey) {
       surveyOnly++;
       continue;
     }
@@ -214,3 +228,4 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`✓ 検証 OK (収録 ${handles.length - surveyOnly} + 調査のみ ${surveyOnly} = ${handles.length} 自治体)`);
+console.log(`  調査記録: README.md ${surveyFormats.readme} / survey.yaml ${surveyFormats.yaml}`);
