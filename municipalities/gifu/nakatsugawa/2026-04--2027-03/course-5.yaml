@@ -1,0 +1,70 @@
+metadata:
+  city: nakatsugawa
+  course: "5"
+  course_name_ja: 19区・川上21区・実戸区・中村区・ビレッジハウス中津川第二・尾鳩区
+  areas:
+    - name: 19区
+    - name: ビレッジハウス中津川第二
+    - name: 中村区
+    - name: 実戸区
+    - name: 尾鳩区
+    - name: 川上21区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.nakatsugawa.lg.jp/material/files/group/56/R8nakatsutiku.pdf
+    extracted_at: 2026-12-12
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(中津川市「ごみ収集カレンダー」令和8年度 中津地区・恵北地区の年間表 PDF。数字がアウトライン図形のため、字の形を目で数字を付けた見本と比べて読む。expandRange 再展開で全365日を自己照合。英語版 PDF (別組版・テキスト層あり) と全コース全日で照合。年末年始は「年末年始業務のご案内」ページと照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_specific
+    dates:
+      - 2026-04-15
+      - 2026-05-20
+      - 2026-06-17
+      - 2026-07-15
+      - 2026-08-19
+      - 2026-09-16
+      - 2026-10-21
+      - 2026-11-18
+      - 2026-12-16
+      - 2027-01-20
+      - 2027-02-17
+      - 2027-03-17
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-04-08
+      - 2026-05-15
+      - 2026-06-10
+      - 2026-07-08
+      - 2026-08-14
+      - 2026-09-09
+      - 2026-10-14
+      - 2026-11-11
+      - 2026-12-09
+      - 2027-01-13
+      - 2027-02-10
+      - 2027-03-10
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+  - category: metal
+    pattern: monthly_specific
+    dates: *a1
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始休業 (燃えるごみ)
