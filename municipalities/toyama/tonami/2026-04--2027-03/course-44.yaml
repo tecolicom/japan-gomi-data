@@ -1,0 +1,104 @@
+metadata:
+  city: tonami
+  course: "44"
+  course_name_ja: 栴檀山地区
+  areas:
+    - name: 栴檀山地区
+      note: プラスチックごみは資源ごみの日にも出せると読んで収録した (市の資料に明記した文は無い。ポスターの資源ごみの欄・廃棄物処理計画の「月2回」・冬期収集表の備考から判断)
+  period: 2026-04--2027-03
+  source:
+    edition_ja: ごみ収集日早分かり表 (2022-10-06 更新) + 令和８年度ごみ収集日の休止及び変更について + 令和８年度冬期 (1月・2月) 収集表
+    source_url: https://www.city.tonami.lg.jp/info/3633p/
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (早分かり表 (画像) を目視で転記し、令和８年度の休止・変更表と冬期収集表の文言を規則に重ねて実日付に落とした。変更表の「本来の収集日」がすべて早分かり表の収集日であること、同じ日を収集日に持つ地区がすべて変更表に載っていることを確かめた。詳細と未確認の点は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days: &a1
+      - FR
+    occurrences: &a2
+      - 2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: beverage_can
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: pet_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: paper
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: metal
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: non_burnable
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: hazardous
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: spray_can
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+overrides:
+  - date: 2026-08-14
+    cancelled: true
+    note: 資源ごみは 2026-08-18 に変更 (令和８年度ごみ収集日の休止及び変更について)。燃えるごみは収集しない (お盆。令和８年度ごみ収集日の休止及び変更について)
+  - date: 2026-08-18
+    category: plastic
+    note: 資源ごみを 2026-08-14 から変更 (令和８年度ごみ収集日の休止及び変更について)
+  - date: 2026-08-18
+    category: glass_bottle
+    note: 資源ごみを 2026-08-14 から変更 (令和８年度ごみ収集日の休止及び変更について)
+  - date: 2026-08-18
+    category: beverage_can
+    note: 資源ごみを 2026-08-14 から変更 (令和８年度ごみ収集日の休止及び変更について)
+  - date: 2026-08-18
+    category: pet_bottle
+    note: 資源ごみを 2026-08-14 から変更 (令和８年度ごみ収集日の休止及び変更について)
+  - date: 2026-08-18
+    category: paper
+    note: 資源ごみを 2026-08-14 から変更 (令和８年度ごみ収集日の休止及び変更について)
+  - date: 2026-08-18
+    category: metal
+    note: 資源ごみを 2026-08-14 から変更 (令和８年度ごみ収集日の休止及び変更について)
+  - date: 2026-08-18
+    category: non_burnable
+    note: 資源ごみを 2026-08-14 から変更 (令和８年度ごみ収集日の休止及び変更について)
+  - date: 2026-08-18
+    category: hazardous
+    note: 資源ごみを 2026-08-14 から変更 (令和８年度ごみ収集日の休止及び変更について)
+  - date: 2026-08-18
+    category: spray_can
+    note: 資源ごみを 2026-08-14 から変更 (令和８年度ごみ収集日の休止及び変更について)
+  - date: 2027-01-01
+    cancelled: true
+    note: 燃えるごみは収集しない (年末年始。令和８年度ごみ収集日の休止及び変更について)
+  - date: 2027-01-08
+    category: null
+    note: 冬期 (1月) は資源ごみを休止 (冬期収集表)
+  - date: 2027-02-12
+    category: null
+    note: 冬期 (2月) は資源ごみを休止 (冬期収集表)
