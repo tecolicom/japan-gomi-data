@@ -1,7 +1,8 @@
 # 高岡市 (takaoka)
 
 「ごみの収集カレンダー」2026年4月〜2027年3月の PDF 2 本 (燃やせるごみ月・木の地域 / 火・金の地域) と、
-町名別の「ごみ出しカレンダー」HTML 11 ページから 15 コース・637 area を作る。
+町名別の「ごみ出しカレンダー」HTML 11 ページから 15 コース・640 area を作る。
+PDF と HTML が食い違う町は 2026 年度の PDF に合わせる (`sources.mjs` の `PDF_CORRECTIONS`・`PDF_ONLY_TOWNS`)。
 
 ```
 node fetch.mjs --from-research          # research/ の資料を cache/ に写し、ABR を取る (市のサイトから取るなら引数なし)

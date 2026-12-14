@@ -71,3 +71,27 @@ export const NB_COLUMNS = [
 
 // 月の行 0..11 → 年月
 export const MONTHS = Array.from({ length: 12 }, (_, i) => ({ year: i < 9 ? 2026 : 2027, month: ((3 + i) % 12) + 1 }));
+
+// PDF と町名別 HTML が食い違う町は、2026 年度の PDF に合わせる (Kaz さんの判断、2026-12-14)。
+// HTML は 2024 年の更新で PDF より古い。燃やせないごみの欄は PDF の欄の地区 (NB_COLUMNS) から決める。
+const NOTE_PDF = '2026年度のカレンダー PDF に合わせた';
+// HTML の地区を PDF の地区に置き換える町。燃やせるごみの曜日は HTML と PDF で同じ
+export const PDF_CORRECTIONS = [
+  {
+    name: '江尻新町', htmlDistrict: '能町', district: '成美',
+    note: `${NOTE_PDF}。市の町名別ページでは能町地区で、燃やせないごみが第1・3水曜日`,
+  },
+];
+// PDF の燃やせるごみの町名の欄にだけあり、HTML に無い町名。名前は PDF の書き方のまま
+export const PDF_ONLY_TOWNS = [
+  { name: '志貴野しらとり台', district: '成美', burn: 'MOTH' },
+  { name: '曙町', district: '戸出', burn: 'MOTH' },
+  { name: '放寺新', district: '戸出', burn: 'TUFR' },
+].map((t) => ({ ...t, note: `${NOTE_PDF}。市の町名別ページに無く、PDF の${t.district}地区の欄にだけある町名` }));
+
+// 地区 → 燃やせないごみの欄 (NB_COLUMNS の番号)。PDF の欄の「戸出全域」は戸出
+export function nbColumnOf(district) {
+  const hits = NB_COLUMNS.map((c, i) => [c, i]).filter(([c]) => c.districts.some((d) => d === district || d === `${district}全域`));
+  if (hits.length !== 1) throw new Error(`地区 ${district} の燃やせないごみの欄が ${hits.length} 個`);
+  return hits[0][1];
+}

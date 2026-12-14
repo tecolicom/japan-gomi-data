@@ -20,7 +20,7 @@ import { join } from 'node:path';
 import { parse as yamlParse } from 'yaml';
 import { ruleOfThreePct } from '../../_lib/verify.mjs';
 import { expandRange } from '../../_lib/schedule.mjs';
-import { HERE, PERIOD, MONTHS } from './sources.mjs';
+import { HERE, PERIOD, MONTHS, BURN, NB_COLUMNS, PDF_CORRECTIONS, PDF_ONLY_TOWNS, nbColumnOf } from './sources.mjs';
 import { readTowns } from './towns.mjs';
 
 const DIR = join(HERE, '../../../municipalities/toyama/takaoka', PERIOD);
@@ -42,11 +42,19 @@ function docRules(d) {
     ? `${r.category}:weekly:${r.days.join('')}`
     : `${r.category}:${r.pattern}:${(r.days || []).join('')}:${(r.occurrences || []).join('')}`)).join('|');
 }
+// PDF に合わせた町 (sources.mjs の PDF_CORRECTIONS・PDF_ONLY_TOWNS) は、PDF の地区の燃やせないごみの欄で期待値を作る。
+// この表は生成と共有している。PDF の側の確かさは検証 B (地区の欄の転記) に拠る
+const pdfRules = (burn, district) => {
+  const col = NB_COLUMNS[nbColumnOf(district)];
+  return `burnable:weekly:${BURN[burn].days.join('')}|non_burnable:monthly_nth:${col.day}:${col.occ.join('')}`;
+};
 const areas = docs.flatMap((d) => d.metadata.areas.map((a) => ({ a, d, used: 0 })));
 let aFail = 0;
 for (const t of towns) {
   const cands = areas.filter((x) => x.a.name === t.name || x.a.name === `${t.name}（${t.district}地区）`);
-  const want = htmlRules(t);
+  const corr = PDF_CORRECTIONS.find((c) => c.name === t.name);
+  if (corr && t.district !== corr.htmlDistrict) throw new Error(`A: ${t.name} の HTML の地区が ${t.district} (${corr.htmlDistrict} のはず)`);
+  const want = corr ? pdfRules(t.burn, corr.district) : htmlRules(t);
   const hit = cands.filter((x) => docRules(x.d) === want);
   if (hit.length !== 1) {
     aFail++;
@@ -55,10 +63,16 @@ for (const t of towns) {
   }
   hit[0].used++;
 }
+for (const p of PDF_ONLY_TOWNS) {
+  if (towns.some((t) => t.name === p.name)) throw new Error(`A: PDF にだけあるはずの ${p.name} が HTML にある`);
+  const hit = areas.filter((x) => x.a.name === p.name && docRules(x.d) === pdfRules(p.burn, p.district));
+  if (hit.length !== 1) { aFail++; console.log(`A: PDF にだけある ${p.name} の area が ${hit.length}`); continue; }
+  hit[0].used++;
+}
 const unused = areas.filter((x) => x.used !== 1);
 for (const x of unused) console.log(`A: area ${x.a.name} (course-${x.d.metadata.course}) が HTML の行と ${x.used} 回対応`);
 if (aFail || unused.length) throw new Error(`A: 不一致 ${aFail} 行 / 対応しない area ${unused.length}`);
-console.log(`A: HTML の町名 ${towns.length} 行と area ${areas.length} が 1 対 1 で対応し、曜日が全部一致。` +
+console.log(`A: HTML の町名 ${towns.length} 行と PDF にだけある ${PDF_ONLY_TOWNS.length} 町が area ${areas.length} と 1 対 1 で対応し、曜日が全部一致 (PDF に合わせた ${PDF_CORRECTIONS.length} 町を含む)。` +
   `独立項目 ${towns.length} 行 ゼロ不一致 → 割り当ての誤り 95% 信頼で <${ruleOfThreePct(towns.length)}/行`);
 
 // ---- B. PDF の「収集地区」の欄 ----

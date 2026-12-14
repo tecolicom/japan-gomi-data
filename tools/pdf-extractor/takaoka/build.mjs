@@ -15,7 +15,7 @@ import { courseDoc, writeCourses } from '../../_lib/emit.mjs';
 import { classifyRules } from '../../_lib/classify.mjs';
 import { kata2hira } from '../../_lib/abr.mjs';
 import { findPython } from '../../_lib/python.mjs';
-import { HERE, CACHE, PERIOD, EDITION_JA, PDF, TOWN_PAGES, BURN, NB_COLUMNS, MONTHS } from './sources.mjs';
+import { HERE, CACHE, PERIOD, EDITION_JA, PDF, TOWN_PAGES, BURN, NB_COLUMNS, MONTHS, PDF_CORRECTIONS, PDF_ONLY_TOWNS, nbColumnOf } from './sources.mjs';
 import { readTowns } from './towns.mjs';
 
 const EXTRACTED_AT = process.env.EXTRACTED_AT;
@@ -84,6 +84,16 @@ const nb = NB_COLUMNS.map((c, k) => {
 
 // --- 町名 → コース ------------------------------------------------------------
 const towns = readTowns();
+// PDF に合わせる町 (sources.mjs)。HTML の行を直すのではなく、コースの割り当てだけを PDF の地区で決める
+for (const c of PDF_CORRECTIONS) {
+  const hit = towns.filter((t) => t.name === c.name);
+  if (hit.length !== 1 || hit[0].district !== c.htmlDistrict) throw new Error(`${c.name}: HTML の行が想定 (${c.htmlDistrict} 1 行) と違う`);
+  Object.assign(hit[0], { district: c.district, nb: nbColumnOf(c.district), note: c.note });
+}
+for (const p of PDF_ONLY_TOWNS) {
+  if (towns.some((t) => t.name === p.name)) throw new Error(`${p.name}: HTML にもある (PDF_ONLY_TOWNS から外す)`);
+  towns.push({ page: 'pdf', name: p.name, kana: '', district: p.district, burn: p.burn, nb: nbColumnOf(p.district), note: p.note });
+}
 const abr = JSON.parse(readFileSync(join(CACHE, 'abr-town.json'), 'utf8')).towns;
 
 // 読み: ① ABR (町名そのまま / 括弧の注記を除いた町名 / 「N丁目」は丁目まで) ② 市のフリガナ。
@@ -138,6 +148,7 @@ for (const [name, ts] of byName) {
     if (r.yomi) area.yomi = r.yomi;
     if (r.machiaza_id) area.machiaza_id = r.machiaza_id;
     if (keys.size > 1 && districts.size === 1) { area.note = SPLIT_NOTE; diag.split.push(name); }
+    if (t.note) area.note = area.note ? `${area.note}。${t.note}` : t.note;
     diag.yomi[r.from]++;
     const k = keyOf(t);
     if (!courses.has(k)) courses.set(k, { burn: t.burn, nb: t.nb, areas: [], districts: new Map() });
