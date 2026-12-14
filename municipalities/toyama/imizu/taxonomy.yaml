@@ -1,0 +1,39 @@
+# 射水市。カレンダーの分類を正典語彙へ割り当てる (語彙追加なし)。
+#  燃えるごみ = burnable
+#  燃えないごみ (絵文字「燃」に斜線) = non_burnable
+#  リサイクル物 (資源ごみ): 空き缶 = beverage_can / 空きびん = glass_bottle / ペットボトル = pet_bottle /
+#    紙容器 (絵文字「紙」、凡例の文字は「紙容器」) = paper / プラスチック資源 (絵文字「プラ」) = plastic
+# paper はこのリポジトリでは古紙を指す例が多いが、射水市の表の「紙」は紙容器なので、ラベルを「紙容器」にした。
+# 大島地区の「資源回収」(第1日曜日) は「缶・びん・ペットボトル・紙製容器包装・ダンボール・牛乳パック・新聞紙・雑誌」で、
+# ダンボール・牛乳パック・新聞紙・雑誌も paper に含めた (area の note に書いた)。
+categories:
+  - burnable
+  - non_burnable
+  - plastic
+  - pet_bottle
+  - glass_bottle
+  - beverage_can
+  - paper
+overrides:
+  burnable:
+    label: 燃えるごみ
+    short: 燃える
+  non_burnable:
+    label: 燃えないごみ
+    short: 燃えない
+  plastic:
+    label: プラスチック資源
+    short: プラ
+  beverage_can:
+    label: 空き缶
+    short: 缶
+  glass_bottle:
+    label: 空きびん
+    short: びん
+  paper:
+    label: 紙容器
+    short: 紙
+groups:
+  - label: リサイクル物（資源ごみ）
+    members: [plastic, pet_bottle, glass_bottle, beverage_can, paper]
+    note: カレンダーの凡例「リサイクル物（資源ごみ）」の空き缶・空きびん・ペットボトル・プラスチック資源・紙容器

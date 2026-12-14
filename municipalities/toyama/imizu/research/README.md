@@ -38,5 +38,5 @@ Kaz さんの手元の Mac から curl で取得した。リソース名とフ�
 | `…_oshima2_r8.pdf` | 大島地区② | [7a29fb93](https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/7a29fb93-4032-41a8-90e2-5a277174e80f/download/162116_household_waste_collection_calendar_oshima_r8.pdf) | 1,636,373 | `874e69f585c91f80` | 2026-03-02 06:38:51 |
 | `…_shimo_r8.pdf` | 下地区 | [0c6c041d](https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/0c6c041d-146c-4258-9188-63e5eb2e909b/download/162116_household_waste_collection_calendar_shimo_r8.pdf) | 1,486,624 | `e5cfca834dfe2c0c` | 2026-03-02 06:39:25 |
 
-放生津地区② だけは 2026-04-01 に差し替えられている (ほかは 2026-03-02)。この 1 本だけ PDF の圧縮形式も違い、画像の PDF の可能性がある (未確認)。
+放生津地区② だけは 2026-04-01 に差し替えられている (ほかは 2026-03-02)。この 1 本だけ PDF の圧縮形式も違い、字がすべて図形 (アウトライン) になっている (画像ではない。2026-12-15 に pdfplumber で確かめた)。
 市公式サイト側の同じ PDF (www.city.imizu.toyama.jp/appupload/EDIT/141/…) は取得していない。

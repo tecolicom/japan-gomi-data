@@ -1,0 +1,24 @@
+metadata:
+  city: imizu
+  course: hojyozu2-burn-moth
+  course_name_ja: 放生津地区② 獅子絵田自治会 (燃えるごみ 月・木・燃えるごみだけ)
+  areas:
+    - name: 獅子絵田自治会
+      note: 放生津地区②のカレンダー。燃えないごみ・資源・プラスチックの日は、このカレンダーの表に名前が無く分からない。市 (環境課) に確かめてください
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 放生津地区②
+    source_url: https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/99cd3ec8-7351-4e4f-b49b-8eb1ae12911a/download/.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。字が図形の PDF なので数字は画面で読んで書き起こし、図形の形と 1 対 1 に対応することを確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません
