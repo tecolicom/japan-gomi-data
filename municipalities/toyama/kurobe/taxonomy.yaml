@@ -1,0 +1,68 @@
+# 黒部市。地区別カレンダーの区分を正典語彙へ割り当てる (語彙追加なし)。
+# 区分名と中身は PDF の「ごみ・資源物を出すときの状態は？」の欄と、黒部市ごみガイドブック (R8.3.24 改訂) による。
+#  もやせる (もやせるごみ) = burnable
+#  ビニ・プラ (もやせないごみ「ビニール・プラスチック・ゴム類」) = non_burnable
+#  金属・粗大 (もやせないごみ「金属類・陶器・粗大ごみ類」。ガイドブックでは「金属・ガラス・粗大ごみ」)
+#    = metal (金属・金物類) / oversized (粗大ごみ。ステーションに出す) / hazardous (乾電池・充電式電池・蛍光灯・電球)
+#      / spray_can (スプレー缶・ライター)。ガイドブック p.11・13〜15。
+#    せともの・ガラス類もこの日に出すが、non_burnable はビニ・プラに当てたので語彙を立てていない。
+#  黒部地域の資源物 = glass_bottle / beverage_can / pet_bottle / paper / plastic (同じ日に資源回収ステーションへ)
+#  宇奈月地域: 紙容器・段ボール = paper、プラ資源 = plastic、ビン・缶 = glass_bottle / beverage_can
+#   宇奈月地域のペットボトルは浦山リサイクル広場などの回収ボックスに出す (カレンダーに日は無い)。
+# paper の表示名「古紙類」は、ガイドブックの資源物の表の中分類 (紙製容器包装・段ボール・新聞雑誌・紙パック)。
+# 黒部地域の資源物の日の古紙類と、宇奈月地域の「紙容器・段ボール」の両方を指せる名前にした。
+# plastic は令和8年4月から「プラスチック資源」(プラスチック製容器包装とプラスチック製品を一緒に回収)。
+categories:
+  - burnable
+  - non_burnable
+  - metal
+  - oversized
+  - hazardous
+  - spray_can
+  - glass_bottle
+  - beverage_can
+  - pet_bottle
+  - paper
+  - plastic
+overrides:
+  burnable:
+    label: もやせるごみ
+    short: もやせる
+  non_burnable:
+    label: ビニール・プラスチック・ゴム類
+    short: ビニ・プラ
+  metal:
+    label: 金属・金物類
+    short: 金属
+  oversized:
+    label: 粗大ごみ
+    short: 粗大
+  hazardous:
+    label: 電池・蛍光灯・電球
+    short: 電池・蛍光灯
+  spray_can:
+    label: スプレー缶・ライター
+    short: スプレー缶
+  glass_bottle:
+    label: ビン類
+    short: ビン
+  beverage_can:
+    label: 缶類
+    short: 缶
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+  paper:
+    label: 古紙類
+    short: 古紙
+  plastic:
+    label: プラスチック資源
+    short: プラ資源
+groups:
+  - label: 金属類・陶器・粗大ごみ類
+    short: 金属・粗大
+    members: [metal, oversized, hazardous, spray_can]
+    note: カレンダーの「金属・粗大」の日 (毎月第2週の決まった曜日)。ごみステーションに出す。スプレー缶・ライターは中身を使い切り、透明な袋に分けて内容物を書く
+  - label: 資源物
+    members: [glass_bottle, beverage_can, pet_bottle, paper, plastic]
+    note: 黒部地域 (10 地区) の「資源物」の日。所属町内会の資源回収ステーションに品目ごとに分けて出す。宇奈月地域は品目ごとに日が違う
