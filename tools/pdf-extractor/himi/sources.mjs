@@ -31,7 +31,7 @@ export const BOOKLET_PDF = 'https://www.city.himi.toyama.jp/material/files/group
 export const FILES = { schedule: 'R8gomisyuusyuukeikaku.pdf' };
 
 // PDF の現物を確かめたら SHA-256 をここに書く (verify.mjs が照合する)。まだ現物が無いので null
-export const SCHEDULE_PDF_SHA256 = null;
+export const SCHEDULE_PDF_SHA256 = '92678e29931ccbc09811f13da68bbcac09d8feed870e25d160a0278d32b6dd48';
 
 // ── 以下、画像からの転記 (印刷どおり。正規化しない) ──
 
@@ -95,7 +95,7 @@ export const MAKEUP = {
   items: '缶・びん・紙製容器包装・段ボール・新聞紙・雑誌類・プラスチック製容器包装',
   date: '１月１０日（日）',
   notes: [
-    '※いつもどおり決められた時間までに出してください。（臨時対応のため回収時間が普段より前後する場合がありますのでご協力をお願いいたします。）',
+    '※いつもどおり決められた時間までに出してください。（臨時対応のため回収時間が普段より前後する場合がありますのでご協力をお願いたします。）',
     '※「燃やせないごみ」は出せませんので特にご注意ください。',
     '※１月１０日（日）は処理施設（リサイクルプラザ 氷見市新保２５番地１ 電話７６−８０２０）に直接持込むこともできます。（市内全地区の方が対象）',
   ],

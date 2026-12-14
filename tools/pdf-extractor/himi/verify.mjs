@@ -146,7 +146,19 @@ function checkB() {
   }
   want.push(...RULE_LINES, MAKEUP.title, MAKEUP.target, MAKEUP.items, MAKEUP.date, ...MAKEUP.notes, ...FOOTER);
   for (const w of want) if (!T.includes(norm(w))) out.push(`テキスト層に無い: "${w}"`);
-  return { skipped: false, sha, pdf, diffs: out, n: want.length };
+  // 行ごとの 6 セル (燃やせる・燃やせない・資源・プラ・年２回 2 つ) はテキスト層で 1 行に並ぶ。
+  // 単語が表のどこかにあるだけでは、行の取り違えを見逃すので、6 セルの並びの多重集合も比べる。
+  const cell = '(?:[月火水木金土]・[月火水木金土])\\s+(?:第[１-５](?:・[１-５])?[月火水木金土])\\s+(?:第[１-５](?:・[１-５])?[月火水木金土])\\s+(?:第[１-５](?:・[１-５])?[月火水木金土])\\s+(?:[０-９]+月[０-９]+日（[月火水木金土日]）)\\s+(?:[０-９]+月[０-９]+日（[月火水木金土日]）)';
+  const seqText = [...text.matchAll(new RegExp(cell, 'g'))].map((m) => m[0].split(/\s+/).join(' ')).sort();
+  const seqTable = TABLE.map((r) => [r.burnable, r.nonBurnable, r.resource, r.plastic, ...r.twice].join(' ')).sort();
+  const rest = [...seqText];
+  for (const q of seqTable) {
+    const i = rest.indexOf(q);
+    if (i < 0) out.push(`6 セルの並びがテキスト層に無い: ${q}`);
+    else rest.splice(i, 1);
+  }
+  for (const q of rest) out.push(`テキスト層にあって転記に無い並び: ${q}`);
+  return { skipped: false, sha, pdf, diffs: out, n: want.length, rows: seqText.length };
 }
 
 const courses = loadCourses();
@@ -158,7 +170,7 @@ console.log(`照合 A (別の読み取り): ${courses.length} コース、収集
 for (const d of A.diffs.slice(0, 20)) console.log('  ' + d);
 if (B.skipped) console.log('照合 B (PDF のテキスト層): 未実施 (PDF の現物が research/ にも cache/ にも無い)');
 else {
-  console.log(`照合 B (PDF のテキスト層): ${B.pdf} sha256:${B.sha}、${B.n} 項目で不一致 ${B.diffs.length}`);
+  console.log(`照合 B (PDF のテキスト層): ${B.pdf.slice(B.pdf.indexOf('municipalities/'))} sha256:${B.sha.slice(0, 16)}…、${B.n} 項目と行の並び ${B.rows} 行で不一致 ${B.diffs.length}`);
   for (const d of B.diffs.slice(0, 20)) console.log('  ' + d);
 }
 console.log(`照合 C (燃やせるごみ週 2 回): 不一致 ${C.length}`);

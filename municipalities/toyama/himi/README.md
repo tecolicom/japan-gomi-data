@@ -9,6 +9,7 @@ calendar_urls:
   - https://www.city.himi.toyama.jp/material/files/group/18/R8gomisyuusyuukeikaku.pdf
 verify_sources:
   - blind-transcript
+  - pdf-text-layer
   - booklet-frequency
 license: proprietary-site
 difficulty: 2
@@ -26,7 +27,7 @@ surveyed_at: "2026-12-14"
 
 - **収録:** 2026-12-14 に収録 (29 コース・158 area)。運用ルールと検証の記録は [meta.yaml](meta.yaml)
 - **生成器:** [tools/pdf-extractor/himi](../../../tools/pdf-extractor/himi/)
-- **資料:** [research/](research/README.md) (PDF の現物は未取得)
+- **資料:** [research/](research/README.md) (計画表と冊子の PDF。Mac で取得)
 
 ## 一次ソース
 
@@ -55,7 +56,7 @@ surveyed_at: "2026-12-14"
 
 - 計画表と独立に日付を並べた資料は見つからなかった
 - 冊子「家庭ごみの分け方と出し方」(平成30年3月): 燃やせるごみ「週2回収集」(頻度の照合に使った)。年２回収集するごみの中身 (14〜15 ページ)
-- PDF の現物が手に入れば、テキスト層と転記を機械で突き合わせられる
+- 計画表 PDF のテキスト層: 転記と機械で突き合わせた (照合 B、不一致 0)
 
 ## ライセンス・オープンデータ
 
