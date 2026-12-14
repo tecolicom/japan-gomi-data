@@ -47,6 +47,7 @@ export const ICON2CATS = {
   // スプレー缶・カセットボンベ・ライターは一覧表 (2024年版) でこの区分 (別のレジ袋に「スプレー缶」等と書く)
   non_burnable_metal: ['metal', 'oversized', 'spray_can'],
   // リサイクルの日 (●)。地区の資源ステーションの収集日。集める品目はステーションで違う (2024年版の一覧表)
+  // 新聞・雑誌は資源ステーションでは収集しない (一覧表・便利帳) ので paper に含めない
   recycle: ['glass_bottle', 'beverage_can', 'pet_bottle', 'plastic', 'paper'],
 };
 export const CAT_ORDER = [
