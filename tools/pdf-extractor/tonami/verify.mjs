@@ -252,7 +252,9 @@ function expectedOf(c) {
     if (y === 2027 && mo <= 2) {
       const wr = winterCell(w.resource, mo);
       if (wr.kind === 'off') r = false;
-      if (wr.kind === 'unknown' && on(d, res)) unknown.add(d);
+      // 冬期の表に行が無い常会 (鷹栖のその他の常会) は、燃えるごみだけを載せ資源・プラの日を載せない (meta.yaml)
+      if (wr.kind === 'unknown' && c.winterMissing) r = false;
+      if (wr.kind === 'unknown' && !c.winterMissing && on(d, res)) unknown.add(d);
       if (!c.noPlastic) {
         let wp = winterCell(w.plastic, mo);
         if (c.winterPlastic) {
@@ -263,7 +265,8 @@ function expectedOf(c) {
         }
         if (wp.kind === 'off') p = false;
         if (wp.kind === 'nth') p = on(d, wp.r);
-        if (wp.kind === 'unknown' && on(d, pla)) unknown.add(d);
+        if (wp.kind === 'unknown' && c.winterMissing) p = false;
+        if (wp.kind === 'unknown' && !c.winterMissing && on(d, pla)) unknown.add(d);
       }
     }
     const cats = [];
@@ -322,7 +325,7 @@ function check(docs, { quiet = false } = {}) {
     }
     for (const [mon, n] of byWeek) {
       const days = Array.from({ length: 7 }, (_, i) => new Date(mon + i * 86400000).toISOString().slice(0, 10));
-      // 期間の端・休止のある週・不明の日がある週 (鷹栖のその他の常会は不明の日が燃えるごみの日に重なる) は除く
+      // 期間の端・休止のある週・不明の日がある週は除く
       if (!days.every((d) => dates.includes(d)) || days.some((d) => pdfOff.has(d) || gotUnk.has(d))) continue;
       if (n < freq.burnMin || n > freq.burnMax) say('B', `course ${id}: 燃えるごみ ${days[0]} の週 ${n} 回`);
     }
@@ -391,7 +394,7 @@ if (process.argv.includes('--mutate')) {
     ['東野尻 (13) 冬期 1 月の第3水のプラを消す', (ds) => { dropOv(by(ds, '13'), (o) => o.category === 'plastic' && String(o.date).startsWith('2027-01')); }],
     ['南般若 秋南・大窪 (35) 冬期 2 月の変更を消す', (ds) => { dropOv(by(ds, '35'), (o) => String(o.date).startsWith('2027-02')); }],
     ['ヴィレッジハウス (34) 不明日を外す', (ds) => { delete by(ds, '34').unknown_periods; }],
-    ['鷹栖 その他の常会 (49) 不明日を 1 日外す', (ds) => { by(ds, '49').unknown_periods.pop(); }],
+    ['鷹栖 その他の常会 (49) 冬期 1/13 の資源ごみを外す override を消す', (ds) => { dropOv(by(ds, '49'), (o) => o.date === '2027-01-13'); }],
     ['庄下 (9) 平日 (2026-06-02 火) に休止を足す', (ds) => { by(ds, '9').overrides.push({ date: '2026-06-02', cancelled: true }); }],
     ['area「深江」を出町 日水 (5) から 月木 (8) へ移す', (ds) => {
       const a = by(ds, '5').metadata.areas, i = a.findIndex((x) => x.name === '深江');

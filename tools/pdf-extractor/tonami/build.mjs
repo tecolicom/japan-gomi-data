@@ -221,13 +221,17 @@ for (const c of COURSES) {
             on[kind] = winter;
             why.push(`冬期 (${mo}月) の${labelOf(kind)}は第${v.occurrences.join('・')}${JA_OF[v.days[0]]}曜日に実施 (冬期収集表)`);
           }
+        } else if (v.kind === 'unknown' && normalOn[kind] && w.missing) {
+          // 冬期の表に行が無い常会 (鷹栖のその他の常会): 不明の区間にすると同じ日の燃えるごみまで消えるので、
+          // その日は燃えるごみだけを載せ、資源ごみ・プラが不明なことを override と areas の note に書く (リポジトリ管理者の判断)
+          if (on[kind]) {
+            on[kind] = false;
+            why.push(`冬期収集表の${c.district}地区には${c.unit}の行が無く、${mo}月に${labelOf(kind)}を実施するかは一次ソースから確定できない (燃えるごみだけを載せた)`);
+          }
         } else if (v.kind === 'unknown' && normalOn[kind]) {
           unknown.push({
             from: d, to: d,
-            reason: w.missing
-              ? `冬期収集表の${c.district}地区には${c.unit}の行が無く、${mo}月に${labelOf(kind)}を実施するか一次ソースから確定できない` +
-                (rules.some((r) => r.category === 'burnable' && r.days.includes(dowOf(d))) ? ' (この日は燃えるごみの日でもあるが、不明の区間は日ごとにしか書けないので燃えるごみも表示しない)' : '')
-              : `冬期収集表で${c.unit}の${labelOf(kind)}の欄は斜線で、${mo}月に実施するか一次ソースから確定できない`,
+            reason: `冬期収集表で${c.unit}の${labelOf(kind)}の欄は斜線で、${mo}月に実施するか一次ソースから確定できない`,
           });
         }
         // normal / moved は何もしない (moved は年度の変更表で処理済み)
@@ -275,7 +279,7 @@ for (const c of COURSES) {
   const areas = c.areas.map(areaOf);
   const notes = [
     c.note,
-    w.missing ? `冬期収集表に${c.district}地区の${c.unit}の行が無いため、1月・2月の資源ごみ・プラスチックごみの日は「不明」とした (その日の燃えるごみも表示されない)` : null,
+    w.missing ? `冬期収集表に${c.district}地区の${c.unit}の行が無いため、1月・2月に資源ごみ・プラスチックごみを収集するかは分からない (その月の資源ごみ・プラの日は載せていない。燃えるごみは載せている)` : null,
     w.remark && /会館前|集積場|集会場/.test(w.remark) ? `冬期 (1月・2月) の出し場所: ${w.remark.replace(/^\(※\)/, '')}` : null,
     PLASTIC_ON_RESOURCE_DAY ? PLASTIC_AREA_NOTE : null,
   ].filter(Boolean);
