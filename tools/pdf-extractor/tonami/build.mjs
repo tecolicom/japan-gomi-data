@@ -149,9 +149,15 @@ for (const c of COURSES) {
   if (!row) throw new Error(`course ${c.id}: 地区 ${c.district} が早分かり表に無い`);
   const group = row.groups.find((g) => g.key === c.group);
   if (!group) throw new Error(`course ${c.id}: ${c.district} に可燃の組 ${c.group} が無い`);
-  const w = winterOf.get(`${c.district}/${c.unit}`);
-  if (!w) throw new Error(`course ${c.id}: 冬期の表に ${c.district}/${c.unit} が無い`);
-  usedWinter.add(`${c.district}/${c.unit}`);
+  let w = winterOf.get(`${c.district}/${c.unit}`);
+  if (c.winterMissing) {
+    // 冬期の表に行が無い常会: 1・2月の資源ごみ・プラスチックごみは不明 (斜線と同じ扱い)
+    if (w) throw new Error(`course ${c.id}: winterMissing なのに冬期の表に ${c.district}/${c.unit} がある`);
+    w = { resource: null, plastic: null, remark: '', missing: true };
+  } else {
+    if (!w) throw new Error(`course ${c.id}: 冬期の表に ${c.district}/${c.unit} が無い`);
+    usedWinter.add(`${c.district}/${c.unit}`);
+  }
 
   const res = parseNth(row.resource), pla = parseNth(row.plastic);
   const rules = [{ category: 'burnable', pattern: 'weekly', days: parseWeekly(group.burnable) }];
@@ -218,7 +224,10 @@ for (const c of COURSES) {
         } else if (v.kind === 'unknown' && normalOn[kind]) {
           unknown.push({
             from: d, to: d,
-            reason: `冬期収集表で${c.unit}の${labelOf(kind)}の欄は斜線で、${mo}月に実施するか一次ソースから確定できない`,
+            reason: w.missing
+              ? `冬期収集表の${c.district}地区には${c.unit}の行が無く、${mo}月に${labelOf(kind)}を実施するか一次ソースから確定できない` +
+                (rules.some((r) => r.category === 'burnable' && r.days.includes(dowOf(d))) ? ' (この日は燃えるごみの日でもあるが、不明の区間は日ごとにしか書けないので燃えるごみも表示しない)' : '')
+              : `冬期収集表で${c.unit}の${labelOf(kind)}の欄は斜線で、${mo}月に実施するか一次ソースから確定できない`,
           });
         }
         // normal / moved は何もしない (moved は年度の変更表で処理済み)
@@ -266,6 +275,7 @@ for (const c of COURSES) {
   const areas = c.areas.map(areaOf);
   const notes = [
     c.note,
+    w.missing ? `冬期収集表に${c.district}地区の${c.unit}の行が無いため、1月・2月の資源ごみ・プラスチックごみの日は「不明」とした (その日の燃えるごみも表示されない)` : null,
     w.remark && /会館前|集積場|集会場/.test(w.remark) ? `冬期 (1月・2月) の出し場所: ${w.remark.replace(/^\(※\)/, '')}` : null,
     PLASTIC_ON_RESOURCE_DAY ? PLASTIC_AREA_NOTE : null,
   ].filter(Boolean);

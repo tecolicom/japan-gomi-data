@@ -229,6 +229,11 @@ const blindRowOf = (c) => {
 };
 const winterRowOf = (c) => {
   const w = pdfWinter.find((x) => x.district === norm(c.district) && x.unit === norm(c.unit));
+  if (c.winterMissing) {
+    // 冬期収集表に行が無い常会 (鷹栖のその他の常会): PDF にも無いことを確かめ、空欄 (不明) として扱う
+    if (w) throw new Error(`course ${c.id}: winterMissing なのに冬期収集表 (PDF) に ${c.unit} がある`);
+    return { district: norm(c.district), unit: norm(c.unit), resource: '', plastic: '', remark: '' };
+  }
   if (!w) throw new Error(`course ${c.id}: 冬期収集表 (PDF) に ${c.unit} が無い`);
   return w;
 };
@@ -317,7 +322,8 @@ function check(docs, { quiet = false } = {}) {
     }
     for (const [mon, n] of byWeek) {
       const days = Array.from({ length: 7 }, (_, i) => new Date(mon + i * 86400000).toISOString().slice(0, 10));
-      if (!days.every((d) => dates.includes(d)) || days.some((d) => pdfOff.has(d))) continue; // 期間の端と休止のある週は除く
+      // 期間の端・休止のある週・不明の日がある週 (鷹栖のその他の常会は不明の日が燃えるごみの日に重なる) は除く
+      if (!days.every((d) => dates.includes(d)) || days.some((d) => pdfOff.has(d) || gotUnk.has(d))) continue;
       if (n < freq.burnMin || n > freq.burnMax) say('B', `course ${id}: 燃えるごみ ${days[0]} の週 ${n} 回`);
     }
     const satPlastic = /土$/.test(blindRowOf(c).plastic);
@@ -385,6 +391,7 @@ if (process.argv.includes('--mutate')) {
     ['東野尻 (13) 冬期 1 月の第3水のプラを消す', (ds) => { dropOv(by(ds, '13'), (o) => o.category === 'plastic' && String(o.date).startsWith('2027-01')); }],
     ['南般若 秋南・大窪 (35) 冬期 2 月の変更を消す', (ds) => { dropOv(by(ds, '35'), (o) => String(o.date).startsWith('2027-02')); }],
     ['ヴィレッジハウス (34) 不明日を外す', (ds) => { delete by(ds, '34').unknown_periods; }],
+    ['鷹栖 その他の常会 (49) 不明日を 1 日外す', (ds) => { by(ds, '49').unknown_periods.pop(); }],
     ['庄下 (9) 平日 (2026-06-02 火) に休止を足す', (ds) => { by(ds, '9').overrides.push({ date: '2026-06-02', cancelled: true }); }],
     ['area「深江」を出町 日水 (5) から 月木 (8) へ移す', (ds) => {
       const a = by(ds, '5').metadata.areas, i = a.findIndex((x) => x.name === '深江');

@@ -187,6 +187,10 @@ export const COURSES = [
   { id: '15', district: '東野尻', group: '全', unit: 'その他の常会', areas: ['東野尻地区（その他の常会）'] },
   { id: '16', district: '鷹栖', group: '全', unit: 'ふれあい広場', areas: ['鷹栖（ふれあい広場）'] },
   { id: '17', district: '鷹栖', group: '全', unit: '市営住宅', areas: ['鷹栖（市営住宅）'] },
+  // 冬期収集表の鷹栖地区は「ふれあい広場」「市営住宅」の 2 行だけで「その他の常会」の行が無い。
+  // ほかの常会の人が自分のコースを探せるよう足し、冬期 (1・2月) の資源ごみ・プラスチックごみの日は不明とする
+  // (リポジトリ管理者の判断、2026-12-14)。id は既存のコースの番号を変えないよう末尾の 49 にした。
+  { id: '49', district: '鷹栖', group: '全', unit: 'その他の常会', winterMissing: true, areas: ['鷹栖地区（その他の常会）'] },
   { id: '18', district: '若林', group: '全', unit: '全地区', areas: ['若林地区'] },
   { id: '19', district: '林', group: '全', unit: '新栄町', areas: ['新栄町'] },
   { id: '20', district: '林', group: '全', unit: '杉木第１', areas: ['杉木第１'] },
