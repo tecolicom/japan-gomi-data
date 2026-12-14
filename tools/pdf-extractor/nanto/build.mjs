@@ -28,6 +28,7 @@ import { findPython } from '../../_lib/python.mjs';
 import { kata2hira } from '../../_lib/abr.mjs';
 import { deriveRules, computeOverrides } from './rules.mjs';
 import {
+  OVERRIDE_NOTES,
   HERE, RESEARCH, OUTDIR, PERIOD, EDITION_JA, PDFS, FUKUNO_LIST, urlOf, REGION_JA, CAT_ORDER, LABELS,
   IGNORE_WORDS, COLORS, HOLIDAY_COLOR, COURSES, FUKUNO_GROUP, FUKUNO_GROUP_EXCEPT, FUKUNO_ROWS,
   FUKUMITSU, FUKUMITSU_SAME, FUKUMITSU_RES_DIFF, FUKUMITSU_RES_SAME, BURN_DAYS, BURN_SHIFTS, POST_PREFIX,
@@ -284,6 +285,14 @@ for (const c of ALL) {
   const rules = deriveRules(dates, ev, CAT_ORDER);
   const { overrides, rules: finalRules, fallback } = computeOverrides(PERIOD, dates, rules, ev, CAT_ORDER);
   if (fallback.length) fallbacks.push(`${c.id}: ${fallback.join(',')}`);
+  for (const n of OVERRIDE_NOTES) {
+    const [region, group, date, cat, note] = n;
+    if (c.region !== region || c.group !== group) continue;
+    const hit = overrides.filter((o) => o.date === date && (cat === null ? o.cancelled : o.category === cat));
+    if (hit.length !== 1) throw new Error(`${c.id} ${date} ${cat}: 注記を足す overrides の行が ${hit.length} 件`);
+    hit[0].note = note;
+    n.used = (n.used || 0) + 1;
+  }
   const re = expandRange(PERIOD, finalRules, overrides, []);
   for (const d of dates) {
     const a = (re.get(d) || []).slice().sort().join();
@@ -318,4 +327,5 @@ for (const c of ALL) {
 if (fallbacks.length) console.log(`[7] 週ごとの規則で表せず日付の列挙にした品目: ${fallbacks.join(' / ')}`);
 console.log(`[6] ABR: 読み・町字ID あり ${abrStat.hit} / なし ${abrStat.miss}`);
 console.log(`[8] 福光の表の赤文字 (振替) ${fmRed.length} 件: ${fmRed.map((x) => x.date).join(' ')}`);
+for (const n of OVERRIDE_NOTES) if (!n.used) throw new Error(`注記 ${n.slice(0, 4).join(' ')} を足すコースが無い`);
 console.log(`generated ${writeCourses(OUTDIR, PERIOD, docs)} courses / ${totalAreas} areas / overrides ${totalOverrides}`);
