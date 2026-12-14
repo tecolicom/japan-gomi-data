@@ -1,0 +1,61 @@
+metadata:
+  city: himi
+  course: "4"
+  course_name_ja: 旧町地区（新町・今町・向島・加納町・宗源寺・有磯地区）
+  areas:
+    - name: 新町
+    - name: 今町
+    - name: 向島
+    - name: 加納町
+    - name: 宗源寺
+    - name: 有磯地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ収集計画表
+    source_url: https://www.city.himi.toyama.jp/material/files/group/18/R8gomisyuusyuukeikaku.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (計画表 PDF の表示を目視で転記し、別のエージェントが転記を見ずに読んだ表と全日照合して収集日 3,700 日・(日付, 品目) の組 5,483 で不一致 0。年２回の日付 58 個は印刷の曜日と暦が一致。冊子の燃やせるごみ週 2 回とも不一致 0。計画表と独立に日付を並べた資料は見つかっていない。PDF のテキスト層との照合は未実施。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days: &a1
+      - TU
+    occurrences: &a2
+      - 2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: paper
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-05-26
+      - 2026-10-27
+overrides:
+  - date: 2027-01-02
+    cancelled: true
+    note: 1月1日から1月3日まではすべての収集を休み (令和8年度ごみ収集計画表)

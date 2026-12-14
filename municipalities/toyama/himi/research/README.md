@@ -21,3 +21,5 @@ Kaz さんの手元の Mac から curl で取得した。ファイル名は配�
 | `65294864.pdf` | 1803氷見市(WEB用) — 冊子「家庭ごみの分け方と出し方」 | https://www.city.himi.toyama.jp/material/files/group/18/65294864.pdf | 6,880,555 | `5ca95f5ba53127c4` | 2019-11-11 07:39:50 GMT |
 
 冊子は平成30年3月版 (調査記録による) で、Last-Modified も 2019 年。品目の分け方の資料で、収集日は収集計画表で見る。
+
+計画表 PDF のテキスト層と転記の照合は `node tools/pdf-extractor/himi/verify.mjs` の照合 B が行う。

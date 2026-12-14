@@ -1,0 +1,77 @@
+metadata:
+  city: himi
+  course: "14"
+  course_name_ja: 十二町地区
+  areas:
+    - name: 粟原
+      yomi: あわら
+      machiaza_id: 162051-0006000
+    - name: 海津
+      yomi: かいづ
+      machiaza_id: 162051-0028000
+    - name: 上久津呂
+      yomi: かみくづろ
+      machiaza_id: 162051-0034000
+    - name: 川尻
+      yomi: かわしり
+      machiaza_id: 162051-0038000
+    - name: 下久津呂
+      yomi: しもくづろ
+      machiaza_id: 162051-0062000
+    - name: 中谷内
+      yomi: なかやち
+      machiaza_id: 162051-0087000
+    - name: 西朴木
+      yomi: にしほおのき
+      machiaza_id: 162051-0088000
+    - name: 万尾
+      yomi: もお
+      machiaza_id: 162051-0108000
+    - name: 上十二町
+    - name: 下十二町
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ収集計画表
+    source_url: https://www.city.himi.toyama.jp/material/files/group/18/R8gomisyuusyuukeikaku.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (計画表 PDF の表示を目視で転記し、別のエージェントが転記を見ずに読んだ表と全日照合して収集日 3,700 日・(日付, 品目) の組 5,483 で不一致 0。年２回の日付 58 個は印刷の曜日と暦が一致。冊子の燃やせるごみ週 2 回とも不一致 0。計画表と独立に日付を並べた資料は見つかっていない。PDF のテキスト層との照合は未実施。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days: &a1
+      - FR
+    occurrences: &a2
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: paper
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+      - 4
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-05-08
+      - 2026-10-09
