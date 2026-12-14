@@ -1,3 +1,7 @@
+# 片貝地区（大菅沼）: 大菅沼だけの日程は市の資料に無い。
+# 片貝地区のカレンダー (078281.pdf) の日付から、凡例の注記「※大菅沼は週1回水曜日」「※大菅沼は毎月第3金曜日のみ」に合わせて
+# もやせるごみを水曜日だけ、ビニ・プラを第3金曜日だけ残した推測。ほかの品目・振替・休みは片貝地区と同じ。
+# 生成は tools/pdf-extractor/uozu/build.mjs。読み方は meta.yaml
 metadata:
   city: uozu
   course: "8"
@@ -6,6 +10,7 @@ metadata:
     - name: 大菅沼
       yomi: おおすがぬま
       machiaza_id: 162043-0023000
+      note: 大菅沼だけのカレンダーは無く、片貝地区のカレンダーから、凡例の注記 (もやせるごみは水曜日だけ・ビニ・プラは第3金曜日だけ) に合わせて作った日程です。市の資料で確かめてください
   period: 2026-04--2027-03
   source:
     edition_ja: 2026年度地区別ごみ・資源物収集カレンダー
@@ -18,12 +23,14 @@ rules:
     pattern: weekly
     days:
       - WE
+    note: 片貝地区の凡例の注記「※大菅沼は週1回水曜日」による (片貝地区は水・土)
   - category: non_burnable
     pattern: monthly_nth
     days:
       - FR
     occurrences:
       - 3
+    note: 片貝地区の凡例の注記「※大菅沼は毎月第3金曜日のみ」による (片貝地区は第1・3・4・5金曜日)
   - category: metal
     pattern: monthly_nth
     days:

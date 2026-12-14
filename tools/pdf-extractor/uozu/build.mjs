@@ -3,7 +3,7 @@
 // meta.yaml / taxonomy.yaml は生成しない (手書きが正典)。ここが書くのは course-*.yaml だけ。
 //
 // 使い方: node fetch.mjs && EXTRACTED_AT=YYYY-MM-DD node build.mjs
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -193,6 +193,16 @@ function refitNth(rules, evObj) {
   return out;
 }
 
+const OSUGANUMA_AREA_NOTE =
+  '大菅沼だけのカレンダーは無く、片貝地区のカレンダーから、凡例の注記 (もやせるごみは水曜日だけ・ビニ・プラは第3金曜日だけ) に合わせて作った日程です。市の資料で確かめてください';
+// 大菅沼のコースのファイルの先頭に置くコメント (yaml の stringify はコメントを書かないので、書き出した後に足す)
+const OSUGANUMA_HEADER = [
+  '# 片貝地区（大菅沼）: 大菅沼だけの日程は市の資料に無い。',
+  `# 片貝地区のカレンダー (078281.pdf) の日付から、凡例の注記「${OSUGANUMA.burnable}」「${OSUGANUMA.vinyl}」に合わせて`,
+  '# もやせるごみを水曜日だけ、ビニ・プラを第3金曜日だけ残した推測。ほかの品目・振替・休みは片貝地区と同じ。',
+  '# 生成は tools/pdf-extractor/uozu/build.mjs。読み方は meta.yaml',
+].join('\n') + '\n';
+
 const VERIFIED_BY =
   `${MODEL} (地区別カレンダー PDF のテキスト層から日付のセルと品目名の位置を組み立て、規則 + 例外の再展開が全日一致することを build で確認。` +
   'セルの塗り色 (文字とは別の描画命令) と品目名を 10 地区の全セルで照合して不一致 0。' +
@@ -230,6 +240,15 @@ COURSES.forEach((c, i) => {
   }
   const areas = c.areas();
   if (!areas.length) throw new Error(`${c.name}: area が無い`);
+  if (c.derived) {
+    // 大菅沼だけのカレンダーは無い。片貝地区の日程から注記の分を除いて作った推測であることを、
+    // 公開カレンダーに出る area の note と、規則の note に書く
+    for (const a of areas) a.note = OSUGANUMA_AREA_NOTE;
+    for (const r of rules) {
+      if (r.category === 'burnable') r.note = `片貝地区の凡例の注記「${OSUGANUMA.burnable}」による (片貝地区は水・土)`;
+      if (r.category === 'non_burnable') r.note = `片貝地区の凡例の注記「${OSUGANUMA.vinyl}」による (片貝地区は第1・3・4・5金曜日)`;
+    }
+  }
   totalAreas += areas.length;
   docs.push(courseDoc({
     city: 'uozu',
@@ -258,4 +277,10 @@ if (used.size !== taisho.length) {
 }
 const missing = [...abr.keys()].filter((n) => !abrHits.has(n));
 console.log(`ABR: 町字 ${abr.size} 件のうち ${abrHits.size} 件が対照表の住所と一致。一致しない ${missing.length} 件: ${missing.join(' ')}`);
-console.log(`generated ${writeCourses(OUTDIR, PERIOD, docs)} courses / ${totalAreas} areas`);
+const written = writeCourses(OUTDIR, PERIOD, docs);
+{
+  const n = COURSES.findIndex((c) => c.derived) + 1;
+  const p = join(OUTDIR, PERIOD, `course-${n}.yaml`);
+  writeFileSync(p, OSUGANUMA_HEADER + readFileSync(p, 'utf8'));
+}
+console.log(`generated ${written} courses / ${totalAreas} areas`);
