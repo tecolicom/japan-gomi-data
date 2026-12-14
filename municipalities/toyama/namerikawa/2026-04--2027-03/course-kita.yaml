@@ -1,0 +1,113 @@
+metadata:
+  city: namerikawa
+  course: kita
+  course_name_ja: 北加積地区
+  areas:
+    - name: 稲泉
+      yomi: いないずみ
+    - name: 稲泉新
+      yomi: いないずみしん
+    - name: 大榎
+      yomi: おおえのき
+    - name: 大島新
+      yomi: おおじましん
+    - name: 金屋
+      yomi: かなや
+    - name: 杉本
+      yomi: すぎもと
+    - name: 栃山
+      yomi: とちやま
+    - name: 中新
+      yomi: なかしん
+    - name: 中塚
+      yomi: なかづか
+    - name: 七口
+      yomi: ななくち
+    - name: 野町
+      yomi: のまち
+    - name: 二塚
+      yomi: ふたつか
+    - name: 法花寺
+      yomi: ほっけじ
+    - name: 宮窪
+      yomi: みやのくぼ
+    - name: 宮窪新
+      yomi: みやのくぼしん
+    - name: 柳原1区
+      yomi: やなぎはら1
+    - name: 柳原2区
+      yomi: やなぎはら2
+    - name: 横道
+      yomi: よこみち
+    - name: 四屋新
+      yomi: よつやしん
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度 ごみ収集カレンダー
+    source_url: https://www.city.namerikawa.toyama.jp/material/files/group/10/2026_kita.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (規則は PDF の見出しの収集区分表、休みは月の下の赤い注記の書き写しから作り、暦の画像の札と「収集しません」の印を色で読んだものと 365 日すべて一致することを確かめた。各地区 1 か月を目で読んだ見本とも一致。町内会は市の地区の対応表と照合。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「5月4日の可燃ごみ、5日の資源1は休みます。」)
+  - date: 2026-05-05
+    cancelled: true
+    note: 資源1は休み (カレンダーの注記「5月4日の可燃ごみ、5日の資源1は休みます。」)
+  - date: 2026-12-31
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「12月31日の可燃ごみは休みます。」)

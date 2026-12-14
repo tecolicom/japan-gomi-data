@@ -1,0 +1,97 @@
+metadata:
+  city: namerikawa
+  course: nishi
+  course_name_ja: 滑川西地区
+  areas:
+    - name: 加島町1区
+      yomi: かしまちょう1
+    - name: 加島町2区
+      yomi: かしまちょう2
+    - name: 加島町3区
+      yomi: かしまちょう3
+    - name: 河端町
+      yomi: かわばたまち
+    - name: 田中新町
+      yomi: たなかしんまち
+    - name: 田中町
+      yomi: たなかまち
+    - name: 浜町
+      yomi: はままち
+    - name: 領家町
+      yomi: りょうけまち
+    - name: 雪島区
+    - name: 高月東部
+    - name: 高月西部
+    - name: 緑町
+    - name: 瀬横町
+    - name: 下島町
+    - name: 高月南台
+    - name: 幸町
+    - name: 下梅沢新町
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度 ごみ収集カレンダー
+    source_url: https://www.city.namerikawa.toyama.jp/material/files/group/10/2026_nishi.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (規則は PDF の見出しの収集区分表、休みは月の下の赤い注記の書き写しから作り、暦の画像の札と「収集しません」の印を色で読んだものと 365 日すべて一致することを確かめた。各地区 1 か月を目で読んだ見本とも一致。町内会は市の地区の対応表と照合。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「5月4日の可燃ごみは休みます。」)
+  - date: 2026-12-31
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「12月31日の可燃ごみは休みます。」)
