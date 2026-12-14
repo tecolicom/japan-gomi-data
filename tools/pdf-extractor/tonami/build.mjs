@@ -223,7 +223,7 @@ for (const c of COURSES) {
           }
         } else if (v.kind === 'unknown' && normalOn[kind] && w.missing) {
           // 冬期の表に行が無い常会 (鷹栖のその他の常会): 不明の区間にすると同じ日の燃えるごみまで消えるので、
-          // その日は燃えるごみだけを載せ、資源ごみ・プラが不明なことを override と areas の note に書く (リポジトリ管理者の判断)
+          // その日は燃えるごみだけを載せ、資源ごみ・プラが不明なことを override と areas の note に書く (作業を管理するエージェントが、リポジトリ管理者の方針「分からない点は分からないまま注記する」に沿って決めた。meta.yaml)
           if (on[kind]) {
             on[kind] = false;
             why.push(`冬期収集表の${c.district}地区には${c.unit}の行が無く、${mo}月に${labelOf(kind)}を実施するかは一次ソースから確定できない (燃えるごみだけを載せた)`);
