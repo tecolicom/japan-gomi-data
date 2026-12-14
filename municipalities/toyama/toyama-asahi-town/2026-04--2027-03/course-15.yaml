@@ -1,0 +1,72 @@
+metadata:
+  city: toyama-asahi-town
+  course: "15"
+  course_name_ja: 五箇庄（桜町）
+  areas:
+    - name: 桜町
+      yomi: さくらまち
+      note: カレンダーの地区名のまま。どの大字・町内会がこの地区に入るかはカレンダーに書かれていない。カレンダー「五箇庄（桜町・旭ヶ丘）」の資源物の欄は「資源物（旭ヶ丘）」で、桜町の町内会回収場所での資源物の日は書かれていない。このコースには資源物の日を載せていない (桜町で資源物の収集があるかは分からない)。資源物は資源物回収広場などにも出せる
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度 家庭ごみ・資源物 収集カレンダー (五箇庄（桜町・旭ヶ丘）)
+    source_url: https://www.town.asahi.toyama.jp/material/files/group/6/8gokasyousakuramatiasahigaokaR8gomikarenda-.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(朝日町「令和８年度 家庭ごみ・資源物 収集カレンダー」地区別 PDF。マスの品目名 (テキスト層) で日付ごとの品目を読み、上の枠の収集日の文から作った規則との差を overrides にした。rules + overrides の再展開で全365日を自己照合。マスの塗り色 (図形) を品目名と別に読んで全日照合 (verify.mjs)。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - WE
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+      - 4
+      - 5
+  - category: metal
+    pattern: monthly_nth
+    days: &a1
+      - TH
+    occurrences: &a2
+      - 2
+  - category: oversized
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+overrides:
+  - date: 2026-04-29
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2026-05-06
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2026-09-23
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2026-11-23
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2027-02-11
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2027-02-18
+    category: metal
+    note: 金属・粗大は２回目が祝日の場合は３回目 (カレンダーの金属・粗大の欄)
+  - date: 2027-02-18
+    category: oversized
+    note: 金属・粗大は２回目が祝日の場合は３回目 (カレンダーの金属・粗大の欄)
+  - date: 2027-03-22
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
