@@ -11,9 +11,10 @@ import { periodDates, categoriesOn, expandRange, nthOfMonth } from '../../_lib/s
 import { classifyRules } from '../../_lib/classify.mjs';
 import { courseDoc, writeCourses } from '../../_lib/emit.mjs';
 import { findPython } from '../../_lib/python.mjs';
+import { kata2hira } from '../../_lib/abr.mjs';
 import {
   CACHE, PERIOD, FISCAL_YEAR, EDITION_JA, TAISHO, CALENDARS, YAMATE, YAMATE_NOTE, OSUGANUMA,
-  OMACHI_JUNE4, LABEL2CATS, MARKS, CAT_ORDER, pdfPath,
+  OMACHI_JUNE4, LABEL2CATS, MARKS, CAT_ORDER, pdfPath, ABR_VARIANT,
 } from './sources.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -110,11 +111,12 @@ const osuganuma = new Map();
 // ── 4. 住所と地区名の対照表 → areas ──
 const taisho = runPy('taishohyo.py', [pdfPath(TAISHO)]);
 if (taisho.length !== 134) throw new Error(`対照表の行が ${taisho.length} (134 を想定)`);
+const kanaOf = new Map(); // ABR の大字・町のカナ (字体の違う町字を結ぶときの確認用)
 const abr = (() => {
   const lines = readFileSync(join(CACHE, 'mt_town_fullset_pref16.csv'), 'utf8').trim().split('\n');
   const h = lines[0].split(',');
   const col = (n) => { const i = h.indexOf(n); if (i < 0) throw new Error(`ABR に列 ${n} が無い`); return i; };
-  const ix = Object.fromEntries(['lg_code', 'machiaza_id', 'oaza_cho', 'chome', 'koaza', 'status_flg'].map((n) => [n, col(n)]));
+  const ix = Object.fromEntries(['lg_code', 'machiaza_id', 'oaza_cho', 'oaza_cho_kana', 'chome', 'koaza', 'status_flg'].map((n) => [n, col(n)]));
   const byName = new Map();
   for (const line of lines.slice(1)) {
     const c = line.split(',');
@@ -123,6 +125,7 @@ const abr = (() => {
     // 同じ町字 ID の行が 2 回あることがある (並木町)
     if (!byName.has(name)) byName.set(name, new Set());
     byName.get(name).add(c[ix.machiaza_id]);
+    if (!c[ix.chome] && !c[ix.koaza]) kanaOf.set(name, c[ix.oaza_cho_kana]);
   }
   return byName;
 })();
@@ -132,10 +135,17 @@ function areaOf(row) {
   // 対照表の読みを使う (市の資料の読み。ABR のカナとは違うものがある: meta.yaml)
   const m = /^(.+)（(.+)）$/.exec(row.name);
   const area = m ? { name: m[1], yomi: row.yomi, note: m[2] } : { name: row.name, yomi: row.yomi };
-  const ids = [...(abr.get(row.name) ?? [])];
-  if (ids.length > 1) throw new Error(`ABR: ${row.name} が ${ids.length} 件`);
+  // 字体の違う町字 (稗畑 → 稗畠) は ABR のカナが対照表の読みと同じときだけ結ぶ
+  const abrName = ABR_VARIANT[row.name] ?? row.name;
+  if (abrName !== row.name) {
+    const kana = kanaOf.get(abrName);
+    if (!kana || kata2hira(kana) !== row.yomi) throw new Error(`ABR: ${row.name} → ${abrName} の読みが合わない (${kana} / ${row.yomi})`);
+    area.note = `町字の表記は${abrName}`;
+  }
+  const ids = [...(abr.get(abrName) ?? [])];
+  if (ids.length > 1) throw new Error(`ABR: ${abrName} が ${ids.length} 件`);
   // 括弧書きの行 (三ケ（片貝）・三ケ（住吉）・舛方（升方）など) は町字の一部かもしれないので町字 ID を付けない
-  if (ids.length === 1 && !m) { area.machiaza_id = `${LG_CODE}-${ids[0]}`; abrHits.add(row.name); }
+  if (ids.length === 1 && !m) { area.machiaza_id = `${LG_CODE}-${ids[0]}`; abrHits.add(abrName); }
   return area;
 }
 const byYomi = (a, b) => (a.yomi < b.yomi ? -1 : a.yomi > b.yomi ? 1 : 0);
@@ -230,6 +240,13 @@ COURSES.forEach((c, i) => {
     const add = actual.filter((x) => !weekly.has(x));
     if (add.length) for (const x of add) overrides.push({ date: d, category: x, note: noteOf(e) });
     else overrides.push({ date: d, note: noteOf(e) });
+  }
+  // 大町・村木地区の 6/4 は欄外の町内会だけ休止。町内会は住所と対応しないので、可燃は残して注記を付ける
+  if (c.cal.file === '078276.pdf' && !c.derived) {
+    const d = '2026-06-04';
+    if (!c.ev.get(d).cats.has('burnable') || overrides.some((o) => o.date === d)) throw new Error(`大町・村木 ${d}: 可燃の日でないか、ほかの例外がある`);
+    overrides.push({ date: d, note: `カレンダーの欄外「${OMACHI_JUNE4.join('')}」。この町内会は 6/4 の収集が休み` });
+    overrides.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   }
   // 自己検証: rules + overrides の再展開がカレンダーの全日と一致する
   const re = expandRange(PERIOD, rules, overrides);

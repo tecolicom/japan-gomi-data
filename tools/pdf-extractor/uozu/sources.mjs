@@ -59,6 +59,9 @@ export const OMACHI_JUNE4 = [
   '※6/4休止地区', '（大町：', '川原町、東小路、文化町１・2区、真成寺横）', '（村木：', '金屋1区・2区、鴨川、神明１・２区）',
 ];
 
+// 対照表と ABR で字体が違う町字 (対照表の名前 → ABR の名前)。build は ABR のカナと対照表の読みが同じことを確かめてから結ぶ
+export const ABR_VARIANT = { 稗畑: '稗畠' };
+
 // カレンダーの表示 → 正典語彙 (taxonomy.yaml の説明を参照)
 export const LABEL2CATS = {
   可燃: ['burnable'],
