@@ -1,0 +1,175 @@
+metadata:
+  city: takaoka
+  course: "9"
+  course_name_ja: 二上・木津・国吉・太田 (燃やせるごみ 火・金、燃やせないごみ 第1・3水曜日)
+  areas:
+    - name: 五十辺
+      yomi: いからべ
+      machiaza_id: 162027-0009000
+    - name: 岩坪
+      yomi: いわつぼ
+      machiaza_id: 162027-0025000
+    - name: 江道
+      yomi: えんどう
+      machiaza_id: 162027-0031000
+    - name: 太田
+      yomi: おおた
+      machiaza_id: 162027-0337000
+    - name: 太田雨晴西部
+      yomi: おおたあまはらしせいぶ
+    - name: 太田雨晴東部
+      yomi: おおたあまはらしとうぶ
+    - name: 太田旦保
+      yomi: おおたたんぼ
+    - name: 太田中村西部
+      yomi: おおたなかむらせいぶ
+    - name: 太田中村東部
+      yomi: おおたなかむらとうぶ
+    - name: 加島新
+      yomi: かじましん
+      machiaza_id: 162027-0347000
+    - name: 上二上
+      yomi: かみふたがみ
+    - name: 木津
+      yomi: きづ
+      machiaza_id: 162027-0069000
+    - name: 木津新
+      yomi: きづしん
+    - name: 木津仲町
+      yomi: きづなかまち
+    - name: 国吉
+      yomi: くによし
+      machiaza_id: 162027-0074000
+    - name: 西田
+      yomi: さいだ
+      machiaza_id: 162027-0086000
+    - name: 境
+      yomi: さかい
+      machiaza_id: 162027-0088000
+    - name: 佐加野
+      yomi: さがの
+      machiaza_id: 162027-0090000
+    - name: 佐加野東
+      yomi: さがのひがし
+      machiaza_id: 162027-0091000
+    - name: 笹八口
+      yomi: ささやつくち
+      machiaza_id: 162027-0092000
+    - name: 渋谷
+      yomi: しぶや
+      machiaza_id: 162027-0338000
+    - name: 島崎
+      yomi: しまさき
+      machiaza_id: 162027-0100000
+    - name: 下二上
+      yomi: しもふたがみ
+    - name: 守護町1丁目
+      yomi: しゅごまち1
+      machiaza_id: 162027-0112001
+    - name: 守護町2丁目
+      yomi: しゅごまち2
+      machiaza_id: 162027-0112002
+    - name: 守護町新
+      yomi: しゅごまちしん
+      machiaza_id: 162027-0113000
+    - name: 城光寺（二上地区）
+      yomi: じょうこうじ
+      machiaza_id: 162027-0114000
+    - name: 高辻
+      yomi: たかつじ
+      machiaza_id: 162027-0134000
+    - name: 手洗野
+      yomi: たらいの
+      machiaza_id: 162027-0141000
+    - name: 第一木津
+      yomi: だい1きづ
+    - name: 第二木津
+      yomi: だい2きづ
+    - name: 月野谷
+      yomi: つきのや
+      machiaza_id: 162027-0145000
+    - name: 頭川
+      yomi: づかわ
+      machiaza_id: 162027-0144000
+    - name: 答野島
+      yomi: とうのしま
+      machiaza_id: 162027-0175000
+    - name: 答野出
+      yomi: とうので
+      machiaza_id: 162027-0176000
+    - name: 八ケ
+      yomi: はっか
+      machiaza_id: 162027-0213000
+    - name: 東木津
+      yomi: ひがしきづ
+    - name: 広川新
+      yomi: ひろかわしん
+      machiaza_id: 162027-0227000
+    - name: 二上
+      yomi: ふたがみ
+      machiaza_id: 162027-0286000
+    - name: 二上院内
+      yomi: ふたがみいんない
+    - name: 二上新
+      yomi: ふたがみしん
+      machiaza_id: 162027-0287000
+    - name: 二上町
+      yomi: ふたがみまち
+      machiaza_id: 162027-0288000
+    - name: 細池
+      yomi: ほそいけ
+      machiaza_id: 162027-0293000
+    - name: 八口
+      yomi: やつくち
+      machiaza_id: 162027-0310000
+    - name: 四日市
+      yomi: よっかいち
+      machiaza_id: 162027-0317000
+    - name: 若木町
+      yomi: わかぎまち
+    - name: 渡り
+      yomi: わたり
+    - name: 上八ヶ新
+    - name: 二上谷内
+    - name: 南星町
+    - name: 太田伊勢領
+    - name: 太田山岸
+    - name: 太田渋谷
+    - name: 太田谷内
+    - name: 太田辰ノ口中部
+    - name: 太田辰ノ口北部
+    - name: 太田辰ノ口南部
+    - name: 太田辰ノ口東部第一
+    - name: 太田辰ノ口東部第二
+    - name: 太田辰ノ口西部
+    - name: 山園町
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 2026年4月〜2027年3月
+    source_url: https://www.city.takaoka.toyama.jp/material/files/group/25/2026kakin.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高岡市「ごみの収集カレンダー」2026年4月〜2027年3月の PDF 2 本 (燃やせるごみ月・木 / 火・金)。数字がアウトライン図形のため、字の形を目で数字を付けた見本と比べて読む。日付から決めた規則が町名別のごみ出しカレンダー (HTML) の曜日と一致することを全コースで確かめ、expandRange 再展開で全365日を自己照合。PDF を目で読んだマスと照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
+  - date: 2027-01-01
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
+  - date: 2027-02-23
+    cancelled: true
+    note: 表で「−」(この回は収集しない)

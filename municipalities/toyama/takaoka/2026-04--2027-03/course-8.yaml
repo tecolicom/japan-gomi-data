@@ -1,0 +1,88 @@
+metadata:
+  city: takaoka
+  course: "8"
+  course_name_ja: 西条 (燃やせるごみ 火・金、燃やせないごみ 第1・3火曜日)
+  areas:
+    - name: 金屋町
+      yomi: かなやまち
+      machiaza_id: 162027-0049000
+    - name: 上四屋(四屋自治会)
+      yomi: かみよつや
+      machiaza_id: 162027-0060000
+    - name: 下窪
+      yomi: したくぼ
+    - name: 昭和町1丁目
+      yomi: しょうわまち1
+      machiaza_id: 162027-0118001
+    - name: 昭和町2丁目
+      yomi: しょうわまち2
+      machiaza_id: 162027-0118002
+    - name: 昭和町3丁目
+      yomi: しょうわまち3
+      machiaza_id: 162027-0118003
+    - name: 長慶寺
+      yomi: ちょうけいじ
+      machiaza_id: 162027-0143000
+    - name: 長江
+      yomi: ながえ
+      machiaza_id: 162027-0184000
+    - name: 西町
+      yomi: にしまち
+      machiaza_id: 162027-0199000
+    - name: 波岡
+      yomi: はおか
+      machiaza_id: 162027-0207000
+    - name: 本郷1丁目
+      yomi: ほんごう1
+      machiaza_id: 162027-0296001
+    - name: 本郷2丁目
+      yomi: ほんごう2
+      machiaza_id: 162027-0296002
+    - name: 瑞穂町
+      yomi: みずほまち
+      machiaza_id: 162027-0300000
+    - name: 美幸町1丁目
+      yomi: みゆきまち1
+      machiaza_id: 162027-0304001
+    - name: 美幸町2丁目
+      yomi: みゆきまち2
+      machiaza_id: 162027-0304002
+    - name: 横田本町
+      yomi: よこたほんまち
+      machiaza_id: 162027-0313000
+    - name: 横田町3丁目
+      yomi: よこたまち3
+      machiaza_id: 162027-0314003
+    - name: 四屋
+      yomi: よつや
+      machiaza_id: 162027-0318000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 2026年4月〜2027年3月
+    source_url: https://www.city.takaoka.toyama.jp/material/files/group/25/2026kakin.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高岡市「ごみの収集カレンダー」2026年4月〜2027年3月の PDF 2 本 (燃やせるごみ月・木 / 火・金)。数字がアウトライン図形のため、字の形を目で数字を付けた見本と比べて読む。日付から決めた規則が町名別のごみ出しカレンダー (HTML) の曜日と一致することを全コースで確かめ、expandRange 再展開で全365日を自己照合。PDF を目で読んだマスと照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
+  - date: 2027-01-01
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
+  - date: 2027-02-23
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
