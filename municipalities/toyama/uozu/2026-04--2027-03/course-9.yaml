@@ -1,0 +1,139 @@
+metadata:
+  city: uozu
+  course: "9"
+  course_name_ja: 加積
+  areas:
+    - name: 相木
+      yomi: あいのき
+      machiaza_id: 162043-0001000
+    - name: 相木新
+      yomi: あいのきしん
+      machiaza_id: 162043-0002000
+    - name: 上村木
+      yomi: かみむらき
+      machiaza_id: 162043-0032000
+    - name: 上村木一丁目
+      yomi: かみむらきいっちょうめ
+      machiaza_id: 162043-0032001
+    - name: 上村木二丁目
+      yomi: かみむらきにちょうめ
+      machiaza_id: 162043-0032002
+    - name: 吉島
+      yomi: きちじま
+      machiaza_id: 162043-0043000
+    - name: 吉島一丁目
+      yomi: きちじまいっちょうめ
+      machiaza_id: 162043-0043001
+    - name: 吉島二丁目
+      yomi: きちじまにちょうめ
+      machiaza_id: 162043-0043002
+    - name: 袋
+      yomi: ふくろ
+      machiaza_id: 162043-0091000
+    - name: 横枕
+      yomi: よこまくら
+      machiaza_id: 162043-0117000
+    - name: 六郎丸
+      yomi: ろくろうまる
+      machiaza_id: 162043-0119000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 2026年度地区別ごみ・資源物収集カレンダー
+    source_url: https://www.city.uozu.toyama.jp/attach/EDIT/078/078282.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (地区別カレンダー PDF のテキスト層から日付のセルと品目名の位置を組み立て、規則 + 例外の再展開が全日一致することを build で確認。セルの塗り色 (文字とは別の描画命令) と品目名を 10 地区の全セルで照合して不一致 0。経田地区と山手4地区は、別のエージェントが画像だけを見て転記した表と全日照合して日程の不一致 0。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+      - 4
+      - 5
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+  - category: oversized
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-12-31
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2027-01-01
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2027-01-05
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)

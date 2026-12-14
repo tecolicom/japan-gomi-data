@@ -1,0 +1,186 @@
+metadata:
+  city: uozu
+  course: "1"
+  course_name_ja: 大町・村木
+  areas:
+    - name: 駅前新町
+      yomi: えきまえしんまち
+      machiaza_id: 162043-0014000
+    - name: 大字田地方町
+      yomi: おおあざでんじかたまち
+      machiaza_id: 162043-0019000
+    - name: 金浦町
+      yomi: かなうらまち
+      machiaza_id: 162043-0028000
+    - name: 上口一丁目
+      yomi: かみぐちいっちょうめ
+      machiaza_id: 162043-0030001
+    - name: 上口二丁目
+      yomi: かみぐちにちょうめ
+      machiaza_id: 162043-0030002
+    - name: 鴨川町
+      yomi: かもがわまち
+      machiaza_id: 162043-0033000
+    - name: 新角川一丁目
+      yomi: しんかどがわいっちょうめ
+      machiaza_id: 162043-0058001
+    - name: 新角川二丁目
+      yomi: しんかどがわにちょうめ
+      machiaza_id: 162043-0058002
+    - name: 新宿
+      yomi: しんじゅく
+      machiaza_id: 162043-0061000
+    - name: 真成寺町
+      yomi: しんじょうじまち
+      machiaza_id: 162043-0062000
+    - name: 末広町
+      yomi: すえひろちょう
+      machiaza_id: 162043-0063000
+    - name: 諏訪町
+      yomi: すわまち
+      machiaza_id: 162043-0065000
+    - name: 中央通り一丁目
+      yomi: ちゅうおうどおりいっちょうめ
+      machiaza_id: 162043-0071001
+    - name: 中央通り二丁目
+      yomi: ちゅうおうどおりにちょうめ
+      machiaza_id: 162043-0071002
+    - name: 火の宮町
+      yomi: ひのみやちょう
+      machiaza_id: 162043-0089000
+    - name: 双葉町
+      yomi: ふたばちょう
+      machiaza_id: 162043-0093000
+    - name: 文化町
+      yomi: ぶんかまち
+      machiaza_id: 162043-0097000
+    - name: 本町一丁目
+      yomi: ほんまちいっちょうめ
+      machiaza_id: 162043-0103001
+    - name: 本町二丁目
+      yomi: ほんまちにちょうめ
+      machiaza_id: 162043-0103002
+    - name: 緑町
+      yomi: みどりちょう
+      machiaza_id: 162043-0107000
+    - name: 港町
+      yomi: みなとまち
+      machiaza_id: 162043-0108000
+    - name: 村木
+      yomi: むらき
+      machiaza_id: 162043-0110000
+    - name: 村木町
+      yomi: むらきちょう
+      machiaza_id: 162043-0111000
+    - name: 八幡町
+      yomi: やはたまち
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 2026年度地区別ごみ・資源物収集カレンダー
+    source_url: https://www.city.uozu.toyama.jp/attach/EDIT/078/078276.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (地区別カレンダー PDF のテキスト層から日付のセルと品目名の位置を組み立て、規則 + 例外の再展開が全日一致することを build で確認。セルの塗り色 (文字とは別の描画命令) と品目名を 10 地区の全セルで照合して不一致 0。経田地区と山手4地区は、別のエージェントが画像だけを見て転記した表と全日照合して日程の不一致 0。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+      - 4
+      - 5
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: oversized
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+overrides:
+  - date: 2026-04-28
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-04-29
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-05-04
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-05-06
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-05-07
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2026-05-07
+    category: glass_bottle
+    note: カレンダーの日付どおり
+  - date: 2026-05-07
+    category: paper
+    note: カレンダーの日付どおり
+  - date: 2026-05-07
+    category: pet_bottle
+    note: カレンダーの日付どおり
+  - date: 2026-05-07
+    category: plastic
+    note: カレンダーの日付どおり
+  - date: 2026-05-15
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-09-19
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-09-23
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-12-31
+    cancelled: true
+    note: カレンダーに「収集しません」

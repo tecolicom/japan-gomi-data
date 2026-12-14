@@ -1,0 +1,81 @@
+metadata:
+  city: uozu
+  course: "8"
+  course_name_ja: 片貝（大菅沼）
+  areas:
+    - name: 大菅沼
+      yomi: おおすがぬま
+      machiaza_id: 162043-0023000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 2026年度地区別ごみ・資源物収集カレンダー
+    source_url: https://www.city.uozu.toyama.jp/attach/EDIT/078/078281.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (片貝地区のカレンダーの日付から、凡例の注記「※大菅沼は週1回水曜日」「※大菅沼は毎月第3金曜日のみ」に合わせてもやせるごみを水曜日、ビニ・プラを第3金曜日だけ残した。注記の読み方は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 3
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+  - category: oversized
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+overrides:
+  - date: 2026-05-06
+    cancelled: true
+    note: カレンダーに「収集しません」
