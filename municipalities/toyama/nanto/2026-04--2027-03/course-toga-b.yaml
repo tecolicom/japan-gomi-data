@@ -1,0 +1,116 @@
+metadata:
+  city: nanto
+  course: toga-b
+  course_name_ja: 利賀 火・金/B
+  areas:
+    - name: 阿別当
+      yomi: あべっとう
+      machiaza_id: 162108-0161000
+      note: 利賀地域。上利賀
+    - name: 岩渕
+      yomi: いわぶち
+      machiaza_id: 162108-0163000
+      note: 利賀地域。中央
+    - name: 上畠
+      yomi: うえばたけ
+      machiaza_id: 162108-0164000
+      note: 利賀地域。上利賀
+    - name: 北島
+      yomi: きたじま
+      machiaza_id: 162108-0169000
+      note: 利賀地域。中央
+    - name: 坂上
+      yomi: さかうえ
+      machiaza_id: 162108-0173000
+      note: 利賀地域。上利賀
+    - name: 大勘場
+      yomi: たいかんば
+      machiaza_id: 162108-0177000
+      note: 利賀地域。上利賀
+    - name: 細島
+      yomi: ほそじま
+      machiaza_id: 162108-0181000
+      note: 利賀地域。上利賀
+    - name: 千束
+      note: 利賀地域。上利賀
+    - name: 中口
+      note: 利賀地域。上利賀
+    - name: 利賀上村
+      note: 利賀地域。中央
+    - name: 利賀下村
+      note: 利賀地域。中央
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ収集カレンダー
+    source_url: https://www.city.nanto.toyama.jp/material/files/group/12/toga2026.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の文字と塗りつぶしの色を座標で読み、規則と overrides の再展開が全 365 日で一致することを build で確かめた。燃えるごみの色と曜日の食い違いは収集休みと★注記で全件説明がつく。PDF の目視との照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-09-23
+    cancelled: true
+    note: 収集なし
+  - date: 2026-09-30
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-09-30
+    category: pet_bottle
+    note: カレンダー実日付
+  - date: 2026-09-30
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-09-30
+    category: beverage_can
+    note: カレンダー実日付
+  - date: 2026-09-30
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
