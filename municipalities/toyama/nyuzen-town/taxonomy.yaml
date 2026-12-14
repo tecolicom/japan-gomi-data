@@ -1,0 +1,63 @@
+# 入善町。地区別カレンダーの見出しの区分とマスの絵を正典語彙へ割り当てる (語彙追加なし)。
+#  燃やせるごみ (水色の袋) = burnable
+#  燃やせないごみ（ビニール・プラスチック・ゴム類）(白い袋) = non_burnable
+#  燃やせないごみ（金属・ガラス・粗大ごみ類）(マゼンタの袋) = metal / oversized / spray_can
+#    早わかり便利帳 (2024年4月) の 50音別の表の区分「燃やせないごみ（粗大）」= 金属・ガラス・粗大ごみ類 (金物類、せともの、ガラスコップ類、大型家具など)
+#    スプレー缶・カセットボンベ・ライターは一覧表 (2024年4月) でこの区分の「危険」の欄 (別のレジ袋に「スプレー缶」等と書く)
+#  リサイクルの日 (●、緑の丸) = glass_bottle / beverage_can / pet_bottle / plastic / paper
+#    一覧表 (2024年4月) の「資源 【地区の資源ステーション】月１回」の品目 (ビン類・缶類・ペットボトル・その他プラ製容器包装・
+#    その他紙製容器包装・段ボール・紙パック・新聞・雑誌)。「資源ステーションによって収集しているものが違います」とあるので、
+#    地区によっては出せない品目がある (meta.yaml)
+# どの区分も 1 つの絵から分けたので、同じ絵から分けた語彙は必ず同じ日になる。
+categories:
+  - burnable
+  - non_burnable
+  - metal
+  - oversized
+  - spray_can
+  - glass_bottle
+  - beverage_can
+  - pet_bottle
+  - plastic
+  - paper
+overrides:
+  burnable:
+    label: 燃やせるごみ
+    short: 燃やせる
+  non_burnable:
+    label: ビニール・プラスチック・ゴム類
+    short: ビニ・プラ
+  metal:
+    label: 金属・ガラス類
+    short: 金属
+  oversized:
+    label: 粗大ごみ類
+    short: 粗大
+  spray_can:
+    label: スプレー缶・カセットボンベ・ライター
+    short: スプレー
+  glass_bottle:
+    label: ビン類
+    short: ビン
+  beverage_can:
+    label: 缶類
+    short: 缶
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+  plastic:
+    label: その他プラスチック製容器包装
+    short: プラ容器
+  paper:
+    label: 紙類 (その他紙製容器包装・段ボール・紙パック・新聞・雑誌)
+    short: 紙
+# 参考情報: 町の括り名。データ本体は構成カテゴリへ分解済み。
+groups:
+  - label: 燃やせないごみ（金属・ガラス・粗大ごみ類）
+    short: 金属・粗大
+    members: [metal, oversized, spray_can]
+    note: カレンダーの見出しの区分。毎月 1 回 (第2○曜日)。スプレー缶などは別のレジ袋に「スプレー缶」等と書いて出す (一覧表 2024年4月)
+  - label: リサイクルの日（資源物）
+    short: リサイクル
+    members: [glass_bottle, beverage_can, pet_bottle, plastic, paper]
+    note: カレンダーの●印。地区の資源ステーションの収集日で、集める品目はステーションによって違う (一覧表 2024年4月)。再生広場 (町内 6 か所) には年末年始を除き毎日出せる
