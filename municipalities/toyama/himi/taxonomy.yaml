@@ -30,7 +30,7 @@ overrides:
     label: びん
     short: びん
   paper:
-    label: 紙製容器包装・古紙
+    label: 紙製容器包装・段ボール・新聞紙・雑誌類
     short: 紙
   plastic:
     label: プラスチック製容器包装
