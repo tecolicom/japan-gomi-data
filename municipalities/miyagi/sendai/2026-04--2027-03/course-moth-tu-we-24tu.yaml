@@ -1,0 +1,105 @@
+metadata:
+  city: sendai
+  course: moth-tu-we-24tu
+  course_name_ja: 家庭ごみ 月・木 / プラ 火 / 缶・びん 水 / 紙類 2・4火
+  areas:
+    - name: 愛子中央
+      note: 青葉区
+    - name: 上愛子字芋郷
+      note: 青葉区
+    - name: 上愛子字岩元
+      note: 青葉区
+    - name: 上愛子字岩元前
+      note: 青葉区
+    - name: 上愛子字榎
+      note: 青葉区
+    - name: 上愛子字街道
+      note: 青葉区
+    - name: 上愛子字上町
+      note: 青葉区
+    - name: 上愛子字北内
+      note: 青葉区
+    - name: 上愛子字北原
+      note: 青葉区
+    - name: 上愛子字北原道上
+      note: 青葉区
+    - name: 上愛子字車
+      note: 青葉区
+    - name: 上愛子字小塩前
+      note: 青葉区
+    - name: 上愛子字塩柄
+      note: 青葉区
+    - name: 上愛子字蛇台原
+      note: 青葉区
+    - name: 上愛子字舘ノ内
+      note: 青葉区
+    - name: 上愛子字樋田
+      note: 青葉区
+    - name: 上愛子字中斉
+      note: 青葉区
+    - name: 上愛子字沼田
+      note: 青葉区
+    - name: 上愛子字橋本
+      note: 青葉区
+    - name: 上愛子字二岩
+      note: 青葉区
+    - name: 上愛子字平治
+      note: 青葉区
+    - name: 上愛子字堀切
+      note: 青葉区
+    - name: 上愛子字前堀
+      note: 青葉区
+    - name: 上愛子字松原
+      note: 青葉区「上愛子字松原24-1～末」
+    - name: 上愛子字屋敷前
+      note: 青葉区
+    - name: 上愛子字雷神
+      note: 青葉区
+    - name: 下愛子字観音
+      note: 青葉区
+    - name: 下愛子字町
+      note: 青葉区「下愛子字町12～末」
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 仙台市 収集曜日一覧 (区別ページ、2026-09-25 更新)
+    source_url: https://www.city.sendai.jp/haiki-shido/kurashi/machi/genryo/gomi/yobi/ichiran.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(仙台市「収集曜日一覧」の区別 HTML 5 頁を一次ソースにし、同じ内容の区別 PDF「生活ごみ収集曜日一覧」(令和7年7月1日、別の組版) と全 929 行・4 区分で照合して不一致 0。年末年始は市のお知らせの品目・曜日ごとの「年末最後・年始最初の収集日」と特記 (1/1 の代わりに 1/29) から作り、祝休日は各品目の出し方ページの「祝休日も収集します。」による。expandRange 再展開で全日を自己照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - TU
+  - category: beverage_can
+    pattern: weekly
+    days: &a1
+      - WE
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: metal
+    pattern: weekly
+    days: *a1
+  - category: hazardous
+    pattern: weekly
+    days: *a1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み (市のお知らせ)

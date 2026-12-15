@@ -1,0 +1,76 @@
+metadata:
+  city: sendai
+  course: wesa-mo-th-24mo
+  course_name_ja: 家庭ごみ 水・土 / プラ 月 / 缶・びん 木 / 紙類 2・4月
+  areas:
+    - name: 旭ケ丘
+      note: 青葉区「旭ケ丘（上記以外）」
+    - name: 北根黒松
+      note: 青葉区「北根黒松1～2,8,14」
+    - name: 北根
+      note: 青葉区「北根（上記以外）」
+    - name: 小松島4丁目
+      note: 青葉区「小松島4丁目11-1,11-6～9」
+    - name: 鷺ケ森1丁目
+      note: 青葉区「鷺ケ森1丁目1,2-10～2-末,3,9」
+    - name: 台原森林公園
+      note: 青葉区
+    - name: 台原
+      note: 青葉区「台原（上記以外）」
+    - name: 堤町
+      note: 青葉区「堤町（上記以外）」
+    - name: 葉山町
+      note: 青葉区「葉山町（上記以外）」
+    - name: 東勝山3丁目
+      note: 青葉区「東勝山3丁目1」
+    - name: 藤松
+      note: 青葉区「藤松（上記以外）」
+    - name: 双葉ケ丘1丁目
+      note: 青葉区「双葉ケ丘1丁目1,20～21,22-21～22-末,42～44」
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 仙台市 収集曜日一覧 (区別ページ、2026-09-25 更新)
+    source_url: https://www.city.sendai.jp/haiki-shido/kurashi/machi/genryo/gomi/yobi/ichiran.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(仙台市「収集曜日一覧」の区別 HTML 5 頁を一次ソースにし、同じ内容の区別 PDF「生活ごみ収集曜日一覧」(令和7年7月1日、別の組版) と全 929 行・4 区分で照合して不一致 0。年末年始は市のお知らせの品目・曜日ごとの「年末最後・年始最初の収集日」と特記 (1/1 の代わりに 1/29) から作り、祝休日は各品目の出し方ページの「祝休日も収集します。」による。expandRange 再展開で全日を自己照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: plastic
+    pattern: weekly
+    days:
+      - MO
+  - category: beverage_can
+    pattern: weekly
+    days: &a1
+      - TH
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: metal
+    pattern: weekly
+    days: *a1
+  - category: hazardous
+    pattern: weekly
+    days: *a1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み (市のお知らせ)
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始の休み (市のお知らせ)

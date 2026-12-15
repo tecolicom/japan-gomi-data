@@ -1,0 +1,71 @@
+metadata:
+  city: sendai
+  course: wesa-mo-tu-24th
+  course_name_ja: 家庭ごみ 水・土 / プラ 月 / 缶・びん 火 / 紙類 2・4木
+  areas:
+    - name: 大塒町
+      note: 太白区「大塒町2」
+    - name: 鹿野
+      note: 太白区「鹿野（上記以外）」
+    - name: 鹿野本町
+      note: 太白区
+    - name: 砂押町
+      note: 太白区
+    - name: 砂押南町
+      note: 太白区
+    - name: 土手内
+      note: 太白区「土手内（上記以外）」
+    - name: 長町8丁目
+      note: 太白区「長町8丁目16-11,18-1,19～21」
+    - name: 長嶺
+      note: 太白区「長嶺1～11」
+    - name: 二ツ沢
+      note: 太白区
+    - name: 緑ケ丘
+      note: 太白区「緑ケ丘（上記以外）」
+    - name: 門前町
+      note: 太白区「門前町12-13,12-23」
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 仙台市 収集曜日一覧 (区別ページ、2026-09-25 更新)
+    source_url: https://www.city.sendai.jp/haiki-shido/kurashi/machi/genryo/gomi/yobi/ichiran.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(仙台市「収集曜日一覧」の区別 HTML 5 頁を一次ソースにし、同じ内容の区別 PDF「生活ごみ収集曜日一覧」(令和7年7月1日、別の組版) と全 929 行・4 区分で照合して不一致 0。年末年始は市のお知らせの品目・曜日ごとの「年末最後・年始最初の収集日」と特記 (1/1 の代わりに 1/29) から作り、祝休日は各品目の出し方ページの「祝休日も収集します。」による。expandRange 再展開で全日を自己照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: plastic
+    pattern: weekly
+    days:
+      - MO
+  - category: beverage_can
+    pattern: weekly
+    days: &a1
+      - TU
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+  - category: metal
+    pattern: weekly
+    days: *a1
+  - category: hazardous
+    pattern: weekly
+    days: *a1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始の休み (市のお知らせ)
