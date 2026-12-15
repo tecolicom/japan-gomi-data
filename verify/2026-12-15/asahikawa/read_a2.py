@@ -39,8 +39,8 @@ for pat in PATS:
             body = [r for r in rects if r['x0'] > x0-1.5 and r['x1'] < x1+1.5 and top-1 < r['top'] < top+260 and r not in h7
                     and r['width'] > 8 and r['height'] > 8]
             full = [r['height'] for r in body if key(r['non_stroking_color']) in PAL]
-            rh = max(full)
-            assert sum(1 for h in full if abs(h-rh) < 0.5) >= 8, (pat, y, m, rh)
+            rh = statistics.median(h for h in full if h > 0.75*max(full))   # 最下段だけ少し高い月がある
+            assert sum(1 for h in full if abs(h-rh) < 0.6) >= 8, (pat, y, m, rh)
             got = {}
             for r in body:
                 k = key(r['non_stroking_color'])
