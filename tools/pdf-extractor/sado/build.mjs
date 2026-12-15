@@ -124,7 +124,7 @@ function reconcile(rules, events, where) {
       const lost = weekly.filter((c) => !actual.includes(c));
       if (lost.length) {
         for (const r of rules.filter((x) => lost.includes(x.category))) {
-          const days = r.days.join('・');
+          const days = r.days.map((x) => '日月火水木金土'[DOWS.indexOf(x)]).join('・');
           r.pattern = 'monthly_specific';
           r.dates = dates.filter((x) => events[x].includes(r.category));
           r.note = [r.note, `凡例は毎週 (${days})。${d} はほかの品目を収集するがこの品目はカレンダーに無く、毎週の規則に休みを書けないので日付で列挙した`].filter(Boolean).join('。');
@@ -218,6 +218,18 @@ for (const dist of index) {
   let areas = dist.areasText === '全域'
     ? [{ name: dist.name, note: '全域' }]
     : parseAreas(dist.areasText, where);
+
+  // 資料で分からないことを、公開カレンダーに出る area の note に書く (規則の note は表示されないため)
+  const caveats = [];
+  if (/登録している所のみ/.test(legend.paper.remark || '')) {
+    caveats.push('古紙回収は地域・団体で登録している所のみ (どこが登録しているかは資料に無い)');
+  }
+  if (legend.oversized.kind === 'designated') {
+    caveats.push(legend.oversized.remark
+      ? '粗大ごみ・発火性危険ごみの指定日は 1 日目が町部、2 日目が村部 (町部・村部の範囲は資料に無いので両日とも載せた)'
+      : '粗大ごみ・発火性危険ごみの指定日は月に 2 日 (土・日)。2 日の分け方は資料に無いので両日とも載せた');
+  }
+  areas = areas.map((a) => (caveats.length ? { ...a, note: [a.note, ...caveats].filter(Boolean).join('。') } : a));
 
   const split = SPLITS[dist.id];
   if (split) {
