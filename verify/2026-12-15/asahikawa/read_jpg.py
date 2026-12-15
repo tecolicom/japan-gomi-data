@@ -87,7 +87,8 @@ def read(pat, side):
                     for k, v in cl.items():
                         e = v[:, 2:-2] & v[:, :-4] & v[:, 1:-3] & v[:, 3:-1] & v[:, 4:]
                         fr[k] = int(e.sum())
-                    marks = sorted(k for k, v in fr.items() if v >= TH)
+                    # 灰 (乾電池等) は祝日のマスで祝日名の文字に削られて少なくなるので、しきい値を下げる (祝日のマスの実測 4〜13、灰の無いマスは 3 以下)
+                    marks = sorted(k for k, v in fr.items() if v >= (4 if k == 'S' else TH))
                     if d < 1 or d > ndays:
                         if w < nweeks and marks and not (w == nweeks-1): raise SystemExit(f'{pat} {y}-{m} 日付の無いマスに色 {w},{c} {fr}')
                         continue
