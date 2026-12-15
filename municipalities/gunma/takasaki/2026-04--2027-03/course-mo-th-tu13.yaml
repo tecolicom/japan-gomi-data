@@ -1,0 +1,92 @@
+metadata:
+  city: takasaki
+  course: mo-th-tu13
+  course_name_ja: 燃やせる 月・木 / 燃やせない 第1・3火
+  areas:
+    - name: 石原町（東4）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 石原町（東5）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 石原町（西1）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 石原町（西2）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 石原町（下1）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 石原町（下2・主要地方道路　高崎神流秩父線の西側）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 片岡町一丁目
+      yomi: かたおかまち
+      machiaza_id: 102024-0026001
+    - name: 片岡町二丁目
+      yomi: かたおかまち
+      machiaza_id: 102024-0026002
+    - name: 片岡町三丁目
+      yomi: かたおかまち
+      machiaza_id: 102024-0026003
+    - name: 下之城町（2）
+      yomi: しものじょうまち
+      machiaza_id: 102024-0079000
+    - name: 聖石町
+      yomi: ひじりいしまち
+      machiaza_id: 102024-0149000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences: &a1
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences: *a1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences: *a1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences: *a1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences: *a1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences: *a1
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)
