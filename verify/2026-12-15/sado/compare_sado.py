@@ -84,11 +84,6 @@ for c, v in sorted(pr.items()):
         if base + 'のうち松ヶ崎' in [x['name'] for x in pr.values()]:
             exp.remove('松ヶ崎')
     area_total += len(v['areas'])
-    v['_exp'] = exp
-    v['_pdf'] = pdf
 print(f'コース {len(pr)}、PDF {len(used)} 本 (2 コースになる PDF: {[k for k, n in used.items() if n > 1]})')
 print(f'日枠 {ndays}、資料側の (日付, 種別) の組 {npairs}、不一致 {nmis}')
 print(f'PR の area 合計 {area_total}、案内ページの範囲の合計 {sum(len(p) for _, p in districts.values())}')
-json.dump({c: {'pdf': v['_pdf'], 'expected': v['_exp'], 'pr_areas': v['areas'], 'pr_notes': v['notes']}
-           for c, v in pr.items() if '_exp' in v}, open('/dev/stdout', 'w') if '--dump-areas' in sys.argv else open('/dev/null', 'w'),
-          ensure_ascii=False, indent=1)
