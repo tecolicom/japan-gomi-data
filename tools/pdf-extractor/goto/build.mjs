@@ -18,6 +18,7 @@ if (!EXTRACTED_AT) throw new Error('EXTRACTED_AT を環境変数で渡す (Date.
 const OUTDIR = join(HERE, '..', '..', '..', 'municipalities', 'nagasaki', 'goto');
 const CAT_ORDER = ALL;
 const MODEL = 'claude-opus-5-5';
+const ALL_NOTE = 'カレンダーの「分別をしたすべてのごみ」は内訳が書かれておらず、粗大ごみ以外の全区分の日として収録した (有害ごみ・金属製品も出せるかは未確認)';
 const VERIFIED_BY =
   `${MODEL}(五島市「令和8年度 ごみカレンダー」地区別 PDF 15 本。テキスト層の品目名とマスの塗り色を全 5,475 日で突き合わせ (不一致は build が止める)。` +
   'expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (同じ PDF の目視サンプルを verify.mjs に固定)';
@@ -79,6 +80,10 @@ for (const file of PDF_FILES) {
 
   const course = String(Number(file.slice(0, 2)));
   const areas = sections.flatMap((s) => s.towns.map((t) => area(t, s.town))).sort(byName);
+  // 内訳の分からない「分別をしたすべてのごみ」の地区は、公開カレンダー (町名の注記) にもそのことを書く
+  if (Object.values(days).some((v) => v.labels.includes('分別をしたすべてのごみ'))) {
+    for (const a of areas) a.note += `。${ALL_NOTE}`;
+  }
   docs.push(courseDoc({
     city: 'goto',
     course,
