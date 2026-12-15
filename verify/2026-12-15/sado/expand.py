@@ -99,7 +99,7 @@ for f, r in sorted(cells.items()):
         for cat, x0, y0, x1, y1 in s['rects']:
             if abs(y0 - 17.2) < 0.5 and abs(y1 - 31.4) < 0.5:
                 where, tg = '中', [d1, d2]
-            elif y0 < 1 and y1 < 29:
+            elif y1 < 29:
                 where, tg = '上', [d1]
             elif y1 > 44:
                 where, tg = '下', [d2]
