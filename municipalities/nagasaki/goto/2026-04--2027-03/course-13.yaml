@@ -1,0 +1,107 @@
+metadata:
+  city: goto
+  course: "13"
+  course_name_ja: 岐宿A地区
+  areas:
+    - name: 中楠原
+      note: 岐宿地区
+    - name: 城山町
+      note: 岐宿地区
+    - name: 大曲
+      note: 岐宿地区
+    - name: 宮町
+      note: 岐宿地区
+    - name: 平町
+      note: 岐宿地区
+    - name: 本町
+      note: 岐宿地区
+    - name: 東楠原
+      note: 岐宿地区
+    - name: 東町
+      note: 岐宿地区
+    - name: 水ノ浦
+      note: 岐宿地区
+    - name: 河務
+      note: 岐宿地区
+    - name: 浜町
+      note: 岐宿地区
+    - name: 西楠原
+      note: 岐宿地区
+    - name: 西町
+      note: 岐宿地区
+    - name: 青柳町
+      note: 岐宿地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.goto.nagasaki.jp/s038/020/010/010/010/120/13_R8_kishikuA.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(五島市「令和8年度 ごみカレンダー」地区別 PDF 15 本。テキスト層の品目名とマスの塗り色を全 5,475 日で突き合わせ (不一致は build が止める)。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (同じ PDF の目視サンプルを verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 4
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: カレンダーに収集の印が無い
+  - date: 2027-01-01
+    cancelled: true
+    note: カレンダーに収集の印が無い
