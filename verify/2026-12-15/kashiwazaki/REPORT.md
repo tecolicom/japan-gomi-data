@@ -75,3 +75,11 @@ python3 -I verify/2026-12-15/kashiwazaki/expand.py cal.json mine.json          #
 python3 -I verify/2026-12-15/kashiwazaki/compare.py mine.json yaml.json <PR>/municipalities/niigata/kashiwazaki/research/29843.html
 python3 -I verify/2026-12-15/kashiwazaki/abr_check.py <PR の作業ツリー>
 ```
+
+## 追記: 作者の追加コミット 315a179 (2026-12-15 11:59 UTC) — 親セッションが確認
+
+- 新しい head 315a179 でも日程・区域は bde157f と同じ (17 コース × 365 日、YAML・ics・ページの不一致 0。全日展開の cal・areas が同一)。変わったのは area の note だけ (6 コース)
+- **追加された note に、PDF に無い名前が入っている。** 上の誤り 2 のとおり「小町田町」「長浜町新田畑」「下軽井川御山町」は、PDF の行末の改行 (読点なし) をつないでできた見かけの名前で、PDF の表記ではない。
+  追加コミットはこれを「カレンダー PDF では『小町田町』」などとして course-2B・5B・9B の area の note (公開データ) に書いた (2B 2 件、5B 2 件、9B 2 件)
+  - 直し方: build.mjs の AREA_NAME_DIFFS から 小町田町・長浜町新田畑・下軽井川御山町 を外す (PDF との比較で改行も区切りとして扱う)。残すのは本当に表記が違う 新橋１・２ / 田中・宝町 / 松美 / 剱 / 北条全域 の 5 件。直して make regen
+- 2B の差し替え版の注記、4A の 9 月の食い違いの注記は、検証結果と合う
