@@ -1,0 +1,98 @@
+metadata:
+  city: sado
+  course: aikawa-d
+  course_name_ja: 相川Ｄ地区
+  areas:
+    - name: 稲鯨
+      yomi: いなくじら
+      machiaza_id: 152242-0096000
+    - name: 米郷
+      yomi: よなごう
+      machiaza_id: 152242-0285000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ収集カレンダー
+    source_url: https://www.city.sado.niigata.jp/uploaded/attachment/58086.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (佐渡市「令和8年度ごみ収集カレンダー」の地区別 PDF (テキスト層あり) を読み、凡例の規則 (毎週・第n曜日) とカレンダーのマスの実日付を全 365 日で突き合わせた。食い違いは年末年始・2027年1月の金曜・クリーンセンター工事の日 (1/23・2/8)・12/30 に限られ、マスのとおり overrides にした。expandRange の再展開はマスの実日付と全日一致。独立した照合ソースは無く、自己照合と PDF の目視 (verify.mjs の PDF_SAMPLES) のみ。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+  - category: spray_can
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-05-19
+      - 2026-07-21
+      - 2026-10-20
+      - 2027-01-19
+      - 2027-03-16
+  - category: oversized
+    pattern: monthly_specific
+    dates: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days: &a2
+      - FR
+    occurrences: &a3
+      - 2
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a2
+    occurrences: *a3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: weekly
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+    note: 地域・団体で登録している所のみ。古紙回収指定場所に出す
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始 (12/31〜1/3) はごみ収集を休む
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始 (12/31〜1/3) はごみ収集を休む
+  - date: 2027-01-08
+    cancelled: true
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-15
+    category: beverage_can
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-15
+    category: glass_bottle
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-22
+    cancelled: true
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-23
+    cancelled: true
+    note: 1/23・2/8 は佐渡クリーンセンターの工事でごみの直接搬入を止める日。この日の収集はカレンダーのマスのとおり (凡例の規則と違う)
+  - date: 2027-01-29
+    category: beverage_can
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-29
+    category: glass_bottle
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり

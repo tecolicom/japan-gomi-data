@@ -1,0 +1,101 @@
+metadata:
+  city: sado
+  course: hamochi-2
+  course_name_ja: 羽茂地区（上山田～小泊）
+  areas:
+    - name: 大橋
+      yomi: おおはし
+      machiaza_id: 152242-0312000
+      note: 大橋の一部地区
+    - name: 上山田
+      yomi: かみやまだ
+      machiaza_id: 152242-0307000
+    - name: 亀脇
+      yomi: かめわき
+      machiaza_id: 152242-0308000
+    - name: 小泊
+      yomi: こどまり
+      machiaza_id: 152242-0314000
+    - name: 本郷
+      yomi: はもちほんごう
+      machiaza_id: 152242-0242000
+      note: 本郷の一部地区
+    - name: 村山
+      yomi: むらやま
+      machiaza_id: 152242-0317000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ収集カレンダー
+    source_url: https://www.city.sado.niigata.jp/uploaded/attachment/58110.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (佐渡市「令和8年度ごみ収集カレンダー」の地区別 PDF (テキスト層あり) を読み、凡例の規則 (毎週・第n曜日) とカレンダーのマスの実日付を全 365 日で突き合わせた。食い違いは年末年始・2027年1月の金曜・クリーンセンター工事の日 (1/23・2/8)・12/30 に限られ、マスのとおり overrides にした。expandRange の再展開はマスの実日付と全日一致。独立した照合ソースは無く、自己照合と PDF の目視 (verify.mjs の PDF_SAMPLES) のみ。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+  - category: spray_can
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-05-23
+      - 2026-05-24
+      - 2026-07-25
+      - 2026-07-26
+      - 2026-09-26
+      - 2026-09-27
+      - 2026-11-28
+      - 2026-11-29
+      - 2027-03-27
+      - 2027-03-28
+    note: 凡例は「指定日」。カレンダーでは指定の月に 2 日 (土・日) ずつ印がある。2 日のどちらに出すか、地区の中で分かれるのかは資料に無い
+  - category: oversized
+    pattern: monthly_specific
+    dates: *a1
+    note: 凡例は「指定日」。カレンダーでは指定の月に 2 日 (土・日) ずつ印がある。2 日のどちらに出すか、地区の中で分かれるのかは資料に無い
+  - category: beverage_can
+    pattern: monthly_nth
+    days: &a2
+      - TU
+    occurrences: &a3
+      - 2
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a2
+    occurrences: *a3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: weekly
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+    note: 古紙回収指定場所に出す
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始 (12/31〜1/3) はごみ収集を休む
+  - date: 2027-01-08
+    category: non_burnable
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-08
+    category: paper
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり

@@ -1,0 +1,54 @@
+# 佐渡市。「ごみ収集カレンダー」の品目を正典語彙へ割り当てる (語彙追加なし)。
+#   燃やすごみ = burnable
+#   燃やさないごみ = non_burnable
+#   発火性危険ごみ (スプレー缶・カセットボンベ・ガスライター。専用の指定袋) = spray_can
+#   粗大ごみ (集積所に粗大ごみ処理券を 1 個に 1 枚貼って出す。申込制ではない) = oversized
+#   空缶・空びん (カレンダーの 1 品目。集積所の緑の空缶・空びん用袋。同じ日) = beverage_can / glass_bottle
+#   ペットボトル = pet_bottle
+#   廃プラスチック (容器包装プラ。集積所の緑のネット袋) = plastic
+#   古紙回収 (新聞・チラシ・段ボール・牛乳パック・雑誌 (雑がみ)。古紙回収指定場所) = paper
+# 収録しない品目: 廃乾電池・蛍光管・水銀入体温計・使用済小型家電 (取扱店・市役所などの拠点回収で、収集日が無い)。
+# 発火性危険ごみと粗大ごみはカレンダーで同じ日 (「粗大・発火」)。収集日の違う区分を 1 つの語彙にまとめたものは無い。
+# どのラベルも、その語彙が出るすべての日に正しい。
+categories:
+  - burnable
+  - non_burnable
+  - spray_can
+  - oversized
+  - beverage_can
+  - glass_bottle
+  - pet_bottle
+  - plastic
+  - paper
+overrides:
+  burnable:
+    label: 燃やすごみ
+    short: 燃やす
+  non_burnable:
+    label: 燃やさないごみ
+    short: 燃やさない
+  spray_can:
+    # スプレー缶だけでなくカセットボンベ・ガスライターも含む市の区分名
+    label: 発火性危険ごみ
+    short: 発火
+  beverage_can:
+    label: 空缶
+    short: 缶
+  glass_bottle:
+    label: 空びん
+    short: びん
+  plastic:
+    label: 廃プラスチック
+    short: 廃プラ
+  paper:
+    label: 古紙回収
+    short: 古紙
+groups:
+  - label: 空缶・空びん
+    short: 缶・びん
+    members: [beverage_can, glass_bottle]
+    note: カレンダーの 1 品目。同じ日に、集積所の緑の空缶・空びん用袋へ入れる
+  - label: 粗大ごみ・発火性危険ごみ
+    short: 粗大・発火
+    members: [oversized, spray_can]
+    note: カレンダーでは同じ日 (年 5 回)。粗大ごみは処理券を貼り、発火性危険ごみは専用の指定袋に入れる
