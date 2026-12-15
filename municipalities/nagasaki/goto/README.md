@@ -24,7 +24,7 @@ calendar_urls:
 verify_sources:
   - なし (日付レベルの独立照合ソースは公開されていない。同じ PDF の目視サンプルで照合)
 license: proprietary-site
-difficulty: 2
+difficulty: 3
 granularity: dates
 district_unit: 地区 (カレンダー 1 本) の町内会
 district_count_approx: 15
