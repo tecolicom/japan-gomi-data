@@ -84,7 +84,7 @@ export function buildCourses(t) {
         }
         const weekly = categoriesOn(date, rules.filter((x) => x.pattern === 'weekly'), []);
         if (!weekly.every((c) => actual.includes(c))) throw new Error(`${towns[0]} ${d}: [${predicted}] と [${actual}] の違いを overrides で表せない`);
-        const extra = actual.filter((c) => !weekly.includes(c));
+        const extra = CAT_ORDER.filter((c) => actual.includes(c) && !weekly.includes(c));
         if (!extra.length) { overrides.push({ date: d, category: null, note: '資源物 振替 (この日は収集なし)' }); continue; }
         if (!moved.has(d)) throw new Error(`${towns[0]} ${d}: 振替の印の無い日に規則外の収集`);
         for (const c of extra) overrides.push({ date: d, category: c, note: '資源物 振替収集日' });

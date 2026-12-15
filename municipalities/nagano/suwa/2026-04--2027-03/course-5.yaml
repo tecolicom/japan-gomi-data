@@ -70,16 +70,22 @@ overrides:
     cancelled: true
     note: 燃やすごみ 休み (8/15・12/30〜1/3)
   - date: 2027-01-08
-    category: beverage_can
+    category: paper
     note: 資源物 振替収集日
   - date: 2027-01-08
     category: cloth
     note: 資源物 振替収集日
   - date: 2027-01-08
-    category: glass_bottle
+    category: plastic
     note: 資源物 振替収集日
   - date: 2027-01-08
-    category: hazardous
+    category: pet_bottle
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: beverage_can
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: glass_bottle
     note: 資源物 振替収集日
   - date: 2027-01-08
     category: metal
@@ -88,28 +94,28 @@ overrides:
     category: non_burnable
     note: 資源物 振替収集日
   - date: 2027-01-08
-    category: paper
-    note: 資源物 振替収集日
-  - date: 2027-01-08
-    category: pet_bottle
-    note: 資源物 振替収集日
-  - date: 2027-01-08
-    category: plastic
+    category: hazardous
     note: 資源物 振替収集日
   - date: 2027-01-15
     cancelled: true
     note: 資源物 振替 (この日は収集なし)
   - date: 2027-01-22
-    category: beverage_can
+    category: paper
     note: 資源物 振替収集日
   - date: 2027-01-22
     category: cloth
     note: 資源物 振替収集日
   - date: 2027-01-22
-    category: glass_bottle
+    category: plastic
     note: 資源物 振替収集日
   - date: 2027-01-22
-    category: hazardous
+    category: pet_bottle
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: beverage_can
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: glass_bottle
     note: 資源物 振替収集日
   - date: 2027-01-22
     category: metal
@@ -118,11 +124,5 @@ overrides:
     category: non_burnable
     note: 資源物 振替収集日
   - date: 2027-01-22
-    category: paper
-    note: 資源物 振替収集日
-  - date: 2027-01-22
-    category: pet_bottle
-    note: 資源物 振替収集日
-  - date: 2027-01-22
-    category: plastic
+    category: hazardous
     note: 資源物 振替収集日
