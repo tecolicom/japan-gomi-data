@@ -1,0 +1,1423 @@
+{
+ "rows": [
+  {
+   "nth": 1,
+   "cells": [
+    {
+     "month": 4,
+     "day": 7,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 2,
+     "wd": "土",
+     "furikae": true
+    },
+    {
+     "month": 6,
+     "day": 2,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 7,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 4,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 1,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 6,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 7,
+     "wd": "土",
+     "furikae": true
+    },
+    {
+     "month": 12,
+     "day": 1,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 5,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 2,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 2,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 3,
+   "cells": [
+    {
+     "month": 4,
+     "day": 21,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 19,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 16,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 21,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 18,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 15,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 20,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 17,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 15,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 19,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 16,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 16,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 1,
+   "cells": [
+    {
+     "month": 4,
+     "day": 1,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 9,
+     "wd": "土",
+     "furikae": true
+    },
+    {
+     "month": 6,
+     "day": 3,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 1,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 5,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 2,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 7,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 4,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 2,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 6,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 3,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 3,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 3,
+   "cells": [
+    {
+     "month": 4,
+     "day": 15,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 20,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 17,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 15,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 19,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 16,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 21,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 18,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 16,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 20,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 17,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 17,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 1,
+   "cells": [
+    {
+     "month": 4,
+     "day": 2,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 7,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 4,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 2,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 6,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 3,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 1,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 5,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 3,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 7,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 4,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 4,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 3,
+   "cells": [
+    {
+     "month": 4,
+     "day": 16,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 21,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 18,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 16,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 20,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 17,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 15,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 19,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 17,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 21,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 18,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 18,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 1,
+   "cells": [
+    {
+     "month": 4,
+     "day": 3,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 1,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 5,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 3,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 7,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 4,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 2,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 6,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 4,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 8,
+     "wd": "金",
+     "furikae": true
+    },
+    {
+     "month": 2,
+     "day": 5,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 5,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 3,
+   "cells": [
+    {
+     "month": 4,
+     "day": 17,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 15,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 19,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 17,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 21,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 18,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 16,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 20,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 18,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 22,
+     "wd": "金",
+     "furikae": true
+    },
+    {
+     "month": 2,
+     "day": 19,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 19,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 2,
+   "cells": [
+    {
+     "month": 4,
+     "day": 14,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 12,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 9,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 14,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 8,
+     "wd": "土",
+     "furikae": true
+    },
+    {
+     "month": 9,
+     "day": 8,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 13,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 10,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 8,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 12,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 9,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 9,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 4,
+   "cells": [
+    {
+     "month": 4,
+     "day": 28,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 26,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 23,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 28,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 25,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 26,
+     "wd": "土",
+     "furikae": true
+    },
+    {
+     "month": 10,
+     "day": 27,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 24,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 22,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 26,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 27,
+     "wd": "土",
+     "furikae": true
+    },
+    {
+     "month": 3,
+     "day": 23,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 2,
+   "cells": [
+    {
+     "month": 4,
+     "day": 8,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 13,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 10,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 8,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 10,
+     "wd": "月",
+     "furikae": true
+    },
+    {
+     "month": 9,
+     "day": 9,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 14,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 11,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 9,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 13,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 10,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 10,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 4,
+   "cells": [
+    {
+     "month": 4,
+     "day": 22,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 27,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 24,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 22,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 26,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 30,
+     "wd": "水",
+     "furikae": true
+    },
+    {
+     "month": 10,
+     "day": 28,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 25,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 23,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 27,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 24,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 24,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 2,
+   "cells": [
+    {
+     "month": 4,
+     "day": 9,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 14,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 11,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 9,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 17,
+     "wd": "月",
+     "furikae": true
+    },
+    {
+     "month": 9,
+     "day": 10,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 8,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 12,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 10,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 14,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 13,
+     "wd": "土",
+     "furikae": true
+    },
+    {
+     "month": 3,
+     "day": 11,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 4,
+   "cells": [
+    {
+     "month": 4,
+     "day": 23,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 28,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 25,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 23,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 27,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 24,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 22,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 26,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 24,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 28,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 25,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 25,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 2,
+   "cells": [
+    {
+     "month": 4,
+     "day": 10,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 8,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 12,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 10,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 1,
+     "wd": "土",
+     "furikae": true
+    },
+    {
+     "month": 9,
+     "day": 11,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 9,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 13,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 11,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 15,
+     "wd": "金",
+     "furikae": true
+    },
+    {
+     "month": 2,
+     "day": 12,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 12,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 4,
+   "cells": [
+    {
+     "month": 4,
+     "day": 24,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 22,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 26,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 24,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 22,
+     "wd": "土",
+     "furikae": true
+    },
+    {
+     "month": 9,
+     "day": 25,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 23,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 27,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 12,
+     "day": 25,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 29,
+     "wd": "金",
+     "furikae": true
+    },
+    {
+     "month": 2,
+     "day": 26,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 26,
+     "wd": null,
+     "furikae": false
+    }
+   ]
+  },
+  {
+   "nth": 4,
+   "cells": [
+    {
+     "month": 4,
+     "day": 27,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 5,
+     "day": 25,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 6,
+     "day": 22,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 7,
+     "day": 27,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 8,
+     "day": 24,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 9,
+     "day": 28,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 10,
+     "day": 26,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 11,
+     "day": 30,
+     "wd": "月",
+     "furikae": true
+    },
+    {
+     "month": 12,
+     "day": 28,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 1,
+     "day": 25,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 2,
+     "day": 22,
+     "wd": null,
+     "furikae": false
+    },
+    {
+     "month": 3,
+     "day": 29,
+     "wd": "月",
+     "furikae": true
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "wd": "火",
+   "towns": [
+    "衣之渡、大手2丁目、大手町3丁目、",
+    "湖柳町、城南1、高島町、中浜町、西大手町",
+    "弁天1・3、弁天2、みどり、小川"
+   ],
+   "rows": [
+    0,
+    1
+   ]
+  },
+  {
+   "wd": "水",
+   "towns": [
+    "大和1・2・3・5、赤沼、飯島、沖田町",
+    "あさひ、大熊、水戸代"
+   ],
+   "rows": [
+    2,
+    3
+   ]
+  },
+  {
+   "wd": "木",
+   "towns": [
+    "和泉町、角間町、片羽、北澤、榊町",
+    "清水1・2・3・4、富浜町、中村",
+    "浜町1・2、南澤町、柳町",
+    "湯の脇1・2・3"
+   ],
+   "rows": [
+    4,
+    5
+   ]
+  },
+  {
+   "wd": "金",
+   "towns": [
+    "渋崎、島崎1・2、杉菜池",
+    "有賀、北真志野、南真志野"
+   ],
+   "rows": [
+    6,
+    7
+   ]
+  },
+  {
+   "wd": "火",
+   "towns": [
+    "桑原、神戸、雇用促進住宅、武津",
+    "普門寺、細久保、文出"
+   ],
+   "rows": [
+    8,
+    9
+   ]
+  },
+  {
+   "wd": "水",
+   "towns": [
+    "上金子、北福島、下金子、神宮寺、中金子",
+    "福島、福島新町、南町"
+   ],
+   "rows": [
+    10,
+    11
+   ]
+  },
+  {
+   "wd": "木",
+   "towns": [
+    "赤羽根、上町、北小路1・2、桑原町",
+    "新小路、末広1・2、田宿、伝柳町",
+    "中町、本町1・2、湯小路、田辺"
+   ],
+   "rows": [
+    12,
+    13
+   ]
+  },
+  {
+   "wd": "金",
+   "towns": [
+    "尾玉町、角間新田、金山、くるみ台、桜ヶ丘",
+    "立石町、茶臼山、双葉ヶ丘、緑ヶ丘"
+   ],
+   "rows": [
+    14,
+    15
+   ]
+  },
+  {
+   "wd": "月",
+   "towns": [
+    "青木沢、板沢、上野、後山、覗石",
+    "霧ヶ峰農場、郊外、沢渡"
+   ],
+   "rows": [
+    16
+   ]
+  }
+ ],
+ "notes": [
+  "■休み:祝日・振替休日8月12日〜15日、12月30日〜1月3日",
+  "は振替収集日",
+  "■蛍光管、電球の収集は、月の第1回目の収集日のみ。乾電池は、月の第2回目の収集日のみ。"
+ ],
+ "left": "第1・3収集地区第2・4収集地区第4"
+}
