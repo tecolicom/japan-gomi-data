@@ -1,0 +1,96 @@
+metadata:
+  city: uwajima
+  course: "11"
+  course_name_ja: 宇和島 北宇和島町・蒋淵（大島除く）・長堀 ほか5
+  areas:
+    - name: 北宇和島町
+    - name: 蒋淵（大島除く）
+    - name: 長堀
+      yomi: ながぼり
+      machiaza_id:
+        - 382035-0078001
+        - 382035-0078002
+        - 382035-0078003
+    - name: 並松（中沢町2・並松2）
+    - name: 丸之内
+      yomi: まるのうち
+      machiaza_id:
+        - 382035-0098000
+        - 382035-0098001
+        - 382035-0098002
+        - 382035-0098003
+        - 382035-0098004
+        - 382035-0098005
+    - name: 遊子（津の浦）
+    - name: 和霊町北通
+    - name: 和霊町西通
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 ごみ出しカレンダー
+    source_url: https://www.city.uwajima.ehime.jp/soshiki/15/gomi-u-shushubi2026.html
+    pdf_url: https://www.city.uwajima.ehime.jp/uploaded/attachment/69373.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (宇和島市「令和8年度 ごみ出しカレンダー」の PDF (文字はアウトライン) のマスのアイコンを色で読み、日付はマスの位置と暦から決めた。規則の再展開が読み取りの全 365 日と一致することを自己照合。照合: 市の地区ページ (HTML) の収集日一覧の曜日・第n と全地区・全日で比べ、違いは年始の「休」と振替・古紙の延期・一覧の食い違い 3 件 (meta.yaml に記録) だけ。ほかに 5 か月ぶんのカレンダーを目視で読んで一致。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+overrides:
+  - date: 2026-06-30
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2026-06-30
+    category: glass_bottle
+    note: カレンダーの日付どおり
+  - date: 2026-09-29
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2026-09-29
+    category: glass_bottle
+    note: カレンダーの日付どおり
+  - date: 2026-12-29
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2026-12-29
+    category: glass_bottle
+    note: カレンダーの日付どおり
+  - date: 2027-01-02
+    cancelled: true
+    note: カレンダーに「休」
+  - date: 2027-03-30
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2027-03-30
+    category: glass_bottle
+    note: カレンダーの日付どおり

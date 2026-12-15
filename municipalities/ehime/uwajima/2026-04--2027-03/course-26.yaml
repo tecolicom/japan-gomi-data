@@ -1,0 +1,72 @@
+metadata:
+  city: uwajima
+  course: "26"
+  course_name_ja: 三間 増田、土居中、迫目、務田、土居垣内、是延、兼近、三間中間、黒川、音地
+  areas:
+    - name: 増田
+      yomi: みまちょうますだ
+      machiaza_id: 382035-0125000
+    - name: 土居中
+      yomi: みまちょうどいなか
+      machiaza_id: 382035-0119000
+    - name: 迫目
+      yomi: みまちょうはざめ
+      machiaza_id: 382035-0124000
+    - name: 務田
+      yomi: みまちょうむでん
+      machiaza_id: 382035-0128000
+    - name: 土居垣内
+      yomi: みまちょうどいかきうち
+      machiaza_id: 382035-0118000
+    - name: 是延
+      yomi: みまちょうこれのぶ
+      machiaza_id: 382035-0113000
+    - name: 兼近
+      yomi: みまちょうかねちか
+      machiaza_id: 382035-0106000
+    - name: 三間中間
+      yomi: みまちょうみまなかいだ
+      machiaza_id: 382035-0126000
+    - name: 黒川
+      yomi: みまちょうくろかわ
+      machiaza_id: 382035-0110000
+    - name: 音地
+      yomi: みまちょうおんじ
+      machiaza_id: 382035-0104000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 ごみ出しカレンダー
+    source_url: https://www.city.uwajima.ehime.jp/soshiki/15/gomi-m2026.html
+    pdf_url: https://www.city.uwajima.ehime.jp/uploaded/attachment/65936.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (宇和島市「令和8年度 ごみ出しカレンダー」の PDF (文字はアウトライン) のマスのアイコンを色で読み、日付はマスの位置と暦から決めた。規則の再展開が読み取りの全 365 日と一致することを自己照合。照合: 市の地区ページ (HTML) の収集日一覧の曜日・第n と全地区・全日で比べ、違いは年始の「休」と振替・古紙の延期・一覧の食い違い 3 件 (meta.yaml に記録) だけ。ほかに 5 か月ぶんのカレンダーを目視で読んで一致。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: weekly
+    days:
+      - TH
+  - category: glass_bottle
+    pattern: weekly
+    days:
+      - TH
+  - category: beverage_can
+    pattern: weekly
+    days:
+      - TH
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: カレンダーに「休」
