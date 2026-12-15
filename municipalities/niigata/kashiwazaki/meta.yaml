@@ -40,6 +40,8 @@ notes:
     8B: PDF「北条全域」/ 案内ページ「北条地区」。
     9B: PDF「下軽井川御山町」/ 案内ページ「下軽井川」「御山町」。
     どちらが正しいかは確かめていない。ソースは直していない。
+    公開カレンダーに出るよう、これらの area の note に PDF の表記を書いた (build.mjs の AREA_NAME_DIFFS)。
+    2B 地区 (差し替え版) と 4A 地区 (9 月の空き缶等の日本語版・英語版の食い違い) の分からないことも、その地区の全 area の note に書いた (AREA_CAVEATS)。
   # 区分と語彙
   - |-
     区分の対応: 燃やすごみ → burnable、燃やさないごみ → non_burnable、空き缶・スプレー缶・空きびん・廃蛍光管 (表の 1 列、同じ日) → beverage_can / spray_can / glass_bottle / hazardous、プラスチック製容器包装・ペットボトル (表の 1 列、同じ日) → plastic / pet_bottle、紙類 → paper。

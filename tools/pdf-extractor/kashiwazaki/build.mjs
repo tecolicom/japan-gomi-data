@@ -53,6 +53,21 @@ const RULE_NOTES = {
   },
 };
 
+// 地区全体にかかる分からないこと (area の note に書く)
+const AREA_CAVEATS = {
+  '2B': 'この地区のカレンダーは差し替え版 (2026-04-22 作成)。何が変わったかは資料に無く、2026年2月に配られた紙のカレンダーと違う日があるかもしれない',
+  '4A': '2026年9月の空き缶・スプレー缶・空きびん・廃蛍光管は、日本語版のカレンダーが 25日、英語版が 15日で食い違う。日本語版を採った',
+};
+// PDF の「収集対象町内会」の欄で表記が違う area (どちらが正しいかは確かめていない。area は案内ページの表記)
+const AREA_NAME_DIFFS = {
+  '2B': { '新橋': 'カレンダー PDF では「新橋１・２」', '小町': 'カレンダー PDF では「小町田町」', '田町': 'カレンダー PDF では「小町田町」' },
+  '4A': { '田中(宝町)': 'カレンダー PDF では「田中・宝町」' },
+  '5B': { '松美町': 'カレンダー PDF では「松美」', '長浜町': 'カレンダー PDF では「長浜町新田畑」', '新田畑': 'カレンダー PDF では「長浜町新田畑」' },
+  '8A': { '劔': 'カレンダー PDF では「剱」' },
+  '8B': { '北条地区': 'カレンダー PDF では「北条全域」' },
+  '9B': { '下軽井川': 'カレンダー PDF では「下軽井川御山町」', '御山町': 'カレンダー PDF では「下軽井川御山町」' },
+};
+
 const py = findPython(['pdfplumber']);
 const dates = periodDates(PERIOD);
 const index = parseIndex(readFileSync(join(CACHE, 'index.html'), 'utf8'));
@@ -106,6 +121,17 @@ for (const dist of index) {
   const a1 = areas.map((a) => a.name + (a.note ? `(${a.note})` : '')).join('、');
   const a2 = pdfAreas.map((a) => a.name + (a.note ? `(${a.note})` : '')).join('、');
   if (a1 !== a2) pdfAreaDiffs.push(`${where}: 案内ページ「${a1}」/ PDF「${a2}」`);
+
+  // 資料で分からないことを、公開カレンダーに出る area の note に書く (規則の note は表示されないため)
+  const caveat = AREA_CAVEATS[dist.id];
+  const nameDiff = AREA_NAME_DIFFS[dist.id] || {};
+  for (const name of Object.keys(nameDiff)) {
+    if (!areas.some((a) => a.name === name)) throw new Error(`${where}: AREA_NAME_DIFFS の「${name}」が案内ページに無い`);
+  }
+  for (const a of areas) {
+    const extra = [nameDiff[a.name], caveat].filter(Boolean);
+    if (extra.length) a.note = [a.note, ...extra].filter(Boolean).join('。');
+  }
 
   docs.push(courseDoc({
     city: 'kashiwazaki',
