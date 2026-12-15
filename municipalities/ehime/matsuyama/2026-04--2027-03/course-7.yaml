@@ -1,0 +1,242 @@
+metadata:
+  city: matsuyama
+  course: "7"
+  course_name_ja: 味酒地区
+  areas:
+    - name: 愛光町
+      yomi: あいこうちょう
+      machiaza_id: 382019-0001000
+    - name: 朝日ヶ丘1丁目
+      yomi: あさひがおか
+      machiaza_id: 382019-0008001
+    - name: 朝日ヶ丘2丁目
+      yomi: あさひがおか
+      machiaza_id: 382019-0008002
+    - name: 朝美1丁目
+      yomi: あさみ
+      machiaza_id: 382019-0010001
+    - name: 朝美2丁目
+      yomi: あさみ
+      machiaza_id: 382019-0010002
+    - name: 萱町2丁目（味酒地区）
+      yomi: かやまち
+      machiaza_id: 382019-0084002
+      note: 萱町2丁目は新玉地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 萱町3丁目
+      yomi: かやまち
+      machiaza_id: 382019-0084003
+    - name: 萱町4丁目
+      yomi: かやまち
+      machiaza_id: 382019-0084004
+    - name: 萱町5丁目
+      yomi: かやまち
+      machiaza_id: 382019-0084005
+    - name: 萱町6丁目（味酒地区）
+      yomi: かやまち
+      machiaza_id: 382019-0084006
+      note: 萱町6丁目は清水地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 衣山1丁目（味酒地区）
+      yomi: きぬやま
+      machiaza_id: 382019-0101001
+      note: 衣山1丁目は味酒地区・清水地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 衣山2丁目
+      yomi: きぬやま
+      machiaza_id: 382019-0101002
+    - name: 衣山3丁目
+      yomi: きぬやま
+      machiaza_id: 382019-0101003
+    - name: 衣山4丁目（味酒地区）
+      yomi: きぬやま
+      machiaza_id: 382019-0101004
+      note: 衣山4丁目は久枝地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 衣山5丁目（味酒地区）
+      yomi: きぬやま
+      machiaza_id: 382019-0101005
+      note: 衣山5丁目は味酒地区・味生地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 木屋町1丁目（味酒地区）
+      yomi: きやちょう
+      machiaza_id: 382019-0103001
+      note: 木屋町1丁目は清水地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 木屋町2丁目（味酒地区）
+      yomi: きやちょう
+      machiaza_id: 382019-0103002
+      note: 木屋町2丁目は清水地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 木屋町3丁目（味酒地区）
+      yomi: きやちょう
+      machiaza_id: 382019-0103003
+      note: 木屋町3丁目は清水地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 辻町（味酒地区）
+      yomi: つじまち
+      machiaza_id: 382019-0189000
+      note: 辻町は新玉地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 平和通5丁目（味酒地区）
+      yomi: へいわどおり
+      machiaza_id: 382019-0279005
+      note: 平和通5丁目は清水地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 平和通6丁目
+      yomi: へいわどおり
+      machiaza_id: 382019-0279006
+    - name: 本町2丁目
+      yomi: ほんまち
+      machiaza_id: 382019-0291002
+    - name: 本町3丁目
+      yomi: ほんまち
+      machiaza_id: 382019-0291003
+    - name: 本町4丁目
+      yomi: ほんまち
+      machiaza_id: 382019-0291004
+    - name: 本町5丁目
+      yomi: ほんまち
+      machiaza_id: 382019-0291005
+    - name: 本町6丁目（味酒地区）
+      yomi: ほんまち
+      machiaza_id: 382019-0291006
+      note: 本町6丁目は清水地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 松前町2丁目
+      yomi: まさきまち
+      machiaza_id: 382019-0293002
+    - name: 松前町3丁目
+      yomi: まさきまち
+      machiaza_id: 382019-0293003
+    - name: 松前町4丁目
+      yomi: まさきまち
+      machiaza_id: 382019-0293004
+    - name: 松前町5丁目
+      yomi: まさきまち
+      machiaza_id: 382019-0293005
+    - name: 味酒町1丁目（味酒地区）
+      yomi: みさけまち
+      machiaza_id: 382019-0299001
+      note: 味酒町1丁目は新玉地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 味酒町2丁目（味酒地区）
+      yomi: みさけまち
+      machiaza_id: 382019-0299002
+      note: 味酒町2丁目は新玉地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 味酒町3丁目
+      yomi: みさけまち
+      machiaza_id: 382019-0299003
+    - name: 美沢1丁目
+      yomi: みさわ
+      machiaza_id: 382019-0300001
+    - name: 美沢2丁目
+      yomi: みさわ
+      machiaza_id: 382019-0300002
+    - name: 宮西1丁目
+      yomi: みやにし
+      machiaza_id: 382019-0326001
+    - name: 宮西2丁目
+      yomi: みやにし
+      machiaza_id: 382019-0326002
+    - name: 宮西3丁目
+      yomi: みやにし
+      machiaza_id: 382019-0326003
+    - name: 六軒家町
+      yomi: ろっけんやちょう
+      machiaza_id: 382019-0359000
+    - name: 若草町（味酒地区）
+      yomi: わかくさちょう
+      machiaza_id: 382019-0360000
+      note: 若草町は番町地区・味酒地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026misake.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - FR
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - SA
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-08
+      - 2026-04-22
+      - 2026-05-06
+      - 2026-05-20
+      - 2026-06-03
+      - 2026-06-17
+      - 2026-07-01
+      - 2026-07-15
+      - 2026-07-29
+      - 2026-08-12
+      - 2026-08-26
+      - 2026-09-09
+      - 2026-09-23
+      - 2026-10-21
+      - 2026-11-04
+      - 2026-11-18
+      - 2026-12-02
+      - 2026-12-16
+      - 2026-12-30
+      - 2027-01-13
+      - 2027-01-27
+      - 2027-02-10
+      - 2027-02-24
+      - 2027-03-10
+      - 2027-03-24
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-01
+      - 2026-04-15
+      - 2026-04-29
+      - 2026-05-13
+      - 2026-05-27
+      - 2026-06-10
+      - 2026-06-24
+      - 2026-07-08
+      - 2026-07-22
+      - 2026-08-05
+      - 2026-08-19
+      - 2026-09-02
+      - 2026-09-16
+      - 2026-09-30
+      - 2026-10-14
+      - 2026-10-28
+      - 2026-11-11
+      - 2026-11-25
+      - 2026-12-09
+      - 2026-12-23
+      - 2027-01-06
+      - 2027-01-20
+      - 2027-02-03
+      - 2027-02-17
+      - 2027-03-03
+      - 2027-03-17
+      - 2027-03-31
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-04-28
+      - 2026-07-28
+      - 2026-10-27
+      - 2027-01-26
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年始休止
