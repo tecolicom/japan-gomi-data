@@ -48,7 +48,7 @@ def text_cats(s):
     cats = set()
     t = s
     for pat, cat in [('燃やさない', 'nonburn'), ('燃やす', 'burn'), ('廃プラ', 'pla'),
-                     ('空缶空びん', 'can'), ('ペットボトル', 'pet'), ('古紙', 'paper'),
+                     ('空缶空びん', 'can'), ('缶びん', 'can'), ('ペットボトル', 'pet'), ('古紙', 'paper'),
                      ('粗大', 'sodai'), ('発火', 'hakka')]:
         if pat in t:
             cats.add(cat)
@@ -71,7 +71,7 @@ def parse(path):
     for r in pg.rects:
         w, h = r['x1'] - r['x0'], r['bottom'] - r['top']
         if abs(w - 357.2) < 1.5 and abs(h - 249.4) < 1.5:
-            frames[(round(r['top']), round(r['x0']))] = (r['x0'], r['top'], r['x1'], r['bottom'])
+            frames[(round(r['top'] / 5), round(r['x0'] / 5))] = (r['x0'], r['top'], r['x1'], r['bottom'])
     fr = sorted(frames.values(), key=lambda f: (round(f[1]), f[0]))
     if len(fr) != 12:
         res['problems'].append(f'月の枠が {len(fr)} 個')
@@ -93,7 +93,7 @@ def parse(path):
         head = ''.join(c['text'] for c in sorted(chars, key=lambda c: c['x0'])
                        if fx0 <= c['x0'] < fx0 + 45 and fy0 - 32 < c['top'] < fy0 - 5 and c['size'] > 20)
         head = head.translate(str.maketrans('０１２３４５６７８９', '0123456789'))
-        if head != str(m):
+        if head.rstrip('月') != str(m):
             res['problems'].append(f'{m}月の枠の見出しが「{head}」')
         cw = (fx1 - fx0) / 7
         top0 = fy0 + 22.7           # 曜日の見出しの下
@@ -145,7 +145,7 @@ def parse(path):
                 days = cell_days.get(cell, [])
                 cs = sorted(cell_chars.get(cell, []), key=lambda c: (round(c['top'] / 4), c['x0']))
                 # 日の数字 (大きさ 15.6 前後、マスの上端)
-                nums = [c for c in cs if c['text'].isdigit() and c['size'] > 13]
+                nums = [c for c in cs if c['text'].isdigit() and c['size'] > 10]
                 body = [c for c in cs if c not in nums]
                 numtxt = ''.join(c['text'] for c in sorted(nums, key=lambda c: (round(c['top'] / 8), c['x0'])))
                 txt = ''.join(c['text'] for c in body if not c['text'].isspace())
