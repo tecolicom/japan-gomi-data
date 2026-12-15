@@ -1,0 +1,55 @@
+metadata:
+  city: goto
+  course: "3"
+  course_name_ja: 半泊地区
+  areas:
+    - name: 半泊
+      note: 福江地区
+    - name: 唐船ノ浦
+      note: 岐宿地区
+    - name: 戸岐之首
+      note: 岐宿地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.goto.nagasaki.jp/s038/020/010/010/010/120/03_R8_hantomari.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(五島市「令和8年度 ごみカレンダー」地区別 PDF 15 本。テキスト層の品目名とマスの塗り色を全 5,475 日で突き合わせ (不一致は build が止める)。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (同じ PDF の目視サンプルを verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+  - category: non_burnable
+    pattern: weekly
+    days:
+      - MO
+  - category: hazardous
+    pattern: weekly
+    days:
+      - MO
+  - category: metal
+    pattern: weekly
+    days:
+      - MO
+  - category: beverage_can
+    pattern: weekly
+    days:
+      - MO
+  - category: glass_bottle
+    pattern: weekly
+    days:
+      - MO
+  - category: pet_bottle
+    pattern: weekly
+    days:
+      - MO
+  - category: plastic
+    pattern: weekly
+    days:
+      - MO
+  - category: paper_cloth
+    pattern: weekly
+    days:
+      - MO
