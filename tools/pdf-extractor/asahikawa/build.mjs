@@ -55,7 +55,6 @@ export function readPattern(pat) {
 }
 
 const dates = periodDates(PERIOD);
-const pad = (n) => String(n).padStart(2, '0');
 const dateOf = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 
 // ── 2. 地域の表 ──
