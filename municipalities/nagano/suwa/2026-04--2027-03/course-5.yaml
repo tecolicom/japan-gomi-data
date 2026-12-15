@@ -1,0 +1,128 @@
+metadata:
+  city: suwa
+  course: "5"
+  course_name_ja: 燃やすごみ 月・木 / 資源物 第1・3金
+  areas:
+    - name: 北真志野
+    - name: 南真志野
+    - name: 島崎１
+    - name: 島崎２
+    - name: 有賀
+    - name: 杉菜池
+    - name: 渋崎
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度
+    source_url: https://www.city.suwa.lg.jp/uploaded/attachment/50504.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(諏訪市「令和８年度 家庭ごみ収集カレンダー」冊子 PDF の 2 ページ (燃やすごみ) と 3 ページ (資源物) の表。資源物の日付は振替の印が無ければ第n 曜日そのもの、印があれば添えた曜日と一致することを全 204 マスで検査。2 表の町内会が 1 対 1 に対応することを検査。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (表の画像を目で読んだ値を verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    days: &a1
+      - FR
+    occurrences: &a2
+      - 1
+      - 3
+  - category: cloth
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: plastic
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: pet_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: beverage_can
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: metal
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: non_burnable
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: hazardous
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 燃やすごみ 休み (8/15・12/30〜1/3)
+  - date: 2027-01-01
+    cancelled: true
+    note: 燃やすごみ 休み (8/15・12/30〜1/3)
+  - date: 2027-01-08
+    category: beverage_can
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: cloth
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: glass_bottle
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: hazardous
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: metal
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: non_burnable
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: paper
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: pet_bottle
+    note: 資源物 振替収集日
+  - date: 2027-01-08
+    category: plastic
+    note: 資源物 振替収集日
+  - date: 2027-01-15
+    cancelled: true
+    note: 資源物 振替 (この日は収集なし)
+  - date: 2027-01-22
+    category: beverage_can
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: cloth
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: glass_bottle
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: hazardous
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: metal
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: non_burnable
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: paper
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: pet_bottle
+    note: 資源物 振替収集日
+  - date: 2027-01-22
+    category: plastic
+    note: 資源物 振替収集日

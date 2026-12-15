@@ -1,0 +1,135 @@
+metadata:
+  city: suwa
+  course: "10"
+  course_name_ja: 燃やすごみ 水 / 資源物 第4月
+  areas:
+    - name: 上野
+      note: 資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)
+    - name: 後山
+      note: 資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)
+    - name: 板沢
+      note: 資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)
+    - name: 沢渡
+      note: 資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)
+    - name: 覗石
+      note: 資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)
+    - name: 郊外
+      note: 資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)
+    - name: 霧ヶ峰農場
+      note: 資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)
+    - name: 青木沢
+      note: 資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度
+    source_url: https://www.city.suwa.lg.jp/uploaded/attachment/50504.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(諏訪市「令和８年度 家庭ごみ収集カレンダー」冊子 PDF の 2 ページ (燃やすごみ) と 3 ページ (資源物) の表。資源物の日付は振替の印が無ければ第n 曜日そのもの、印があれば添えた曜日と一致することを全 204 マスで検査。2 表の町内会が 1 対 1 に対応することを検査。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (表の画像を目で読んだ値を verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    days: &a1
+      - MO
+    occurrences: &a2
+      - 4
+  - category: cloth
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: plastic
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: pet_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: beverage_can
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: metal
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: non_burnable
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: hazardous
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+overrides:
+  - date: 2026-11-23
+    cancelled: true
+    note: 資源物 振替 (この日は収集なし)
+  - date: 2026-11-30
+    category: beverage_can
+    note: 資源物 振替収集日
+  - date: 2026-11-30
+    category: cloth
+    note: 資源物 振替収集日
+  - date: 2026-11-30
+    category: glass_bottle
+    note: 資源物 振替収集日
+  - date: 2026-11-30
+    category: hazardous
+    note: 資源物 振替収集日
+  - date: 2026-11-30
+    category: metal
+    note: 資源物 振替収集日
+  - date: 2026-11-30
+    category: non_burnable
+    note: 資源物 振替収集日
+  - date: 2026-11-30
+    category: paper
+    note: 資源物 振替収集日
+  - date: 2026-11-30
+    category: pet_bottle
+    note: 資源物 振替収集日
+  - date: 2026-11-30
+    category: plastic
+    note: 資源物 振替収集日
+  - date: 2026-12-30
+    cancelled: true
+    note: 燃やすごみ 休み (8/15・12/30〜1/3)
+  - date: 2027-03-22
+    cancelled: true
+    note: 資源物 振替 (この日は収集なし)
+  - date: 2027-03-29
+    category: beverage_can
+    note: 資源物 振替収集日
+  - date: 2027-03-29
+    category: cloth
+    note: 資源物 振替収集日
+  - date: 2027-03-29
+    category: glass_bottle
+    note: 資源物 振替収集日
+  - date: 2027-03-29
+    category: hazardous
+    note: 資源物 振替収集日
+  - date: 2027-03-29
+    category: metal
+    note: 資源物 振替収集日
+  - date: 2027-03-29
+    category: non_burnable
+    note: 資源物 振替収集日
+  - date: 2027-03-29
+    category: paper
+    note: 資源物 振替収集日
+  - date: 2027-03-29
+    category: pet_bottle
+    note: 資源物 振替収集日
+  - date: 2027-03-29
+    category: plastic
+    note: 資源物 振替収集日

@@ -1,0 +1,80 @@
+metadata:
+  city: suwa
+  course: "3"
+  course_name_ja: 燃やすごみ 火・金 / 資源物 第1・3水
+  areas:
+    - name: あさひ
+    - name: 大和１
+    - name: 大和２
+    - name: 大和３
+    - name: 大和５
+    - name: 大熊
+    - name: 水戸代
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度
+    source_url: https://www.city.suwa.lg.jp/uploaded/attachment/50504.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(諏訪市「令和８年度 家庭ごみ収集カレンダー」冊子 PDF の 2 ページ (燃やすごみ) と 3 ページ (資源物) の表。資源物の日付は振替の印が無ければ第n 曜日そのもの、印があれば添えた曜日と一致することを全 204 マスで検査。2 表の町内会が 1 対 1 に対応することを検査。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (表の画像を目で読んだ値を verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: paper
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-04-01
+      - 2026-04-15
+      - 2026-05-09
+      - 2026-05-20
+      - 2026-06-03
+      - 2026-06-17
+      - 2026-07-01
+      - 2026-07-15
+      - 2026-08-05
+      - 2026-08-19
+      - 2026-09-02
+      - 2026-09-16
+      - 2026-10-07
+      - 2026-10-21
+      - 2026-11-04
+      - 2026-11-18
+      - 2026-12-02
+      - 2026-12-16
+      - 2027-01-06
+      - 2027-01-20
+      - 2027-02-03
+      - 2027-02-17
+      - 2027-03-03
+      - 2027-03-17
+  - category: cloth
+    pattern: monthly_specific
+    dates: *a1
+  - category: plastic
+    pattern: monthly_specific
+    dates: *a1
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: metal
+    pattern: monthly_specific
+    dates: *a1
+  - category: non_burnable
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 燃やすごみ 休み (8/15・12/30〜1/3)
