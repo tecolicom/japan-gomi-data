@@ -116,6 +116,7 @@
 | **調査記録** | `docs/opendata-sources.md` | 自治体別の調査メモ +「検証の考え方」 | — |
 | **オンボーディング設計** | `docs/2026-08-10-contributor-onboarding-design.md` | 貢献者が回せるようにする設計 | **採用済み**。**第 1 段** (入口と足場) は実装済み、**第 2 段** (schema と生成物 = `provenance`/`summary`/`coverage.md`) は**未着手** |
 | **メタルール草案** | `docs/drafts/2026-07-20-meta-rule-format-draft.md` | 年度カレンダーではなく**生成規則を正典にする**構想。毎年のカレンダーを休業期間だけから生成する | **未採用** |
+| **メタルール草案 改訂版** | `docs/drafts/2026-12-13-meta-rule-format-revision.md` | 上の改訂。47 自治体で被覆率を測り直し、年ごとの入力を休業期間・臨時収集・振替・祝日・単発の休止の 5 種類に広げた | **未採用** |
 
 > 「メタデータ」は曖昧なので使わない。`meta.yaml` / `facts.yaml` / `taxonomy.yaml` と呼ぶか、
 > オンボーディング設計の `source.provenance` / `meta.summary` を指すのか明示する。
