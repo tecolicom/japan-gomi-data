@@ -14,7 +14,7 @@ license: proprietary-site
 difficulty: 3
 granularity: dates
 district_unit: 地域名の表の 1 行 (町名・条丁目の範囲・線号)
-district_count_approx: 137
+district_count_approx: 139
 yearend: calendar-explicit
 surveyed_at: "2026-12-15"
 ---
@@ -25,7 +25,7 @@ surveyed_at: "2026-12-15"
 11 パターンの A2 年間版カレンダー PDF (表・裏で 22 本) がある。日付のマスの塗り色が品目を表す。
 市街地区の 8 パターンは A4 月別版 (96 本) も別に公開されていて、照合に使えた。
 
-- **収録:** 2026-12-15 に収録 (11 コース・137 area)。運用ルールと検証の記録は [meta.yaml](meta.yaml)
+- **収録:** 2026-12-15 に収録 (11 コース・137 area)。2026-12-17 に表に無い 2 地域を足して 139 area。運用ルールと検証の記録は [meta.yaml](meta.yaml)
 - **生成器:** [tools/pdf-extractor/asahikawa](../../../tools/pdf-extractor/asahikawa/README.md)
 - **資料:** [research/](research/README.md)
 
@@ -45,6 +45,7 @@ surveyed_at: "2026-12-15"
 - **隔週の品目は年末年始の休みの週を飛ばして交互が続く**ので、年明けに位相がずれる。日付の並びで持った
 - 地域の表の 1 マスに地域を改行で並べた行がある (6・7)。地域ごとに分けた
 - 市の 2 つのページ (カレンダー / 月別カレンダー) で地域の書き方が少し違う (meta.yaml に例)
+- 地域の表 (p005710) に無いが A2 PDF の上端の「該当地域」欄と月別のページにある地域が 2 つある (2-A「春光町の一部」、2-B「西神楽3線6号の一部」)。表だけでなく A2 の該当地域欄も見る
 
 ## 祝日・年末年始
 
@@ -69,3 +70,4 @@ surveyed_at: "2026-12-15"
 ## 経緯
 
 - 2026-12-15 調査。同日収録 (11 コース・137 area)。「の一部」の地域の境と、市の 2 ページの地域の書き方の違いは未確認。詳細は [meta.yaml](meta.yaml)
+- 2026-12-17 検証 (PR #45) の指摘で、表に無い 2 地域を足し (139 area)、meta.yaml の年末年始の一文と、表記の揺れで付いていなかった同名の note を直した

@@ -178,8 +178,8 @@ function checkC(docs) {
   return { problems, n };
 }
 
-// ── 地域: パターンの地域の数 (市のページの表を目で数えた) ──
-const AREA_COUNTS = { '1-A': 13, '1-B': 18, '2-A': 10, '2-B': 16, '3-A': 9, '3-B': 15, '4-A': 13, '4-B': 11, '5': 1, '6': 19, '7': 12 };
+// ── 地域: パターンの地域の数 (市のページの表を目で数えた 137 行。2-A・2-B は表に無く A2 の「該当地域」欄にある 1 地域ずつを足した数) ──
+const AREA_COUNTS = { '1-A': 13, '1-B': 18, '2-A': 11, '2-B': 17, '3-A': 9, '3-B': 15, '4-A': 13, '4-B': 11, '5': 1, '6': 19, '7': 12 };
 function checkAreas(docs) {
   const problems = [];
   for (const [pat, n] of Object.entries(AREA_COUNTS)) {
@@ -198,7 +198,7 @@ if (all.length) { console.log(all.slice(0, 20).join('\n')); throw new Error(`照
 console.log(`照合 A: 月別版 ${MONTHLY_PATTERNS.length} パターン × ${dates.length} 日 (${MONTHLY_PATTERNS.length * 12} ファイル) で不一致 0。収集日 ${a.days} 日・(日付, 品目) の組 ${a.pairs}`);
 console.log(`照合 B: 凡例 ${PATTERNS.length} パターン × ${dates.length} 日で不一致 0。年末年始の休み: ${PATTERNS.map((p) => `${p} ${b.skipped[p].map((d) => d.slice(5)).join(' ')}`).join(' / ')}`);
 console.log(`照合 C: 年末年始の目視 ${c.n} マスで不一致 0`);
-console.log(`地域: ${Object.values(AREA_COUNTS).reduce((x, y) => x + y, 0)} 行が表の数と一致`);
+console.log(`地域: ${Object.values(AREA_COUNTS).reduce((x, y) => x + y, 0)} 地域がパターンごとの数と一致`);
 // N = 月別版の区分の読み = 8 パターン × 6 区分 (1 つの色の読み違いで壊れる単位)
 const N = MONTHLY_PATTERNS.length * 6;
 console.log(`  N = ${MONTHLY_PATTERNS.length} パターン × 6 区分 = ${N} → 95% 信頼で読み違い <${ruleOfThreePct(N)}/区分 (照合 A の範囲)`);

@@ -12,7 +12,8 @@ import { classifyRules } from '../../_lib/classify.mjs';
 import { findPython } from '../../_lib/python.mjs';
 import { parseAreaTable } from './areas.mjs';
 import {
-  HERE, CACHE, PERIOD, EDITION_JA, PATTERNS, SIDES, a2File, A2_URL, A2_SHA256, INDEX_URL, SYMBOLS, CAT_ORDER, YEAREND,
+  HERE, CACHE, PERIOD, EDITION_JA, PATTERNS, SIDES, a2File, A2_URL, A2_SHA256, INDEX_URL, MONTHLY_URL, SYMBOLS, CAT_ORDER, YEAREND,
+  EXTRA_AREAS,
 } from './sources.mjs';
 
 const EXTRACTED_AT = process.env.EXTRACTED_AT;
@@ -59,10 +60,30 @@ const dateOf = (iso) => { const [y, m, d] = iso.split('-').map(Number); return n
 
 // ── 2. 地域の表 ──
 const areaRows = parseAreaTable(readFileSync(join(CACHE, 'p005710.html'), 'utf8'));
-// 同じ名前の地域が 2 つのパターンに載っている (「の一部」の地域)。境は表に無いので、どちらにも載せて note を付ける
+// 表に無く、A2 PDF の「該当地域」欄と月別カレンダーのページにある地域 (sources.mjs の EXTRA_AREAS) を足す。
+// 月別のページのそのパターンの見出しの下の地域の並びに名前があることを確かめ、表に載ったら止まる
+const monthlyLines = readFileSync(join(CACHE, 'p005911.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/gi, '')
+  .replace(/<[^>]+>/g, '\n').split('\n').map((l) => l.trim()).filter(Boolean);
+for (const x of EXTRA_AREAS) {
+  if (areaRows.some((r) => r.pattern === x.pattern && r.name === x.name)) {
+    throw new Error(`EXTRA_AREAS: 「${x.name}」が地域の表のパターン${x.pattern} に載った。sources.mjs から消す`);
+  }
+  const i = monthlyLines.findIndex((l) => l.replace(/\s+/g, '') === `パターン${x.pattern}`);
+  if (i < 0 || !monthlyLines[i + 1]?.split('・').includes(x.name)) {
+    throw new Error(`EXTRA_AREAS: 月別のページ ${MONTHLY_URL} のパターン${x.pattern} に「${x.name}」が無い`);
+  }
+  areaRows.push({ name: x.name, pattern: x.pattern, extraNote: x.note });
+}
+// 同じ名前の地域が 2 つのパターンに載っている (「の一部」の地域)。境は表に無いので、どちらにも載せて note を付ける。
+// 表の中で書き方が揺れている組 (「日の出」と「日ノ出」、「東鷹栖の各条」と「東鷹栖各条」) も同じ名前とみる
+const sameName = (s) => s.replace(/ノ/g, 'の').replace(/の/g, '');
 for (const r of areaRows) {
-  const others = areaRows.filter((x) => x.name === r.name && x.pattern !== r.pattern).map((x) => `パターン${x.pattern}`);
-  if (others.length) r.note = `同じ名前の地域が${others.join('・')}にもある。境は市の表に書かれていない (クリーンセンターに確認)`;
+  const others = areaRows.filter((x) => sameName(x.name) === sameName(r.name) && x.pattern !== r.pattern)
+    .map((x) => (x.name === r.name ? `パターン${x.pattern}` : `パターン${x.pattern} (表記は「${x.name}」)`));
+  const notes = [];
+  if (r.extraNote) notes.push(r.extraNote);
+  if (others.length) notes.push(`同じ名前の地域が${others.join('・')}にもある。境は市の表に書かれていない (クリーンセンターに確認)`);
+  if (notes.length) r.note = notes.join('。');
 }
 const abr = JSON.parse(readFileSync(join(CACHE, 'abr-town.json'), 'utf8')).towns;
 const z2h = (s) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
@@ -158,6 +179,8 @@ for (const doc of docs) {
   const lines = [
     `# 旭川市 パターン${doc.metadata.course}。tools/pdf-extractor/asahikawa/build.mjs が生成する (手で編集しない)。`,
     `# 地域とパターンの対応は市のページ ${INDEX_URL} の表による。「の一部」の地域の境は表に書かれていない (市はクリーンセンターへの問い合わせを案内している)。`,
+    ...EXTRA_AREAS.filter((x) => x.pattern === doc.metadata.course).map((x) =>
+      `# 「${x.name}」は表に無く、このパターンの A2 カレンダー PDF の「該当地域」欄と月別カレンダーのページ ${MONTHLY_URL} から足した。`),
     '# 紙パックは「缶・びん・家庭金物・紙パック」の日に出すが、語彙 (紙 = paper) が紙製容器包装・段ボールの日と重なるので規則に入れていない (taxonomy.yaml の groups に記録)。',
   ];
   writeFileSync(file, lines.join('\n') + '\n' + readFileSync(file, 'utf8'));
