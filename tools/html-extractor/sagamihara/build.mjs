@@ -78,6 +78,7 @@ const NIGHT_TEXT = readFileSync(join(RESEARCH, '1008310-night.txt'), 'utf8');
 const NIGHT = parseNightText(NIGHT_TEXT);
 const NIGHT_HOURS = '午後8時〜翌午前0時';
 if (!NIGHT_TEXT.includes('排出時間はすべて「午後8時から翌午前0時」')) throw new Error('夜間収集の時間の書き方が変わった');
+if (!NIGHT_TEXT.includes('排出場所は住宅ごとに定めています')) throw new Error('夜間収集の排出場所の書き方が変わった');
 const nightUsed = new Set();
 function nightNote(row, chome) {
   const hits = [];
@@ -97,8 +98,8 @@ function nightNote(row, chome) {
       throw new Error(`${row.label}: 夜間地区 ${n.district} の資源・プラ・ペットの曜日が表と違う (未対応)`);
     // カレンダーを見る人に向けて書く (「表」は市の資料のことで、利用者には分からない)。
     notes.push(same(n.burn, row.burn)
-      ? `${p.text} (${n.district}) は、燃やすしかないごみを夜 (${NIGHT_HOURS}) に家の前で集める。曜日はこのカレンダーと同じ`
-      : `${p.text} (${n.district}) は、燃やすしかないごみを${ja(n.burn)}の夜 (${NIGHT_HOURS}) に家の前で集める。このカレンダーの燃やすしかないごみの日 (${ja(row.burn)}) は当てはまらない`);
+      ? `${p.text} (${n.district}) は、燃やすしかないごみを夜 (${NIGHT_HOURS}) に、住宅ごとに決められた場所で集める。曜日はこのカレンダーと同じ`
+      : `${p.text} (${n.district}) は、燃やすしかないごみを${ja(n.burn)}の夜 (${NIGHT_HOURS}) に、住宅ごとに決められた場所で集める。このカレンダーの燃やすしかないごみの日 (${ja(row.burn)}) は当てはまらない`);
   }
   return [...new Set(notes)].join(' / ');
 }
