@@ -55,19 +55,28 @@ const SPLITS = {
     category: 'paper',
     keep: (d) => Number(d.slice(5, 7)) % 2 === 1,
     note: '松ヶ崎地区の古紙回収は奇数月だけ (凡例の注記「※松ヶ崎地区は奇数月」)',
+    // PDF の下の「古紙回収指定場所」の欄にも「松ケ崎会館 松ケ崎総合センター（※松ケ崎地区は奇数月）」とある。
+    // 奇数月なのはこの 2 か所の回収とも読め、「松ヶ崎地区」が area「松ヶ崎」だけか、2 か所に出すほかの集落を含むかは資料に無い。
+    // 決めずに、分けた area と残りの area の両方の note に書く (公開カレンダーに出る)。
+    // (欄は段組みで、語の並びは行ごとにほかの列と混じるので、3 つの語がそろうことだけを確かめる)
+    foot: ['松ケ崎会館', '松ケ崎総合センター', '（※松ケ崎地区は奇数月）'],
+    subCaveat: '「※松ヶ崎地区は奇数月」(凡例) の松ヶ崎地区をこの area とした。PDF の古紙回収指定場所の欄では奇数月は松ケ崎会館・松ケ崎総合センターの回収に付いていて、松ヶ崎地区がほかの集落を含むかは資料に無い',
+    restCaveat: '古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い',
   },
 };
 
 const abr = JSON.parse(readFileSync(join(CACHE, 'abr-town.json'), 'utf8')).towns;
 // ABR 町字との対応。地区の範囲は集落・町内の通称で書かれていて、町字と一致しないものが多い。推測で読みを付けない。
-//   - 名前が一致する町字を集める (「ヶ」と「ケ」は同じ字として比べる。ABR は「松ケ崎」、案内ページは「松ヶ崎」)
-//   - 無ければ、旧町の名を冠した町字 (羽茂地区の「本郷」→「羽茂本郷」、両津地区の「大川」→「両津大川」) を集める
+//   - 旧町の名を冠した町字 (羽茂地区の「本郷」→「羽茂本郷」、両津地区の「大川」→「両津大川」) があれば、それを集める
+//     (ABR の佐渡市には冠の無い同名の行 (「大崎」0311000、「夷新」0298000 など、郵便番号の無い行) が別にもあるが、
+//      冠つきの行 (「羽茂大崎」0235000 〒952-0502、「両津夷新」0287000 〒952-0012) を採る。同じ地区の中で揃えるため)
+//   - 無ければ、名前が一致する町字を集める (「ヶ」と「ケ」は同じ字として比べる。ABR は「松ケ崎」、案内ページは「松ヶ崎」)
 //   - 町字が 1 つ (大字と、その小字に当たる同名・同読みの行 (町字 ID の下 3 桁が 000 以外) は 1 つと数える) なら
 //     大字の yomi と machiaza_id を付ける。それ以外は何も付けない
 const normKe = (s) => s.replace(/ヶ/g, 'ケ');
 function withAbr(a, town) {
-  let hits = abr.filter((t) => normKe(t.oaza) === normKe(a.name));
-  if (!hits.length) hits = abr.filter((t) => normKe(t.oaza) === normKe(town + a.name));
+  let hits = abr.filter((t) => normKe(t.oaza) === normKe(town + a.name));
+  if (!hits.length) hits = abr.filter((t) => normKe(t.oaza) === normKe(a.name));
   const out = { name: a.name };
   const oaza = hits.filter((t) => t.id.endsWith('000'));
   if (oaza.length === 1 && hits.every((t) => t.id.slice(0, 4) === oaza[0].id.slice(0, 4) && t.kana === oaza[0].kana)) {
@@ -222,7 +231,11 @@ for (const dist of index) {
   // 資料で分からないことを、公開カレンダーに出る area の note に書く (規則の note は表示されないため)
   const caveats = [];
   if (/登録している所のみ/.test(legend.paper.remark || '')) {
-    caveats.push('古紙回収は地域・団体で登録している所のみ (どこが登録しているかは資料に無い)');
+    // 相川・佐和田・新穂の PDF には下の欄に「古紙回収指定場所」の一覧がある。両津の PDF には無い
+    const foot = (t.foot || []).join('');
+    caveats.push(foot.includes('古紙回収指定場所')
+      ? '古紙回収は地域・団体で登録している所のみ。古紙回収指定場所の一覧はカレンダー PDF の下の欄にある'
+      : '古紙回収は地域・団体で登録している所のみ (どこが登録しているかは資料に無い)');
   }
   if (legend.oversized.kind === 'designated') {
     caveats.push(legend.oversized.remark
@@ -234,9 +247,11 @@ for (const dist of index) {
   const split = SPLITS[dist.id];
   if (split) {
     if (!split.remark.test(legend[split.category].remark || '')) throw new Error(`${where}: 凡例の注記が想定と違う`);
-    const sub = areas.filter((a) => a.name === split.area);
+    if (!split.foot.every((w) => (t.foot || []).includes(w))) throw new Error(`${where}: 古紙回収指定場所の欄の注記が想定と違う`);
+    const withNote = (a, n) => ({ ...a, note: [a.note, n].filter(Boolean).join('。') });
+    const sub = areas.filter((a) => a.name === split.area).map((a) => withNote(a, split.subCaveat));
     if (sub.length !== 1) throw new Error(`${where}: 地区の範囲に「${split.area}」が無い`);
-    areas = areas.filter((a) => a.name !== split.area);
+    areas = areas.filter((a) => a.name !== split.area).map((a) => withNote(a, split.restCaveat));
     const subRules = rules.map((r) => {
       if (r.category !== split.category) return r;
       if (r.pattern !== 'monthly_nth') throw new Error(`${where}: ${split.category} が monthly_nth でない`);
