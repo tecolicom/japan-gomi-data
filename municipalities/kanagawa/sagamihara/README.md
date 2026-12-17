@@ -26,7 +26,8 @@ surveyed_at: "2026-12-17"
 **令和8年10月1日に分け方と収集曜日の一部が変わった**ので、それより前の資料 (冊子の令和7年3月版、
 家庭ごみ分別サイトの一覧) は使えない。
 
-- **収録:** まだ。一次ソースの HTML をこの環境から取得できないため、取得待ち (下記)
+- **収録:** 2026-12-17。39 コース (緑区 15・中央区 11・南区 13)、132 area。生成は `tools/html-extractor/sagamihara/`。
+  この環境から市サイトへ直接つながらないため、クラウドブラウザで開いて表を `research/` に写し、それを入力にした (下記)
 - この README.md の上の項目 (front matter) は調査台帳 (`docs/triage/`) の列になる
 
 ## 一次ソース
@@ -35,7 +36,7 @@ surveyed_at: "2026-12-17"
   緑区 1008307・中央区 1008308・南区 1008309。3 ページとも最終更新 令和8年11月26日
 - 表は五十音の見出しごとに分かれていて (緑区 22 表・中央区 19 表・南区 18 表)、
   列は「町名・大字 / 資源 / プラスチック / ペットボトル・有害ごみ / 燃やすしかないごみ（一般ごみ） / 所管事業所」
-- 行数は緑区 53・中央区 42・南区 31、計 126 行 (WebFetch の要約モデルが数えた値。生の HTML で数え直す)
+- 行数は緑区 53・中央区 42・南区 31、計 126 行 (クラウドブラウザで表の行を写して数えた)
 - 燃やすしかないごみは週 2 回 (月・木 / 火・金 / 水・土 の 3 コース)。資源・プラスチック・
   ペットボトル・有害ごみはそれぞれ週 1 回、燃やすしかないごみの日を除く曜日
 
@@ -64,8 +65,8 @@ surveyed_at: "2026-12-17"
 ## 照合に使えるもの
 
 - 冊子「資源とごみの日程・出し方」令和8年10月版 (_page_/001/008/347/nittei_202610.pdf、11.5 MB) の
-  P38・39「収集曜日一覧」。HTML とは別の組版で、列は同じ 4 区分。WebFetch で見た限り
-  「相原 水 火 金 月・木」など HTML と同じ値 (全数は未確認)
+  P38・39「収集曜日一覧」。HTML とは別の組版で、列は同じ 4 区分。クラウドブラウザの PDF 表示を拡大して読み、
+  126 行すべてで HTML の写しと一致した (`research/nittei_202610-p38-39.txt`)
 - 日付を並べたカレンダーは市が出していない (曜日規則だけ)
 
 ## 先行事例
@@ -75,19 +76,28 @@ surveyed_at: "2026-12-17"
 - 同じ県の政令市の横浜・川崎は市公式の HTML 表から収録済み (`tools/html-extractor/yokohama`, `kawasaki`)。
   相模原も同じ型 (区別 HTML 表 + 冊子 PDF で照合) で作れる見込み
 
-## 取得できなかったもの
+## 取得の経過
 
-この作業環境 (クラウド) からは www.city.sagamihara.kanagawa.jp に接続できない (プロキシで 403)。
-WebFetch の要約では読めるが、行の取りこぼしがあった (緑区を五十音の行ごとに書き出させると、与瀬・千木良・西橋本など少なくとも 9 行が抜けた) ので、生成の入力には使えない。
-次の資料を別の環境で取得して `research/` に置けば、横浜・川崎と同じ型で抽出できる。
+この作業環境 (クラウド) からは www.city.sagamihara.kanagawa.jp に curl でつながらない (プロキシで 403)。
+WebFetch の要約では読めるが、行の取りこぼしがあった (緑区を五十音の行ごとに書き出させると、与瀬・千木良・西橋本など少なくとも 9 行が抜けた) ので、生成の入力には使わなかった。
 
-| 資料 | URL |
-|---|---|
-| 緑区の収集曜日 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008307.html |
-| 中央区の収集曜日 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008308.html |
-| 南区の収集曜日 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008309.html |
-| 地域別収集曜日 (共通の注意・祝日) | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008306.html |
-| 夜間収集地区 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008310.html |
-| 令和8年度 年末年始 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026492/1026380.html |
-| 冊子 令和8年10月版 (照合用) | https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/008/347/nittei_202610.pdf |
-| 変更のチラシ (令和8年10月) | https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/034/645/chirashi_2026.pdf |
+2026-12-17 にクラウドブラウザで次の資料を開いた。市の公式ドメインの外への転送も、ボット確認も無かった。
+HTML はアクセシビリティツリーから表の行を写し、PDF は拡大したスクリーンショットを目で読んだ。PDF 本体はリポジトリに入れていない。
+
+| 資料 | URL | 写し・記録 |
+|---|---|---|
+| 緑区の収集曜日 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008307.html | `research/1008307-midori.txt` |
+| 中央区の収集曜日 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008308.html | `research/1008308-chuo.txt` |
+| 南区の収集曜日 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008309.html | `research/1008309-minami.txt` |
+| 地域別収集曜日 (共通の注意・祝日) | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008306.html | `research/1008306-common.txt` |
+| 夜間収集地区 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008310.html | `research/1008310-night.txt` |
+| 令和8年度 年末年始 | https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026492/1026380.html | `research/1026380-yearend-r8.txt` |
+| 年末年始の PDF | https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/026/380/2026.pdf | `research/pdf-yearend-and-chirashi.txt` |
+| 冊子 令和8年10月版 p38-39 (照合用) | https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/008/347/nittei_202610.pdf | `research/nittei_202610-p38-39.txt` |
+| 変更のチラシ (令和8年10月) | https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/034/645/chirashi_2026.pdf | `research/pdf-yearend-and-chirashi.txt` |
+
+まだ確かめていないこと:
+
+- 写しは人の目 (Claude) で読んだアクセシビリティツリーの書き写しで、HTML のソースそのものではない。
+  市サイトにつながる環境で HTML を取得し、写しと機械で突き合わせると確実になる
+- 夜間収集地区の実施エリア図 (画像) は見ていない。範囲は「〜の一部」としか分からない

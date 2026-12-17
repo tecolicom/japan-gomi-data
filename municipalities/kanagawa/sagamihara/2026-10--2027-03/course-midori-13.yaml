@@ -1,0 +1,71 @@
+metadata:
+  city: sagamihara
+  course: midori-13
+  course_name_ja: 緑区 燃やすしかないごみ 水・土 / 資源 木 / プラ 月 / ペット・有害 火
+  areas:
+    - name: 川尻（小松、城北、中沢）
+      yomi: かわしり
+    - name: 城山
+      yomi: しろやま
+    - name: 谷ヶ原
+      yomi: たにがはら
+    - name: 中沢
+      yomi: なかざわ
+      machiaza_id:
+        - 141518-0039000
+    - name: 西橋本
+      yomi: にしはしもと
+    - name: 二本松
+      yomi: にほんまつ
+    - name: 橋本台
+      yomi: はしもとだい
+    - name: 若葉台
+      yomi: わかばだい
+  period: 2026-10--2027-03
+  source:
+    edition_ja: 令和8年10月1日からの収集曜日
+    source_url: https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008307.html
+    cover_pdf_url: https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/008/347/nittei_202610.pdf
+    extracted_at: 2026-12-17
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(市公式 HTML 表の写しから機械変換。冊子「資源とごみの日程・出し方」令和8年10月版 p38-39 の曜日一覧と全126行×4区分を目視で照合し不一致0。日付入りのカレンダーは市が出していないため日付レベルの独立照合は無い)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: glass_bottle
+    pattern: weekly
+    days: &a1
+      - TH
+  - category: beverage_can
+    pattern: weekly
+    days: *a1
+  - category: metal
+    pattern: weekly
+    days: *a1
+  - category: cloth
+    pattern: weekly
+    days: *a1
+  - category: paper
+    pattern: weekly
+    days: *a1
+  - category: plastic
+    pattern: weekly
+    days:
+      - MO
+  - category: pet_bottle
+    pattern: weekly
+    days: &a2
+      - TU
+  - category: hazardous
+    pattern: weekly
+    days: *a2
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始休止 (12/31〜1/3、全区分)
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始休止 (12/31〜1/3、全区分)
