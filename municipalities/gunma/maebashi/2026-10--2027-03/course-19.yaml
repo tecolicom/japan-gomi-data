@@ -1,0 +1,165 @@
+metadata:
+  city: maebashi
+  course: "19"
+  course_name_ja: No.19
+  areas:
+    - name: 青葉町
+      yomi: あおばちょう
+      machiaza_id: 102016-0002000
+    - name: 江田町（一部地域）
+      yomi: えだまち
+      machiaza_id: 102016-0028000
+    - name: 大手町1丁目
+      yomi: おおてまち
+      machiaza_id: 102016-0030001
+    - name: 大手町2丁目
+      yomi: おおてまち
+      machiaza_id: 102016-0030002
+    - name: 大手町3丁目
+      yomi: おおてまち
+      machiaza_id: 102016-0030003
+    - name: 大利根町1丁目（一部）
+      yomi: おおとねまち
+      machiaza_id: 102016-0031001
+    - name: 勝沢町
+      yomi: かつさわまち
+      machiaza_id: 102016-0054000
+    - name: 金丸町
+      yomi: かなまるまち
+      machiaza_id: 102016-0055000
+    - name: 川曲町
+      yomi: かわまがりまち
+      machiaza_id: 102016-0072000
+    - name: 小坂子町
+      yomi: こざかしまち
+      machiaza_id: 102016-0085000
+    - name: 小神明町
+      yomi: こじんめいまち
+      machiaza_id: 102016-0087000
+    - name: 後家町
+      yomi: ごけまち
+      machiaza_id: 102016-0084000
+    - name: 五代町
+      yomi: ごだいまち
+      machiaza_id: 102016-0088000
+    - name: 高花台1丁目
+      yomi: たかはなだい
+      machiaza_id: 102016-0118001
+    - name: 高花台2丁目
+      yomi: たかはなだい
+      machiaza_id: 102016-0118002
+    - name: 稲荷新田町
+      yomi: とうかしんでんまち
+      machiaza_id: 102016-0125000
+    - name: 鳥取町
+      yomi: とっとりまち
+      machiaza_id: 102016-0127000
+    - name: 端気町
+      yomi: はけまち
+      machiaza_id: 102016-0142000
+    - name: 箱田町
+      yomi: はこだまち
+      machiaza_id: 102016-0193000
+      note: 西部の一部を除く。東中の南の一部を除く
+    - name: 古市町（315付近）
+      yomi: ふるいちまち
+      machiaza_id: 102016-0194000
+    - name: 前箱田町
+      yomi: まえはこだまち
+      machiaza_id: 102016-0175000
+    - name: 前箱田町2丁目
+      yomi: まえはこだまち
+      machiaza_id: 102016-0175002
+    - name: 嶺町
+      yomi: みねまち
+      machiaza_id: 102016-0180000
+  period: 2026-10--2027-03
+  source:
+    edition_ja: 令和8年度下半期
+    source_url: https://www.city.maebashi.gunma.jp/material/files/group/47/tekisutoshimohannki19.txt
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(前橋市「家庭用 資源・ごみ収集カレンダー」令和8年度下半期のテキスト版 24 本から生成し、expandRange 再展開で全日を自己照合。PDF 版 24 本 (別組版のマス目、テキスト層の日と英語・日本語の品目名) と全コース全日で照合。町名の対応表は PDF 版のページとテキスト版のページの 2 つの表を突き合わせた)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: monthly_specific
+    dates:
+      - 2026-10-07
+      - 2026-10-14
+      - 2026-10-28
+      - 2026-11-04
+      - 2026-11-11
+      - 2026-11-25
+      - 2026-12-02
+      - 2026-12-09
+      - 2026-12-23
+      - 2027-01-06
+      - 2027-01-13
+      - 2027-01-27
+      - 2027-02-03
+      - 2027-02-10
+      - 2027-02-24
+      - 2027-03-03
+      - 2027-03-10
+      - 2027-03-24
+      - 2027-03-31
+  - category: non_burnable
+    pattern: monthly_specific
+    dates:
+      - 2026-10-21
+      - 2026-11-18
+      - 2026-12-16
+      - 2027-01-20
+      - 2027-02-17
+      - 2027-03-17
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-10-09
+      - 2026-10-23
+      - 2026-11-06
+      - 2026-11-20
+      - 2026-12-04
+      - 2026-12-18
+      - 2027-01-08
+      - 2027-01-22
+      - 2027-02-05
+      - 2027-02-19
+      - 2027-03-05
+      - 2027-03-19
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+  - category: paper_cloth
+    pattern: monthly_specific
+    dates:
+      - 2026-10-06
+      - 2026-10-20
+      - 2026-11-10
+      - 2026-11-24
+      - 2026-12-08
+      - 2026-12-22
+      - 2027-01-05
+      - 2027-01-19
+      - 2027-02-02
+      - 2027-02-16
+      - 2027-03-09
+      - 2027-03-23
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 休み (カレンダーの㊡。収集がなく清掃工場も閉場)
+  - date: 2027-02-11
+    cancelled: true
+    note: 休み (カレンダーの㊡。収集がなく清掃工場も閉場)
