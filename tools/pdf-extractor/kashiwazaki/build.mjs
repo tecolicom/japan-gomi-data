@@ -58,14 +58,16 @@ const AREA_CAVEATS = {
   '2B': 'この地区のカレンダーは差し替え版 (2026-04-22 作成)。何が変わったかは資料に無く、2026年2月に配られた紙のカレンダーと違う日があるかもしれない',
   '4A': '2026年9月の空き缶・スプレー缶・空きびん・廃蛍光管は、日本語版のカレンダーが 25日、英語版が 15日で食い違う。日本語版を採った',
 };
-// PDF の「収集対象町内会」の欄で表記が違う area (どちらが正しいかは確かめていない。area は案内ページの表記)
+// PDF の「収集対象町内会」の欄で表記が違う area (どちらが正しいかは確かめていない。area は案内ページの表記)。
+// PDF の欄は行末に読点を置かずに改行することがある (2B「小町\n田町」、5B「長浜町\n新田畑」、9B「下軽井川\n御山町」)。
+// その改行は区切りとして読む (つなぐと「小町田町」のような PDF に無い名前になる)。
+// 下の表は build が PDF と案内ページを 1 件ずつ比べた違いと完全に一致しなければ throw する。
 const AREA_NAME_DIFFS = {
-  '2B': { '新橋': 'カレンダー PDF では「新橋１・２」', '小町': 'カレンダー PDF では「小町田町」', '田町': 'カレンダー PDF では「小町田町」' },
+  '2B': { '新橋': 'カレンダー PDF では「新橋１・２」' },
   '4A': { '田中(宝町)': 'カレンダー PDF では「田中・宝町」' },
-  '5B': { '松美町': 'カレンダー PDF では「松美」', '長浜町': 'カレンダー PDF では「長浜町新田畑」', '新田畑': 'カレンダー PDF では「長浜町新田畑」' },
+  '5B': { '松美町': 'カレンダー PDF では「松美」' },
   '8A': { '劔': 'カレンダー PDF では「剱」' },
   '8B': { '北条地区': 'カレンダー PDF では「北条全域」' },
-  '9B': { '下軽井川': 'カレンダー PDF では「下軽井川御山町」', '御山町': 'カレンダー PDF では「下軽井川御山町」' },
 };
 
 const py = findPython(['pdfplumber']);
@@ -117,16 +119,27 @@ for (const dist of index) {
 
   // area は案内ページの一覧から作る。PDF の「収集対象町内会」の欄との違いは記録だけする (meta.yaml)
   const areas = parseAreas(dist.areasText);
-  const pdfAreas = parseAreas(tab.areasText.replace(/\n/g, ''));
-  const a1 = areas.map((a) => a.name + (a.note ? `(${a.note})` : '')).join('、');
-  const a2 = pdfAreas.map((a) => a.name + (a.note ? `(${a.note})` : '')).join('、');
-  if (a1 !== a2) pdfAreaDiffs.push(`${where}: 案内ページ「${a1}」/ PDF「${a2}」`);
+  // PDF の欄の改行は区切り (行末の読点の有無にかかわらず)
+  const pdfAreas = parseAreas(tab.areasText.replace(/、?\n/g, '、'));
+  if (pdfAreas.length !== areas.length) {
+    throw new Error(`${where}: 町内会の数が案内ページ ${areas.length} / PDF ${pdfAreas.length} で違う`);
+  }
+  const fmt = (a) => a.name + (a.note ? `(${a.note})` : '');
+  const found = {};
+  areas.forEach((a, i) => {
+    if (fmt(a) === fmt(pdfAreas[i])) return;
+    found[a.name] = pdfAreas[i].name;
+    pdfAreaDiffs.push(`${where}: 案内ページ「${fmt(a)}」/ PDF「${fmt(pdfAreas[i])}」`);
+  });
 
   // 資料で分からないことを、公開カレンダーに出る area の note に書く (規則の note は表示されないため)
   const caveat = AREA_CAVEATS[dist.id];
   const nameDiff = AREA_NAME_DIFFS[dist.id] || {};
-  for (const name of Object.keys(nameDiff)) {
-    if (!areas.some((a) => a.name === name)) throw new Error(`${where}: AREA_NAME_DIFFS の「${name}」が案内ページに無い`);
+  // AREA_NAME_DIFFS は上で見つけた違いと過不足なく一致すること (PDF 側の名前は parseAreas と同じく数字を半角にして比べる)
+  const z2h = (s) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+  const listed = Object.fromEntries(Object.entries(nameDiff).map(([k, v]) => [k, z2h(v.match(/「(.+)」/)[1])]));
+  if (JSON.stringify(Object.entries(listed).sort()) !== JSON.stringify(Object.entries(found).sort())) {
+    throw new Error(`${where}: AREA_NAME_DIFFS ${JSON.stringify(listed)} が PDF との違い ${JSON.stringify(found)} と合わない`);
   }
   for (const a of areas) {
     const extra = [nameDiff[a.name], caveat].filter(Boolean);
