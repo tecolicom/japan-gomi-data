@@ -1,0 +1,82 @@
+metadata:
+  city: sendai
+  course: tufr-th-fr-24th
+  course_name_ja: 家庭ごみ 火・金 / プラ 木 / 缶・びん 金 / 紙類 2・4木
+  areas:
+    - name: 一番町1丁目
+      note: 青葉区「一番町1丁目1～2,5～5-7,6～10-1」
+    - name: 一番町2丁目
+      note: 青葉区「一番町2丁目1～5-14,5-27～6-15,6-26～7-27」
+    - name: 一番町3丁目
+      note: 青葉区
+    - name: 一番町4丁目
+      note: 青葉区
+    - name: 五橋1丁目
+      note: 青葉区「五橋1丁目1～3」
+    - name: 北目町
+      note: 青葉区「北目町（上記以外）」
+    - name: 中央
+      note: 青葉区
+    - name: 本町2丁目
+      note: 青葉区「本町2丁目1～7-13,7-22～8-13,8-24～9-16,9-26～11-7,11-30～11-33,12-12～12-19,13-10～13-15,14～20」
+    - name: 遠見塚
+      note: 若林区「遠見塚（上記以外）」
+    - name: 遠見塚東
+      note: 若林区
+    - name: 古城3丁目
+      note: 若林区「古城3丁目8,9-5～9-19,10～13,16,17-8～17-12,18,27-12」
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 仙台市 収集曜日一覧 (区別ページ、2026-09-25 更新)
+    source_url: https://www.city.sendai.jp/haiki-shido/kurashi/machi/genryo/gomi/yobi/ichiran.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(仙台市「収集曜日一覧」の区別 HTML 5 頁を一次ソースにし、同じ内容の区別 PDF「生活ごみ収集曜日一覧」(令和7年7月1日、別の組版) と全 929 行・4 区分で照合し、食い違いは太白区 茂庭1～2丁目のプラスチック資源 1 件 (area の note に記載)。年末年始は市のお知らせの品目・曜日ごとの「年末最後・年始最初の収集日」と特記 (1/1 の代わりに 1/29) から作り、祝休日は各品目の出し方ページの「祝休日も収集します。」による。expandRange 再展開で全日を自己照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: plastic
+    pattern: weekly
+    days:
+      - TH
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: beverage_can
+    pattern: weekly
+    days: &a1
+      - FR
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: metal
+    pattern: weekly
+    days: *a1
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: hazardous
+    pattern: weekly
+    days: *a1
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+      - 4
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み (市のお知らせ)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (市のお知らせ)
