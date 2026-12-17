@@ -61,13 +61,23 @@ function yomiOf(base, lg) {
   if (kanas.size !== 1) return { yomi: undefined };
   return { yomi: [...kanas][0], otherWard: !inWard.length };
 }
-function idOf(base, lg, chome) {
-  const hit = abrBy(base).filter((t) => t.lg === lg && t.chome_number === chome);
-  return hit.length === 1 ? `${hit[0].lg}-${hit[0].id}` : undefined;
+function idsOf(base, lg, chome, soleRow) {
+  const inWard = abrBy(base).filter((t) => t.lg === lg);
+  const hit = inWard.filter((t) => t.chome_number === chome);
+  if (hit.length === 1) return [`${hit[0].lg}-${hit[0].id}`];
+  // 丁目の無い行で、ABR にその町の丁目の行しか無いとき: 区の表にその町の行が 1 つだけなら、町全体 = 全丁目。
+  if (chome === null && !hit.length && soleRow) {
+    const chomes = inWard.filter((t) => t.chome_number !== null);
+    if (chomes.length) return chomes.map((t) => `${t.lg}-${t.id}`).sort();
+  }
+  return undefined;
 }
 
 // --- 夜間収集 (1008310) ---
-const NIGHT = parseNightText(readFileSync(join(RESEARCH, '1008310-night.txt'), 'utf8'));
+const NIGHT_TEXT = readFileSync(join(RESEARCH, '1008310-night.txt'), 'utf8');
+const NIGHT = parseNightText(NIGHT_TEXT);
+const NIGHT_HOURS = '午後8時〜翌午前0時';
+if (!NIGHT_TEXT.includes('排出時間はすべて「午後8時から翌午前0時」')) throw new Error('夜間収集の時間の書き方が変わった');
 const nightUsed = new Set();
 function nightNote(row, chome) {
   const hits = [];
@@ -85,10 +95,10 @@ function nightNote(row, chome) {
     nightUsed.add(`${n.district}|${p.base}`);
     if (!same(n.shigen, row.shigen) || !same(n.pla, row.pla) || !same(n.petYugai, row.petYugai))
       throw new Error(`${row.label}: 夜間地区 ${n.district} の資源・プラ・ペットの曜日が表と違う (未対応)`);
-    const days = same(n.burn, row.burn)
-      ? '曜日は表と同じ'
-      : `曜日は${ja(n.burn)}で、表の${ja(row.burn)}と違う`;
-    notes.push(`${p.text} (${n.district}) は燃やすしかないごみを夜間に戸別収集する。${days}`);
+    // カレンダーを見る人に向けて書く (「表」は市の資料のことで、利用者には分からない)。
+    notes.push(same(n.burn, row.burn)
+      ? `${p.text} (${n.district}) は、燃やすしかないごみを夜 (${NIGHT_HOURS}) に家の前で集める。曜日はこのカレンダーと同じ`
+      : `${p.text} (${n.district}) は、燃やすしかないごみを${ja(n.burn)}の夜 (${NIGHT_HOURS}) に家の前で集める。このカレンダーの燃やすしかないごみの日 (${ja(row.burn)}) は当てはまらない`);
   }
   return [...new Set(notes)].join(' / ');
 }
@@ -100,6 +110,8 @@ const markedRows = [];
 for (const ward of WARDS) {
   const { url, rows } = parseWardText(readFileSync(join(RESEARCH, ward.file), 'utf8'));
   const bySig = new Map();
+  const baseCount = new Map();
+  for (const row of rows) baseCount.set(row.base, (baseCount.get(row.base) || 0) + 1);
   for (const row of rows) {
     if (row.wardOnly && row.wardOnly !== ward.ja) throw new Error(`${row.label}: ${ward.ja} の表に別の区の注記`);
     if (row.marks.length) markedRows.push(`${ward.ja}|${row.base}`);
@@ -110,16 +122,16 @@ for (const ward of WARDS) {
     const units = row.chomes.length ? row.chomes : [null];
     for (const chome of units) {
       const name = chome === null ? row.label : `${row.base}${chome}丁目`;
-      const id = row.qualifier ? undefined : idOf(row.base, ward.lg, chome);
+      const ids = row.qualifier ? undefined : idsOf(row.base, ward.lg, chome, baseCount.get(row.base) === 1);
       const note = row.marks.length ? nightNote(row, chome) : null;
       stat.areas++;
       if (yomi) stat.yomi++; else stat.noYomi.push(name);
       if (yomi && otherWard) stat.yomiOtherWard.push(name);
-      if (id) stat.id++;
+      if (ids) stat.id++;
       bySig.get(sig).areas.push({
         name,
         ...(yomi ? { yomi } : {}),
-        ...(id ? { machiaza_id: [id] } : {}),
+        ...(ids ? { machiaza_id: ids } : {}),
         ...(note ? { note } : {}),
       });
     }

@@ -9,6 +9,9 @@ metadata:
         - 141534-0006000
     - name: 北里
       yomi: きたざと
+      machiaza_id:
+        - 141534-0032001
+        - 141534-0032002
   period: 2026-10--2027-03
   source:
     edition_ja: 令和8年10月1日からの収集曜日
