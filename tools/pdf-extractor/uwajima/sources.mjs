@@ -23,11 +23,11 @@ export const DISTRICTS = [
 
 // アイコンの塗り色 (CMYK) → 品目。カレンダーの左の凡例と同じ色
 export const ICONS = [
-  { cmyk: [0, 0.55, 1, 0], label: '燃', cats: ['burnable'] },
-  { cmyk: [1, 0.6, 0, 0], label: '不', cats: ['non_burnable'] },
-  { cmyk: [0.4, 0.9, 0.8, 0.1], label: 'びん・缶', cats: ['glass_bottle', 'beverage_can'] },
-  { cmyk: [0.7, 0.1, 1, 0], label: 'ペット', cats: ['pet_bottle'] },
-  { cmyk: [0.4, 0.6, 0, 0], label: '紙', cats: ['paper'] },
+  { cmyk: [0, 0.55, 1, 0], label: '燃', name: '燃えるごみ', cats: ['burnable'] },
+  { cmyk: [1, 0.6, 0, 0], label: '不', name: '燃えないごみ', cats: ['non_burnable'] },
+  { cmyk: [0.4, 0.9, 0.8, 0.1], label: 'びん・缶', name: 'びん・缶', cats: ['glass_bottle', 'beverage_can'] },
+  { cmyk: [0.7, 0.1, 1, 0], label: 'ペット', name: 'ペットボトル', cats: ['pet_bottle'] },
+  { cmyk: [0.4, 0.6, 0, 0], label: '紙', name: '古紙類', cats: ['paper'] },
 ];
 export const CAT_ORDER = ['burnable', 'non_burnable', 'glass_bottle', 'beverage_can', 'pet_bottle', 'paper'];
 
@@ -48,7 +48,9 @@ export const CONFLICTS = [
     from: '2026-09-30', to: '2026-09-30',
     source_url: 'https://www.city.uwajima.ehime.jp/uploaded/attachment/65710.pdf',
     reason: 'カレンダー PDF では 9月30日 (水) に燃えるごみの印が無いが、市の収集日一覧では水曜・土曜が燃えるごみの日。' +
-      '同じ日程の他の地区のカレンダー (北宇和島町・長堀など 8 本) は差し替えられて 9月30日に燃えるごみの印が貼られている。どちらが正しいか分からない',
+      '同じ日程の他の地区のカレンダー (北宇和島町・長堀など 8 本) は差し替えられて 9月30日に燃えるごみの印が貼られている。' +
+      'このカレンダーの対象自治会の欄はその 8 本と同じ 8 自治会 (伊吹町北通の一部の名は無い) で、日程の違いは 9月30日だけ。' +
+      '差し替え前の版がリンクに残ったものとみられるが、市に確かめていないのでどちらが正しいか分からない',
   },
 ];
 
@@ -66,3 +68,18 @@ export const KNOWN_HTML_DIFF = [
       'カレンダーどおりに収録した。どちらが正しいか確かめていない',
   },
 ];
+
+// 市の収集日一覧 (HTML) に行が無く、カレンダー PDF の「対象自治会」の欄にだけある自治会。その PDF のコースの area に足す。
+// 2026-12-15 の独立検証 (PR #48 の検証コメント) が 65720.pdf の欄を画像で読んで見つけた
+// (欄: 戎山・栄町港・大福浦・本坂下津・坂下津・笹町・新町・天神町・野川・保田)。PDF の写しは research/ に無い。
+export const EXTRA_AREAS = [
+  {
+    pdf: '65720.pdf', name: '本坂下津',
+    note: '市の収集日一覧に行が無く、カレンダー (65720.pdf) の対象自治会の欄にだけある自治会。一覧に無い理由は市に確かめていない',
+  },
+];
+
+// 一覧の町名と住所 (ABR の町字) で表記の違うもの。読みと町字 ID は ABR の表記で引き、note に書く。
+export const ABR_ALIAS = {
+  栄町湊: { abr: '栄町港', note: '住所 (ABR) とカレンダーの対象自治会の欄の表記は「栄町港」' },
+};

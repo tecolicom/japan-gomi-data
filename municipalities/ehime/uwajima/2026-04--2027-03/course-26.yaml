@@ -4,34 +4,34 @@ metadata:
   course_name_ja: 三間 増田、土居中、迫目、務田、土居垣内、是延、兼近、三間中間、黒川、音地
   areas:
     - name: 増田
-      yomi: みまちょうますだ
+      yomi: ますだ
       machiaza_id: 382035-0125000
     - name: 土居中
-      yomi: みまちょうどいなか
+      yomi: どいなか
       machiaza_id: 382035-0119000
     - name: 迫目
-      yomi: みまちょうはざめ
+      yomi: はざめ
       machiaza_id: 382035-0124000
     - name: 務田
-      yomi: みまちょうむでん
+      yomi: むでん
       machiaza_id: 382035-0128000
     - name: 土居垣内
-      yomi: みまちょうどいかきうち
+      yomi: どいかきうち
       machiaza_id: 382035-0118000
     - name: 是延
-      yomi: みまちょうこれのぶ
+      yomi: これのぶ
       machiaza_id: 382035-0113000
     - name: 兼近
-      yomi: みまちょうかねちか
+      yomi: かねちか
       machiaza_id: 382035-0106000
     - name: 三間中間
-      yomi: みまちょうみまなかいだ
+      yomi: みまなかいだ
       machiaza_id: 382035-0126000
     - name: 黒川
-      yomi: みまちょうくろかわ
+      yomi: くろかわ
       machiaza_id: 382035-0110000
     - name: 音地
-      yomi: みまちょうおんじ
+      yomi: おんじ
       machiaza_id: 382035-0104000
   period: 2026-04--2027-03
   source:

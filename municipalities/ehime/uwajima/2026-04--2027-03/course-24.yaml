@@ -4,15 +4,15 @@ metadata:
   course_name_ja: 三間 黒井地、戸雁、宮野下町、宮野下村、北増穂
   areas:
     - name: 黒井地
-      yomi: みまちょうくろいじ
+      yomi: くろいじ
       machiaza_id: 382035-0109000
     - name: 戸雁
-      yomi: みまちょうとがり
+      yomi: とがり
       machiaza_id: 382035-0120000
     - name: 宮野下町
     - name: 宮野下村
     - name: 北増穂
-      yomi: みまちょうきたますお
+      yomi: きたますお
       machiaza_id: 382035-0108000
   period: 2026-04--2027-03
   source:

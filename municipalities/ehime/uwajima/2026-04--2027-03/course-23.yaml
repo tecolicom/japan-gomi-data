@@ -4,20 +4,20 @@ metadata:
   course_name_ja: 三間 是能、コスモスタウン、曽根、成家、則、大藤
   areas:
     - name: 是能
-      yomi: みまちょうこれよし
+      yomi: これよし
       machiaza_id: 382035-0114000
     - name: コスモスタウン
     - name: 曽根
-      yomi: みまちょうそね
+      yomi: そね
       machiaza_id: 382035-0116000
     - name: 成家
-      yomi: みまちょうなるいえ
+      yomi: なるいえ
       machiaza_id: 382035-0123000
     - name: 則
-      yomi: みまちょうすなわち
+      yomi: すなわち
       machiaza_id: 382035-0115000
     - name: 大藤
-      yomi: みまちょうおおふじ
+      yomi: おおふじ
       machiaza_id: 382035-0103000
   period: 2026-04--2027-03
   source:

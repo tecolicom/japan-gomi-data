@@ -79,10 +79,10 @@ overrides:
     note: カレンダーの日付どおり
   - date: 2027-02-11
     category: burnable
-    note: カレンダーに紙のアイコンが無い
+    note: 古紙類は無し (カレンダーでは 2027-02-18 に回収)
   - date: 2027-02-18
     category: paper
-    note: カレンダーの日付どおり
+    note: 古紙類は 2027-02-11 でなくこの日 (カレンダーの日付どおり)
   - date: 2027-03-31
     category: beverage_can
     note: カレンダーの日付どおり

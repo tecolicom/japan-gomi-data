@@ -1,11 +1,17 @@
 metadata:
   city: uwajima
   course: "9"
-  course_name_ja: 宇和島 戎山・大福浦・栄町湊 ほか6
+  course_name_ja: 宇和島 戎山・大福浦・栄町湊 ほか7
   areas:
     - name: 戎山
     - name: 大福浦
     - name: 栄町湊
+      yomi: さかえまちみなと
+      machiaza_id:
+        - 382035-0022001
+        - 382035-0022002
+        - 382035-0022003
+      note: 住所 (ABR) とカレンダーの対象自治会の欄の表記は「栄町港」
     - name: 坂下津
       yomi: さかしづ
       machiaza_id: 382035-0168000
@@ -29,6 +35,8 @@ metadata:
     - name: 保田
       yomi: やすだ
       machiaza_id: 382035-0135000
+    - name: 本坂下津
+      note: 市の収集日一覧に行が無く、カレンダー (65720.pdf) の対象自治会の欄にだけある自治会。一覧に無い理由は市に確かめていない
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度 ごみ出しカレンダー

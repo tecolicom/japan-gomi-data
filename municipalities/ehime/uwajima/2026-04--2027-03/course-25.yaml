@@ -4,31 +4,31 @@ metadata:
   course_name_ja: 三間 小沢川、川之内、元宗、中野中、波岡、田川、金銅、古藤田、大内
   areas:
     - name: 小沢川
-      yomi: みまちょうこそうがわ
+      yomi: こそうがわ
       machiaza_id: 382035-0111000
     - name: 川之内
-      yomi: みまちょうかわのうち
+      yomi: かわのうち
       machiaza_id: 382035-0107000
     - name: 元宗
-      yomi: みまちょうもとむね
+      yomi: もとむね
       machiaza_id: 382035-0129000
     - name: 中野中
-      yomi: みまちょうなかのなか
+      yomi: なかのなか
       machiaza_id: 382035-0121000
     - name: 波岡
-      yomi: みまちょうなみおか
+      yomi: なみおか
       machiaza_id: 382035-0122000
     - name: 田川
-      yomi: みまちょうたがわ
+      yomi: たがわ
       machiaza_id: 382035-0117000
     - name: 金銅
-      yomi: みまちょうかなどう
+      yomi: かなどう
       machiaza_id: 382035-0105000
     - name: 古藤田
-      yomi: みまちょうことうだ
+      yomi: ことうだ
       machiaza_id: 382035-0112000
     - name: 大内
-      yomi: みまちょうおおうち
+      yomi: おおうち
       machiaza_id: 382035-0102000
   period: 2026-04--2027-03
   source:
