@@ -21,7 +21,7 @@ const MODEL = 'claude-opus-5-5';
 const VERIFIED_BY =
   `${MODEL}(諏訪市「令和８年度 家庭ごみ収集カレンダー」冊子 PDF の 2 ページ (燃やすごみ) と 3 ページ (資源物) の表。` +
   '資源物の日付は振替の印が無ければ第n 曜日そのもの、印があれば添えた曜日と一致することを全 204 マスで検査。' +
-  '2 表の町内会が 1 対 1 に対応することを検査。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (表の画像を目で読んだ値を verify.mjs に固定)';
+  '2 表の町内会が 1 対 1 に対応することを検査。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (表の画像を目で読んだ値を verify.mjs に固定))';
 
 // 資源物が月 1 回 (第4月曜) の地区。乾電池は「月の第2回目の収集日のみ」なので、出せる日があるか分からない
 const ONCE_NOTE = '資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)';
@@ -79,7 +79,15 @@ export function buildCourses(t) {
         const actual = [...events[d]].sort();
         if (predicted.join() === actual.join()) continue;
         if (actual.length === 0) {
-          overrides.push({ date: d, cancelled: true, note: BURNABLE_OFF.includes(d) ? '燃やすごみ 休み (8/15・12/30〜1/3)' : '資源物 振替 (この日は収集なし)' });
+          // note は日付ではなく、規則で出るはずだった種別で決める (燃やすごみの曜日でないコースに「燃やすごみ 休み」と書かない)
+          const notes = [];
+          if (predicted.includes('burnable')) {
+            if (!BURNABLE_OFF.includes(d)) throw new Error(`${towns[0]} ${d}: 休みでない日に燃やすごみが消えた`);
+            notes.push('燃やすごみ 休み (8/15・12/30〜1/3)');
+          }
+          if (predicted.some((c) => RESOURCE_CATS.includes(c))) notes.push('資源物 振替 (この日は収集なし)');
+          if (!notes.length) throw new Error(`${towns[0]} ${d}: 取り消す種別が無い`);
+          overrides.push({ date: d, cancelled: true, note: notes.join('・') });
           continue;
         }
         const weekly = categoriesOn(date, rules.filter((x) => x.pattern === 'weekly'), []);
