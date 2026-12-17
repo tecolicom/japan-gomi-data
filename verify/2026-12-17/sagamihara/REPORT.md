@@ -66,3 +66,11 @@ python3 -I abr_check.py /tmp/abr/mt_town_fullset_pref14.csv <PR>/municipalities/
 
 - `mine/*.txt`: HTML 表の自分の写し (列: 町名 資源 プラ ペット・有害 燃やす 所管事業所)。`mine/night.txt`: 夜間 10 地区。
 - `booklet/*.txt`: 冊子 p38-39 の自分の読み取り (列: 町名 資源 プラ ペット・有害 燃やす。町名は HTML の表記にそろえた)。
+
+## 追記: 778c3fd の確認 (2026-12-17)
+
+指摘 1〜3 はすべて反映済み。夜間 note はカレンダー向けの書き方になり、橋本・矢部は当てはまらないと明記。
+machiaza_id 125/132 で誤り 0 (複数 ID の area はその区のその町の全丁目と一致、付いていない 7 つは字で分かれる行)。
+飛地 13 件は README と meta.yaml に入った。全日照合をやり直して 33,772 件 不一致 0。
+「家の前で集める」は、市のページの「排出場所は住宅ごとに定めています」と比べて集合住宅には少し言い過ぎかもしれない (軽微)。
+この内容は PR #49 にコメントとして残した (https://github.com/tecolicom/japan-gomi-data/pull/49#issuecomment-7808664738)。
