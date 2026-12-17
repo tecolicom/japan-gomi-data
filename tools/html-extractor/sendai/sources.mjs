@@ -12,8 +12,10 @@ export const HERE = dirname(fileURLToPath(import.meta.url));
 export const CACHE = join(HERE, 'cache');
 
 // 収集曜日一覧に期限は無い (PDF は令和7年7月1日版、HTML は 2026-09-25 更新)。
-// 年末年始のお知らせ (2026-12〜2027-01) を含む令和8年度として展開する (meta.yaml)。
+// 年末年始のお知らせ (2026-12〜2027-01) を含む令和8年度として展開する (meta.yaml)。市には確認していない。
+// 利用者にもそれが分かるよう、全コースの規則の note に TERM_NOTE を付ける。
 export const PERIOD = '2026-04--2027-03';
+export const TERM_NOTE = '収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)';
 export const EDITION_JA = '仙台市 収集曜日一覧 (区別ページ、2026-09-25 更新)';
 
 const BASE = 'https://www.city.sendai.jp/haiki-shido/kurashi/machi/genryo/gomi';
@@ -64,6 +66,6 @@ export const YEAREND_SPECIAL = {
 export const PDF_DIFFS = [
   {
     ward: '太白区', address: '茂庭1～2丁目', pdfAddress: '茂庭1丁目,2丁目', category: 'plastic', html: 'weekly:FR', pdf: 'weekly:TU',
-    note: 'プラスチック資源の曜日が、収集曜日一覧の HTML (2026-09-25 更新) では金曜、区別 PDF (令和7年7月1日) では火曜。HTML に従った (どちらが正しいか未確認。集積所のステッカーで確かめてください)',
+    note: 'プラスチック資源の曜日が、収集曜日一覧の HTML (2026-09-25 更新) では金曜、区別 PDF (令和7年7月1日) では火曜。HTML に従い、収録期間の全体 (2026-04〜) を金曜にした。どちらが正しいか、2026-09-24 以前も金曜だったかは市に確認していない (集積所のステッカーで確かめてください)',
   },
 ];

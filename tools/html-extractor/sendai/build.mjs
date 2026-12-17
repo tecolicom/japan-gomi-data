@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { expandRange, periodDates } from '../../_lib/schedule.mjs';
 import { courseDoc, writeCourses } from '../../_lib/emit.mjs';
 import {
-  HERE, CACHE, PERIOD, EDITION_JA, INDEX_URL, WARDS, RULE_PAGES, HOLIDAY_LINE, COLUMNS, CAT_ORDER, YEAREND_SPECIAL, PDF_DIFFS,
+  HERE, CACHE, PERIOD, TERM_NOTE, EDITION_JA, INDEX_URL, WARDS, RULE_PAGES, HOLIDAY_LINE, COLUMNS, CAT_ORDER, YEAREND_SPECIAL, PDF_DIFFS,
 } from './sources.mjs';
 import { parseWardHtml, splitAddress, parseYearend } from './parse.mjs';
 
@@ -15,7 +15,7 @@ const OUTDIR = join(HERE, '..', '..', '..', 'municipalities', 'miyagi', 'sendai'
 const MODEL = 'claude-opus-5-5';
 const FISCAL_YEAR = 2026;
 const VERIFIED_BY =
-  `${MODEL}(仙台市「収集曜日一覧」の区別 HTML 5 頁を一次ソースにし、同じ内容の区別 PDF「生活ごみ収集曜日一覧」(令和7年7月1日、別の組版) と全 929 行・4 区分で照合して不一致 0。` +
+  `${MODEL}(仙台市「収集曜日一覧」の区別 HTML 5 頁を一次ソースにし、同じ内容の区別 PDF「生活ごみ収集曜日一覧」(令和7年7月1日、別の組版) と全 929 行・4 区分で照合し、食い違いは太白区 茂庭1～2丁目のプラスチック資源 1 件 (area の note に記載)。` +
   '年末年始は市のお知らせの品目・曜日ごとの「年末最後・年始最初の収集日」と特記 (1/1 の代わりに 1/29) から作り、祝休日は各品目の出し方ページの「祝休日も収集します。」による。' +
   'expandRange 再展開で全日を自己照合)';
 
@@ -32,8 +32,8 @@ export function hits(key, iso) {
 
 function toRule(category, key) {
   const [kind, day, occ] = key.split(':');
-  if (kind === 'weekly') return { category, pattern: 'weekly', days: day.split(',') };
-  return { category, pattern: 'monthly_nth', days: [day], occurrences: occ.split(',').map(Number) };
+  if (kind === 'weekly') return { category, pattern: 'weekly', days: day.split(','), note: TERM_NOTE };
+  return { category, pattern: 'monthly_nth', days: [day], occurrences: occ.split(',').map(Number), note: TERM_NOTE };
 }
 
 const keyJa = (key) => {
