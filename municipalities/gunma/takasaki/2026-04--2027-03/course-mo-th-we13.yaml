@@ -1,0 +1,291 @@
+metadata:
+  city: takasaki
+  course: mo-th-we13
+  course_name_ja: 燃やせる 月・木 / 燃やせない 第1・3水
+  areas:
+    - name: 赤坂町（1）
+      yomi: あかさかまち
+      machiaza_id: 102024-0002000
+    - name: 赤坂町（2）
+      yomi: あかさかまち
+      machiaza_id: 102024-0002000
+    - name: あら町（1）
+      yomi: あらまち
+      machiaza_id: 102024-0007000
+    - name: あら町（2）
+      yomi: あらまち
+      machiaza_id: 102024-0007000
+    - name: あら町（3）
+      yomi: あらまち
+      machiaza_id: 102024-0007000
+    - name: あら町（4）
+      yomi: あらまち
+      machiaza_id: 102024-0007000
+    - name: 石原町（下3）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 石原町（下4）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 石原町（鶴辺団地）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 石原町（下2・主要地方道路　高崎神流秩父線の東側）
+      yomi: いしはらまち
+      machiaza_id: 102024-0010000
+    - name: 歌川町（1）
+      yomi: うたがわちょう
+      machiaza_id: 102024-0018000
+    - name: 歌川町（2）
+      yomi: うたがわちょう
+      machiaza_id: 102024-0018000
+    - name: 鍛冶町
+      yomi: かじちょう
+      machiaza_id: 102024-0025000
+    - name: 嘉多町
+      yomi: かたまち
+      machiaza_id: 102024-0027000
+    - name: 上和田町（1）
+      yomi: かみわだまち
+      machiaza_id: 102024-0041000
+    - name: 上和田町（2）
+      yomi: かみわだまち
+      machiaza_id: 102024-0041000
+    - name: 鞘町
+      yomi: さやちょう
+      machiaza_id: 102024-0064000
+    - name: 下横町
+      yomi: しもよこちょう
+      machiaza_id: 102024-0081000
+    - name: 白銀町
+      yomi: しろがねちょう
+      machiaza_id: 102024-0089000
+    - name: 新紺屋町
+      yomi: しんこんやまち
+      machiaza_id: 102024-0091000
+    - name: 新田町
+      yomi: しんでんまち
+      machiaza_id: 102024-0093000
+    - name: 砂賀町
+      yomi: すながちょう
+      machiaza_id: 102024-0099000
+    - name: 堰代町
+      yomi: せきしろちょう
+      machiaza_id: 102024-0101000
+    - name: 田町（1）
+      yomi: たまち
+      machiaza_id: 102024-0109000
+    - name: 田町（2）
+      yomi: たまち
+      machiaza_id: 102024-0109000
+    - name: 田町（3）
+      yomi: たまち
+      machiaza_id: 102024-0109000
+    - name: 高松町
+      yomi: たかまつちょう
+      machiaza_id: 102024-0107000
+    - name: 鶴見町
+      yomi: つるみちょう
+      machiaza_id: 102024-0113000
+    - name: 鶴辺団地
+    - name: 寺尾町（1）
+      yomi: てらおまち
+      machiaza_id: 102024-0114000
+    - name: 寺尾町（2）
+      yomi: てらおまち
+      machiaza_id: 102024-0114000
+    - name: 寺尾町（3）
+      yomi: てらおまち
+      machiaza_id: 102024-0114000
+    - name: 寺尾町（4）
+      yomi: てらおまち
+      machiaza_id: 102024-0114000
+    - name: 寺尾町（見晴台）
+      yomi: てらおまち
+      machiaza_id: 102024-0114000
+    - name: 寺尾町（のぞみの園）
+      yomi: てらおまち
+      machiaza_id: 102024-0114000
+    - name: 通町（1）
+      yomi: とおりまち
+      machiaza_id: 102024-0117000
+    - name: 通町（2）
+      yomi: とおりまち
+      machiaza_id: 102024-0117000
+    - name: 常盤町（1）
+      yomi: ときわちょう
+      machiaza_id: 102024-0118000
+    - name: 常盤町（2）
+      yomi: ときわちょう
+      machiaza_id: 102024-0118000
+    - name: 中紺屋町
+      yomi: なかこんやまち
+      machiaza_id: 102024-0125000
+    - name: 並榎町（坂下）
+      yomi: なみえまち
+      machiaza_id: 102024-0131000
+    - name: のぞみの園
+    - name: 乗附町（1）
+      yomi: のつけまち
+      machiaza_id: 102024-0138000
+    - name: 乗附町（2）
+      yomi: のつけまち
+      machiaza_id: 102024-0138000
+    - name: 乗附町（3）
+      yomi: のつけまち
+      machiaza_id: 102024-0138000
+    - name: 檜物町
+      yomi: ひものちょう
+      machiaza_id: 102024-0151000
+    - name: 南町
+      yomi: みなみちょう
+      machiaza_id: 102024-0178000
+    - name: 見晴台
+    - name: 宮元町（1）
+      yomi: みやもとちょう
+      machiaza_id: 102024-0181000
+    - name: 宮元町（2）
+      yomi: みやもとちょう
+      machiaza_id: 102024-0181000
+    - name: 宮元町（3）
+      yomi: みやもとちょう
+      machiaza_id: 102024-0181000
+    - name: 本町（1）
+      yomi: もとまち
+      machiaza_id: 102024-0185000
+    - name: 元紺屋町
+      yomi: もとこんやまち
+      machiaza_id: 102024-0183000
+    - name: 八島町（1）
+      yomi: やしまちょう
+      machiaza_id: 102024-0186000
+    - name: 八島町（2）
+      yomi: やしまちょう
+      machiaza_id: 102024-0186000
+    - name: 八千代町一丁目
+      yomi: やちよまち
+      machiaza_id: 102024-0188001
+    - name: 八千代町二丁目
+      yomi: やちよまち
+      machiaza_id: 102024-0188002
+    - name: 八千代町三丁目
+      yomi: やちよまち
+      machiaza_id: 102024-0188003
+    - name: 八千代町四丁目
+      yomi: やちよまち
+      machiaza_id: 102024-0188004
+    - name: 柳川町（東）
+      yomi: やながわちょう
+      machiaza_id: 102024-0190000
+    - name: 柳川町（中）
+      yomi: やながわちょう
+      machiaza_id: 102024-0190000
+    - name: 柳川町（西）
+      yomi: やながわちょう
+      machiaza_id: 102024-0190000
+    - name: 四ツ屋町
+      yomi: よつやまち
+      machiaza_id: 102024-0226000
+    - name: 寄合町
+      yomi: よりあいちょう
+      machiaza_id: 102024-0227000
+    - name: 連雀町
+      yomi: れんじゃくちょう
+      machiaza_id: 102024-0230000
+    - name: 若松町（1）
+      yomi: わかまつちょう
+      machiaza_id: 102024-0232000
+    - name: 若松町（2）
+      yomi: わかまつちょう
+      machiaza_id: 102024-0232000
+    - name: 若松町（3）
+      yomi: わかまつちょう
+      machiaza_id: 102024-0232000
+    - name: 若松町（4）
+      yomi: わかまつちょう
+      machiaza_id: 102024-0232000
+    - name: 若松町（坂下）
+      yomi: わかまつちょう
+      machiaza_id: 102024-0232000
+    - name: 和田町（1）
+      yomi: わだまち
+      machiaza_id: 102024-0236000
+    - name: 和田町（2）
+      yomi: わだまち
+      machiaza_id: 102024-0236000
+    - name: 和田町（3）
+      yomi: わだまち
+      machiaza_id: 102024-0236000
+    - name: 上室田町
+      yomi: かみむろだまち
+      machiaza_id: 102024-0040000
+    - name: 下室田町
+      yomi: しもむろだまち
+      machiaza_id: 102024-0080000
+    - name: 中室田町
+      yomi: なかむろだまち
+      machiaza_id: 102024-0130000
+    - name: 榛名湖町
+      yomi: はるなこまち
+      machiaza_id: 102024-0143000
+    - name: 榛名山町
+      yomi: はるなさんまち
+      machiaza_id: 102024-0144000
+    - name: 下和田町五丁目
+      yomi: しもわだまち
+      machiaza_id: 102024-0082005
+      note: 町内会別ごみ収集表 (5492.html) には無く、年間収集カレンダー (高崎地域) の「燃やせるごみ 月・木」「1・3 水曜」の欄の「下和田町(五丁目)」による
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: &a1
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)

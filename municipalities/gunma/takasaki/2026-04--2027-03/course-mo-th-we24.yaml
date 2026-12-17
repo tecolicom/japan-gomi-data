@@ -1,0 +1,252 @@
+metadata:
+  city: takasaki
+  course: mo-th-we24
+  course_name_ja: 燃やせる 月・木 / 燃やせない 第2・4水
+  areas:
+    - name: 相生町（1）
+      yomi: あいおいちょう
+      machiaza_id: 102024-0001000
+    - name: 相生町（2）
+      yomi: あいおいちょう
+      machiaza_id: 102024-0001000
+    - name: 相生町（3）
+      yomi: あいおいちょう
+      machiaza_id: 102024-0001000
+    - name: 旭町
+      yomi: あさひちょう
+      machiaza_id: 102024-0004000
+    - name: 請地町（1）
+      yomi: うけちまち
+      machiaza_id: 102024-0016000
+    - name: 請地町（2）
+      yomi: うけちまち
+      machiaza_id: 102024-0016000
+    - name: 請地町（3）
+      yomi: うけちまち
+      machiaza_id: 102024-0016000
+    - name: 請地町（4）
+      yomi: うけちまち
+      machiaza_id: 102024-0016000
+    - name: 江木町（4・JR上越線の西側）
+      yomi: えぎまち
+      machiaza_id: 102024-0019000
+    - name: 貝沢町（3）
+      yomi: かいざわまち
+      machiaza_id: 102024-0024000
+    - name: 北通町（1）
+      yomi: きたとおりまち
+      machiaza_id: 102024-0045000
+    - name: 北通町（2）
+      yomi: きたとおりまち
+      machiaza_id: 102024-0045000
+    - name: 九蔵町
+      yomi: くぞうまち
+      machiaza_id: 102024-0051000
+    - name: 下和田町一丁目
+      yomi: しもわだまち
+      machiaza_id: 102024-0082001
+    - name: 下和田町二丁目
+      yomi: しもわだまち
+      machiaza_id: 102024-0082002
+    - name: 下和田町三丁目
+      yomi: しもわだまち
+      machiaza_id: 102024-0082003
+    - name: 下和田町四丁目
+      yomi: しもわだまち
+      machiaza_id: 102024-0082004
+    - name: 昭和町（1）
+      yomi: しょうわまち
+      machiaza_id: 102024-0087000
+    - name: 昭和町（2・JR信越本線の南側）
+      yomi: しょうわまち
+      machiaza_id: 102024-0087000
+    - name: 昭和町（3）
+      yomi: しょうわまち
+      machiaza_id: 102024-0087000
+    - name: 真町
+      yomi: しんちょう
+      machiaza_id: 102024-0092000
+    - name: 新保町（2）
+      yomi: しんぼまち
+      machiaza_id: 102024-0095000
+    - name: 末広町（1）
+      yomi: すえひろちょう
+      machiaza_id: 102024-0097000
+    - name: 末広町（2）
+      yomi: すえひろちょう
+      machiaza_id: 102024-0097000
+    - name: 末広町（3・JR信越本線の南側）
+      yomi: すえひろちょう
+      machiaza_id: 102024-0097000
+    - name: 住吉町（1）
+      yomi: すみよしちょう
+      machiaza_id: 102024-0100000
+    - name: 住吉町（2）
+      yomi: すみよしちょう
+      machiaza_id: 102024-0100000
+    - name: 住吉町（3）
+      yomi: すみよしちょう
+      machiaza_id: 102024-0100000
+    - name: 田町（4）
+      yomi: たまち
+      machiaza_id: 102024-0109000
+    - name: 台町（1）
+      yomi: だいまち
+      machiaza_id: 102024-0103000
+    - name: 台町（2）
+      yomi: だいまち
+      machiaza_id: 102024-0103000
+    - name: 高砂町
+      yomi: たかさごちょう
+      machiaza_id: 102024-0104000
+    - name: 竜見町（1）
+      yomi: たつみちょう
+      machiaza_id: 102024-0108000
+    - name: 竜見町（2）
+      yomi: たつみちょう
+      machiaza_id: 102024-0108000
+    - name: 竜見町（3）
+      yomi: たつみちょう
+      machiaza_id: 102024-0108000
+    - name: 竜見町（4）
+      yomi: たつみちょう
+      machiaza_id: 102024-0108000
+    - name: 竜見町（5）
+      yomi: たつみちょう
+      machiaza_id: 102024-0108000
+    - name: 竜見町（6）
+      yomi: たつみちょう
+      machiaza_id: 102024-0108000
+    - name: 椿町
+      yomi: つばきちょう
+      machiaza_id: 102024-0112000
+    - name: 成田町（1）
+      yomi: なりたちょう
+      machiaza_id: 102024-0132000
+    - name: 成田町（2）
+      yomi: なりたちょう
+      machiaza_id: 102024-0132000
+    - name: 成田町（3）
+      yomi: なりたちょう
+      machiaza_id: 102024-0132000
+    - name: 成田町（4）
+      yomi: なりたちょう
+      machiaza_id: 102024-0132000
+    - name: 東貝沢町一丁目（市道　日光・新保線の南側）
+      yomi: ひがしかいざわまち
+      machiaza_id: 102024-0145001
+    - name: 東貝沢町二丁目（貝沢3）
+      yomi: ひがしかいざわまち
+      machiaza_id: 102024-0145002
+      note: 年間収集カレンダー (高崎地域) は東貝沢町を一丁目しか書かない (町内会別ごみ収集表だけによる)
+    - name: 東貝沢町三丁目
+      yomi: ひがしかいざわまち
+      machiaza_id: 102024-0145003
+      note: 年間収集カレンダー (高崎地域) は東貝沢町を一丁目しか書かない (町内会別ごみ収集表だけによる)
+    - name: 東貝沢町四丁目
+      yomi: ひがしかいざわまち
+      machiaza_id: 102024-0145004
+      note: 年間収集カレンダー (高崎地域) は東貝沢町を一丁目しか書かない (町内会別ごみ収集表だけによる)
+    - name: 本町（2）
+      yomi: もとまち
+      machiaza_id: 102024-0185000
+    - name: 本町（3）
+      yomi: もとまち
+      machiaza_id: 102024-0185000
+    - name: 山田町
+      yomi: やまだちょう
+      machiaza_id: 102024-0191000
+    - name: 弓町
+      yomi: ゆみちょう
+      machiaza_id: 102024-0195000
+    - name: 羅漢町
+      yomi: らかんちょう
+      machiaza_id: 102024-0228000
+    - name: 群馬地域 観音寺
+    - name: 群馬地域 観音寺東
+    - name: 群馬地域 菅谷
+      yomi: すがやまち
+      machiaza_id: 102024-0098000
+    - name: 群馬地域 棟高
+      yomi: むなだかまち
+      machiaza_id: 102024-0182000
+      note: 観音寺、観音寺東を除く
+    - name: 箕郷地域 第1区
+    - name: 箕郷地域 第2区
+    - name: 箕郷地域 第3区
+    - name: 箕郷地域 第4区
+    - name: 箕郷地域 第9区
+    - name: 箕郷地域 第10区
+    - name: 箕郷地域 第11区（北・南）
+    - name: 箕郷地域 第12区
+    - name: 箕郷地域 第13区
+    - name: 箕郷地域 第14区
+    - name: 箕郷地域 第15区
+    - name: 箕郷地域 北松原区
+    - name: 箕郷地域 原中区
+    - name: 箕郷地域 下芝区
+      yomi: みさとまちしもしば
+      machiaza_id: 102024-0163000
+    - name: 箕郷地域 新田上区
+    - name: 箕郷地域 天神区
+    - name: 箕郷地域 西松原区
+    - name: 箕郷地域 東松原区
+    - name: 箕郷地域 卜神区
+    - name: 箕郷地域 松之沢区
+      yomi: みさとまちまつのさわ
+      machiaza_id: 102024-0170000
+    - name: 箕郷地域 南区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: &a1
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)

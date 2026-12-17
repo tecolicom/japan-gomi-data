@@ -1,0 +1,116 @@
+metadata:
+  city: takasaki
+  course: tu-fr-th13
+  course_name_ja: 燃やせる 火・金 / 燃やせない 第1・3木
+  areas:
+    - name: 柴崎町（1）
+      yomi: しばさきまち
+      machiaza_id: 102024-0066000
+    - name: 下大類町
+      yomi: しもおおるいまち
+      machiaza_id: 102024-0070000
+    - name: 宿大類町
+      yomi: しゅくおおるいまち
+      machiaza_id: 102024-0084000
+    - name: 中居町一丁目
+      yomi: なかいまち
+      machiaza_id: 102024-0122001
+    - name: 中居町二丁目（1）
+      yomi: なかいまち
+      machiaza_id: 102024-0122002
+    - name: 中居町三丁目
+      yomi: なかいまち
+      machiaza_id: 102024-0122003
+    - name: 中居町四丁目（1）
+      yomi: なかいまち
+      machiaza_id: 102024-0122004
+    - name: 中尾町（1）
+      yomi: なかおまち
+      machiaza_id: 102024-0124000
+    - name: 中尾町（2）
+      yomi: なかおまち
+      machiaza_id: 102024-0124000
+    - name: 中尾町（3）
+      yomi: なかおまち
+      machiaza_id: 102024-0124000
+    - name: 中尾町（中尾団地）
+      yomi: なかおまち
+      machiaza_id: 102024-0124000
+    - name: 中大類町
+      yomi: なかおおるいまち
+      machiaza_id: 102024-0123000
+    - name: 日高町（1・主要地方道　前橋高崎線の西側）
+      yomi: ひだかまち
+      machiaza_id: 102024-0150000
+    - name: 南大類町
+      yomi: みなみおおるいまち
+      machiaza_id: 102024-0177000
+    - name: 群馬地域 金古1区
+      yomi: かねこまち
+      machiaza_id: 102024-0029000
+    - name: 群馬地域 金古2区
+      yomi: かねこまち
+      machiaza_id: 102024-0029000
+    - name: 群馬地域 金古町四ツ家愛宕
+      yomi: かねこまち
+      machiaza_id: 102024-0029000
+    - name: 群馬地域 金古町土俵
+      yomi: かねこまち
+      machiaza_id: 102024-0029000
+    - name: 群馬地域 金古5区
+      yomi: かねこまち
+      machiaza_id: 102024-0029000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: &a1
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)

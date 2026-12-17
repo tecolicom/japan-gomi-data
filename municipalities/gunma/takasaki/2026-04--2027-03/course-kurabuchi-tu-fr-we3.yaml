@@ -1,0 +1,63 @@
+metadata:
+  city: takasaki
+  course: kurabuchi-tu-fr-we3
+  course_name_ja: 倉渕地域 燃やせる 火・金 / 燃やせない 第3水
+  areas:
+    - name: 倉渕地域 5区（岩氷、川浦の一部）
+      yomi: くらぶちまちいわこおり
+      machiaza_id:
+        - 102024-0053000
+        - 102024-0054000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: paper
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-04-26
+      - 2026-05-24
+      - 2026-06-28
+      - 2026-07-26
+      - 2026-08-23
+      - 2026-09-27
+      - 2026-10-25
+      - 2026-11-22
+      - 2026-12-20
+      - 2027-01-24
+      - 2027-02-28
+      - 2027-03-28
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: spray_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)
