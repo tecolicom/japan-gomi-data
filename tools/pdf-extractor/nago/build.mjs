@@ -55,7 +55,18 @@ function hits(key, iso) {
   return occ.split(',').map(Number).includes(Math.floor((Number(iso.slice(8)) - 1) / 7) + 1);
 }
 
-const ONCE_A_WEEK_NOTE = 'オーシッタイは全区分が「水曜日」とだけ書かれている (第n の指定が無い)。毎週水曜と読んだ';
+// E 地区は一覧 (34 ページ) と地区ページ (42 ページ) では全区分が「水曜日」だけだが、同じ冊子の
+// 「ごみ種別一覧」(5 ページ) などは燃えないごみ・金属類・有害危険ごみを地区の別なく「月2回」としている。
+// どの水曜かは資料から決まらないので、規則は一覧どおり毎週水曜のまま、利用者に見える area の note と
+// 該当 3 品目の rule の note に「毎週とは限らない・市に確認」を書く (推測で第n を決めない)。
+const ONCE_A_WEEK_NOTE =
+  'オーシッタイは一覧と地区ページで全区分が「水曜日」とだけ書かれている (第n の指定が無い) ので、毎週水曜として載せた。' +
+  'ただし同じ冊子の「ごみ種別一覧」(5 ページ) などは、燃えないごみ・金属類・有害危険ごみを「月2回」としている。' +
+  'この 3 品目は毎週水曜とは限らず、どの水曜に出せるかは資料から決まらない。出す前に市 (環境対策課) に確認を';
+const E_TWICE_A_MONTH = new Set(['non_burnable', 'metal', 'hazardous']);
+const E_RULE_NOTE =
+  '一覧と地区ページは「水曜日」だけで、毎週として載せた。冊子の別のページ (5 ページなど) では月2回。' +
+  'どの水曜かは資料から決まらず、毎週とは限らない (市に確認が要る)';
 
 export function buildCourses({ yearendHtml, holidays }, { rows = parseAreaTable(), pages = DISTRICT_PAGES } = {}) {
   const text = yearendHtml.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
@@ -76,6 +87,7 @@ export function buildCourses({ yearendHtml, holidays }, { rows = parseAreaTable(
   for (const d of Object.keys(fromTable).sort()) {
     const map = fromTable[d];
     const rules = CAT_ORDER.map((c) => toRule(c, map[c]));
+    if (d === 'E') for (const r of rules) if (E_TWICE_A_MONTH.has(r.category)) r.note = E_RULE_NOTE;
     // 同じ規則の品目どうしで days / occurrences を共有させる (YAML anchor)
     for (let i = 1; i < rules.length; i++) {
       for (let j = 0; j < i; j++) {
