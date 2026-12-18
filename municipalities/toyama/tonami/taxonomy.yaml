@@ -1,0 +1,54 @@
+# 砺波市。早分かり表の列 (可燃ごみ・資源ごみ・プラスチックごみ) と、
+# ポスター「令和6年4月からの『家庭ごみ』の分け方と出し方」の「資源ごみの日」の欄の品目を正典語彙へ割り当てる (語彙追加なし)。
+#  燃えるごみ = burnable
+#  プラスチックごみ (早分かり表の別の列) = plastic
+#  資源ごみの日 = glass_bottle (飲料用ビン) / beverage_can (飲料用缶) / pet_bottle (ペットボトル) / paper (紙製容器包装)
+#               / metal (金属) / non_burnable (ガラス・陶磁器類) / hazardous (有害ごみ: 電池・蛍光管・体温計) / spray_can (危険ごみ: スプレー缶・ライター)
+#  資源ごみの日に出す小型家電類・天ぷら油は語彙に無いので収録しない。
+#  plastic は早分かり表の「プラスチックごみ」の日に加えて、資源ごみの日にも立てた。市の資料に明記した文は無く、
+#  ポスターの資源ごみの欄・廃棄物処理計画の「月2回」・冬期収集表の備考から読んだ判断 (meta.yaml)。
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。
+categories:
+  - burnable
+  - plastic
+  - glass_bottle
+  - beverage_can
+  - pet_bottle
+  - paper
+  - metal
+  - non_burnable
+  - hazardous
+  - spray_can
+overrides:
+  burnable:
+    label: 燃えるごみ
+    short: 燃える
+  plastic:
+    label: プラスチックごみ
+    short: プラ
+  glass_bottle:
+    label: 飲料用ビン
+    short: ビン
+  beverage_can:
+    label: 飲料用缶
+    short: 缶
+  paper:
+    # ポスターの「資源ごみの日」の欄の品目名 (新聞・雑誌・段ボールはこの欄に無い)
+    label: 紙製容器包装
+    short: 紙容器
+  metal:
+    label: 金属
+    short: 金属
+  non_burnable:
+    label: ガラス・陶磁器類
+    short: ガラス陶器
+  hazardous:
+    label: 有害ごみ
+    short: 有害
+  spray_can:
+    label: 危険ごみ（スプレー缶・ライター）
+    short: 危険
+groups:
+  - label: 資源ごみ
+    members: [glass_bottle, beverage_can, pet_bottle, paper, metal, non_burnable, hazardous, spray_can]
+    note: 早分かり表の「資源ごみ」の列。毎月 1 回、地区ごとに決まった第n曜日。品目ごとに分けて出す
