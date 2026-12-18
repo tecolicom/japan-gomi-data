@@ -1,0 +1,75 @@
+metadata:
+  city: uozu
+  course: "4"
+  course_name_ja: 松倉（山手4地区）
+  areas:
+    - name: 池谷
+      yomi: いけだに
+      machiaza_id: 162043-0008000
+    - name: 小菅沼
+      yomi: こすがぬま
+      machiaza_id: 162043-0048000
+    - name: 虎谷
+      yomi: とらだに
+      machiaza_id: 162043-0079000
+    - name: 鉢
+      yomi: はち
+      machiaza_id: 162043-0084000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 2026年度地区別ごみ・資源物収集カレンダー
+    source_url: https://www.city.uozu.toyama.jp/attach/EDIT/078/078314.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (地区別カレンダー PDF のテキスト層から日付のセルと品目名の位置を組み立て、規則 + 例外の再展開が全日一致することを build で確認。セルの塗り色 (文字とは別の描画命令) と品目名を 10 地区の全セルで照合して不一致 0。経田地区と山手4地区は、別のエージェントが画像だけを見て転記した表と全日照合して日程の不一致 0。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 3
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+  - category: oversized
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+overrides:
+  - date: 2026-05-06
+    cancelled: true
+    note: カレンダーに「収集しない」
+  - date: 2026-08-11
+    cancelled: true
+    note: カレンダーに「収集しない」
+  - date: 2026-08-18
+    category: metal
+    note: カレンダーの日付どおり
+  - date: 2026-08-18
+    category: oversized
+    note: カレンダーの日付どおり
+  - date: 2026-08-18
+    category: spray_can
+    note: カレンダーの日付どおり
+  - date: 2026-08-25
+    category: non_burnable
+    note: カレンダーの日付どおり
+  - date: 2026-12-30
+    cancelled: true
+    note: カレンダーの日付どおり
