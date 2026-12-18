@@ -1,0 +1,128 @@
+metadata:
+  city: imizu
+  course: shinminato-1-tufr
+  course_name_ja: 新湊地区 中央町・桜町 (燃えるごみ 火・金)
+  areas:
+    - name: 桜町
+      yomi: さくらまち
+      machiaza_id: 162116-0053000
+      note: 新湊地区のカレンダー
+    - name: 中央町
+      yomi: ちゅうおうまち
+      machiaza_id: 162116-0084000
+      note: 新湊地区のカレンダー。放生津地区②のカレンダーにも中央町の表があり、プラスチックの日が違う (②は毎週月曜)。市に確かめてください
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 新湊地区
+    source_url: https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/89409f56-1e81-4054-93c2-2f787df8a6e5/download/162116_household_waste_collection_calendar_shinminato_r8.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+overrides:
+  - date: 2026-10-12
+    cancelled: true
+    note: 10月の第2月曜日は10月13日 (カレンダーの注記)
+  - date: 2026-10-13
+    category: non_burnable
+    note: 10月の第2月曜日は10月13日 (カレンダーの注記)
+  - date: 2026-10-13
+    category: plastic
+    note: 10月の第2月曜日は10月13日 (カレンダーの注記)
+  - date: 2026-10-13
+    category: beverage_can
+    note: 10月の第2月曜日は10月13日 (カレンダーの注記)
+  - date: 2026-10-13
+    category: paper
+    note: 10月の第2月曜日は10月13日 (カレンダーの注記)
+  - date: 2026-11-23
+    cancelled: true
+    note: 11月の第4月曜日は11月24日 (カレンダーの注記)
+  - date: 2026-11-24
+    category: non_burnable
+    note: 11月の第4月曜日は11月24日 (カレンダーの注記)
+  - date: 2026-11-24
+    category: plastic
+    note: 11月の第4月曜日は11月24日 (カレンダーの注記)
+  - date: 2026-11-24
+    category: pet_bottle
+    note: 11月の第4月曜日は11月24日 (カレンダーの注記)
+  - date: 2026-11-24
+    category: glass_bottle
+    note: 11月の第4月曜日は11月24日 (カレンダーの注記)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません
+  - date: 2027-01-11
+    cancelled: true
+    note: 1月の第2月曜日は1月12日 (カレンダーの注記)
+  - date: 2027-01-12
+    category: non_burnable
+    note: 1月の第2月曜日は1月12日 (カレンダーの注記)
+  - date: 2027-01-12
+    category: plastic
+    note: 1月の第2月曜日は1月12日 (カレンダーの注記)
+  - date: 2027-01-12
+    category: beverage_can
+    note: 1月の第2月曜日は1月12日 (カレンダーの注記)
+  - date: 2027-01-12
+    category: paper
+    note: 1月の第2月曜日は1月12日 (カレンダーの注記)
+  - date: 2027-03-22
+    cancelled: true
+    note: 3月の第4月曜日は3月23日 (カレンダーの注記)
+  - date: 2027-03-23
+    category: non_burnable
+    note: 3月の第4月曜日は3月23日 (カレンダーの注記)
+  - date: 2027-03-23
+    category: plastic
+    note: 3月の第4月曜日は3月23日 (カレンダーの注記)
+  - date: 2027-03-23
+    category: pet_bottle
+    note: 3月の第4月曜日は3月23日 (カレンダーの注記)
+  - date: 2027-03-23
+    category: glass_bottle
+    note: 3月の第4月曜日は3月23日 (カレンダーの注記)
