@@ -24,3 +24,8 @@
   **収録の一次ソース**はこの PDF で、取得時の SHA-256 は `tools/pdf-extractor/asahikawa/sources.mjs` の `A2_SHA256` にある
   (build が確かめ、市が差し替えたら止まる)。`node fetch.mjs` で取り直せる
 - A4 月別版 PDF の残り 94 本 (計 34 MB)。`node fetch.mjs` で取り直せる (照合 A に使う)
+
+## 切り出した画像
+
+`2-A_t-gaitochiiki.png` は、パターン2-A の A2 カレンダー PDF をブラウザで表示し、上端の左側 (「該当地域」の欄まで) を切り出したもの (2026-12-25)。市のページの表では 3-B にしか無い「春光町の一部」が、2-A の該当地域にも載っていることを示す。赤い枠だけを足した。
+出典: 旭川市「家庭ごみ分別収集カレンダー」 https://www.city.asahikawa.hokkaido.jp/kurashi/271/272/273/p005710_d/fil/2-A_t.pdf
