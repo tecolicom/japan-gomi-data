@@ -42,3 +42,12 @@
 | 9B | [`2026_9Bchiku.pdf`](https://www.city.kashiwazaki.lg.jp/material/files/group/16/2026_9Bchiku.pdf) | [`2026area9B.pdf`](https://www.city.kashiwazaki.lg.jp/material/files/group/16/2026area9B.pdf) |
 | 10 | [`2026_10chiku.pdf`](https://www.city.kashiwazaki.lg.jp/material/files/group/16/2026_10chiku.pdf) | [`2026area10.pdf`](https://www.city.kashiwazaki.lg.jp/material/files/group/16/2026area10.pdf) |
 | 11 | [`2026_11chiku.pdf`](https://www.city.kashiwazaki.lg.jp/material/files/group/16/2026_11chiku.pdf) | [`2026area11.pdf`](https://www.city.kashiwazaki.lg.jp/material/files/group/16/2026area11.pdf) |
+
+## 切り出した画像
+
+PDF を 2 倍で描画して一部を切り出したもの (2026-12-25)。赤い枠だけを足した。
+
+| 画像 | 元の PDF | 中身 |
+|---|---|---|
+| `2026area4A-sep.png` | [`2026area4A.pdf`](https://www.city.kashiwazaki.lg.jp/material/files/group/16/2026area4A.pdf) | 4A 地区の英語版の 4〜10 月。9 月の空き缶などが「11・15」(日本語版は「11・25」) |
+| `2026_2Bchikuhennkou-chonaikai.png` | [`2026_2Bchikuhennkou.pdf`](https://www.city.kashiwazaki.lg.jp/material/files/group/16/2026_2Bchikuhennkou.pdf) | 2B 地区の収集対象町内会。「小町」で行が終わり、次の行が「田町」で始まる |
