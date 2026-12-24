@@ -62,3 +62,11 @@ URL の頭はすべて `https://www.town.nyuzen.toyama.jp`。Last-Modified は�
 |---|---|---|---:|---|---|
 | `2024hayawakaribenricyo.pdf` | ごみの分け方・出し方 早わかり便利帳 | /material/files/group/4/2024hayawakaribenricyo.pdf | 10,952,503 | `d50c292bf4222bca` | 2024-03-21 02:19:25 |
 | `2024ichiranhyo.pdf` | 「家庭から出るごみの分け方・出し方」一覧表 | /material/files/group/4/2024ichiranhyo.pdf | 952,293 | `326e0b5fb83ecb26` | 2024-03-21 02:19:54 |
+
+## 記事に載せるために切り出した画像
+
+記事の説明に要る部分だけを、上の PDF から切り出したもの (引用)。著作権は入善町にある。
+
+| ファイル | 中身 | 元の PDF |
+|---|---|---|
+| `2026aoki-08.png` | 青木・飯野地区の 2026 年 8 月の部分 (袋の絵と特別収集の注記) | `2026aoki.pdf` |
