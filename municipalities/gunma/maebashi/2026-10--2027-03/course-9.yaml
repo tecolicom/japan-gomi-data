@@ -1,0 +1,152 @@
+metadata:
+  city: maebashi
+  course: "9"
+  course_name_ja: No.9
+  areas:
+    - name: 青梨子町
+      yomi: あおなしまち
+      machiaza_id: 102016-0001000
+    - name: 池端町
+      yomi: いけはたまち
+      machiaza_id: 102016-0018000
+    - name: 上青梨子町
+      yomi: かみあおなしまち
+      machiaza_id: 102016-0056000
+    - name: 上増田町
+      yomi: かみますだまち
+      machiaza_id: 102016-0066000
+    - name: 清野町
+      yomi: きよのまち
+      machiaza_id: 102016-0076000
+    - name: 小屋原町
+      yomi: こやはらまち
+      machiaza_id: 102016-0090000
+      note: 一部の地域を除く
+    - name: 山王町
+      yomi: さんのうまち
+      machiaza_id: 102016-0092000
+    - name: 山王町1丁目
+      yomi: さんのうまち
+      machiaza_id: 102016-0092001
+    - name: 山王町2丁目
+      yomi: さんのうまち
+      machiaza_id: 102016-0092002
+    - name: 下大島町
+      yomi: しもおおしままち
+      machiaza_id: 102016-0096000
+      note: 一部の地域を除く
+    - name: 下増田町
+      yomi: しもますだまち
+      machiaza_id: 102016-0105000
+    - name: 西善町（391付近）
+      yomi: にしぜんまち
+      machiaza_id: 102016-0137000
+    - name: 六供町
+      yomi: ろっくまち
+      machiaza_id: 102016-0191000
+    - name: 六供町1丁目
+      yomi: ろっくまち
+      machiaza_id: 102016-0191001
+      note: 天川原町一丁目自治会を除く
+    - name: 六供町2丁目
+      yomi: ろっくまち
+      machiaza_id: 102016-0191002
+      note: 市の町名の表には無く、PDF 版 No.9 の表紙の「六供町１〜５丁目」による
+    - name: 六供町3丁目
+      yomi: ろっくまち
+      machiaza_id: 102016-0191003
+      note: 市の町名の表には無く、PDF 版 No.9 の表紙の「六供町１〜５丁目」による
+    - name: 六供町4丁目
+      yomi: ろっくまち
+      machiaza_id: 102016-0191004
+      note: 天川原町一丁目自治会を除く
+    - name: 六供町5丁目
+      yomi: ろっくまち
+      machiaza_id: 102016-0191005
+      note: 市の町名の表には無く、PDF 版 No.9 の表紙の「六供町１〜５丁目」による
+    - name: 天川原町（旧六供町の一部）
+  period: 2026-10--2027-03
+  source:
+    edition_ja: 令和8年度下半期
+    source_url: https://www.city.maebashi.gunma.jp/material/files/group/47/tekisutoshimohannki09.txt
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(前橋市「家庭用 資源・ごみ収集カレンダー」令和8年度下半期のテキスト版 24 本から生成し、expandRange 再展開で全日を自己照合。PDF 版 24 本 (別組版のマス目、テキスト層の日と英語・日本語の品目名) と全コース全日で照合。町名の対応表は PDF 版のページとテキスト版のページの 2 つの表を突き合わせた)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: monthly_specific
+    dates:
+      - 2026-10-08
+      - 2026-10-15
+      - 2026-10-22
+      - 2026-10-29
+      - 2026-11-12
+      - 2026-11-19
+      - 2026-11-26
+      - 2026-12-10
+      - 2026-12-17
+      - 2026-12-24
+      - 2027-01-07
+      - 2027-01-21
+      - 2027-01-28
+      - 2027-02-04
+      - 2027-02-18
+      - 2027-03-04
+      - 2027-03-18
+      - 2027-03-25
+  - category: non_burnable
+    pattern: monthly_specific
+    dates:
+      - 2026-10-01
+      - 2026-11-05
+      - 2026-12-03
+      - 2027-01-14
+      - 2027-02-25
+      - 2027-03-11
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-10-14
+      - 2026-10-28
+      - 2026-11-11
+      - 2026-11-25
+      - 2026-12-09
+      - 2026-12-23
+      - 2027-01-13
+      - 2027-01-27
+      - 2027-02-10
+      - 2027-02-24
+      - 2027-03-10
+      - 2027-03-24
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+  - category: paper_cloth
+    pattern: monthly_specific
+    dates:
+      - 2026-10-19
+      - 2026-11-02
+      - 2026-11-16
+      - 2026-12-07
+      - 2026-12-21
+      - 2027-01-04
+      - 2027-01-25
+      - 2027-02-08
+      - 2027-02-22
+      - 2027-03-08
+      - 2027-03-29
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 休み (カレンダーの㊡。収集がなく清掃工場も閉場)

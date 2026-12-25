@@ -1,0 +1,165 @@
+metadata:
+  city: matsuyama
+  course: "24"
+  course_name_ja: 日浦・五明地区
+  areas:
+    - name: 青波町
+      yomi: あおなみまち
+      machiaza_id: 382019-0004000
+    - name: 梅木町
+      yomi: うめきまち
+      machiaza_id: 382019-0044000
+    - name: 大井野町
+      yomi: おおいのまち
+      machiaza_id: 382019-0050000
+    - name: 恩地町
+      yomi: おんじまち
+      machiaza_id: 382019-0066000
+    - name: 上総町
+      yomi: かずさまち
+      machiaza_id: 382019-0069000
+    - name: 河中町
+      yomi: かわなかまち
+      machiaza_id: 382019-0085000
+    - name: 川の郷町
+      yomi: かわのごうまち
+      machiaza_id: 382019-0086000
+    - name: 米野町
+      yomi: こめのまち
+      machiaza_id: 382019-0125000
+    - name: 小屋町
+      yomi: こやまち
+      machiaza_id: 382019-0126000
+    - name: 城山町
+      yomi: じょうざんまち
+      machiaza_id: 382019-0146000
+    - name: 神次郎町
+      yomi: じんじろうまち
+      machiaza_id: 382019-0152000
+    - name: 菅沢町
+      yomi: すげざわまち
+      machiaza_id: 382019-0159000
+    - name: 玉谷町
+      yomi: たまたにまち
+      machiaza_id: 382019-0183000
+    - name: 東川町
+      yomi: ひがしがわまち
+      machiaza_id: 382019-0252000
+    - name: 福見川町
+      yomi: ふくみがわまち
+      machiaza_id: 382019-0265000
+    - name: 藤野町
+      yomi: ふじのまち
+      machiaza_id: 382019-0266000
+    - name: 水口町
+      yomi: みなくちまち
+      machiaza_id: 382019-0309000
+    - name: 柳谷町
+      yomi: やないだにまち
+      machiaza_id: 382019-0339000
+    - name: 湯山柳
+      yomi: ゆやまやなぎ
+      machiaza_id: 382019-0349000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026hiura_gomyo.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: weekly
+    days:
+      - WE
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-02
+      - 2026-04-16
+      - 2026-04-30
+      - 2026-05-14
+      - 2026-05-28
+      - 2026-06-11
+      - 2026-06-25
+      - 2026-07-09
+      - 2026-07-23
+      - 2026-08-06
+      - 2026-08-20
+      - 2026-09-03
+      - 2026-09-17
+      - 2026-10-01
+      - 2026-10-15
+      - 2026-10-29
+      - 2026-11-12
+      - 2026-11-26
+      - 2026-12-10
+      - 2026-12-24
+      - 2027-01-07
+      - 2027-01-21
+      - 2027-02-04
+      - 2027-02-18
+      - 2027-03-04
+      - 2027-03-18
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-09
+      - 2026-04-23
+      - 2026-05-07
+      - 2026-05-21
+      - 2026-06-04
+      - 2026-06-18
+      - 2026-07-02
+      - 2026-07-16
+      - 2026-07-30
+      - 2026-08-13
+      - 2026-08-27
+      - 2026-09-10
+      - 2026-09-24
+      - 2026-10-08
+      - 2026-10-22
+      - 2026-11-05
+      - 2026-11-19
+      - 2026-12-03
+      - 2026-12-17
+      - 2026-12-31
+      - 2027-01-14
+      - 2027-01-28
+      - 2027-02-11
+      - 2027-02-25
+      - 2027-03-11
+      - 2027-03-25
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 3
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-06-01
+      - 2026-09-07
+      - 2026-12-07
+      - 2027-03-01
+overrides:
+  - date: 2026-10-07
+    cancelled: true
+    note: 松山地域の秋祭りのため収集なし (カレンダーの書き込み「10月7日は ごみ収集はありません」)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止

@@ -1,0 +1,229 @@
+metadata:
+  city: matsuyama
+  course: "20"
+  course_name_ja: 余土地区
+  areas:
+    - name: 市坪北1丁目
+      yomi: いちつぼきた
+      machiaza_id: 382019-0023001
+    - name: 市坪北2丁目
+      yomi: いちつぼきた
+      machiaza_id: 382019-0023002
+    - name: 市坪西町
+      yomi: いちつぼにしまち
+      machiaza_id: 382019-0024000
+    - name: 市坪南1丁目
+      yomi: いちつぼみなみ
+      machiaza_id: 382019-0025001
+    - name: 市坪南2丁目
+      yomi: いちつぼみなみ
+      machiaza_id: 382019-0025002
+    - name: 市坪南3丁目
+      yomi: いちつぼみなみ
+      machiaza_id: 382019-0025003
+    - name: 出合
+      yomi: であい
+      machiaza_id: 382019-0193000
+    - name: 保免上1丁目
+      yomi: ほうめんかみ
+      machiaza_id: 382019-0283001
+    - name: 保免上2丁目
+      yomi: ほうめんかみ
+      machiaza_id: 382019-0283002
+    - name: 保免中1丁目（余土地区）
+      yomi: ほうめんなか
+      machiaza_id: 382019-0284001
+      note: 保免中1丁目は雄郡地区・余土地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 保免中2丁目
+      yomi: ほうめんなか
+      machiaza_id: 382019-0284002
+    - name: 保免中3丁目
+      yomi: ほうめんなか
+      machiaza_id: 382019-0284003
+    - name: 保免西1丁目
+      yomi: ほうめんにし
+      machiaza_id: 382019-0285001
+    - name: 保免西2丁目
+      yomi: ほうめんにし
+      machiaza_id: 382019-0285002
+    - name: 保免西3丁目
+      yomi: ほうめんにし
+      machiaza_id: 382019-0285003
+    - name: 保免西4丁目
+      yomi: ほうめんにし
+      machiaza_id: 382019-0285004
+    - name: 余戸中1丁目
+      yomi: ようごなか
+      machiaza_id: 382019-0351001
+    - name: 余戸中2丁目
+      yomi: ようごなか
+      machiaza_id: 382019-0351002
+    - name: 余戸中3丁目
+      yomi: ようごなか
+      machiaza_id: 382019-0351003
+    - name: 余戸中4丁目
+      yomi: ようごなか
+      machiaza_id: 382019-0351004
+    - name: 余戸中5丁目
+      yomi: ようごなか
+      machiaza_id: 382019-0351005
+    - name: 余戸中6丁目
+      yomi: ようごなか
+      machiaza_id: 382019-0351006
+    - name: 余戸西1丁目
+      yomi: ようごにし
+      machiaza_id: 382019-0352001
+    - name: 余戸西2丁目
+      yomi: ようごにし
+      machiaza_id: 382019-0352002
+    - name: 余戸西3丁目
+      yomi: ようごにし
+      machiaza_id: 382019-0352003
+    - name: 余戸西4丁目
+      yomi: ようごにし
+      machiaza_id: 382019-0352004
+    - name: 余戸西5丁目
+      yomi: ようごにし
+      machiaza_id: 382019-0352005
+    - name: 余戸西6丁目
+      yomi: ようごにし
+      machiaza_id: 382019-0352006
+    - name: 余戸東1丁目
+      yomi: ようごひがし
+      machiaza_id: 382019-0353001
+    - name: 余戸東2丁目
+      yomi: ようごひがし
+      machiaza_id: 382019-0353002
+    - name: 余戸東3丁目
+      yomi: ようごひがし
+      machiaza_id: 382019-0353003
+    - name: 余戸東4丁目
+      yomi: ようごひがし
+      machiaza_id: 382019-0353004
+    - name: 余戸東5丁目
+      yomi: ようごひがし
+      machiaza_id: 382019-0353005
+    - name: 余戸南1丁目
+      yomi: ようごみなみ
+      machiaza_id: 382019-0354001
+    - name: 余戸南2丁目
+      yomi: ようごみなみ
+      machiaza_id: 382019-0354002
+    - name: 余戸南3丁目
+      yomi: ようごみなみ
+      machiaza_id: 382019-0354003
+    - name: 余戸南4丁目
+      yomi: ようごみなみ
+      machiaza_id: 382019-0354004
+    - name: 余戸南5丁目
+      yomi: ようごみなみ
+      machiaza_id: 382019-0354005
+    - name: 余戸南6丁目
+      yomi: ようごみなみ
+      machiaza_id: 382019-0354006
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026yodo.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: plastic
+    pattern: weekly
+    days:
+      - FR
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-02
+      - 2026-04-16
+      - 2026-04-30
+      - 2026-05-14
+      - 2026-05-28
+      - 2026-06-11
+      - 2026-06-25
+      - 2026-07-09
+      - 2026-07-23
+      - 2026-08-06
+      - 2026-08-20
+      - 2026-09-03
+      - 2026-09-17
+      - 2026-10-01
+      - 2026-10-15
+      - 2026-10-29
+      - 2026-11-12
+      - 2026-11-26
+      - 2026-12-10
+      - 2026-12-24
+      - 2027-01-07
+      - 2027-01-21
+      - 2027-02-04
+      - 2027-02-18
+      - 2027-03-04
+      - 2027-03-18
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-09
+      - 2026-04-23
+      - 2026-05-07
+      - 2026-05-21
+      - 2026-06-04
+      - 2026-06-18
+      - 2026-07-02
+      - 2026-07-16
+      - 2026-07-30
+      - 2026-08-13
+      - 2026-08-27
+      - 2026-09-10
+      - 2026-09-24
+      - 2026-10-08
+      - 2026-10-22
+      - 2026-11-05
+      - 2026-11-19
+      - 2026-12-03
+      - 2026-12-17
+      - 2026-12-31
+      - 2027-01-14
+      - 2027-01-28
+      - 2027-02-11
+      - 2027-02-25
+      - 2027-03-11
+      - 2027-03-25
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-05-19
+      - 2026-08-18
+      - 2026-11-17
+      - 2027-02-16
+overrides:
+  - date: 2026-10-07
+    cancelled: true
+    note: 松山地域の秋祭りのため収集なし (カレンダーの書き込み「10月7日は ごみ収集はありません」)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年始休止

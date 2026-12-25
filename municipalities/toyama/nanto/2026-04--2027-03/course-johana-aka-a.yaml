@@ -1,0 +1,127 @@
+metadata:
+  city: nanto
+  course: johana-aka-a
+  course_name_ja: 城端 赤コース・A
+  areas:
+    - name: 大窪
+      yomi: おおくぼ
+      machiaza_id: 162108-0046000
+      note: 城端地域
+    - name: 国広
+      yomi: くにひろ
+      machiaza_id: 162108-0081000
+      note: 城端地域
+    - name: 是安
+      yomi: これやす
+      machiaza_id: 162108-0094000
+      note: 城端地域
+    - name: 千福
+      yomi: せんぷく
+      machiaza_id: 162108-0127000
+      note: 城端地域
+    - name: 西原
+      yomi: にしはら
+      machiaza_id: 162108-0200000
+      note: 城端地域
+    - name: 野口
+      yomi: のぐち
+      machiaza_id: 162108-0202000
+      note: 城端地域
+    - name: 信末
+      yomi: のぶすえ
+      machiaza_id: 162108-0210000
+      note: 城端地域
+    - name: 細木
+      yomi: ほそき
+      machiaza_id: 162108-0236000
+      note: 城端地域。資料の「収集日が同じ地区」の表で A (第1水) と C (第3水) の両方に載っている。どちらかは資料から決められない
+    - name: 金戸団地
+      note: 城端地域
+    - name: 京塚
+      note: 城端地域
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ収集カレンダー
+    source_url: https://www.city.nanto.toyama.jp/material/files/group/12/jyouhana2026.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の文字と塗りつぶしの色を座標で読み、規則と overrides の再展開が全 365 日で一致することを build で確かめた。燃えるごみの色と曜日の食い違いは収集休みと★注記で全件説明がつく。PDF の目視との照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-06
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-07
+    category: non_burnable
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: pet_bottle
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: beverage_can
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-08-14
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

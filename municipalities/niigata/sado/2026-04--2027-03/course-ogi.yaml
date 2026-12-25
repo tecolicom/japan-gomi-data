@@ -1,0 +1,83 @@
+metadata:
+  city: sado
+  course: ogi
+  course_name_ja: 小木地区
+  areas:
+    - name: 小木地区
+      note: 全域。粗大ごみ・発火性危険ごみの指定日は 1 日目が町部、2 日目が村部 (町部・村部の範囲は資料に無いので両日とも載せた)
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ収集カレンダー
+    source_url: https://www.city.sado.niigata.jp/uploaded/attachment/58107.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (佐渡市「令和8年度ごみ収集カレンダー」の地区別 PDF (テキスト層あり) を読み、凡例の規則 (毎週・第n曜日) とカレンダーのマスの実日付を全 365 日で突き合わせた。食い違いは年末年始・2027年1月の金曜・クリーンセンター工事の日 (1/23・2/8)・12/30 に限られ、マスのとおり overrides にした。expandRange の再展開はマスの実日付と全日一致。独立した照合ソースは無く、自己照合と PDF の目視 (verify.mjs の PDF_SAMPLES) のみ。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+  - category: spray_can
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-04-17
+      - 2026-04-18
+      - 2026-06-19
+      - 2026-06-20
+      - 2026-08-21
+      - 2026-08-22
+      - 2026-10-16
+      - 2026-10-17
+      - 2026-12-18
+      - 2026-12-19
+    note: 指定日は 2 日ずつあり、1 日目が町部、2 日目が村部 (カレンダーの注記)。町部・村部の範囲は資料に無い
+  - category: oversized
+    pattern: monthly_specific
+    dates: *a1
+    note: 指定日は 2 日ずつあり、1 日目が町部、2 日目が村部 (カレンダーの注記)。町部・村部の範囲は資料に無い
+  - category: beverage_can
+    pattern: monthly_nth
+    days: &a2
+      - TH
+    occurrences: &a3
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a2
+    occurrences: *a3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: weekly
+    days:
+      - WE
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+    note: 古紙回収指定場所に出す
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始 (12/31〜1/3) はごみ収集を休む
+  - date: 2027-01-08
+    category: null
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-15
+    category: non_burnable
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり

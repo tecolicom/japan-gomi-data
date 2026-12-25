@@ -1,0 +1,49 @@
+# 滑川市。カレンダーの収集区分は 4 つ (見出しの「表記」の名前で書く)。正典語彙へ次のように割り当てる (語彙追加なし)。
+#  可燃 (燃やせるごみ・可燃ごみ) = burnable
+#  不燃 (燃やせないごみ・不燃ごみ) = non_burnable
+#  資源1 (資源ごみ・容器包装: 缶、びん、ペットボトル、紙パック、段ボール、紙製容器包装、プラスチック資源)
+#    = beverage_can / glass_bottle / pet_bottle / plastic / paper (紙パック・段ボール・紙製容器包装)
+#  資源2 (資源ごみ・新聞類: 新聞・チラシ、雑誌・雑がみ、古布) = paper_cloth
+# 資源1 の紙 (paper) と資源2 (paper_cloth) は収集日が違うので、別の語彙に分けた。
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。どのラベルも、その語彙が出るすべての日に正しい。
+categories:
+  - burnable
+  - non_burnable
+  - beverage_can
+  - glass_bottle
+  - pet_bottle
+  - plastic
+  - paper
+  - paper_cloth
+overrides:
+  burnable:
+    label: 燃やせるごみ
+    short: 可燃
+  non_burnable:
+    label: 燃やせないごみ
+    short: 不燃
+  beverage_can:
+    label: 缶
+    short: 缶
+  glass_bottle:
+    label: びん
+    short: びん
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+  plastic:
+    label: プラスチック資源
+    short: プラ
+  paper:
+    # カレンダーの資源1 の品目のうち紙のもの (並びも印刷のまま)
+    label: 紙パック・段ボール・紙製容器包装
+    short: 紙
+  paper_cloth:
+    # カレンダーの資源2 (資源ごみ・新聞類) の品目
+    label: 新聞・チラシ、雑誌・雑がみ、古布
+    short: 新聞類
+groups:
+  - label: 資源ごみ1（容器包装）
+    short: 資源1
+    members: [beverage_can, glass_bottle, pet_bottle, plastic, paper]
+    note: カレンダーの表記「資源1」。同じ日に出す
