@@ -124,7 +124,7 @@ for (const t of towns) {
   if (!byName.has(t.name)) byName.set(t.name, []);
   byName.get(t.name).push(t);
 }
-const SPLIT_NOTE = '同じ町内に燃やせるごみが月・木の所と火・金の所がある';
+const SPLIT_NOTE = '同じ町内で燃やせるごみの収集日が異なる。ごみを出す日と場所は町内で確認';
 const diag = { dupRows: 0, renamed: [], split: [], yomi: { abr: 0, kana: 0, none: 0 } };
 const courses = new Map();
 for (const [name, ts] of byName) {
