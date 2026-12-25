@@ -1,0 +1,78 @@
+metadata:
+  city: imizu
+  course: shoseimachi-hongo
+  course_name_ja: 中伏木・海老江・本江・塚原地区 庄西町一丁目・庄西町二丁目・本江 (燃えるごみ 火・金)
+  areas:
+    - name: 庄西町一丁目
+      yomi: しょうせいまち
+      machiaza_id: 162116-0065001
+      note: 中伏木・海老江・本江・塚原地区のカレンダー
+    - name: 庄西町二丁目
+      yomi: しょうせいまち
+      machiaza_id: 162116-0065002
+      note: 中伏木・海老江・本江・塚原地区のカレンダー
+    - name: 本江
+      note: 中伏木・海老江・本江・塚原地区のカレンダー
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 中伏木・海老江・本江・塚原地区
+    source_url: https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/770a8a6b-eac5-4fe8-83aa-bd7a6316ba7e/download/162116_household_waste_collection_calendar_nakahushiki_ebie_hongo_tsukahara_r8.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません
+  - date: 2027-02-11
+    cancelled: true
+    note: 2月の第2木曜日は2月12日 (カレンダーの注記)
+  - date: 2027-02-12
+    category: plastic
+    note: 2月の第2木曜日は2月12日 (カレンダーの注記)
