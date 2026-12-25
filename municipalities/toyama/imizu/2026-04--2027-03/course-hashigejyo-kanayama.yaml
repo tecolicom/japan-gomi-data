@@ -1,0 +1,90 @@
+metadata:
+  city: imizu
+  course: hashigejyo-kanayama
+  course_name_ja: 三ケ・橋下条・金山地区 橋下条地区・金山地区 (燃えるごみ 月・木)
+  areas:
+    - name: 橋下条地区
+      note: 三ケ・橋下条・金山地区のカレンダー
+    - name: 金山地区
+      note: 三ケ・橋下条・金山地区のカレンダー
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 三ケ・橋下条・金山地区
+    source_url: https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/c028656e-a841-4feb-b9e2-6c255c358d73/download/162116_household_waste_collection_calendar_sanga_hashigejyo_kanayama_r8.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+overrides:
+  - date: 2026-09-23
+    cancelled: true
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: plastic
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: pet_bottle
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: paper
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません
+  - date: 2027-01-08
+    cancelled: true
+    note: 1月の第2金曜日は1月15日 (カレンダーの注記)
+  - date: 2027-01-15
+    category: non_burnable
+    note: 1月の第2金曜日は1月15日 (カレンダーの注記)
+  - date: 2027-01-22
+    cancelled: true
+    note: 1月の第4金曜日は1月29日 (カレンダーの注記)
+  - date: 2027-01-29
+    category: non_burnable
+    note: 1月の第4金曜日は1月29日 (カレンダーの注記)

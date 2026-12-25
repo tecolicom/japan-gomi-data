@@ -1,0 +1,92 @@
+metadata:
+  city: matsuyama
+  course: "35"
+  course_name_ja: 野忽那地区
+  areas:
+    - name: 野忽那
+      yomi: のぐつな
+      machiaza_id: 382019-0236000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026nogutsuna.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: oversized
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止

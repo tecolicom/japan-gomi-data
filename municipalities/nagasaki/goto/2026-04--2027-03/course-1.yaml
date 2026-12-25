@@ -1,0 +1,163 @@
+metadata:
+  city: goto
+  course: "1"
+  course_name_ja: 福江A地区
+  areas:
+    - name: 三番町
+      note: 福江地区
+    - name: 三番町住宅
+      note: 福江地区
+    - name: 上大津
+      note: 福江地区
+    - name: 下大津
+      note: 福江地区
+    - name: 中央町第一
+      note: 福江地区
+    - name: 中央町第三
+      note: 福江地区
+    - name: 中央町第二
+      note: 福江地区
+    - name: 中央町第四
+      note: 福江地区
+    - name: 丸木
+      note: 福江地区
+    - name: 久木山
+      note: 福江地区
+    - name: 吉久木
+      note: 福江地区
+    - name: 向町
+      note: 福江地区
+    - name: 唐人町
+      note: 福江地区
+    - name: 奥浦地区
+      note: 福江地区
+    - name: 小大津
+      note: 福江地区
+    - name: 岸の上
+      note: 福江地区
+    - name: 崎山地区
+      note: 福江地区
+    - name: 戸楽
+      note: 福江地区
+    - name: 新浜町
+      note: 福江地区
+    - name: 新港町
+      note: 福江地区
+    - name: 朝日町
+      note: 福江地区
+    - name: 末広町第一
+      note: 福江地区
+    - name: 末広町第二
+      note: 福江地区
+    - name: 東浜町
+      note: 福江地区
+    - name: 松山北部
+      note: 福江地区
+    - name: 松山北部第一
+      note: 福江地区
+    - name: 松山南部
+      note: 福江地区
+    - name: 栄町第一
+      note: 福江地区
+    - name: 栄町第三
+      note: 福江地区
+    - name: 栄町第二
+      note: 福江地区
+    - name: 樫河
+      note: 福江地区
+    - name: 水の窪
+      note: 福江地区
+    - name: 水主町
+      note: 福江地区
+    - name: 江川町第一
+      note: 福江地区
+    - name: 江川町第三
+      note: 福江地区
+    - name: 江川町第二
+      note: 福江地区
+    - name: 江川町第四
+      note: 福江地区
+    - name: 池田町
+      note: 福江地区
+    - name: 港町
+      note: 福江地区
+    - name: 籠淵
+      note: 福江地区
+    - name: 船頭町
+      note: 福江地区
+    - name: 開田町
+      note: 福江地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.goto.nagasaki.jp/s038/020/010/010/010/120/01_R8_fukueA.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(五島市「令和8年度 ごみカレンダー」地区別 PDF 15 本。テキスト層の品目名とマスの塗り色を全 5,475 日で突き合わせ (不一致は build が止める)。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (同じ PDF の目視サンプルを verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 4
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: カレンダーに収集の印が無い
+  - date: 2027-01-01
+    cancelled: true
+    note: カレンダーに収集の印が無い

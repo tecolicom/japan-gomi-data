@@ -1,0 +1,119 @@
+metadata:
+  city: kurobe
+  course: "7"
+  course_name_ja: 前沢地区
+  areas:
+    - name: 前沢地区
+      note: カレンダーの1月・2月に「冬季は資源物収集を停止する場合有。」とある。資源物の日はカレンダーに印刷されたとおりに載せた。冬に収集があるかは市民環境課や町内会の案内で確かめてください
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度 家庭ごみ・資源物の収集カレンダー (地区別、2026-03-02 更新)
+    source_url: https://www.city.kurobe.toyama.jp/attach/EDIT/050/050024.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(黒部市「令和８年度 家庭ごみ・資源物の収集カレンダー」地区別 PDF。マスの品目名 (テキスト層) で日付ごとの品目を読み、基準日の規則との差を overrides にした。rules + overrides の再展開で全365日を自己照合。マスの塗り色 (画像) を品目名と別に読んで全日照合。基準日と暦の違いは verify.mjs の一覧と全件照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+      - 4
+      - 5
+  - category: metal
+    pattern: monthly_nth
+    days: &a1
+      - TH
+    occurrences: &a2
+      - 2
+  - category: oversized
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: hazardous
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: spray_can
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: &a3
+      - TU
+    occurrences: &a4
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: &a5
+      - SA
+    occurrences: &a6
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days: *a3
+    occurrences: *a4
+  - category: beverage_can
+    pattern: monthly_nth
+    days: *a5
+    occurrences: *a6
+  - category: pet_bottle
+    pattern: monthly_nth
+    days: *a3
+    occurrences: *a4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days: *a5
+    occurrences: *a6
+  - category: paper
+    pattern: monthly_nth
+    days: *a3
+    occurrences: *a4
+  - category: paper
+    pattern: monthly_nth
+    days: *a5
+    occurrences: *a6
+  - category: plastic
+    pattern: monthly_nth
+    days: *a3
+    occurrences: *a4
+  - category: plastic
+    pattern: monthly_nth
+    days: *a5
+    occurrences: *a6
+overrides:
+  - date: 2026-12-28
+    category: non_burnable
+    note: カレンダーの日付 (基準日と違う)
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2027-01-02
+    cancelled: true
+    note: 休 (カレンダーに「休」)
+  - date: 2027-02-11
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2027-02-15
+    category: non_burnable
+    note: カレンダーの日付 (基準日と違う)
+  - date: 2027-02-18
+    category: metal
+    note: カレンダーの日付 (基準日と違う)
+  - date: 2027-02-18
+    category: oversized
+    note: カレンダーの日付 (基準日と違う)
+  - date: 2027-02-18
+    category: hazardous
+    note: カレンダーの日付 (基準日と違う)
+  - date: 2027-02-18
+    category: spray_can
+    note: カレンダーの日付 (基準日と違う)
