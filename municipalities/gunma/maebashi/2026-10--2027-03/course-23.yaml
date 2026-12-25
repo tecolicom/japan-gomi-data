@@ -1,0 +1,167 @@
+metadata:
+  city: maebashi
+  course: "23"
+  course_name_ja: No.23
+  areas:
+    - name: 富士見町赤城山（大洞自治会）
+      yomi: ふじみまちあかぎさん
+      machiaza_id: 102016-0154000
+    - name: 富士見町赤城山（箕輪自治会）
+      yomi: ふじみまちあかぎさん
+      machiaza_id: 102016-0154000
+    - name: 富士見町赤城山（西大河原自治会）
+      yomi: ふじみまちあかぎさん
+      machiaza_id: 102016-0154000
+    - name: 富士見町石井
+      yomi: ふじみまちいしい
+      machiaza_id: 102016-0155000
+    - name: 富士見町市之木場
+      yomi: ふじみまちいちのきば
+      machiaza_id: 102016-0156000
+    - name: 富士見町漆窪
+      yomi: ふじみまちうるくぼ
+      machiaza_id: 102016-0157000
+    - name: 富士見町小沢
+      yomi: ふじみまちおざわ
+      machiaza_id: 102016-0158000
+    - name: 富士見町米野
+      yomi: ふじみまちこめの
+      machiaza_id: 102016-0160000
+    - name: 富士見町田島
+      yomi: ふじみまちたじま
+      machiaza_id: 102016-0161000
+    - name: 富士見町原之郷
+      yomi: ふじみまちはらのごう
+      machiaza_id: 102016-0163000
+    - name: 富士見町引田
+      yomi: ふじみまちひきだ
+      machiaza_id: 102016-0164000
+    - name: 富士見町山口
+      yomi: ふじみまちやまぐち
+      machiaza_id: 102016-0166000
+    - name: 富士見町横室
+      yomi: ふじみまちよこむろ
+      machiaza_id: 102016-0167000
+  period: 2026-10--2027-03
+  source:
+    edition_ja: 令和8年度下半期
+    source_url: https://www.city.maebashi.gunma.jp/material/files/group/47/tekisutoshimohannki23.txt
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(前橋市「家庭用 資源・ごみ収集カレンダー」令和8年度下半期のテキスト版 24 本から生成し、expandRange 再展開で全日を自己照合。PDF 版 24 本 (別組版のマス目、テキスト層の日と英語・日本語の品目名) と全コース全日で照合。町名の対応表は PDF 版のページとテキスト版のページの 2 つの表を突き合わせた)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: monthly_specific
+    dates:
+      - 2026-10-02
+      - 2026-10-16
+      - 2026-10-23
+      - 2026-10-30
+      - 2026-11-06
+      - 2026-11-20
+      - 2026-11-27
+      - 2026-12-04
+      - 2026-12-18
+      - 2026-12-25
+      - 2027-01-08
+      - 2027-01-22
+      - 2027-01-29
+      - 2027-02-05
+      - 2027-02-19
+      - 2027-02-26
+      - 2027-03-05
+      - 2027-03-19
+      - 2027-03-26
+  - category: non_burnable
+    pattern: monthly_specific
+    dates:
+      - 2026-10-09
+      - 2026-11-13
+      - 2026-12-11
+      - 2027-01-15
+      - 2027-02-12
+      - 2027-03-12
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-10-14
+      - 2026-10-28
+      - 2026-11-11
+      - 2026-11-25
+      - 2026-12-09
+      - 2026-12-23
+      - 2027-01-13
+      - 2027-01-27
+      - 2027-02-10
+      - 2027-02-24
+      - 2027-03-10
+      - 2027-03-24
+  - category: beverage_can
+    pattern: monthly_specific
+    dates:
+      - 2026-10-06
+      - 2026-10-20
+      - 2026-11-03
+      - 2026-11-17
+      - 2026-12-01
+      - 2026-12-15
+      - 2026-12-29
+      - 2027-01-12
+      - 2027-01-26
+      - 2027-02-09
+      - 2027-02-23
+      - 2027-03-09
+      - 2027-03-23
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates:
+      - 2026-10-13
+      - 2026-10-27
+      - 2026-11-10
+      - 2026-11-24
+      - 2026-12-08
+      - 2026-12-22
+      - 2027-01-05
+      - 2027-01-19
+      - 2027-02-02
+      - 2027-02-16
+      - 2027-03-02
+      - 2027-03-16
+      - 2027-03-30
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+  - category: paper_cloth
+    pattern: monthly_specific
+    dates:
+      - 2026-10-07
+      - 2026-10-21
+      - 2026-11-04
+      - 2026-11-18
+      - 2026-12-02
+      - 2026-12-16
+      - 2027-01-06
+      - 2027-01-20
+      - 2027-02-03
+      - 2027-02-17
+      - 2027-03-03
+      - 2027-03-17
+      - 2027-03-31
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 休み (カレンダーの㊡。収集がなく清掃工場も閉場)
+unknown_periods:
+  - from: 2027-02-11
+    to: 2027-02-11
+    reason: テキスト版は可燃ごみの収集日、PDF 版は㊡ (収集なし) と食い違う。市の告知で確認してください
+    source_url: https://www.city.maebashi.gunma.jp/material/files/group/47/tekisutoshimohannki23.txt
+  - from: 2027-03-11
+    to: 2027-03-11
+    reason: テキスト版は「※11日は除く」(収集なし)、PDF 版は可燃ごみの収集日と食い違う。市の告知で確認してください
+    source_url: https://www.city.maebashi.gunma.jp/material/files/group/47/tekisutoshimohannki23.txt

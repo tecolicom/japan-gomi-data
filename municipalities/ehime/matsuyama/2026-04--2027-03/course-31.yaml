@@ -1,0 +1,152 @@
+metadata:
+  city: matsuyama
+  course: "31"
+  course_name_ja: 浅海・難波・正岡地区
+  areas:
+    - name: 浅海原
+      yomi: あさなみはら
+      machiaza_id: 382019-0000275
+    - name: 浅海本谷
+      yomi: あさなみほんだに
+      machiaza_id: 382019-0000276
+    - name: 院内
+      yomi: いんない
+      machiaza_id: 382019-0038000
+    - name: 大浦
+      yomi: おおうら
+      machiaza_id: 382019-0051000
+    - name: 上難波
+      yomi: かみなんば
+      machiaza_id: 382019-0000273
+    - name: 下難波（難波地区）
+      yomi: しもなんば
+      machiaza_id: 382019-0141000
+      note: 下難波は難波地区・北条地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 庄
+      yomi: しょう
+      machiaza_id: 382019-0143000
+    - name: 高田
+      yomi: たかた
+      machiaza_id: 382019-0168000
+    - name: 中通
+      yomi: なかどおり
+      machiaza_id: 382019-0000277
+    - name: 中西内（正岡地区）
+      yomi: なかにしうち
+      machiaza_id: 382019-0222000
+      note: 中西内は正岡地区・北条地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 中西外
+      yomi: なかにしそと
+      machiaza_id: 382019-0223000
+    - name: 萩原
+      yomi: はぎわら
+      machiaza_id: 382019-0238000
+    - name: 八反地
+      yomi: はったんじ
+      machiaza_id: 382019-0000278
+    - name: 正岡神田
+      yomi: まさおかかんだ
+      machiaza_id: 382019-0292000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026asanami_namba_masaoka.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: plastic
+    pattern: weekly
+    days:
+      - MO
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-02
+      - 2026-04-16
+      - 2026-04-30
+      - 2026-05-14
+      - 2026-05-28
+      - 2026-06-11
+      - 2026-06-25
+      - 2026-07-09
+      - 2026-07-23
+      - 2026-08-06
+      - 2026-08-20
+      - 2026-09-03
+      - 2026-09-17
+      - 2026-10-01
+      - 2026-10-15
+      - 2026-10-29
+      - 2026-11-12
+      - 2026-11-26
+      - 2026-12-10
+      - 2026-12-24
+      - 2027-01-07
+      - 2027-01-21
+      - 2027-02-04
+      - 2027-02-18
+      - 2027-03-04
+      - 2027-03-18
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-09
+      - 2026-04-23
+      - 2026-05-07
+      - 2026-05-21
+      - 2026-06-04
+      - 2026-06-18
+      - 2026-07-02
+      - 2026-07-16
+      - 2026-07-30
+      - 2026-08-13
+      - 2026-08-27
+      - 2026-09-10
+      - 2026-09-24
+      - 2026-10-08
+      - 2026-10-22
+      - 2026-11-05
+      - 2026-11-19
+      - 2026-12-03
+      - 2026-12-17
+      - 2026-12-31
+      - 2027-01-14
+      - 2027-01-28
+      - 2027-02-11
+      - 2027-02-25
+      - 2027-03-11
+      - 2027-03-25
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 3
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-04-07
+      - 2026-07-07
+      - 2026-10-06
+      - 2027-01-05
+overrides:
+  - date: 2026-10-12
+    cancelled: true
+    note: 北条地域の秋祭りのため収集なし (カレンダーの書き込み「10月12日は ごみ収集はありません」)
+  - date: 2027-01-02
+    cancelled: true
+    note: 年始休止

@@ -1,0 +1,879 @@
+{
+ "getumoku": {
+  "title": "月・木曜日 収集地区",
+  "district_box": [
+   "石動西部",
+   "南谷",
+   "石動中部",
+   "子撫",
+   "石動東部",
+   "宮島",
+   "石動北部",
+   "水島",
+   "石動南部",
+   "薮波"
+  ],
+  "circled": {
+   "2026-04": [
+    2,
+    6,
+    9,
+    13,
+    16,
+    20,
+    23,
+    27,
+    30
+   ],
+   "2026-05": [
+    4,
+    7,
+    11,
+    14,
+    18,
+    21,
+    25,
+    28
+   ],
+   "2026-06": [
+    1,
+    4,
+    8,
+    11,
+    15,
+    18,
+    22,
+    25,
+    29
+   ],
+   "2026-07": [
+    2,
+    6,
+    9,
+    13,
+    16,
+    20,
+    23,
+    27,
+    30
+   ],
+   "2026-08": [
+    3,
+    6,
+    10,
+    13,
+    17,
+    20,
+    24,
+    27,
+    31
+   ],
+   "2026-09": [
+    3,
+    7,
+    10,
+    14,
+    17,
+    21,
+    24,
+    28
+   ],
+   "2026-10": [
+    1,
+    5,
+    8,
+    12,
+    15,
+    19,
+    22,
+    26,
+    29
+   ],
+   "2026-11": [
+    2,
+    5,
+    9,
+    12,
+    16,
+    19,
+    26,
+    30
+   ],
+   "2026-12": [
+    3,
+    7,
+    10,
+    14,
+    17,
+    21,
+    24,
+    28,
+    31
+   ],
+   "2027-01": [
+    4,
+    7,
+    11,
+    14,
+    18,
+    21,
+    25,
+    28
+   ],
+   "2027-02": [
+    1,
+    4,
+    8,
+    15,
+    18,
+    22,
+    25
+   ],
+   "2027-03": [
+    1,
+    4,
+    8,
+    11,
+    15,
+    18,
+    22,
+    25,
+    29
+   ]
+  },
+  "no_collection_line": "11月23日(月・勤労感謝の日)、2月11日(木・建国記念の日)",
+  "saturday": [
+   {
+    "header": "第1土曜日の地区",
+    "districts": [
+     "石動西部",
+     "石動中部",
+     "石動東部",
+     "石動北部",
+     "石動南部"
+    ],
+    "dates": [
+     {
+      "month": 4,
+      "day": 4,
+      "highlighted": false
+     },
+     {
+      "month": 5,
+      "day": 2,
+      "highlighted": false
+     },
+     {
+      "month": 6,
+      "day": 6,
+      "highlighted": false
+     },
+     {
+      "month": 7,
+      "day": 4,
+      "highlighted": false
+     },
+     {
+      "month": 8,
+      "day": 1,
+      "highlighted": false
+     },
+     {
+      "month": 9,
+      "day": 5,
+      "highlighted": false
+     },
+     {
+      "month": 10,
+      "day": 3,
+      "highlighted": false
+     },
+     {
+      "month": 11,
+      "day": 7,
+      "highlighted": false
+     },
+     {
+      "month": 12,
+      "day": 5,
+      "highlighted": false
+     },
+     {
+      "month": 1,
+      "day": 9,
+      "highlighted": true
+     },
+     {
+      "month": 2,
+      "day": 6,
+      "highlighted": false
+     },
+     {
+      "month": 3,
+      "day": 6,
+      "highlighted": false
+     }
+    ]
+   },
+   {
+    "header": "第2土曜日の地区",
+    "districts": [
+     "埴生",
+     "松沢",
+     "若林",
+     "薮波"
+    ],
+    "dates": [
+     {
+      "month": 4,
+      "day": 11,
+      "highlighted": false
+     },
+     {
+      "month": 5,
+      "day": 9,
+      "highlighted": false
+     },
+     {
+      "month": 6,
+      "day": 13,
+      "highlighted": false
+     },
+     {
+      "month": 7,
+      "day": 11,
+      "highlighted": false
+     },
+     {
+      "month": 8,
+      "day": 8,
+      "highlighted": false
+     },
+     {
+      "month": 9,
+      "day": 12,
+      "highlighted": false
+     },
+     {
+      "month": 10,
+      "day": 10,
+      "highlighted": false
+     },
+     {
+      "month": 11,
+      "day": 14,
+      "highlighted": false
+     },
+     {
+      "month": 12,
+      "day": 12,
+      "highlighted": false
+     },
+     {
+      "month": 1,
+      "day": 16,
+      "highlighted": true
+     },
+     {
+      "month": 2,
+      "day": 13,
+      "highlighted": false
+     },
+     {
+      "month": 3,
+      "day": 13,
+      "highlighted": false
+     }
+    ]
+   },
+   {
+    "header": "第3土曜日の地区",
+    "districts": [
+     "正得",
+     "荒川",
+     "子撫",
+     "宮島",
+     "水島"
+    ],
+    "dates": [
+     {
+      "month": 4,
+      "day": 18,
+      "highlighted": false
+     },
+     {
+      "month": 5,
+      "day": 16,
+      "highlighted": false
+     },
+     {
+      "month": 6,
+      "day": 20,
+      "highlighted": false
+     },
+     {
+      "month": 7,
+      "day": 18,
+      "highlighted": false
+     },
+     {
+      "month": 8,
+      "day": 22,
+      "highlighted": true
+     },
+     {
+      "month": 9,
+      "day": 19,
+      "highlighted": false
+     },
+     {
+      "month": 10,
+      "day": 17,
+      "highlighted": false
+     },
+     {
+      "month": 11,
+      "day": 21,
+      "highlighted": false
+     },
+     {
+      "month": 12,
+      "day": 19,
+      "highlighted": false
+     },
+     {
+      "month": 1,
+      "day": 23,
+      "highlighted": true
+     },
+     {
+      "month": 2,
+      "day": 20,
+      "highlighted": false
+     },
+     {
+      "month": 3,
+      "day": 20,
+      "highlighted": false
+     }
+    ]
+   },
+   {
+    "header": "第4土曜日の地区",
+    "districts": [
+     "南谷",
+     "北蟹谷",
+     "津沢",
+     "東蟹谷"
+    ],
+    "dates": [
+     {
+      "month": 4,
+      "day": 25,
+      "highlighted": false
+     },
+     {
+      "month": 5,
+      "day": 23,
+      "highlighted": false
+     },
+     {
+      "month": 6,
+      "day": 27,
+      "highlighted": false
+     },
+     {
+      "month": 7,
+      "day": 25,
+      "highlighted": false
+     },
+     {
+      "month": 8,
+      "day": 29,
+      "highlighted": true
+     },
+     {
+      "month": 9,
+      "day": 26,
+      "highlighted": false
+     },
+     {
+      "month": 10,
+      "day": 24,
+      "highlighted": false
+     },
+     {
+      "month": 11,
+      "day": 28,
+      "highlighted": false
+     },
+     {
+      "month": 12,
+      "day": 26,
+      "highlighted": false
+     },
+     {
+      "month": 1,
+      "day": 30,
+      "highlighted": true
+     },
+     {
+      "month": 2,
+      "day": 27,
+      "highlighted": false
+     },
+     {
+      "month": 3,
+      "day": 27,
+      "highlighted": false
+     }
+    ]
+   }
+  ],
+  "saturday_legend": [
+   "第2土曜日",
+   "第3土曜日",
+   "第4土曜日",
+   "第5土曜日"
+  ]
+ },
+ "kakin": {
+  "title": "火・金曜日 収集地区",
+  "district_box": [
+   "埴生",
+   "正得",
+   "荒川",
+   "若林",
+   "松沢",
+   "北蟹谷",
+   "津沢",
+   "東蟹谷"
+  ],
+  "circled": {
+   "2026-04": [
+    3,
+    7,
+    10,
+    14,
+    17,
+    21,
+    24,
+    28
+   ],
+   "2026-05": [
+    1,
+    5,
+    8,
+    12,
+    15,
+    19,
+    22,
+    26,
+    29
+   ],
+   "2026-06": [
+    2,
+    5,
+    9,
+    12,
+    16,
+    19,
+    23,
+    26,
+    30
+   ],
+   "2026-07": [
+    3,
+    7,
+    10,
+    14,
+    17,
+    21,
+    24,
+    28,
+    31
+   ],
+   "2026-08": [
+    4,
+    7,
+    11,
+    14,
+    18,
+    21,
+    25,
+    28
+   ],
+   "2026-09": [
+    1,
+    4,
+    8,
+    11,
+    15,
+    18,
+    22,
+    25,
+    29
+   ],
+   "2026-10": [
+    2,
+    6,
+    9,
+    13,
+    16,
+    20,
+    23,
+    27,
+    30
+   ],
+   "2026-11": [
+    3,
+    6,
+    10,
+    13,
+    17,
+    20,
+    24,
+    27
+   ],
+   "2026-12": [
+    1,
+    4,
+    8,
+    11,
+    15,
+    18,
+    22,
+    25,
+    29
+   ],
+   "2027-01": [
+    5,
+    8,
+    12,
+    15,
+    19,
+    22,
+    26,
+    29
+   ],
+   "2027-02": [
+    2,
+    5,
+    9,
+    12,
+    16,
+    19,
+    26
+   ],
+   "2027-03": [
+    2,
+    5,
+    9,
+    12,
+    16,
+    19,
+    23,
+    26,
+    30
+   ]
+  },
+  "no_collection_line": "1月1日(金・元日)、2月23日(火・天皇誕生日)",
+  "saturday": [
+   {
+    "header": "第1土曜日の地区",
+    "districts": [
+     "石動西部",
+     "石動中部",
+     "石動東部",
+     "石動北部",
+     "石動南部"
+    ],
+    "dates": [
+     {
+      "month": 4,
+      "day": 4,
+      "highlighted": false
+     },
+     {
+      "month": 5,
+      "day": 2,
+      "highlighted": false
+     },
+     {
+      "month": 6,
+      "day": 6,
+      "highlighted": false
+     },
+     {
+      "month": 7,
+      "day": 4,
+      "highlighted": false
+     },
+     {
+      "month": 8,
+      "day": 1,
+      "highlighted": false
+     },
+     {
+      "month": 9,
+      "day": 5,
+      "highlighted": false
+     },
+     {
+      "month": 10,
+      "day": 3,
+      "highlighted": false
+     },
+     {
+      "month": 11,
+      "day": 7,
+      "highlighted": false
+     },
+     {
+      "month": 12,
+      "day": 5,
+      "highlighted": false
+     },
+     {
+      "month": 1,
+      "day": 9,
+      "highlighted": true
+     },
+     {
+      "month": 2,
+      "day": 6,
+      "highlighted": false
+     },
+     {
+      "month": 3,
+      "day": 6,
+      "highlighted": false
+     }
+    ]
+   },
+   {
+    "header": "第2土曜日の地区",
+    "districts": [
+     "埴生",
+     "松沢",
+     "若林",
+     "薮波"
+    ],
+    "dates": [
+     {
+      "month": 4,
+      "day": 11,
+      "highlighted": false
+     },
+     {
+      "month": 5,
+      "day": 9,
+      "highlighted": false
+     },
+     {
+      "month": 6,
+      "day": 13,
+      "highlighted": false
+     },
+     {
+      "month": 7,
+      "day": 11,
+      "highlighted": false
+     },
+     {
+      "month": 8,
+      "day": 8,
+      "highlighted": false
+     },
+     {
+      "month": 9,
+      "day": 12,
+      "highlighted": false
+     },
+     {
+      "month": 10,
+      "day": 10,
+      "highlighted": false
+     },
+     {
+      "month": 11,
+      "day": 14,
+      "highlighted": false
+     },
+     {
+      "month": 12,
+      "day": 12,
+      "highlighted": false
+     },
+     {
+      "month": 1,
+      "day": 16,
+      "highlighted": true
+     },
+     {
+      "month": 2,
+      "day": 13,
+      "highlighted": false
+     },
+     {
+      "month": 3,
+      "day": 13,
+      "highlighted": false
+     }
+    ]
+   },
+   {
+    "header": "第3土曜日の地区",
+    "districts": [
+     "正得",
+     "荒川",
+     "子撫",
+     "宮島",
+     "水島"
+    ],
+    "dates": [
+     {
+      "month": 4,
+      "day": 18,
+      "highlighted": false
+     },
+     {
+      "month": 5,
+      "day": 16,
+      "highlighted": false
+     },
+     {
+      "month": 6,
+      "day": 20,
+      "highlighted": false
+     },
+     {
+      "month": 7,
+      "day": 18,
+      "highlighted": false
+     },
+     {
+      "month": 8,
+      "day": 22,
+      "highlighted": true
+     },
+     {
+      "month": 9,
+      "day": 19,
+      "highlighted": false
+     },
+     {
+      "month": 10,
+      "day": 17,
+      "highlighted": false
+     },
+     {
+      "month": 11,
+      "day": 21,
+      "highlighted": false
+     },
+     {
+      "month": 12,
+      "day": 19,
+      "highlighted": false
+     },
+     {
+      "month": 1,
+      "day": 23,
+      "highlighted": true
+     },
+     {
+      "month": 2,
+      "day": 20,
+      "highlighted": false
+     },
+     {
+      "month": 3,
+      "day": 20,
+      "highlighted": false
+     }
+    ]
+   },
+   {
+    "header": "第4土曜日の地区",
+    "districts": [
+     "南谷",
+     "北蟹谷",
+     "津沢",
+     "東蟹谷"
+    ],
+    "dates": [
+     {
+      "month": 4,
+      "day": 25,
+      "highlighted": false
+     },
+     {
+      "month": 5,
+      "day": 23,
+      "highlighted": false
+     },
+     {
+      "month": 6,
+      "day": 27,
+      "highlighted": false
+     },
+     {
+      "month": 7,
+      "day": 25,
+      "highlighted": false
+     },
+     {
+      "month": 8,
+      "day": 29,
+      "highlighted": true
+     },
+     {
+      "month": 9,
+      "day": 26,
+      "highlighted": false
+     },
+     {
+      "month": 10,
+      "day": 24,
+      "highlighted": false
+     },
+     {
+      "month": 11,
+      "day": 28,
+      "highlighted": false
+     },
+     {
+      "month": 12,
+      "day": 26,
+      "highlighted": false
+     },
+     {
+      "month": 1,
+      "day": 30,
+      "highlighted": true
+     },
+     {
+      "month": 2,
+      "day": 27,
+      "highlighted": false
+     },
+     {
+      "month": 3,
+      "day": 27,
+      "highlighted": false
+     }
+    ]
+   }
+  ],
+  "saturday_legend": [
+   "第2土曜日",
+   "第3土曜日",
+   "第4土曜日",
+   "第5土曜日"
+  ]
+ },
+ "uncertain": [
+  "no_collection_line: label 「収集しない日」 omitted; whether parentheses are full- or half-width cannot be determined from the image (written half-width)"
+ ]
+}

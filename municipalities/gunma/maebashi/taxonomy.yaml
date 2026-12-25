@@ -1,0 +1,47 @@
+# 前橋市。「家庭用 資源・ごみ収集カレンダー」の区分を正典語彙へ割り当てる (語彙追加なし)。
+#   可燃ごみ = burnable / プラ容器 = plastic / 不燃ごみ = non_burnable / 紙・衣類等 = paper_cloth
+#   資源ごみ = ガラスびん・空き缶・ペットボトル・危険ごみ・有害ごみ を同じ日に出す
+#     → glass_bottle / beverage_can / pet_bottle / hazardous の 4 語彙 (groups の「資源ごみ」)
+#   富士見地区 (No.23・24) だけは びん・かん・ペットボトル を別の日に出し、危険・有害ごみは「びんの日」に出す
+#     (PDF 版 2 ページ目「富士見地区はびんの日」)。
+#   No.25・26 (総社地区) は「資源ごみと紙・衣類等」を同じ日に出す。
+# スプレー缶・カセットボンベ・ライターは市の区分では「危険ごみ」(資源の日の黄色コンテナ) なので、
+# spray_can は立てず hazardous に含める。
+# どの語彙も市の 1 区分 (またはその一部) にだけ対応し、収集日の違う区分をまとめていない。
+# 空き缶は飲料缶に限らず缶詰・お菓子の缶も含むので、beverage_can の表示名を「空き缶」にした。
+categories:
+  - burnable
+  - plastic
+  - non_burnable
+  - glass_bottle
+  - beverage_can
+  - pet_bottle
+  - hazardous
+  - paper_cloth
+overrides:
+  burnable:
+    label: 可燃ごみ
+    short: 可燃
+  plastic:
+    label: プラ容器
+    short: プラ
+  non_burnable:
+    label: 不燃ごみ
+    short: 不燃
+  glass_bottle:
+    label: ガラスびん
+    short: びん
+  beverage_can:
+    label: 空き缶
+    short: 缶
+  hazardous:
+    label: 危険ごみ・有害ごみ
+    short: 危険有害
+  paper_cloth:
+    label: 紙・衣類等
+    short: 紙衣類
+groups:
+  - label: 資源ごみ
+    short: 資源
+    members: [glass_bottle, beverage_can, pet_bottle, hazardous]
+    note: 富士見地区 (No.23・24) は品目ごとに別の日なので適用されない

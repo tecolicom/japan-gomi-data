@@ -1,0 +1,39 @@
+# 南砺市。カレンダーの区分を正典語彙へ割り当てる (語彙追加なし)。
+#  燃えるごみ = burnable
+#  燃えないごみ (不燃ごみ) = non_burnable
+#  資源ごみ = びん・缶・ペットボトル・紙製容器包装・プラ。どの地域も持ち込みの注意に「ビン、カン、ペットボトル、紙製容器包装・プラ」と並べ、
+#    井口地域は「燃えないごみ・資源ごみ（紙・プラ含む）」、平・上平地域は「資源（ビン・缶）」「資源（プラ、紙製容器、ペットボトル）」と書く。
+#    → glass_bottle / beverage_can / pet_bottle / paper (紙製容器包装) / plastic
+#  プラ (「Aプラ」「プラのみ」の日) = plastic
+# paper は古紙ではなく紙製容器包装なので、ラベルを差し替える。
+categories:
+  - burnable
+  - non_burnable
+  - plastic
+  - pet_bottle
+  - glass_bottle
+  - beverage_can
+  - paper
+overrides:
+  burnable:
+    label: 燃えるごみ
+    short: 燃える
+  non_burnable:
+    label: 燃えないごみ
+    short: 燃えない
+  plastic:
+    label: プラ
+    short: プラ
+  glass_bottle:
+    label: ビン
+    short: ビン
+  beverage_can:
+    label: カン
+    short: カン
+  paper:
+    label: 紙製容器包装
+    short: 紙容器
+groups:
+  - label: 資源ごみ
+    members: [plastic, pet_bottle, glass_bottle, beverage_can, paper]
+    note: カレンダーの「資１」「資A」などの日。平・上平地域は「平不」(燃えないごみ・ビン・カン) と「平資」(プラ・紙製容器・ペットボトル) に分けて集める
