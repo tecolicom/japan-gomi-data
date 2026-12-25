@@ -1,0 +1,44 @@
+# 東川町。収集日一覧の区分を正典語彙へ割り当てる (語彙追加なし)。
+#  燃やせるごみ = burnable / 燃やせないゴミ = non_burnable
+#  資源ごみ (リサイクル資源、土曜日、町内会のごみステーション) = 分別一覧の「資源：○○」6 品目
+#    ペット = pet_bottle / プラ = plastic / 缶 = beverage_can / びん = glass_bottle / 紙 = paper / 布 = cloth
+#  日程の一覧は資源ごみを 1 つの欄 (同じ土曜日) にしか書かない。6 品目が同じ日なのは分別一覧と町のページからの読み
+#  (資源ごみステーションの説明に「紙類は、濡れないよう工夫を」とある)。品目ごとの日が違うと書いた資料は見当たらない。
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。どのラベルも、その語彙が出るすべての日に正しい。
+# 有害 (電池・蛍光管など) は収集日の定めが見当たらないので立てない。
+categories:
+  - burnable
+  - non_burnable
+  - pet_bottle
+  - plastic
+  - beverage_can
+  - glass_bottle
+  - paper
+  - cloth
+overrides:
+  burnable:
+    label: 燃やせるごみ
+    short: 燃やせる
+  non_burnable:
+    label: 燃やせないゴミ
+    short: 燃やせない
+  plastic:
+    label: プラスチック類
+    short: プラ
+  beverage_can:
+    # 分別一覧の「資源：缶」は「缶容器」(飲料缶に限らない)。町のページの袋の区分は「空き缶類」
+    label: 空き缶類
+    short: 缶
+  glass_bottle:
+    label: びん類
+    short: びん
+  paper:
+    label: 紙類
+    short: 紙
+  cloth:
+    label: 布類
+    short: 布
+groups:
+  - label: 資源ごみ（リサイクル資源）
+    members: [pet_bottle, plastic, beverage_can, glass_bottle, paper, cloth]
+    note: 土曜日 (月の 1・3 回目か 2・4 回目)。町内会のごみステーションに出す。ペットボトル・プラスチック類・空き缶類・びん類は色の違う指定袋
