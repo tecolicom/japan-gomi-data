@@ -1,0 +1,130 @@
+metadata:
+  city: takasaki
+  course: mo-th-fr24
+  course_name_ja: 燃やせる 月・木 / 燃やせない 第2・4金
+  areas:
+    - name: 岩鼻町
+      yomi: いわはなまち
+      machiaza_id: 102024-0015000
+    - name: 金井淵町
+      yomi: かないぶちまち
+      machiaza_id: 102024-0028000
+    - name: 栗崎町
+      yomi: くりざきまち
+      machiaza_id: 102024-0058000
+    - name: 群馬八幡町
+    - name: 剣崎町（上）
+      yomi: けんざきまち
+      machiaza_id: 102024-0059000
+    - name: 剣崎町（下）
+      yomi: けんざきまち
+      machiaza_id: 102024-0059000
+    - name: 下大島町
+      yomi: しもおおしままち
+      machiaza_id: 102024-0069000
+    - name: 台新田町
+      yomi: だいしんでんまち
+      machiaza_id: 102024-0102000
+    - name: 鼻高町（1）
+      yomi: はなだかまち
+      machiaza_id: 102024-0140000
+    - name: 鼻高町（2）
+      yomi: はなだかまち
+      machiaza_id: 102024-0140000
+    - name: 鼻高町（3）
+      yomi: はなだかまち
+      machiaza_id: 102024-0140000
+    - name: 東中里町
+      yomi: ひがしなかさとまち
+      machiaza_id: 102024-0147000
+    - name: 藤塚町
+      yomi: ふじづかまち
+      machiaza_id: 102024-0154000
+    - name: 町屋町
+      yomi: まちやまち
+      machiaza_id: 102024-0158000
+    - name: 宮原町
+      yomi: みやはらまち
+      machiaza_id: 102024-0180000
+    - name: 八幡町（1）
+      yomi: やわたまち
+      machiaza_id: 102024-0194000
+    - name: 八幡町（2）
+      yomi: やわたまち
+      machiaza_id: 102024-0194000
+    - name: 八幡町（3）
+      yomi: やわたまち
+      machiaza_id: 102024-0194000
+    - name: 八幡町（4）
+      yomi: やわたまち
+      machiaza_id: 102024-0194000
+    - name: 八幡町（群馬八幡）
+      yomi: やわたまち
+      machiaza_id: 102024-0194000
+    - name: 若田町
+      yomi: わかたまち
+      machiaza_id: 102024-0231000
+    - name: 綿貫町
+      yomi: わたぬきまち
+      machiaza_id: 102024-0235000
+    - name: 群馬地域 中泉
+      yomi: なかいずみまち
+      machiaza_id: 102024-0121000
+    - name: 群馬地域 福島
+      yomi: ふくしままち
+      machiaza_id: 102024-0153000
+      note: 三ツ寺の一部を含む
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences: &a1
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences: *a1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences: *a1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences: *a1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences: *a1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences: *a1
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)

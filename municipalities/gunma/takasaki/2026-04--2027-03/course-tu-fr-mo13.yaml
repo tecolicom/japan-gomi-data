@@ -1,0 +1,129 @@
+metadata:
+  city: takasaki
+  course: tu-fr-mo13
+  course_name_ja: 燃やせる 火・金 / 燃やせない 第1・3月
+  areas:
+    - name: 東町（1）
+      yomi: あずまちょう
+      machiaza_id: 102024-0006000
+    - name: 東町（2）
+      yomi: あずまちょう
+      machiaza_id: 102024-0006000
+    - name: 東町（3）
+      yomi: あずまちょう
+      machiaza_id: 102024-0006000
+    - name: 飯塚本町（1）
+    - name: 飯塚本町（2）
+    - name: 飯塚本町（3）
+    - name: 飯塚本町（4）
+    - name: 岩押町（1）
+      yomi: いわおしまち
+      machiaza_id: 102024-0014000
+    - name: 岩押町（2）
+      yomi: いわおしまち
+      machiaza_id: 102024-0014000
+    - name: 江木町（2）
+      yomi: えぎまち
+      machiaza_id: 102024-0019000
+    - name: 江木町（3）
+      yomi: えぎまち
+      machiaza_id: 102024-0019000
+    - name: 江木町（5）
+      yomi: えぎまち
+      machiaza_id: 102024-0019000
+    - name: 江木町（中）
+      yomi: えぎまち
+      machiaza_id: 102024-0019000
+    - name: 江木町（南）
+      yomi: えぎまち
+      machiaza_id: 102024-0019000
+    - name: 江木町（西）
+      yomi: えぎまち
+      machiaza_id: 102024-0019000
+    - name: 江木町（4・主要地方道　前橋高崎線の東側）
+      yomi: えぎまち
+      machiaza_id: 102024-0019000
+    - name: 江木町（4・主要地方道　前橋高崎線とJR上越線の間）
+      yomi: えぎまち
+      machiaza_id: 102024-0019000
+    - name: 大橋町（4・JR信越本線の北側）
+      yomi: おおはしまち
+      machiaza_id: 102024-0021000
+    - name: 上中居町（1）
+      yomi: かみなかいまち
+      machiaza_id: 102024-0038000
+    - name: 北双葉町
+      yomi: きたふたばちょう
+      machiaza_id: 102024-0047000
+    - name: 栄町（主要地方道　前橋高崎線より東側）
+      yomi: さかえちょう
+      machiaza_id: 102024-0062000
+    - name: 高関町（1）
+      yomi: たかぜきまち
+      machiaza_id: 102024-0105000
+    - name: 高関町（2）
+      yomi: たかぜきまち
+      machiaza_id: 102024-0105000
+    - name: 高関町（3）
+      yomi: たかぜきまち
+      machiaza_id: 102024-0105000
+    - name: 高関町（4）
+      yomi: たかぜきまち
+      machiaza_id: 102024-0105000
+    - name: 並榎町（北部・国道17号線とJR信越本線の間）
+      yomi: なみえまち
+      machiaza_id: 102024-0131000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: &a1
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a1
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)

@@ -1,0 +1,102 @@
+metadata:
+  city: goto
+  course: "11"
+  course_name_ja: 三井楽B地区（八ノ川・岳・浜窄）
+  areas:
+    - name: 丑ノ浦
+      note: 三井楽地区
+    - name: 八ノ川
+      note: 三井楽地区
+    - name: 塩水
+      note: 三井楽地区
+    - name: 大川
+      note: 三井楽地区
+    - name: 岳
+      note: 三井楽地区
+    - name: 後網
+      note: 三井楽地区
+    - name: 柏
+      note: 三井楽地区
+    - name: 波砂間
+      note: 三井楽地区
+    - name: 浜窄
+      note: 三井楽地区
+    - name: 渕ノ元
+      note: 三井楽地区
+    - name: 竹山
+      note: 三井楽地区
+    - name: 貝津
+      note: 三井楽地区
+    - name: 高崎
+      note: 三井楽地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.goto.nagasaki.jp/s038/020/010/010/010/120/11_R8_miirakuB.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(五島市「令和8年度 ごみカレンダー」地区別 PDF 15 本。テキスト層の品目名とマスの塗り色を全 5,475 日で突き合わせ (不一致は build が止める)。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (同じ PDF の目視サンプルを verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+      - 4
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: カレンダーに収集の印が無い

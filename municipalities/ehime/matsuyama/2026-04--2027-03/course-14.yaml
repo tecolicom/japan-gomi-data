@@ -1,0 +1,190 @@
+metadata:
+  city: matsuyama
+  course: "14"
+  course_name_ja: 宮前地区
+  areas:
+    - name: 会津町
+      yomi: あいづまち
+      machiaza_id: 382019-0003000
+    - name: 青葉台
+      yomi: あおばだい
+      machiaza_id: 382019-0005000
+    - name: 内浜町
+      yomi: うちはまちょう
+      machiaza_id: 382019-0041000
+    - name: 桜ヶ丘
+      yomi: さくらがおか
+      machiaza_id: 382019-0129000
+    - name: 高山町
+      yomi: たかやまちょう
+      machiaza_id: 382019-0172000
+    - name: 辰巳町
+      yomi: たつみちょう
+      machiaza_id: 382019-0179000
+    - name: 中須賀1丁目
+      yomi: なかすが
+      machiaza_id: 382019-0220001
+    - name: 中須賀2丁目
+      yomi: なかすが
+      machiaza_id: 382019-0220002
+    - name: 中須賀3丁目
+      yomi: なかすが
+      machiaza_id: 382019-0220003
+    - name: 祓川1丁目
+      yomi: はらいかわ
+      machiaza_id: 382019-0245001
+    - name: 祓川2丁目
+      yomi: はらいかわ
+      machiaza_id: 382019-0245002
+    - name: 春美町
+      yomi: はるみちょう
+      machiaza_id: 382019-0247000
+    - name: 東山町
+      yomi: ひがしやままち
+      machiaza_id: 382019-0256000
+    - name: ひばりヶ丘
+      yomi: ひばりがおか
+      machiaza_id: 382019-0258000
+    - name: 古三津1丁目
+      yomi: ふるみつ
+      machiaza_id: 382019-0276001
+    - name: 古三津2丁目
+      yomi: ふるみつ
+      machiaza_id: 382019-0276002
+    - name: 古三津3丁目
+      yomi: ふるみつ
+      machiaza_id: 382019-0276003
+    - name: 古三津4丁目
+      yomi: ふるみつ
+      machiaza_id: 382019-0276004
+    - name: 古三津5丁目
+      yomi: ふるみつ
+      machiaza_id: 382019-0276005
+    - name: 古三津6丁目
+      yomi: ふるみつ
+      machiaza_id: 382019-0276006
+    - name: 古三津町
+      yomi: ふるみつまち
+      machiaza_id: 382019-0277000
+    - name: 松ノ木1丁目（宮前地区）
+      yomi: まつのき
+      machiaza_id: 382019-0297001
+      note: 松ノ木1丁目は高浜地区・宮前地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 三杉町
+      yomi: みすぎまち
+      machiaza_id: 382019-0301000
+    - name: みどりヶ丘
+      yomi: みどりがおか
+      machiaza_id: 382019-0306000
+    - name: 明神丘
+      yomi: みょうじんおか
+      machiaza_id: 382019-0329000
+    - name: 吉野町
+      yomi: よしのちょう
+      machiaza_id: 382019-0357000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026miyamae.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: plastic
+    pattern: weekly
+    days:
+      - FR
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-06
+      - 2026-04-20
+      - 2026-05-04
+      - 2026-05-18
+      - 2026-06-01
+      - 2026-06-15
+      - 2026-06-29
+      - 2026-07-13
+      - 2026-07-27
+      - 2026-08-10
+      - 2026-08-24
+      - 2026-09-07
+      - 2026-09-21
+      - 2026-10-05
+      - 2026-10-19
+      - 2026-11-02
+      - 2026-11-16
+      - 2026-11-30
+      - 2026-12-14
+      - 2026-12-28
+      - 2027-01-11
+      - 2027-01-25
+      - 2027-02-08
+      - 2027-02-22
+      - 2027-03-08
+      - 2027-03-22
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-13
+      - 2026-04-27
+      - 2026-05-11
+      - 2026-05-25
+      - 2026-06-08
+      - 2026-06-22
+      - 2026-07-06
+      - 2026-07-20
+      - 2026-08-03
+      - 2026-08-17
+      - 2026-08-31
+      - 2026-09-14
+      - 2026-09-28
+      - 2026-10-12
+      - 2026-10-26
+      - 2026-11-09
+      - 2026-11-23
+      - 2026-12-07
+      - 2026-12-21
+      - 2027-01-04
+      - 2027-01-18
+      - 2027-02-01
+      - 2027-02-15
+      - 2027-03-01
+      - 2027-03-15
+      - 2027-03-29
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-06-25
+      - 2026-09-24
+      - 2026-12-24
+      - 2027-03-25
+overrides:
+  - date: 2026-10-07
+    cancelled: true
+    note: 松山地域の秋祭りのため収集なし (カレンダーの書き込み「10月7日は ごみ収集はありません」)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年始休止

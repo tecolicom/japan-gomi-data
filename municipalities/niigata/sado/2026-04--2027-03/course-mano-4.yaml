@@ -1,0 +1,87 @@
+metadata:
+  city: sado
+  course: mano-4
+  course_name_ja: 真野地区（西大須～横浜町）
+  areas:
+    - name: 田切須
+      yomi: たぎりす
+      machiaza_id: 152242-0183000
+    - name: 椿尾
+      yomi: つばきお
+      machiaza_id: 152242-0196000
+    - name: 西三川
+      yomi: にしみかわ
+      machiaza_id: 152242-0224000
+    - name: 倉谷
+    - name: 大立
+    - name: 小立
+    - name: 横浜町
+    - name: 西大須
+    - name: 高塚
+    - name: 高崎
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ収集カレンダー
+    source_url: https://www.city.sado.niigata.jp/uploaded/attachment/58106.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (佐渡市「令和8年度ごみ収集カレンダー」の地区別 PDF (テキスト層あり) を読み、凡例の規則 (毎週・第n曜日) とカレンダーのマスの実日付を全 365 日で突き合わせた。食い違いは年末年始・2027年1月の金曜・クリーンセンター工事の日 (1/23・2/8)・12/30 に限られ、マスのとおり overrides にした。expandRange の再展開はマスの実日付と全日一致。独立した照合ソースは無く、自己照合と PDF の目視 (verify.mjs の PDF_SAMPLES) のみ。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 4
+  - category: spray_can
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-05-25
+      - 2026-07-27
+      - 2026-09-28
+      - 2026-12-28
+      - 2027-03-22
+  - category: oversized
+    pattern: monthly_specific
+    dates: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days: &a2
+      - WE
+    occurrences: &a3
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a2
+    occurrences: *a3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: weekly
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+    note: 古紙回収指定場所に出す
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始 (12/31〜1/3) はごみ収集を休む
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始 (12/31〜1/3) はごみ収集を休む

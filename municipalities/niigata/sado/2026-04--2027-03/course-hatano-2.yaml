@@ -1,0 +1,126 @@
+metadata:
+  city: sado
+  course: hatano-2
+  course_name_ja: 畑野地区（長谷～猿八）
+  areas:
+    - name: 飯持
+      yomi: いいもち
+      machiaza_id: 152242-0088000
+      note: 古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い
+    - name: 大久保
+      yomi: おおくぼ
+      machiaza_id: 152242-0106000
+      note: 古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い
+    - name: 多田
+      yomi: おおた
+      machiaza_id: 152242-0111000
+      note: 古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い
+    - name: 小倉
+      yomi: おぐら
+      machiaza_id: 152242-0120000
+      note: 古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い
+    - name: 猿八
+      yomi: さるはち
+      machiaza_id: 152242-0158000
+      note: 古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い
+    - name: 長谷
+      yomi: はせ
+      machiaza_id: 152242-0228000
+      note: 古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い
+    - name: 浜河内
+      yomi: はまがわち
+      machiaza_id: 152242-0231000
+      note: 古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い
+    - name: 丸山
+      yomi: まるやま
+      machiaza_id: 152242-0263000
+      note: 古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い
+    - name: 浦ノ川内
+      note: 古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ収集カレンダー
+    source_url: https://www.city.sado.niigata.jp/uploaded/attachment/58101.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (佐渡市「令和8年度ごみ収集カレンダー」の地区別 PDF (テキスト層あり) を読み、凡例の規則 (毎週・第n曜日) とカレンダーのマスの実日付を全 365 日で突き合わせた。食い違いは年末年始・2027年1月の金曜・クリーンセンター工事の日 (1/23・2/8)・12/30 に限られ、マスのとおり overrides にした。expandRange の再展開はマスの実日付と全日一致。独立した照合ソースは無く、自己照合と PDF の目視 (verify.mjs の PDF_SAMPLES) のみ。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: spray_can
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-04-02
+      - 2026-06-04
+      - 2026-08-06
+      - 2026-11-05
+      - 2027-02-04
+  - category: oversized
+    pattern: monthly_specific
+    dates: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days: &a2
+      - FR
+    occurrences: &a3
+      - 2
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a2
+    occurrences: *a3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: weekly
+    days:
+      - TH
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+    note: 古紙回収指定場所に出す
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始 (12/31〜1/3) はごみ収集を休む
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始 (12/31〜1/3) はごみ収集を休む
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始 (12/31〜1/3) はごみ収集を休む
+  - date: 2027-01-08
+    category: pet_bottle
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-15
+    category: beverage_can
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-15
+    category: glass_bottle
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-22
+    category: pet_bottle
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-29
+    category: beverage_can
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり
+  - date: 2027-01-29
+    category: glass_bottle
+    note: 2027年1月は 1 日 (金) が休みのため、金曜の品目の回が凡例 (第n金曜日) とずれる。カレンダーのマスのとおり

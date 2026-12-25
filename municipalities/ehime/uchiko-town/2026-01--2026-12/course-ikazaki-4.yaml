@@ -1,0 +1,66 @@
+metadata:
+  city: uchiko-town
+  course: ikazaki-4
+  course_name_ja: 五十崎 山間部 (重松・宿福［福岡］・御祓［御祓団地以外］)
+  areas:
+    - name: 重松自治会（上重松）
+    - name: 重松自治会（下重松）
+    - name: 重松自治会（亀井）
+    - name: 重松自治会（池窪）
+    - name: 宿福自治会（福岡）
+    - name: 御祓自治会（御祓団地以外）
+  period: 2026-01--2026-12
+  source:
+    edition_ja: 令和８年 ごみ収集日程表
+    source_url: https://www.town.uchiko.ehime.jp/soshiki/10/145277.html
+    pdf_url: https://www.town.uchiko.ehime.jp/uploaded/life/145277_324786_misc.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (内子町「令和８年 ごみ収集日程表」の管内ごとの PDF 5 本のテキスト層から表を読み、資源ごみ・燃えないごみの表の全日付 (5 管内 15 表 × 4 行 × 12 か月 = 720 個) が見出しの「第n○曜日」と ※ の注記どおりであること、週の表の「収集しない日」がその行の曜日であることを確かめた。規則の再展開が読み取りの全 365 日と一致することを自己照合。日程表と独立に日付を並べた公開資料は無い (独立照合なし)。地区の割り当ては表の書き方を読んで手で対応させた。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: cloth
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4

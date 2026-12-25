@@ -1,0 +1,98 @@
+metadata:
+  city: uwajima
+  course: "31"
+  course_name_ja: 津島 下灘地区・南部地区
+  areas:
+    - name: 下灘地区
+    - name: 南部地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 ごみ出しカレンダー
+    source_url: https://www.city.uwajima.ehime.jp/soshiki/15/gomi-t2026.html
+    pdf_url: https://www.city.uwajima.ehime.jp/uploaded/attachment/65943.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (宇和島市「令和8年度 ごみ出しカレンダー」の PDF (文字はアウトライン) のマスのアイコンを色で読み、日付はマスの位置と暦から決めた。規則の再展開が読み取りの全 365 日と一致することを自己照合。照合: 市の地区ページ (HTML) の収集日一覧の曜日・第n と全地区・全日で比べ、違いは年始の「休」と振替・古紙の延期・一覧の食い違い 3 件 (meta.yaml に記録) だけ。ほかに 5 か月ぶんのカレンダーを目視で読んで一致。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-20
+      - 2026-05-18
+      - 2026-06-15
+      - 2026-07-23
+      - 2026-08-17
+      - 2026-09-24
+      - 2026-10-19
+      - 2026-11-16
+      - 2026-12-21
+      - 2027-01-18
+      - 2027-02-15
+      - 2027-03-15
+overrides:
+  - date: 2026-04-29
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2026-04-29
+    category: glass_bottle
+    note: カレンダーの日付どおり
+  - date: 2026-07-29
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2026-07-29
+    category: glass_bottle
+    note: カレンダーの日付どおり
+  - date: 2026-09-30
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2026-09-30
+    category: glass_bottle
+    note: カレンダーの日付どおり
+  - date: 2026-12-30
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2026-12-30
+    category: glass_bottle
+    note: カレンダーの日付どおり
+  - date: 2027-01-01
+    cancelled: true
+    note: カレンダーに「休」
+  - date: 2027-03-31
+    category: beverage_can
+    note: カレンダーの日付どおり
+  - date: 2027-03-31
+    category: glass_bottle
+    note: カレンダーの日付どおり

@@ -1,0 +1,157 @@
+metadata:
+  city: matsuyama
+  course: "32"
+  course_name_ja: 北条・立岩地区
+  areas:
+    - name: 安居島
+      yomi: あいじま
+      machiaza_id: 382019-0002000
+    - name: 猪木
+      yomi: いのき
+      machiaza_id: 382019-0030000
+    - name: 尾儀原
+      yomi: おぎはら
+      machiaza_id: 382019-0059000
+    - name: 小山田
+      yomi: おやまだ
+      machiaza_id: 382019-0000272
+    - name: 儀式
+      yomi: ぎしき
+      machiaza_id: 382019-0090000
+    - name: 才之原
+      yomi: さいのはら
+      machiaza_id: 382019-0000271
+    - name: 猿川
+      yomi: さるかわ
+      machiaza_id: 382019-0000268
+    - name: 猿川原
+      yomi: さるかわばら
+      machiaza_id: 382019-0133000
+    - name: 下難波（北条地区）
+      yomi: しもなんば
+      machiaza_id: 382019-0141000
+      note: 下難波は難波地区・北条地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 庄府
+      yomi: しょうぶ
+      machiaza_id: 382019-0147000
+    - name: 滝本
+      yomi: たきもと
+      machiaza_id: 382019-0173000
+    - name: 立岩米之野
+      yomi: たていわこめのの
+      machiaza_id: 382019-0180000
+    - name: 立岩中村
+      yomi: たていわなかむら
+      machiaza_id: 382019-0181000
+    - name: 土手内
+      yomi: どてうち
+      machiaza_id: 382019-0211000
+    - name: 中西内（北条地区）
+      yomi: なかにしうち
+      machiaza_id: 382019-0222000
+      note: 中西内は正岡地区・北条地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 北条
+      yomi: ほうじょう
+      machiaza_id: 382019-0281000
+    - name: 北条辻
+      yomi: ほうじょうつじ
+      machiaza_id: 382019-0282000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026hojo_tateiwa.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - TU
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - SA
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-03
+      - 2026-04-17
+      - 2026-05-01
+      - 2026-05-15
+      - 2026-05-29
+      - 2026-06-12
+      - 2026-06-26
+      - 2026-07-10
+      - 2026-07-24
+      - 2026-08-07
+      - 2026-08-21
+      - 2026-09-04
+      - 2026-09-18
+      - 2026-10-02
+      - 2026-10-16
+      - 2026-10-30
+      - 2026-11-13
+      - 2026-11-27
+      - 2026-12-11
+      - 2026-12-25
+      - 2027-01-08
+      - 2027-01-22
+      - 2027-02-05
+      - 2027-02-19
+      - 2027-03-05
+      - 2027-03-19
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-10
+      - 2026-04-24
+      - 2026-05-08
+      - 2026-05-22
+      - 2026-06-05
+      - 2026-06-19
+      - 2026-07-03
+      - 2026-07-17
+      - 2026-07-31
+      - 2026-08-14
+      - 2026-08-28
+      - 2026-09-11
+      - 2026-09-25
+      - 2026-10-09
+      - 2026-10-23
+      - 2026-11-06
+      - 2026-11-20
+      - 2026-12-04
+      - 2026-12-18
+      - 2027-01-15
+      - 2027-01-29
+      - 2027-02-12
+      - 2027-02-26
+      - 2027-03-12
+      - 2027-03-26
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-04-08
+      - 2026-07-08
+      - 2026-10-14
+      - 2027-01-13
+overrides:
+  - date: 2026-10-12
+    cancelled: true
+    note: 北条地域の秋祭りのため収集なし (カレンダーの書き込み「10月12日は ごみ収集はありません」)

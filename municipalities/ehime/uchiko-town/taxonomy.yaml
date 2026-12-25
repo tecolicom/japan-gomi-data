@@ -1,0 +1,44 @@
+# 内子町。「ごみ収集日程表」の区分を正典語彙へ割り当てる (語彙追加なし)。
+#  生ごみ = kitchen (内子・内子東の一部の地区だけ。週 2 回)
+#  燃えるごみ = burnable (プラスチック容器・弁当ガラもこれ)
+#  資源ごみ・燃えないごみ (月 4 回、同じ曜日の第1〜第4) —
+#   第1: 古紙 = paper
+#   第2: 空き缶 = beverage_can
+#   第3: 空きびん = glass_bottle、ペットボトル = pet_bottle、白色トレイ = plastic、布・古着 = cloth
+#   第4: 燃えないごみ = non_burnable
+# 白色トレイは語彙に無いので plastic に当て、表示名を「白色トレイ」にした (倉敷市・越谷市と同じ扱い)。
+# 内子町ではプラスチック容器は燃えるごみに出すので、plastic が出るのは第3の日だけで、その日の名前として正しい。
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。どのラベルも、その語彙が出るすべての日に正しい。
+categories:
+  - kitchen
+  - burnable
+  - paper
+  - beverage_can
+  - glass_bottle
+  - pet_bottle
+  - plastic
+  - cloth
+  - non_burnable
+overrides:
+  burnable:
+    label: 燃えるごみ
+    short: 燃える
+  beverage_can:
+    label: 空き缶
+    short: 缶
+  glass_bottle:
+    label: 空きびん
+    short: びん
+  plastic:
+    label: 白色トレイ
+    short: トレイ
+  cloth:
+    label: 布・古着
+    short: 布
+  non_burnable:
+    label: 燃えないごみ
+    short: 燃えない
+groups:
+  - label: 空きびん・ペットボトル・白色トレイ・布・古着
+    members: [glass_bottle, pet_bottle, plastic, cloth]
+    note: 資源ごみの第3の日。空きびんは「缶・びん・燃えないごみ専用袋」、ペットボトル・白色トレイ・布・古着は「ペットボトル、白色トレイ、布・古着専用袋」に、それぞれ分けて入れる
