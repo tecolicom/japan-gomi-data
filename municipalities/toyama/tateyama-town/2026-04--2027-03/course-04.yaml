@@ -1,0 +1,55 @@
+metadata:
+  city: tateyama-town
+  course: "04"
+  course_name_ja: 五百石 同心8区・前沢9区
+  areas:
+    - name: 同心8区
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃ごみとプラ・紙容器の曜日は収録していない。8区は可燃の区域表で西区域 (A) と東区域 (B) に分かれ、同心8区がどちらかは資料に無い。可燃ごみとプラ・紙容器の収集日は町 (住民課 環境安全係) に確かめてください
+    - name: 前沢9区の1
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃ごみとプラ・紙容器の曜日は収録していない。9区は可燃の区域表で「9区（草野）」(A) とそれ以外 (B) に分かれ、前沢9区の1がどちらかは資料に無い。可燃ごみとプラ・紙容器の収集日は町 (住民課 環境安全係) に確かめてください
+    - name: 前沢9区の2
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃ごみとプラ・紙容器の曜日は収録していない。9区は可燃の区域表で「9区（草野）」(A) とそれ以外 (B) に分かれ、前沢9区の2がどちらかは資料に無い。可燃ごみとプラ・紙容器の収集日は町 (住民課 環境安全係) に確かめてください
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ・資源物収集カレンダー
+    source_url: https://www.town.tateyama.toyama.jp/material/files/group/5/R8calender.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (暦のマスの札と地区名を 365 日すべて読み、町の名前を見出しの区域表・プラの表・毎月収集の集落一覧と突き合わせて日程を作り、畳んだ規則を展開し直して全日一致を確かめた。見出しの規則と、目で読んだ見本とも照合。詳細は meta.yaml)
+rules:
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
