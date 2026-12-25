@@ -1,0 +1,72 @@
+metadata:
+  city: kamiichi-town
+  course: kb-fb-pa
+  course_name_ja: 可燃B・不燃B・プラA
+  areas:
+    - name: 湯上野（9班を除く）
+      yomi: ゆうあの
+      note: 資源物の収集日はカレンダーの凡例に無い (町に未確認)
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度(2026年度）上市町ごみの収集カレンダー
+    source_url: https://www.town.kamiichi.toyama.jp/page/7056.html
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (規則はカレンダーの凡例の枠 (札の記号ごとの曜日と地区) から作り、休みは暦のマスの「収集なし」と「可燃のみ」から作った。規則 + 休みを 365 日に展開したものが暦のマスの札とすべての日で一致することを確かめた。「可燃のみ」の日はごみの出し方の特別収集日と一致。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: weekly
+    days:
+      - MO
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-05-06
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-07-20
+    cancelled: true
+    note: 燃やせるごみの特別収集日 (カレンダーの「可燃のみ」。対象地区の燃やせるごみだけを収集し、ほかの収集はない)
+  - date: 2026-09-21
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-09-22
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-10-12
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-11-03
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-11-23
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2027-01-11
+    cancelled: true
+    note: 燃やせるごみの特別収集日 (カレンダーの「可燃のみ」。対象地区の燃やせるごみだけを収集し、ほかの収集はない)
+  - date: 2027-02-23
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2027-03-22
+    cancelled: true
+    note: 燃やせるごみの特別収集日 (カレンダーの「可燃のみ」。対象地区の燃やせるごみだけを収集し、ほかの収集はない)

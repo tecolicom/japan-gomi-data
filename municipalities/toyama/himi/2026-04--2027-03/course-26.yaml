@@ -1,0 +1,67 @@
+metadata:
+  city: himi
+  course: "26"
+  course_name_ja: 阿尾地区
+  areas:
+    - name: 阿尾
+      yomi: あお
+      machiaza_id: 162051-0001000
+    - name: 北八代
+      yomi: きたやしろ
+      note: 見田窪
+    - name: 指崎
+      yomi: さつさき
+      machiaza_id: 162051-0058000
+    - name: 森寺
+      yomi: もりでら
+      machiaza_id: 162051-0109000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ収集計画表
+    source_url: https://www.city.himi.toyama.jp/material/files/group/18/R8gomisyuusyuukeikaku.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (計画表 PDF の表示を目視で転記し、別のエージェントが転記を見ずに読んだ表と全日照合して収集日 3,700 日・(日付, 品目) の組 5,483 で不一致 0。年２回の日付 58 個は印刷の曜日と暦が一致。冊子の燃やせるごみ週 2 回とも不一致 0。PDF のテキスト層とも 372 項目・29 行の並びで不一致 0。計画表と独立に日付を並べた資料は見つかっていない。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days: &a1
+      - WE
+    occurrences: &a2
+      - 1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: paper
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-15
+      - 2026-09-16
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 1月1日から1月3日まではすべての収集を休み (令和8年度ごみ収集計画表)
