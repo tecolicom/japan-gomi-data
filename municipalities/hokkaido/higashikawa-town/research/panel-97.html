@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="/assets/css/slick-theme.css" type="text/css">
+  <link rel="stylesheet" href="/assets/css/slick.css" type="text/css">
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/site-portal.css?v=8">
+  <link rel="stylesheet" href="/assets/css/site-portal_sp.css?v=6">
+  <link rel="stylesheet" href="/assets/css/site-portal_ie.css?v=1">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?v=3.45&key=AIzaSyAGY4gAX68TKsSRHIBhOb1mRSqseTJLLco"></script>
+  <script src="https://unpkg.com/micromodal/dist/micromodal.min.js"></script>
+  <script src="/assets/scripts/slick.min.js"></script>
+  <script src="/assets/scripts/contents_portal.js?v=2"></script>
+    <script src="https://kit.fontawesome.com/13a99daf8a.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/object-fit-images/3.2.4/ofi.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+  <!-- フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script>
+    (function(d) {
+      var config = {
+          kitId: 'qef3ldr',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h = d.documentElement,
+        t = setTimeout(function() {
+          h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+        }, config.scriptTimeout),
+        tk = d.createElement("script"),
+        f = false,
+        s = d.getElementsByTagName("script")[0],
+        a;
+      h.className += " wf-loading";
+      tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+      tk.async = true;
+      tk.onload = tk.onreadystatechange = function() {
+        a = this.readyState;
+        if (f || a && a != "complete" && a != "loaded") return;
+        f = true;
+        clearTimeout(t);
+        try {
+          Typekit.load(config)
+        } catch (e) {}
+      };
+      s.parentNode.insertBefore(tk, s)
+    })(document);
+  </script>
+  <!-- end フォント -->
+
+  <script type="text/javascript">
+    var ua = navigator.userAgent;
+    if ((ua.indexOf('iPhone') > 0) || ua.indexOf('iPod') > 0 || (ua.indexOf('Android') > 0 && ua.indexOf('Mobile') > 0)) {
+      document.write('<meta name="viewport" content="width=device-width,initial-scale=1">');
+    } else {
+      document.write('<meta name="viewport" content="width=1280">');
+    }
+    // ie判定
+    document.addEventListener('DOMContentLoaded', function() {
+      var ieJudgment = window.navigator.userAgent.toLowerCase();
+      if (ieJudgment.indexOf('msie') != -1 || ieJudgment.indexOf('trident') != '-1') {
+        var el = document.querySelector('body');
+        el.classList.add('ua-ie');
+
+        const scriptPicturefill = document.createElement('script');
+        scriptPicturefill.src = 'https://cdnjs.cloudflare.com/ajax/libs/picturefill/3.0.3/picturefill.min.js';
+        document.head.appendChild(scriptPicturefill);
+
+        const scriptAction = document.createElement('script');
+        scriptAction.innerHTML = 'objectFitImages();';
+        document.head.appendChild(scriptAction);
+      }
+    });
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-K4HV4TT');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <title>写真の町 東川町</title>
+  <link rel="icon" href="/favicon.ico">
+  <meta name="description" content="美しい大地に、美しく生きる。写真文化首都 「写真の町」 北海道上川郡東川町のオフィシャルサイトです。">
+  <meta property="og:url" content="">
+  <meta property="og:type" content="website">
+      <meta property="og:title" content="美しい大地に、美しく生きる。写真文化首都 「写真の町」 北海道上川郡東川町のオフィシャルサイトです。">
+        <meta property="og:image" content="https://higashikawa-town.jp/assets/images/portal/og_image.png">
+    <meta property="og:description" content="美しい大地に、美しく生きる。写真文化首都 「写真の町」 北海道上川郡東川町のオフィシャルサイトです。">
+  <meta property="og:site_name" content="写真の町 東川町">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="format-detection" content="telephone=no">
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV4TT" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <div id="wrapper">
+    <header class="ly_header_top">
+      <div class="un_searchArea lg_h200">
+        <form action="/portal/search_result">
+          <div class="un_searchArea_inner">
+            <input type="hidden" name="cx" value="70d3ac599899c6561">
+            <input type="hidden" name="ie" value="UTF-8">
+            <input type="text" class="searchBox" name="q">
+            <button type="submit" class="searchButton" name="sa">
+              <img src="/assets/images/portal/searchIcon2.svg" alt="">
+            </button>
+          </div>
+        </form>
+        <button id="js_searchClose"><img src="/assets/images/portal/closeSearch.svg" alt=""></button>
+      </div>
+      <!-- /.un_serachArea -->
+      <a href="/"><img src="/assets/images/portal/topLogo2.svg" alt=""></a>
+      <div class="container">
+        <div class="bl_search_box">
+          <button class="icon" id="js_searchOpen">
+            <img src="/assets/images/portal/searchIcon.svg" alt="">
+          </button>
+        </div>
+        <a href="/portal/contact" class="mailIcon lg_ml16">
+          <img src="/assets/images/portal/mailIcon.svg" alt="">
+        </a>
+      </div>
+    </header>
+    <header class="ly_header_bottom" id="js_fixedHeader">
+      <nav class="nav">
+        <a href="/">TOP</a>
+        <a href="/portal/machi" class="">
+          <div class="img">
+            <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="65px"
+              height="64px" viewbox="0 0 65 64">
+              <path fill-rule="evenodd" fill="#999999"
+                d="M2.547,63.572 C1.442,63.572 0.546,62.667 0.546,61.547 L0.546,6.487 C0.546,5.692 1.6,4.970 1.721,4.642 C2.475,4.298 20.287,-3.696 33.805,4.765 C45.498,12.84 61.973,4.716 62.136,4.642 C62.755,4.357 63.474,4.415 64.45,4.786 C64.615,5.161 64.960,5.800 64.960,6.487 L64.960,46.109 C64.960,46.904 64.500,47.627 63.785,47.955 C63.32,48.299 45.221,56.295 31.702,47.832 C24.895,43.568 16.500,44.274 10.656,45.615 C9.573,45.863 8.507,45.178 8.263,44.86 C8.19,42.996 8.694,41.911 9.771,41.664 C16.346,40.156 25.847,39.403 33.805,44.387 C43.680,50.567 56.972,46.272 60.960,44.742 L60.960,9.442 C55.282,11.430 42.199,14.780 31.702,8.210 C21.821,2.28 8.532,6.323 4.547,7.854 L4.547,61.547 C4.547,62.667 3.651,63.572 2.547,63.572 Z" />
+            </svg>
+          </div>
+          <p>町の紹介</p>
+        </a>
+        <a href="/portal/photo" class="">
+          <div class="img">
+            <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="78px"
+              height="64px" viewbox="0 0 78 64">
+              <path fill-rule="evenodd" fill="#999999"
+                d="M54.604,36.383 C54.604,45.223 47.500,52.417 38.769,52.417 C30.37,52.417 22.933,45.223 22.933,36.383 C22.933,27.543 30.37,20.349 38.769,20.349 C47.500,20.349 54.604,27.543 54.604,36.383 ZM26.933,36.383 C26.933,42.990 32.243,48.366 38.769,48.366 C45.295,48.366 50.604,42.990 50.604,36.383 C50.604,29.775 45.295,24.400 38.769,24.400 C32.243,24.400 26.933,29.775 26.933,36.383 ZM75.48,63.727 L2.489,63.727 C1.385,63.727 0.489,62.821 0.489,61.701 L0.489,22.375 C0.489,21.256 1.385,20.349 2.489,20.349 C3.594,20.349 4.489,21.256 4.489,22.375 L4.489,59.676 L73.48,59.676 L73.48,14.610 L13.135,14.610 C12.232,14.610 11.442,13.997 11.205,13.115 C10.968,12.234 11.345,11.299 12.125,10.837 L28.393,1.188 C28.700,1.5 29.49,0.910 29.404,0.910 L48.343,0.910 C49.447,0.910 50.343,1.816 50.343,2.936 C50.343,4.55 49.447,4.961 48.343,4.961 L29.947,4.961 L20.507,10.559 L75.48,10.559 C76.152,10.559 77.48,11.466 77.48,12.585 L77.48,61.701 C77.48,62.821 76.152,63.727 75.48,63.727 Z" />
+            </svg>
+          </div>
+          <p>写真の町</p>
+        </a>
+        <a href="/portal/meguru" class="">
+          <div class="img">
+            <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="49px"
+              height="71px" viewbox="0 0 49 71">
+              <path fill-rule="evenodd" fill="#999999"
+                d="M47.495,18.127 L33.665,27.820 L33.665,41.184 C33.665,41.676 33.491,42.153 33.174,42.524 L19.438,58.595 L10.244,69.608 C9.855,70.73 9.306,70.313 8.755,70.313 C8.301,70.313 7.845,70.151 7.474,69.822 C6.652,69.93 6.560,67.812 7.268,66.966 L16.477,55.934 L22.319,49.100 L17.474,42.395 C17.221,42.44 17.85,41.622 17.85,41.184 L17.85,31.65 L11.26,36.261 C10.663,36.575 10.218,36.731 9.771,36.731 C9.361,36.731 8.951,36.598 8.603,36.333 L1.607,30.991 C0.736,30.326 0.552,29.56 1.197,28.158 C1.841,27.258 3.72,27.66 3.943,27.735 L9.701,32.131 L17.147,25.745 C17.630,21.500 21.133,18.194 25.375,18.194 C28.791,18.194 31.730,20.338 32.998,23.390 L45.287,14.776 C46.186,14.147 47.406,14.388 48.15,15.314 C48.625,16.238 48.391,17.498 47.495,18.127 ZM25.375,22.247 C22.969,22.247 21.12,24.266 21.12,26.747 L21.12,40.511 L24.972,45.994 L29.738,40.419 L29.738,26.758 C29.738,26.756 29.738,26.754 29.738,26.751 L29.738,26.747 C29.738,24.266 27.780,22.247 25.375,22.247 ZM25.375,15.319 C21.379,15.319 18.129,11.964 18.129,7.842 C18.129,3.719 21.379,0.365 25.375,0.365 C29.371,0.365 32.621,3.719 32.621,7.842 C32.621,11.964 29.371,15.319 25.375,15.319 ZM25.375,4.416 C23.542,4.416 22.56,5.950 22.56,7.842 C22.56,9.733 23.542,11.266 25.375,11.266 C27.208,11.266 28.694,9.733 28.694,7.842 C28.694,5.950 27.208,4.416 25.375,4.416 ZM27.490,52.935 C28.343,52.250 29.579,52.408 30.244,53.292 L40.597,67.44 C41.262,67.927 41.108,69.201 40.250,69.887 C39.893,70.175 39.468,70.313 39.47,70.313 C38.463,70.313 37.883,70.44 37.496,69.530 L27.144,55.777 C26.478,54.895 26.633,53.621 27.490,52.935 Z" />
+            </svg>
+          </div>
+          <p>町をめぐる</p>
+        </a>
+        <a href="/portal/kabu" class="">
+          <div class="img">
+            <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="71px"
+              height="70px" viewbox="0 0 71 70">
+              <path fill-rule="evenodd" fill="#999999"
+                d="M68.960,46.992 C68.146,47.749 50.597,61.945 44.217,63.613 C41.152,64.411 33.924,64.611 27.528,64.611 C22.758,64.611 18.459,64.501 16.684,64.448 C16.244,66.978 14.324,69.102 11.686,69.615 L11.685,69.615 C11.288,69.692 10.891,69.727 10.501,69.727 C7.543,69.727 4.898,67.602 4.322,64.552 L0.716,45.465 C0.65,42.16 2.307,38.671 5.714,38.9 C8.258,37.517 10.742,38.659 12.111,40.704 C14.389,39.697 18.402,38.300 23.151,38.300 C28.957,38.300 33.886,42.85 35.983,43.972 C38.428,42.800 43.782,40.236 45.484,39.437 L46.54,39.164 C48.331,38.58 53.67,35.766 56.214,39.672 C56.483,40.6 56.703,40.363 56.889,40.734 C58.652,39.614 61.273,37.993 62.663,37.354 C65.333,36.124 68.314,36.971 69.909,39.413 C71.512,41.863 71.121,44.980 68.960,46.992 ZM12.755,62.918 L9.149,43.831 C8.940,42.721 7.976,41.947 6.898,41.947 C6.756,41.947 6.612,41.960 6.467,41.988 C5.226,42.230 4.408,43.448 4.646,44.706 L8.252,63.792 C8.487,65.46 9.684,65.871 10.933,65.636 C12.176,65.395 12.992,64.176 12.755,62.918 ZM66.574,41.648 C66.380,41.351 65.641,40.433 64.318,41.40 C62.778,41.749 58.744,44.323 57.320,45.258 C57.273,45.288 57.223,45.307 57.175,45.333 C56.509,47.409 54.873,49.243 52.671,50.316 C50.716,51.267 36.844,57.804 36.844,57.804 C36.579,57.930 36.291,57.993 36.0,57.993 C35.886,57.993 35.772,57.984 35.659,57.964 L28.618,56.726 C27.529,56.534 26.801,55.486 26.989,54.384 C27.178,53.283 28.216,52.553 29.302,52.735 L35.725,53.864 C38.347,52.628 49.224,47.499 50.936,46.665 C52.243,46.29 53.206,44.943 53.450,43.829 C53.586,43.215 53.472,42.677 53.114,42.233 C52.137,41.17 50.551,41.473 47.782,42.816 L47.167,43.111 C44.942,44.156 36.458,48.226 36.457,48.226 C35.674,48.605 34.743,48.424 34.148,47.789 C34.96,47.734 28.975,42.350 23.151,42.350 C18.850,42.350 15.187,43.737 13.363,44.575 L16.350,60.386 C22.678,60.588 38.836,60.836 43.217,59.688 C48.224,58.381 64.519,45.622 66.252,44.9 C67.328,43.8 66.770,41.948 66.574,41.648 ZM39.382,34.625 C39.2,35.62 38.456,35.312 37.882,35.312 C37.307,35.312 36.761,35.62 36.381,34.625 L24.423,20.898 C24.100,20.528 23.923,20.51 23.923,19.558 L23.923,7.979 C23.923,7.835 23.937,7.693 23.967,7.552 C24.529,4.920 26.715,0.464 31.343,0.464 C34.361,0.464 36.504,2.948 37.882,5.387 C39.259,2.948 41.403,0.464 44.420,0.464 C49.49,0.464 51.235,4.920 51.796,7.552 C51.827,7.693 51.841,7.835 51.841,7.979 L51.841,19.558 C51.841,20.51 51.664,20.528 51.341,20.898 L39.382,34.625 ZM47.841,8.232 C47.632,7.475 46.669,4.514 44.420,4.514 C42.560,4.514 40.565,8.441 39.802,11.94 C39.554,11.958 38.771,12.553 37.882,12.553 C36.992,12.553 36.208,11.958 35.960,11.94 C35.198,8.441 33.203,4.514 31.343,4.514 C29.99,4.514 28.136,7.462 27.923,8.234 L27.923,18.793 L37.882,30.224 L47.841,18.793 L47.841,8.232 Z" />
+            </svg>
+          </div>
+          <p>ひがしかわ<br>株主制度</p>
+        </a>
+        <a href="/portal/sumu" class="">
+          <div class="img">
+            <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="70px"
+              height="73px" viewbox="0 0 70 73">
+              <path fill-rule="evenodd" fill="#999999"
+                d="M27.483,63.784 C26.378,63.784 25.483,62.878 25.483,61.759 L25.483,52.27 C25.483,46.656 29.798,42.288 35.101,42.288 C40.405,42.288 44.720,46.656 44.720,52.27 L44.850,61.731 C44.864,62.851 43.981,63.769 42.877,63.784 C42.867,63.784 42.858,63.784 42.848,63.784 C41.757,63.784 40.864,62.896 40.849,61.786 L40.719,52.55 C40.719,48.891 38.199,46.339 35.101,46.339 C32.3,46.339 29.483,48.891 29.483,52.27 L29.483,61.759 C29.483,62.878 28.588,63.784 27.483,63.784 ZM67.669,72.526 L2.663,72.526 C1.558,72.526 0.663,71.620 0.663,70.501 L0.663,37.306 C0.663,36.187 1.558,35.281 2.663,35.281 C3.768,35.281 4.663,36.187 4.663,37.306 L4.663,68.476 L65.669,68.476 L65.669,28.587 L35.185,5.489 L8.526,26.334 L42.849,26.334 C43.954,26.334 44.850,27.240 44.850,28.359 C44.850,29.478 43.954,30.385 42.849,30.385 L2.663,30.385 C1.808,30.385 1.47,29.833 0.770,29.14 C0.494,28.193 0.764,27.286 1.440,26.758 L33.943,1.344 C34.654,0.784 35.644,0.778 36.365,1.324 L68.868,25.950 C69.373,26.333 69.669,26.934 69.669,27.572 L69.669,70.501 C69.669,71.620 68.774,72.526 67.669,72.526 Z" />
+            </svg>
+          </div>
+          <p>町に住む</p>
+        </a>
+        <a href="/portal/manabu" class="">
+          <div class="img">
+            <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="43px"
+              height="72px" viewbox="0 0 43 72">
+              <path fill-rule="evenodd" fill="#999999"
+                d="M20.529,71.573 C20.512,71.573 20.496,71.573 20.478,71.573 C19.913,71.557 19.381,71.302 19.12,70.866 L1.199,49.861 C0.690,49.262 0.573,48.416 0.899,47.697 C1.225,46.977 1.935,46.517 2.717,46.517 L26.346,46.517 C27.451,46.517 28.346,47.423 28.346,48.542 C28.346,49.661 27.451,50.568 26.346,50.568 L7.70,50.568 L20.603,66.528 L38.239,47.733 L38.239,4.971 L5.7,4.971 L5.7,40.477 C5.7,41.596 4.111,42.502 3.7,42.502 C1.902,42.502 1.7,41.596 1.7,40.477 L1.7,2.946 C1.7,1.827 1.902,0.920 3.7,0.920 L40.240,0.920 C41.345,0.920 42.240,1.827 42.240,2.946 L42.240,48.542 C42.240,49.61 42.42,49.561 41.689,49.936 L21.979,70.941 C21.602,71.345 21.76,71.573 20.529,71.573 Z" />
+            </svg>
+          </div>
+          <p>町でまなぶ</p>
+        </a>
+        <a href="/portal/kurashi" class="current">
+          <div class="img">
+            <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="66px"
+              height="63px" viewbox="0 0 66 63">
+              <path fill-rule="evenodd" fill="#999999"
+                d="M33.420,62.299 C33.397,62.299 33.373,62.299 33.350,62.296 C32.719,62.275 32.135,61.953 31.775,61.427 C31.582,61.148 26.867,54.493 18.198,54.493 C10.53,54.493 4.612,61.444 4.557,61.514 C4.32,62.194 3.133,62.471 2.328,62.186 C1.522,61.905 0.977,61.138 0.977,60.274 L0.977,7.577 C0.977,6.458 1.871,5.552 2.977,5.552 C4.82,5.552 4.977,6.458 4.977,7.577 L4.977,55.464 C7.883,53.103 12.434,50.442 18.198,50.442 C25.910,50.442 31.78,54.677 33.496,57.234 C36.69,54.720 41.499,50.442 48.642,50.442 C54.31,50.442 58.808,53.316 61.861,55.719 L61.861,14.496 C61.861,7.500 53.957,4.961 48.642,4.961 C43.151,4.961 35.420,8.444 35.420,16.184 L35.420,40.316 C35.420,41.436 34.526,42.342 33.420,42.342 C32.315,42.342 31.420,41.436 31.420,40.316 L31.420,16.184 C31.420,5.649 41.491,0.910 48.642,0.910 C57.199,0.910 65.862,5.576 65.862,14.496 L65.862,60.274 C65.862,61.110 65.352,61.862 64.580,62.163 C63.809,62.461 62.934,62.251 62.377,61.630 C62.313,61.559 55.910,54.493 48.642,54.493 C40.643,54.493 35.37,61.468 34.981,61.540 C34.602,62.19 34.26,62.299 33.420,62.299 Z" />
+            </svg>
+          </div>
+          <p>くらしのガイド</p>
+        </a>
+        <a href="/portal/rashisa" class="">
+          <div class="img">
+            <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="101px"
+              height="47px" viewbox="0 0 100 47">
+              <path fill-rule="evenodd" fill="#999999"
+                d="M99.646,46.441 C99.265,46.783 98.790,46.951 98.318,46.951 C97.767,46.951 97.216,46.721 96.821,46.271 L61.305,5.732 L53.936,7.888 L39.107,28.220 C38.450,29.118 37.200,29.312 36.310,28.647 C35.421,27.982 35.231,26.715 35.888,25.815 L41.651,17.913 L38.835,16.742 C37.814,16.316 37.325,15.134 37.745,14.99 C38.165,13.63 39.339,12.577 40.355,12.996 L44.101,14.554 L49.289,7.440 L38.913,5.127 L3.923,46.247 C3.526,46.712 2.968,46.951 2.407,46.951 C1.944,46.951 1.479,46.789 1.102,46.461 C0.264,45.731 0.171,44.452 0.891,43.605 L36.661,1.566 C37.142,1.1 37.890,0.751 38.607,0.910 L52.662,4.44 L61.409,1.486 C62.145,1.266 62.946,1.501 63.460,2.87 L99.814,43.581 C100.546,44.420 100.472,45.700 99.646,46.441 Z" />
+            </svg>
+          </div>
+          <p>東川らしさ</p>
+        </a>
+        <a href="/portal/calendar/12" class="">
+          <div class="img">
+            <svg class="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="63px"
+              height="63px" viewbox="0 0 63 63">
+              <path fill-rule="evenodd" fill="#999999"
+                d="M60.479,62.435 L2.429,62.435 C1.330,62.435 0.441,61.547 0.441,60.448 L0.441,12.18 C0.441,10.920 1.330,10.31 2.429,10.31 L51.136,10.31 C52.234,10.31 53.123,10.920 53.123,12.18 C53.123,13.117 52.234,14.6 51.136,14.6 L4.416,14.6 L4.416,58.460 L58.492,58.460 L58.492,4.385 L2.429,4.385 C1.330,4.385 0.441,3.496 0.441,2.397 C0.441,1.299 1.330,0.410 2.429,0.410 L60.479,0.410 C61.577,0.410 62.466,1.299 62.466,2.397 L62.466,60.448 C62.466,61.547 61.577,62.435 60.479,62.435 Z" />
+            </svg>
+          </div>
+          <span>15</span>
+          <p>カレンダー</p>
+        </a>
+      </nav>
+    </header>
+    <header class="ly_header ly_header_sm">
+      <div class="mid">
+        <a href="/" class="topLogo">
+          <img src="/assets/images/portal/topLogo.svg" class="js_changeLogo" alt="">
+        </a>
+      </div>
+      <!-- /.mid -->
+      <button class="un_navBtn" id="js_toggle">
+        <span></span>
+        <span></span>
+      </button>
+      <div class="un_navOuter"></div>
+      <nav class="un_nav">
+        <div class="un_navInner">
+          <div class="un_nav_top">
+            <a href="/">
+              <img src="/assets/images/portal/nav_icon.svg" alt="">
+              <p>TOP</p>
+            </a>
+          </div>
+          <div class="un_nav_mid">
+            <a href="/portal/machi">
+              <img src="/assets/images/portal/nav_icon2.svg" alt="">
+              <p>町の紹介</p>
+            </a>
+            <a href="/portal/photo">
+              <img src="/assets/images/portal/nav_icon3.svg" alt="">
+              <p>写真の町</p>
+            </a>
+            <a href="/portal/meguru">
+              <img src="/assets/images/portal/nav_icon4.svg" alt="">
+              <p>町をめぐる</p>
+            </a>
+            <a href="/portal/kabu">
+              <img src="/assets/images/portal/nav_icon5.svg" alt="">
+              <p>ひがしかわ<br>株主制度</p>
+            </a>
+            <a href="/portal/sumu">
+              <img src="/assets/images/portal/nav_icon6.svg" alt="">
+              <p>町に住む</p>
+            </a>
+            <a href="/portal/manabu">
+              <img src="/assets/images/portal/nav_icon7.svg" alt="">
+              <p>町でまなぶ</p>
+            </a>
+            <a href="/portal/kurashi">
+              <img src="/assets/images/portal/nav_icon8.svg" alt="">
+              <p>くらしの<br>ガイド</p>
+            </a>
+            <a href="/portal/rashisa">
+              <img src="/assets/images/portal/nav_icon9.svg" alt="">
+              <p>東川らしさ</p>
+            </a>
+            <a href="/portal/calendar/12">
+              <img src="/assets/images/portal/nav_icon10.svg" alt="">
+              <span>15</span>
+              <p>カレンダー</p>
+            </a>
+          </div>
+          <div class="un_nav_bottom">
+            <div class="search">
+              <form action="/portal/search_result">
+                <input type="hidden" name="cx" value="70d3ac599899c6561">
+                <input type="hidden" name="ie" value="UTF-8">
+                <input type="text" class="" id="js_focusInput" name="q">
+              </form>
+              <span class="img">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="33px"
+                  height="33px" viewbox="0 0 33 33">
+                  <path fill-rule="evenodd" fill="rgb(255, 255, 255)"
+                    d="M32.101,28.818 L25.386,22.25 C26.889,19.815 27.775,17.143 27.775,14.263 C27.775,6.695 21.689,0.538 14.207,0.538 C6.726,0.538 0.637,6.695 0.637,14.263 C0.637,21.832 6.726,27.988 14.207,27.988 C17.189,27.988 19.940,26.999 22.181,25.343 L28.858,32.98 C29.307,32.551 29.893,32.776 30.480,32.776 C31.66,32.776 31.653,32.551 32.101,32.98 C32.997,31.191 32.997,29.722 32.101,28.818 ZM5.223,14.263 C5.223,9.254 9.254,5.178 14.207,5.178 C19.161,5.178 23.189,9.254 23.189,14.263 C23.189,19.273 19.161,23.349 14.207,23.349 C9.254,23.349 5.223,19.273 5.223,14.263 Z" />
+                </svg>
+              </span>
+            </div>
+            <div class="container hp_content_center">
+              <a href="/portal/contact">
+                <img src="/assets/images/portal/mailIcon2.svg" alt="">
+                お問い合わせ
+              </a>
+            </div>
+            <div class="sns">
+              <h3>FOLLOW US!</h3>
+              <div class="container">
+                <a href="https://www.facebook.com/higashikawa.hokkaido" target="_blank" rel="noopener">
+                  <img src="/assets/images/portal/facebookLogo2.svg" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com/higashikawa.insta/" target="_blank" rel="noopener">
+                  <img src="/assets/images/portal/instagramLogo2.svg" alt="Instagram">
+                </a>
+                <a href="https://www.youtube.com/channel/UCrt9whvvry_2-zMjF4NznvA" target="_blank" rel="noopener">
+                  <img src="/assets/images/portal/youtubeLogo2.svg" alt="YouTube">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="ly_section ly_section_color8 model4">
+  <article class="ly_lv3 lg_pb30 sm_prpl10">
+    <h2 class="bl_heading2 lg_mb50 sm_mb30">
+      <span class="icon">
+        <img src="/assets/images/portal/topics8.svg" alt="">
+      </span>
+      <p>くらしのガイド</p>
+    </h2>
+
+    <span class="template">&nbsp;</span>
+<h1 class="lv1Heading">ゴミ・リサイクル</h1>
+<span class="template">&nbsp;&nbsp;</span>
+
+<div class="table">
+<div class="table_wrap">
+<table style="table-layout: fixed;">
+	<tbody>
+		<tr>
+			<td style="border:0"><a class="element" href="#取り扱いと処理料金"><img alt="" src="/assets/images/portal/arrow_down3.svg" />取り扱いと処理料金</a><span class="template">&nbsp;</span><a class="element" href="#ごみ収集日"><img alt="" src="/assets/images/portal/arrow_down3.svg" />ごみ収集日</a></td>
+			<td style="border:0"><a class="element" href="#ごみの出し方"><img alt="" src="/assets/images/portal/arrow_down3.svg" />ごみの出し方</a><span class="template">&nbsp;</span><span class="template">&nbsp;</span><span class="template">&nbsp;</span></td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<div class="heading_bg__2 brown" id="取り扱いと処理料金">取り扱いと処理料金</div>
+<span class="template">&nbsp;&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<h3 class="lv3Heading">指定袋と処理手数料</h3>
+<span class="template">&nbsp;</span>
+
+<p class="text">燃やせるごみ・燃やせないごみ・資源ごみを出す場合は、町の指定袋に入れて出して下さい。</p>
+<span class="template">&nbsp;&nbsp;&nbsp;</span>
+
+<div class="table type2">
+<div class="title">指定袋料金</div>
+
+<div class="table_wrap">
+<table>
+	<thead>
+		<tr>
+			<th colspan="2">指定袋の文字色</th>
+			<th>区分</th>
+			<th>指定袋の容量</th>
+			<th>指定袋の重量制限</th>
+			<th>値段</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td colspan="2" rowspan="3">燃やせるごみ<br />
+			ピンク（桃色）<br />
+			燃やせないごみ<br />
+			ブラック（黒色）</td>
+			<td>小</td>
+			<td>10リットル</td>
+			<td>5kg</td>
+			<td>30円</td>
+		</tr>
+		<tr>
+			<td>中</td>
+			<td>20リットル</td>
+			<td>10kg</td>
+			<td>50円</td>
+		</tr>
+		<tr>
+			<td>大</td>
+			<td>40リットル</td>
+			<td>20kg</td>
+			<td>100円</td>
+		</tr>
+		<tr>
+			<td rowspan="2">資<br />
+			源<br />
+			ご<br />
+			み</td>
+			<td>ペットボトル（青）<br />
+			プラスチック類（オレンジ）<br />
+			空き缶類（赤）</td>
+			<td rowspan="2">-</td>
+			<td>40リットル</td>
+			<td rowspan="2">-</td>
+			<td rowspan="2">10円</td>
+		</tr>
+		<tr>
+			<td>びん類（緑）</td>
+			<td>20リットル</td>
+		</tr>
+		<tr>
+			<td colspan="5" rowspan="1">大型ごみ処理券（1個　100kg以内）</td>
+			<td>500円</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;</span>
+
+<h3 class="lv3Heading" style="margin-top:50px;">家電リサイクル</h3>
+
+<p class="text">2001(平成13)年4月1日から家電リサイクル法（特定家庭用機器再生商品化法）がスタートしました。家電リサイクル法は、排出された家電製品のうち、テレビ、冷蔵庫・冷凍庫、洗濯機・衣類乾燥機、エアコンの部品や材料をリサイクルし、廃棄物の減量と資源の有効利用を推進するための法律です。<br />
+<br />
+・消費者（使った人）：リサイクル料金、収集運搬料金を負担します。<br />
+・メーカー（作った人）：リサイクルを行います。<br />
+・小売店（売った人）：収集運搬を行います。<br />
+リサイクル料金について詳しくは、下記のリンク先をご確認ください。</p>
+<span class="template">&nbsp;</span><a class="element" href="https://www.rkc.aeha.or.jp/"><img alt="" src="/assets/images/portal/btn_arrow.svg" />一般財団法人 家電製品協会 家電リサイクル券センター（外部リンク）</a><span class="template">&nbsp;&nbsp;&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<div class="table type2">
+<div class="table_wrap">
+<table>
+	<thead>
+		<tr>
+			<th>対象品目</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>テレビ （ブラウン管式、液晶式、プラズマ式）、冷蔵庫・冷凍庫、洗濯機・衣類乾燥機、エアコン<br />
+			※ごみステーションに排出することや、しらかば清掃センターへ持ち込むことはできません。また、分解して捨てることもできません。</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;&nbsp;</span>
+
+<p class="text">〇買い替えの場合<br />
+新しい製品を購入する販売店に引取義務があります。購入時、または購入後に販売店に処理を依頼してください。<br />
+処理費用は、リサイクル料金と収集・運搬料金（販売店により異なります）を合計した金額が必要です。<br />
+<br />
+〇処分のみの場合<br />
+処分しようとする製品を販売した販売店に引取義務があります。以前に購入した販売店に処理を依頼してください。<br />
+処理費用は、リサイクル料金と収集・運搬料金（販売店により異なります）を合計した金額が必要です。<br />
+<br />
+〇その他<br />
+処分しようとする製品を購入した販売店等に処理を依頼できない場合は、税務住民課までご相談ください。</p>
+<span class="template">&nbsp;&nbsp;<span style="font-size: 11.1111px; letter-spacing: 0.08rem;">&nbsp;&nbsp;</span></span>
+
+<h3 class="lv3Heading">小型家電リサイクル</h3>
+<span class="template">&nbsp;</span>
+
+<p class="text">「小型家電リサイクル法」に基づき、使用済みの小型家電を回収し、その家電に含まれる金・銀・レアメタル等の有用金属をリサイクルしています。<br />
+回収場所：吉野清掃商事有限会社　東川営業所　（北町３丁目５番１０号）<br />
+受入日時：毎週　月曜日から木曜日　午前７時３０分から午前９時３０分　ただし、年末年始（１２月３１日から１月５日）を除く。<br />
+※両手で持ち運びできるものに限ります。できないものは大型ごみで出してください。<br />
+限られた資源を有効に活用するため、みなさまのご理解とご協力をよろしくお願いします。<br />
+<br />
+※一部除外品がございますので、対象小型家電一覧をご確認ください。</p>
+<a class="element" href="/storage/files/files/03-kogatakaden.pdf" rel="noopener" target="_blank"><img alt="" src="/assets/images/portal/btn_link.svg" />対象小型家電一覧はこちら(PDF)</a><span class="template">&nbsp;</span>
+
+<p>&nbsp;</p>
+<span class="template">&nbsp;</span>
+
+<p class="text">＜注意事項＞<br />
+・<span style="color:#ff0000;">炊飯器</span>、ホームベーカリーは対象外です。<br />
+・電池、バッテリー、蛍光管、電球類、CDなどのディスク類、カセットテープ、ビデオテープは対象外です。<br />
+・ゲーム機などに入っている電池・バッテリーは取り外しの可能なものは取り外してください。<br />
+・家電リサイクル対象品目（テレビ、冷蔵庫・冷凍庫、洗濯機・衣類乾燥機、エアコン）は対象外です。<br />
+・掃除機のホース、ノズル、電灯、シーリングライトの笠は不燃ごみです。取り外して出してください。<br />
+・<u>説明書や袋類、箱などには入れないでください。</u><br />
+・携帯電話などの情報機器は、必ず個人情報を削除してから出してください。<br />
+・一度出されたものは返却できませんので、ご注意ください。</p>
+<span class="template">&nbsp;&nbsp;</span>
+
+<h3 class="lv3Heading">パソコンリサイクル</h3>
+<span class="template">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+
+<p class="text">パソコンメーカーによる家庭用使用済みパソコンの回収・リサイクルが始まっています。<br />
+購入した販売店又はメーカーにご相談ください。<br />
+パソコンリサイクルについて詳しくは、パソコン３R協会（外部リンク）にお問い合わせください。<span class="template">&nbsp;&nbsp;</span> <span class="template">&nbsp;</span></p>
+<a class="element" href="https://www.pc3r.jp/"><img alt="" src="/assets/images/portal/btn_arrow.svg" /><span style="font-size: 1.4rem; letter-spacing: 0.07rem;">パソコン３R協会（外部リンク）</span></a><span class="template">&nbsp;</span><span class="template">&nbsp;</span>
+
+<p>&nbsp;</p>
+<span class="template">&nbsp;</span>
+
+<div class="table type2">
+<div class="table_wrap">
+<table>
+	<thead>
+		<tr>
+			<th>対象となる機器</th>
+			<th>対象とならない機器</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>パソコン本体（一体型含む）・ディスプレイ・ノートブックパソコン<br />
+			※購入時パソコンと一体として販売されたキーボード、マウス、ケーブルなどの付属品はパソコンと併せる</td>
+			<td>プリンター・ターミナルアダプタなどの周辺機器<br />
+			※燃やせないごみとして回収又は、小型家電として持ち込む</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;</span>
+
+<div class="table type3">
+<div class="title" style="margin-top:50px;">お問い合わせ</div>
+
+<div class="table_wrap">
+<table style="margin-bottom:50px;">
+	<thead>
+		<tr>
+			<th>税務住民課 住民室</th>
+			<td>0166-82-2111</td>
+		</tr>
+	</thead>
+	<tbody>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<div class="heading_bg__2 brown" id="ごみ収集日">ごみ収集日</div>
+<span class="template">&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<h3 class="lv3Heading">各種ごみの収集日</h3>
+<span class="template">&nbsp;&nbsp;&nbsp;</span><a class="element" href="/storage/files/files/03-gomisyusyubi(2).pdf" rel="noopener" target="_blank"><img alt="" src="/assets/images/portal/btn_link.svg" />可燃・不燃・リサイクルゴミ収集日一覧(PDF)</a><br />
+<span class="template">&nbsp;</span>
+
+<h3 class="lv3Heading">資源ごみステーション</h3>
+<span class="template">&nbsp;&nbsp;&nbsp;</span>
+
+<p class="text">〇収集場所については、各町内会ごとに設置をお願いしています。<br />
+〇管理については、町内会で行っていただき収集日当日の準備や回収後の清掃の実施をお願いします。<br />
+〇収集日当日は、集積場所が分かるように町で支給した旗を立ててください。<br />
+〇紙類は、濡れるとリサイクルできませんので、濡れないよう工夫をお願いします。</p>
+<span class="template">&nbsp;</span>
+
+<div class="table type3">
+<div class="title" style="margin-top:50px;">お問い合わせ</div>
+
+<div class="table_wrap">
+<table style="margin-bottom:50px;">
+	<thead>
+		<tr>
+			<th>税務住民課 住民室</th>
+			<td>0166-82-2111</td>
+		</tr>
+	</thead>
+	<tbody>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;&nbsp;&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<div class="heading_bg__2 brown" id="ごみの出し方">ごみの出し方</div>
+<span class="template">&nbsp;&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span> <a class="element" href="/storage/files/files/03-bunbetsulist.pdf" rel="noopener" target="_blank"><img alt="" src="/assets/images/portal/btn_link.svg" />可燃・不燃・リサイクル等ごみ分別一覧(PDF)</a><span class="template">&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<h3 class="lv3Heading">1.必ずしばって出して下さい。</h3>
+<span class="template">&nbsp; &nbsp;<span style="font-size: 10px;">&nbsp;</span></span>
+
+<div class="spacer10__2"><span style="color: rgb(221, 221, 221); font-size: 10px;">&nbsp;</span></div>
+
+<div class="imgBox2"><span style="color: rgb(221, 221, 221); font-size: 10px;">&nbsp;&nbsp;<span style="font-size: 10px;">&nbsp;</span></span></div>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<h3 class="lv3Heading">2.袋の種類は7種類です。</h3>
+<span class="template">&nbsp;&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<div class="box3">
+<div class="boxChild"><img alt="" src="/storage/files/images/01_kanen_dai_40l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">大<br />
+40リットル<br />
+1枚100円</p>
+</div>
+</div>
+
+<div class="boxChild"><img alt="" src="/storage/files/images/04_funen_dai_40l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">中　　　　　　小<br />
+20リットル　 10リットル<br />
+1枚50円　　　1枚30円</p>
+</div>
+</div>
+
+<div class="boxChild"><img alt="" src="/storage/files/images/09_shigen_pet_40l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">　　40リットル<br />
+　　1枚10円</p>
+</div>
+</div>
+</div>
+<span class="template">&nbsp;&nbsp;</span>
+
+<div class="box3">
+<div class="boxChild"><img alt="" src="/storage/files/images/12_shigen_can_40l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">40リットル<br />
+1枚10円</p>
+</div>
+</div>
+
+<div class="boxChild"><img alt="" src="/storage/files/images/11_shigen_bin_20l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">20リットル<br />
+1枚10円</p>
+</div>
+</div>
+
+<div class="boxChild"><img alt="" src="/storage/files/images/10_shigen_plastic_40l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">40リットル<br />
+1枚10円</p>
+</div>
+</div>
+</div>
+<span class="template">&nbsp;</span>
+
+<div class="box3">
+<div class="boxChild">&nbsp;
+<div class="bottom">
+<p class="title">&nbsp;</p>
+</div>
+</div>
+
+<div class="boxChild">&nbsp;</div>
+
+<div class="boxChild">&nbsp;</div>
+</div>
+<span class="template">&nbsp;</span>
+
+<h3 class="lv3Heading">3.ごみは朝8時30分までに自宅前道路又は、町内会で決めた場所に出しましょう。</h3>
+<span class="template">&nbsp;&nbsp;&nbsp;</span>
+
+<h3 class="lv3Heading">4.燃えるごみを出す時には、カラスによるイタズラに注意して下さい。</h3>
+<span class="template">&nbsp;&nbsp;&nbsp;</span>
+
+<h3 class="lv3Heading">5.大型ごみを出す場合は、回収の申込を行い必ず処理券を貼って下さい。&nbsp;&nbsp;<span style="color: rgb(221, 221, 221); font-size: 11.1111px;">&nbsp;</span></h3>
+<span class="template">&nbsp;&nbsp;</span>
+
+<p class="text">・収集日　毎月第２・第４火曜日<br />
+・処理券はごみ袋取扱所で購入できます。（1枚５００円）<br />
+・処理券はごみ１個につき、１枚貼って下さい。<br />
+＜回収申込先＞<br />
+吉野清掃商事有限会社　☏６１－５７３２<br />
+受付時間　午前８時３０分～午後５時（日曜日、祝日、年末年始を除く）<br />
+　　　　　※前日の午後３時までに申し込みが必要です。<br />
+　　　　　　（前日が休日の場合は、その前の平日の午後３時まで）</p>
+<span class="template">&nbsp;</span>
+
+<div class="table type2">
+<div class="title">ごみ袋取扱所一覧</div>
+
+<div class="table_wrap">
+<table>
+	<thead>
+		<tr>
+			<th>指定業者名</th>
+			<th>住所</th>
+			<th>指定業者名</th>
+			<th>住所</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>フレンドシップながさわ</td>
+			<td>西町1丁目1番1号</td>
+			<td>スーパーチェーンふじ</td>
+			<td>西町3丁目4番1号</td>
+		</tr>
+		<tr>
+			<td>浜辺薬舗</td>
+			<td>南町1丁目1番7号</td>
+			<td>セイコーマート東川店</td>
+			<td>西町4丁目1番22号</td>
+		</tr>
+		<tr>
+			<td>ハマナスクラブ東川店</td>
+			<td>南町1丁目3番4号</td>
+			<td>セブンイレブン東川店</td>
+			<td>北町2丁目1番1号</td>
+		</tr>
+		<tr>
+			<td>(有)東八ストアー</td>
+			<td>東8号南1番地</td>
+			<td>ホクレンショップ</td>
+			<td>南町1丁目5番1号</td>
+		</tr>
+		<tr>
+			<td>ツルハドラッグ東川店</td>
+			<td>北町４丁目２番２号</td>
+			<td>柳原商店</td>
+			<td>西2号北29番地</td>
+		</tr>
+		<tr>
+			<td>ローソン東川北町六丁目店</td>
+			<td>北町６丁目１番２号</td>
+			<td>コメリ東川店</td>
+			<td>北町４丁目２番１５号</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+
+<table border="1" cellpadding="1" cellspacing="1" style="width:500px;">
+	<tbody>
+		<tr>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+&nbsp;
+
+<h3 class="lv3Heading" style="margin-top:50px;">燃やせるごみ</h3>
+<span class="template">&nbsp;&nbsp;&nbsp;</span>
+
+<p class="text">紙類<br />
+〇紙くず・汚れのひどい新聞紙など<br />
+〇タバコの吸いがら<br />
+〇感熱紙<br />
+〇ラップの芯<br />
+※紙袋・空き箱類・チラシ類・包装紙は資源ごみに出しましょう。<br />
+<br />
+プラスチック<br />
+〇CD、DVD、ハンガー、小物入れ、花の鉢など<br />
+〇汚れているラップや菓子の袋（汚れの落とせるものは資源ごみで出してください）<br />
+※アルミホイル・金属のついたおもちゃ等は燃やせないごみになります。<br />
+<br />
+ビニール類<br />
+〇スポンジ類・ナイロン類<br />
+〇衛生用品（紙おむつ・生理用品）<br />
+<br />
+生ごみ類<br />
+〇野菜・肉・魚・果物の皮等残り<br />
+〇茶がら・コーヒーがら、卵のから<br />
+※生ごみは十分に水切りをして出しましょう。<br />
+<br />
+木類<br />
+〇木の枝・木の切れ端<br />
+〇木製品等（置物・小物入れ等）<br />
+※木の枝・木の切れ端は80センチメートル以内の長さに切って出しましょう。<br />
+<br />
+皮類<br />
+〇皮製品（カバン・ベルト等）<br />
+※金属のついているものは出来るだけ取って出しましょう。<br />
+<br />
+衣類の一部<br />
+〇履物等（スリッパ・靴）<br />
+〇衣類（下着類、くつした、ネクタイ、カッパ、ストッキングなど）<br />
+<br />
+天ぷら油（廃油）<br />
+〇油を固めたものや、新聞紙に染み込ませた物など<br />
+※ ビンや紙パックに油を入れたままでは収集できません。<br />
+<br />
+※生ごみや雑草はできるだけ堆肥化しましょう。</p>
+<span class="template">&nbsp;&nbsp;</span>
+
+<h3 class="lv3Heading">燃やせないごみ</h3>
+<span class="template">&nbsp;&nbsp;</span>
+
+<p class="text">金属類<br />
+〇金属製の日用品<br />
+〇コンロ<br />
+〇アルミホイル・アルミ容器等<br />
+※飲み物の缶類は資源ごみで出しましょう。<br />
+<br />
+せともの<br />
+〇茶わん等の食器類／皿／花瓶／灰皿等<br />
+<br />
+ガラス類<br />
+〇クリスタル食器類／油のビン等<br />
+※割れたガラス等は紙袋等に包む等、ごみ袋から破れて出ない様工夫して出しましょう。<br />
+<br />
+その他<br />
+〇貝殻<br />
+<br />
+木やプラスチックと金属が混ざったもの<br />
+〇ひげそり／ドライヤー／傘／時計／包丁／ハサミ／カセットテープ等<br />
+※ハサミ・包丁等の危険な物は袋から破けて出ないよう工夫して出しましょう。<br />
+<br />
+ペット砂・焼却灰<br />
+〇燃えないごみ袋に入れ大型ごみの日に出してください。（要予約）</p>
+<span class="template">&nbsp;&nbsp;</span>
+
+<h3 class="lv3Heading">資源ごみ（指定ごみ袋使用）</h3>
+<span class="template">&nbsp;</span> <span class="template">&nbsp;</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<div class="box3">
+<div class="boxChild"><img alt="" src="/storage/files/images/09_shigen_pet_40l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">ペットボトル</p>
+
+<p class="text">〇ペットボトルマークのあるプラスチック製品のボトルで飲料・お酒類・しょう油用のペットボトルです。(キャップとラベルを外し,内側を洗いつぶさないで町指定回収袋に入れ出してください）<br />
+※リサイクルマークのついていないボトルや異物の入ったものや汚れがひどいものは回収できません。</p>
+</div>
+</div>
+
+<div class="boxChild"><img alt="" src="/storage/files/images/10_shigen_plastic_40l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">その他プラスチック</p>
+
+<p class="text">〇プラスチックマーク等、ペット1以外の識別マークが表示されている食品用トレー・発泡スチロール等ペットボトルのフタやプラスチック製の容器包装です。<br />
+※玩具・ポリバケツ・汚れがひどいものは燃やせるごみで出してください。ビデオ・カセットテープは燃やせないゴミで出してください。</p>
+</div>
+</div>
+
+<div class="boxChild"><img alt="" src="/storage/files/images/11_shigen_bin_20l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">びん類<br />
+〇ビールびん・一升瓶等のリターナブル瓶（繰り返し使うもの）<br />
+※内部を洗い、キャップを外して出してください<br />
+〇ドリンク・ジュース・調味料等</p>
+</div>
+</div>
+</div>
+<span class="template">&nbsp;</span>
+
+<div class="box3">
+<div class="boxChild"><img alt="" src="/storage/files/images/12_shigen_can_40l_%E7%A2%BA%E8%AA%8D%E7%94%A8_%E3%83%9A%E3%83%BC%E3%82%B8_2.jpg" />
+<div class="bottom">
+<p class="title">空き缶類</p>
+
+<p class="text">〇空き缶など飲料用の缶・缶詰缶・お菓子の箱（金属）・びんのキャップ・スプレー缶・カセットボンベ<br />
+※注意　スプレー缶・カセットボンベについて<br />
+<br />
+・必ず中身を使い切ってください。<br />
+・中身を出す際には、火気の無い場所、風通しのよい屋外で行いましょう。<br />
+・噴射し終わったら、必ずスプレー缶を振って音がしないか確かめてください。<br />
+ガス抜きキャップがついている場合はお手元のスプレー缶の表示を確認してみてください。<br />
+透明の袋に有害ごみと書き、穴は開けずに燃やせないごみの収集日に出してください。</p>
+</div>
+</div>
+
+<div class="boxChild">&nbsp;
+<div class="bottom">
+<p class="title">&nbsp;</p>
+</div>
+</div>
+
+<div class="boxChild">&nbsp;
+<div class="bottom">
+<p class="title">&nbsp;</p>
+</div>
+</div>
+</div>
+<span class="template">&nbsp;</span>
+
+<div class="table type3">
+<div class="table_wrap">
+<table>
+	<thead>
+		<tr>
+			<td>※混ぜないでください！</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>●電球・油びん●板ガラス●化粧品のびん●陶磁器●ガラス食器●危険物や劇薬・劇毒物の入っていたびん●汚れのひどいもの●異物の入っているもの</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;&nbsp;&nbsp;</span>
+
+<div class="table">
+<div class="table_wrap"><span style="color: rgb(221, 221, 221); font-size: 10px;">&nbsp;&nbsp;</span></div>
+</div>
+
+<h3 class="lv3Heading">資源ごみ（指定ゴミ袋不要）</h3>
+<span class="template">&nbsp;</span>
+
+<p class="text">紙類<br />
+〇新聞・チラシ・コピー用紙・チラシなど<br />
+※大きさを均等にして、崩れないように。ひもで十字にしばり、資源ごみの日に出してください<br />
+<br />
+〇ダンボール類<br />
+※平たくのばし崩れない程度に重ねて、ひもで十字にしばり、資源ごみの日に出してください<br />
+<br />
+〇紙箱類（ダンボール以外の紙箱等）<br />
+※平たくのばし崩れない程度に重ねて、ひもで十字にしばり、資源ごみの日に出してください（トイレットペーパー、ラップの新は燃やせるごみで出してください）<br />
+<br />
+〇雑誌類（週刊誌・ノート・図鑑等）<br />
+※持ち運びしやすく崩れない程度に重ねて、ひもで十字にしばり、資源ごみの日に出してください<br />
+<br />
+〇包装紙・紙袋等<br />
+※持ち運びしやすく崩れない程度に重ねて、ひもで十字にしばるか、紙袋に入れて資源ごみの日に出してください<br />
+<br />
+〇紙パック類<br />
+※内側を洗って乾燥させ、平たく伸ばしひもで十字にしばり、資源ごみの日に出してください<br />
+<br />
+〇使用済み食用油<br />
+※ごみの減量化とリサイクルを目的に、使用済み食用油を回収しています<br />
+<br />
+出し方は、東川町内3ヶ所のガソリンスタンド(ホクレン東川給油所・ひがしかわ石油・日東石油)に回収容器を設置してあります。各家庭から容器に入れ持参し、回収容器に入れ替え、持参した容器はお持ち帰りください(固形化剤で固めた物は不可)。 料金は無料です</p>
+<span class="template">&nbsp;&nbsp;</span>
+
+<div class="table type3">
+<div class="table_wrap">
+<table>
+	<thead>
+		<tr>
+			<td>※混ぜないでください！</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>●汚れのひどい物●濡れてしまった物●内側がアルミ加工してある物●感熱紙のファックス用紙●感熱紙●合成紙●ビニールコート紙●防水加工紙●紙コップ／皿●油紙●写真●複写式紙●ティッシュペーパー●シュッレターにかけた紙くず（幅2cm未満の長さ）</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;</span>
+
+<div class="table">
+<div class="table_wrap"><span style="color: rgb(221, 221, 221); font-size: 10px;">&nbsp;</span></div>
+</div>
+
+<p class="text">布類<br />
+〇メリヤス地 （シャツ ・パンツ ・Ｔシャツ ・ベビー服 ・ポロシャツ等）<br />
+<br />
+〇綿地 （シーツ・フトンカバー・トレーナー・Ｙシャツ・ブラウス・パジャマ等）<br />
+<br />
+〇タオル地 （タオル・バスタオル・バスロープ・タオルケット等）<br />
+<br />
+〇ネル地 （ネマキほか）<br />
+※崩れないようにたたんで、ひもで十字にしばって出してください。</p>
+<span class="template">&nbsp;&nbsp;</span>
+
+<div class="table type3">
+<div class="table_wrap">
+<table>
+	<thead>
+		<tr>
+			<td>※混ぜないでください！</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>●綿の物でも、硬い地の物 （背広・Ｇパン・コート・スーツ）●小さい物 （靴下・パンツなど）●パンツ●ももひき●靴下●ネクタイ●カッパ●毛糸●ストッキング●電気毛布・布団●毛布・カーペット●汚れのひどい物や濡れてしまった物●ペットなどに使用していた臭いのついた物</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+
+<div class="table">
+<div class="table_wrap"><span style="color: rgb(221, 221, 221); font-size: 10px;">&nbsp;&nbsp;</span></div>
+</div>
+
+<h3 class="lv3Heading">有害ごみ</h3>
+<span class="template">&nbsp;</span>
+
+<p class="text">電池類<br />
+※使用済みの乾電池は下記に設置してある乾電池回収ポストに出して下さい。<br />
+　ただし、リチュームイオンバッテリーやポータブル電源を廃棄する場合は、お手数ですが役場税務住民課の窓口にご持参ください。</p>
+<span class="template">&nbsp;</span>
+
+<div class="table type3">
+<div class="table_wrap">
+<table>
+	<thead>
+		<tr>
+			<td>フレンドシップ<br />
+			ながさわ</td>
+			<td>アイハラ写真館</td>
+			<td>東八ストアー</td>
+			<td>スーパーチェーン<br />
+			ふじ</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>セブンイレブン<br />
+			東川北町店</td>
+			<td>東川町役場</td>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">&nbsp;&nbsp;</span>
+
+<div class="table">
+<div class="table_wrap"><span style="color: rgb(221, 221, 221); font-size: 10px;">&nbsp; &nbsp;</span></div>
+</div>
+
+<p class="text">蛍光灯・電球<br />
+※紙に包む等割れないように加工して、「有害ごみ」と表示し、燃やせないごみの日に出してください。<br />
+<br />
+体温計（水銀を使ったもの）<br />
+※ビニール袋や紙袋に入れて、「有害ごみ」と表示し、燃やせないごみの収集日に出して下さい。</p>
+
+<hr />
+<h3><span style="font-size:16px;">持ち込み収集について</span></h3>
+
+<hr /><br />
+<br />
+<span style="font-size:14px;">ごみの量が多い時や収集日にごみを出し忘れてしまったなどで収集日ではない日に、吉野清掃商事㈲東川営業所（北町３丁目５番１０号）にごみを持ち込み捨てることができます。<br />
+<br />
+・曜日・時間　可燃ごみ、不燃ごみ　月曜日から金曜日<br />
+　　　　　　　資源ごみ　　　　　　金曜日のみ<br />
+　　　　　　　午前７時３０分～９時３０分まで<br />
+<br />
+・注意事項<br />
+　ごみは町指定のごみ袋に入れてください。また、分別が不十分な場合は受け入れできません。<br />
+　東川町民であることがわかる本人確認書類を必ず持参すること。（運転免許証など）<br />
+&nbsp;</span><span class="template"><span style="font-size:14px;">&nbsp; &nbsp;</span></span><br />
+&nbsp;
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">&nbsp;</span>
+
+<h3 class="lv3Heading">大量のごみについて</h3>
+<span class="template">
+<div>&nbsp;&nbsp;</div>
+</span>
+
+<p class="text">※引っ越しや増改築に伴う一時的な多量のごみは、個人でしらかば清掃センターに直接搬入されるか、町の許可した清掃業者に依頼をして下さい。<br />
+<br />
+●しらかば清掃センター<br />
+〇場所<br />
+美瑛町宇莫別　　（TEL:0166-92-2247）<br />
+〇稼働日<br />
+毎週月曜日から土曜日の8時30分～17時15分まで<br />
+〇受入できるごみ<br />
+町が指定する可燃ごみ・不燃ごみ・大型ごみ・資源ごみ<br />
+<br />
+●清掃業者<br />
+東川町税務住民課住民室までお問い合わせください。</p>
+<span class="template">
+<div>&nbsp;</div>
+</span> <span class="template">
+<div>&nbsp;</div>
+</span>
+
+<div class="spacer10__2">&nbsp;</div>
+<span class="template">
+<div>&nbsp;</div>
+</span>
+
+<h3 class="lv3Heading">受入できないごみ</h3>
+<span class="template">
+<div>&nbsp;&nbsp;&nbsp;</div>
+</span>
+
+<p class="text">廃棄物危険物類<br />
+〇プロパンガス・ガソリン・灯油・軽油・重油・その他油（食用油以外）<br />
+〇シンナー・カーバイト等の引火性のある物<br />
+〇鉄粉・マグネシウム・銀粉等<br />
+〇化学薬品等<br />
+〇殺虫剤・除草剤・その他農薬等の毒劇物<br />
+<br />
+処理困難物<br />
+〇自動車・オートバイ・農機具類・ポンプ・ボイラー<br />
+〇自動車部品（バッテリー・エレメント・タイヤ等）<br />
+〇大型モーター・大型スチール製品<br />
+〇鉄のかたまり・鉄骨鉄筋クズ・ワイヤー・金属の帯・鉄板<br />
+〇針金・スプリング・グラスウール等<br />
+〇ドラム缶・ガスボンベ<br />
+〇浴槽・便槽（FRP・ステンレス製・ホーロ）<br />
+〇廃油（エンジンオイル・潤滑油・洗浄用油）・塗料<br />
+〇農作物・抜根<br />
+〇医療系廃棄物（注射器・点滴等）<br />
+<br />
+※上記の物は販売店又は、専門処理業者に処分を依頼してください。<br />
+専門業者についてのお問い合わせは税務住民課住民室までご相談下さい。<br />
+※消火器に関する相談先<br />
+(株)消火器リサイクル推進センター　Tel:03-5829-6773<br />
+受付時間&hellip;9:00-17:00（土日祝日、休日および12:00-13:00を除く）</p>
+<span class="template">
+<div>&nbsp;&nbsp;</div>
+</span>
+
+<div class="table type3">
+<div class="title" style="margin-top:50px;">お問い合わせ</div>
+
+<div class="table_wrap">
+<table style="margin-bottom:50px;">
+	<thead>
+		<tr>
+			<th style="text-align: left;">税務住民課 住民室</th>
+			<td>0166-82-2111</td>
+		</tr>
+	</thead>
+	<tbody>
+	</tbody>
+</table>
+</div>
+</div>
+<span class="template">
+<div>&nbsp;&nbsp;</div>
+</span>
+
+<h1 class="lv1Heading">&nbsp;</h1>
+<span class="template">
+<div>&nbsp;</div>
+</span>
+
+  </article>
+  <aside class="ly_lv3_aside sm_prpl10">
+    <div class="title"><span>CONTENTS</span></div>
+    <ul class="accordion">
+                  <li>
+        <button class="js_accordion_open2">町の紹介</button>
+        <div class="body js_hide">
+          <div class="inner">
+                                    <a href="/portal/machi/panel/105">東川町議会</a>
+                        <a href="/portal/machi/panel/120">選挙開票速報</a>
+                        <a href="/portal/machi/panel/106">東川町農業委員会</a>
+                        <a href="/portal/machi/panel/1">町の概要</a>
+                        <a href="/portal/machi/panel/2">水の豊かな町</a>
+                        <a href="/portal/machi/panel/3">ロゴマーク</a>
+                        <a href="/portal/machi/panel/4">アクセス</a>
+                        <a href="/portal/machi/panel/28">くらしにちょっと便利な東川町公式アプリ</a>
+                        <a href="/portal/machi/panel/8">タウンマップ</a>
+                        <a href="/portal/machi/panel/9">姉妹都市</a>
+                        <a href="/portal/machi/panel/7">君の椅子</a>
+                        <a href="/portal/machi/panel/10">東川町関連書籍＆映像</a>
+                        <a href="/portal/machi/panel/11">東川町のあゆみ</a>
+                        <a href="/portal/machi/panel/5">オリジナル婚姻届</a>
+                        <a href="/portal/machi/panel/12">産業</a>
+                        <a href="/portal/machi/panel/6">オリジナル出生届</a>
+                        <a href="/portal/machi/panel/89">行政案内</a>
+                        <a href="/portal/machi/panel/35">「共に」宣言</a>
+                        <a href="/portal/machi/panel/123">ゼロカーボンに取り組む適疎な町宣言</a>
+                        <a href="/portal/machi/panel/197">暮らしのデザイン通信</a>
+                      </div>
+        </div>
+      </li>
+                  <li>
+        <button class="js_accordion_open2">写真の町</button>
+        <div class="body js_hide">
+          <div class="inner">
+                                    <a href="/portal/photo/panel/15">写真文化首都  「写真の町」東川町</a>
+                        <a href="/portal/photo/panel/16">写真の町宣言</a>
+                        <a href="/portal/photo/panel/17">「写真の町」のまちづくり</a>
+                        <a href="/portal/photo/panel/178">東川町 「写真の町」40周年誌</a>
+                      </div>
+        </div>
+      </li>
+                  <li>
+        <button class="js_accordion_open2">町をめぐる</button>
+        <div class="body js_hide">
+          <div class="inner">
+                                    <a href="/portal/meguru/panel/18">アクティビティ</a>
+                        <a href="/portal/meguru/panel/19">大雪山国立公園</a>
+                        <a href="/portal/meguru/panel/20">お祭り・イベント</a>
+                        <a href="/portal/meguru/panel/21">泊まる</a>
+                      </div>
+        </div>
+      </li>
+                  <li>
+        <button class="js_accordion_open2">ひがしかわ株主制度</button>
+        <div class="body js_hide">
+          <div class="inner">
+                          <a href="/kabunushi">ひがしかわ株主制度オフィシャルサイト</a>
+              <a href="/kabunushi/for-companies">法人のみなさま</a>
+                                    <a href="/portal/kabu/panel/132">ふるさと納税 サイト一覧</a>
+                      </div>
+        </div>
+      </li>
+                  <li>
+        <button class="js_accordion_open2">町に住む</button>
+        <div class="body js_hide">
+          <div class="inner">
+                                    <a href="/portal/sumu/panel/38">東川町の魅力</a>
+                        <a href="/portal/sumu/panel/39">移住体験施設『大雪遊水ハウス』</a>
+                        <a href="/portal/sumu/panel/40">空き家政策</a>
+                        <a href="/portal/sumu/panel/41">Q&amp;A</a>
+                      </div>
+        </div>
+      </li>
+                  <li>
+        <button class="js_accordion_open2">町でまなぶ</button>
+        <div class="body js_hide">
+          <div class="inner">
+                                    <a href="/portal/manabu/panel/42">幼児教育機関一覧</a>
+                        <a href="/portal/manabu/panel/43">東川町の小学校・児童施設一覧</a>
+                        <a href="/portal/manabu/panel/44">東川町の中学校・高校・公設塾・養護学校・専門学校一覧</a>
+                        <a href="/portal/manabu/panel/45">幼児センター「ももんがの家」</a>
+                        <a href="/portal/manabu/panel/46">キトウシこどもの森（キトキト）</a>
+                        <a href="/portal/manabu/panel/193">こころむすび保育園</a>
+                        <a href="/portal/manabu/panel/47">東川こまくさ保育園</a>
+                        <a href="/portal/manabu/panel/157">小規模保育園　東川くるみの木</a>
+                        <a href="/portal/manabu/panel/48">東川町立 東川小学校</a>
+                        <a href="/portal/manabu/panel/49">東川町立 東川第一小学校</a>
+                        <a href="/portal/manabu/panel/50">東川町立 東川第二小学校</a>
+                        <a href="/portal/manabu/panel/51">東川町立 東川第三小学校</a>
+                        <a href="/portal/manabu/panel/52">学童保育センター</a>
+                        <a href="/portal/manabu/panel/53">東川わくわくプレイス</a>
+                        <a href="/portal/manabu/panel/54">東川町地域交流センター「ゆめりん」</a>
+                        <a href="/portal/manabu/panel/55">東川町立 東川中学校</a>
+                        <a href="/portal/manabu/panel/56">北海道東川高校</a>
+                        <a href="/portal/manabu/panel/121">公設塾「学び舎ひがしかわ」</a>
+                        <a href="/portal/manabu/panel/57">北海道東川養護学校</a>
+                        <a href="/portal/manabu/panel/58">東川町立 東川日本語学校</a>
+                        <a href="/portal/manabu/panel/59">学校法人北工学園 東川国際文化福祉専門学校</a>
+                        <a href="/portal/manabu/panel/149">教育支援室「はぁとるぅむ」</a>
+                      </div>
+        </div>
+      </li>
+                  <li>
+        <button class="js_accordion_open2">くらしのガイド</button>
+        <div class="body js_hide">
+          <div class="inner">
+                                    <a href="/portal/kurashi/panel/148">助成・支援制度（一般向け）（３：給排水関係の助成・支援制度）</a>
+                        <a href="/portal/kurashi/panel/119">くらしにちょっと便利な東川町公式アプリ</a>
+                        <a href="/portal/kurashi/panel/66">広報ひがしかわ</a>
+                        <a href="/portal/kurashi/panel/102">くらしの便利帳</a>
+                        <a href="/portal/kurashi/panel/60">緊急時等の連絡先</a>
+                        <a href="/portal/kurashi/panel/67">町内郵便番号</a>
+                        <a href="/portal/kurashi/panel/107">住民登録</a>
+                        <a href="/portal/kurashi/panel/73">印鑑登録</a>
+                        <a href="/portal/kurashi/panel/103">戸籍</a>
+                        <a href="/portal/kurashi/panel/74">税金</a>
+                        <a href="/portal/kurashi/panel/79">国民年金</a>
+                        <a href="/portal/kurashi/panel/69">旅券（パスポート）</a>
+                        <a href="/portal/kurashi/panel/72">マイナンバー制度</a>
+                        <a href="/portal/kurashi/panel/159">子どものために（預ける・学ぶ）</a>
+                        <a href="/portal/kurashi/panel/75">子どものために（支援制度）</a>
+                        <a href="/portal/kurashi/panel/80">お年寄りのために</a>
+                        <a href="/portal/kurashi/panel/91">心身に障がいを持つ方のために</a>
+                        <a href="/portal/kurashi/panel/92">生活の支援</a>
+                        <a href="/portal/kurashi/panel/93">健康に関すること</a>
+                        <a href="/portal/kurashi/panel/94">国民健康保険制度</a>
+                        <a href="/portal/kurashi/panel/95">後期高齢者医療制度</a>
+                        <a href="/portal/kurashi/panel/96">介護保険制度</a>
+                        <a href="/portal/kurashi/panel/84">医療機関</a>
+                        <a href="/portal/kurashi/panel/97">ゴミ・リサイクル</a>
+                        <a href="/portal/kurashi/panel/87">住環境の整備（公営住宅・住宅建築）</a>
+                        <a href="/portal/kurashi/panel/98">環境衛生（下水道・浄化槽・ペット・墓地）</a>
+                        <a href="/portal/kurashi/panel/99">道路・河川・土地利用</a>
+                        <a href="/portal/kurashi/panel/179">乗合バスしずくらいん</a>
+                        <a href="/portal/kurashi/panel/86">除雪・排雪</a>
+                        <a href="/portal/kurashi/panel/82">学ぶ・楽しむ</a>
+                        <a href="/portal/kurashi/panel/100">助成・支援制度</a>
+                        <a href="/portal/kurashi/panel/83">みんなの施設（文化施設・スポーツ施設）</a>
+                        <a href="/portal/kurashi/panel/88">みんなの施設（その他の施設・まちの公園）</a>
+                        <a href="/portal/kurashi/panel/68">災害対策</a>
+                        <a href="/portal/kurashi/panel/76">火災・救急</a>
+                        <a href="/portal/kurashi/panel/167">相談窓口</a>
+                        <a href="/portal/kurashi/panel/78">リンク集</a>
+                      </div>
+        </div>
+      </li>
+                  <li>
+        <button class="js_accordion_open2">東川らしさ</button>
+        <div class="body js_hide">
+          <div class="inner">
+                                    <a href="/portal/rashisa/panel/184">#15　予約型乗合バス「しずくらいん」</a>
+                        <a href="/portal/rashisa/panel/183">#14　東川町公設塾「学び舎ひがしかわ」</a>
+                        <a href="/portal/rashisa/panel/182">#13　東川町文化ギャラリー</a>
+                        <a href="/portal/rashisa/panel/170">#12　日本一健康なまちづくり</a>
+                        <a href="/portal/rashisa/panel/169">#11　せんとぴゅあ</a>
+                        <a href="/portal/rashisa/panel/168">#10　織田コレクション</a>
+                        <a href="/portal/rashisa/panel/152">#09　東川小学校</a>
+                        <a href="/portal/rashisa/panel/151">#08　東川町立東川日本語学校</a>
+                        <a href="/portal/rashisa/panel/150">#07　東川町国際写真フェスティバル</a>
+                        <a href="/portal/rashisa/panel/144">#06　みずとくらす農業</a>
+                        <a href="/portal/rashisa/panel/143">#05　まいにちが、天然水</a>
+                        <a href="/portal/rashisa/panel/142">#04　写真甲子園</a>
+                        <a href="/portal/rashisa/panel/110">#03 「君の椅子」プロジェクト</a>
+                        <a href="/portal/rashisa/panel/109">#02　家具の町</a>
+                        <a href="/portal/rashisa/panel/108">#01　適疎なまちづくり</a>
+                      </div>
+        </div>
+      </li>
+                </ul>
+  </aside>
+</section>
+
+
+    </main>
+    <footer class="ly_footer" id="js_fixedFooter">
+      <div class="ly_footer_inner lg_pt38 lg_pb97 sm_pt28 sm_pb40">
+        <div class="bl_snsBox">
+          <a href="https://www.facebook.com/higashikawa.hokkaido" target="_blank" rel="noopener">
+            <img src="/assets/images/portal/icon_facebook.svg" alt="Facebook">
+          </a>
+          <a href="https://www.instagram.com/higashikawa.insta/" target="_blank" rel="noopener">
+            <img src="/assets/images/portal/icon_instagram.svg" alt="Instagram">
+          </a>
+          <a href="https://www.youtube.com/channel/UCrt9whvvry_2-zMjF4NznvA" target="_blank" rel="noopener">
+            <img src="/assets/images/portal/icon_youtube.svg" alt="YouTube">
+          </a>
+        </div>
+        <div class="menu">
+          <a href="/portal/machi/panel/4">アクセス</a>
+          <a href="/portal/contact">ご意見・お問い合わせ</a>
+          <a href="/portal/sitemap">サイトマップ</a>
+          <a href="/portal/privacy-policy">プライバシーポリシー</a>
+        </div>
+        <div class="bl_catch">
+          <img src="/assets/images/portal/catchcopy.svg" alt="HIGASHIKAWA THE TOWN OF PHOTOGRAPHY">
+        </div>
+        <div class="bl_copyright">
+          <div>
+            〒071-1492 北海道上川郡東川町東町1丁目16番1号　東川町役場<br>
+            TEL:0166(82)2111(代)　FAX:0166(82)3644<br>
+            Copyright(C)<br class="sm_only">Photo town HIGASHIKAWA All Rights Reserved.
+          </div>
+          <a href="/" rel="noopener">
+            <img src="/assets/images/portal/higashikawa_logo.svg" alt="北海道東川町ー写真の町ー写真文化首都">
+          </a>
+        </div>
+        <div class="un_toTop" id="js_toTop">
+          <a href="#">
+            <img src="/assets/images/portal/toTop.svg" alt="ページトップへ">
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- /#wrapper -->
+<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=38013270" async></script></body>
+
+</html>

@@ -1,0 +1,169 @@
+metadata:
+  city: takaoka
+  course: "2"
+  course_name_ja: 平米の一部・中田 (燃やせるごみ 月・木、燃やせないごみ 第1・3木曜日)
+  areas:
+    - name: 葦附
+      yomi: あしつき
+      machiaza_id: 162027-0004000
+    - name: あわら町
+      yomi: あわらまち
+      machiaza_id: 162027-0008000
+    - name: 今泉
+      yomi: いまいずみ
+      machiaza_id: 162027-0022000
+    - name: 今泉新
+      yomi: いまいずみしん
+      machiaza_id: 162027-0023000
+    - name: 大手町（平米地区）
+      yomi: おおてまち
+      machiaza_id: 162027-0034000
+    - name: 片原中島町
+      yomi: かたはらなかじままち
+      machiaza_id: 162027-0045000
+    - name: 片原町
+      yomi: かたはらまち
+      machiaza_id: 162027-0046000
+    - name: 片原横町
+      yomi: かたはらよこまち
+      machiaza_id: 162027-0047000
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 上麻生
+      yomi: かみあそ
+      machiaza_id: 162027-0051000
+    - name: 木舟町
+      yomi: きふねまち
+      machiaza_id: 162027-0071000
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 源平町
+      yomi: げんぺいちょう
+      machiaza_id: 162027-0078000
+    - name: 小泉新
+      yomi: こいずみしん
+      machiaza_id: 162027-0079000
+    - name: 小馬出町
+      yomi: こんまだしまち
+      machiaza_id: 162027-0085000
+    - name: 坂下町
+      yomi: さかしたまち
+      machiaza_id: 162027-0089000
+    - name: 山下
+      yomi: さんか
+      machiaza_id: 162027-0094000
+    - name: 三番町
+      yomi: さんばんまち
+      machiaza_id: 162027-0096000
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 島新
+      yomi: しましん
+      machiaza_id: 162027-0101000
+    - name: 下麻生
+      yomi: しもあそ
+      machiaza_id: 162027-0103000
+    - name: 下麻生伸町一区
+      yomi: しもあそうしんまち1く
+    - name: 下麻生伸町二区
+      yomi: しもあそうしんまち2く
+    - name: 下麻生伸町三区
+      yomi: しもあそうしんまち3く
+    - name: 下麻生伸町四区
+      yomi: しもあそうしんまち4く
+    - name: 下代
+      yomi: しもだい
+    - name: 下山田
+      yomi: しもやまだ
+      machiaza_id: 162027-0110000
+    - name: 高片原町
+      yomi: たかかたはらまち
+    - name: 滝
+      yomi: たき
+      machiaza_id: 162027-0137000
+    - name: 滝新
+      yomi: たきしん
+      machiaza_id: 162027-0138000
+    - name: 常国
+      yomi: つねくに
+      machiaza_id: 162027-0147000
+    - name: 中田
+      yomi: なかだ
+      machiaza_id: 162027-0193000
+    - name: 中田反保島
+      yomi: なかだたんぼじま
+    - name: 中田中町
+      yomi: なかだなかまち
+    - name: 中田西中町
+      yomi: なかだにしなかまち
+    - name: 中田西町
+      yomi: なかだにしまち
+    - name: 中田東町
+      yomi: なかだひがしまち
+    - name: 中田本町
+      yomi: なかだほんまち
+    - name: 中田南町
+      yomi: なかだみなみまち
+    - name: 東保
+      yomi: ひがしぼ
+      machiaza_id: 162027-0359000
+    - name: 東保新
+      yomi: ひがしぼしん
+      machiaza_id: 162027-0224000
+    - name: 平米町
+      yomi: ひらまいちょう
+      machiaza_id: 162027-0328000
+    - name: 広小路
+      yomi: ひろこうじ
+      machiaza_id: 162027-0228000
+    - name: 堀上町
+      yomi: ほりかみちょう
+      machiaza_id: 162027-0295000
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 本町
+      yomi: ほんまち
+      machiaza_id: 162027-0327000
+    - name: 本丸町
+      yomi: ほんまるまち
+      machiaza_id: 162027-0298000
+    - name: 丸の内
+      yomi: まるのうち
+      machiaza_id: 162027-0299000
+    - name: 元町
+      yomi: もとまち
+      machiaza_id: 162027-0353000
+    - name: 若杉
+      yomi: わかすぎ
+      machiaza_id: 162027-0322000
+    - name: 中田十軒町
+    - name: 中田宮町
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 2026年4月〜2027年3月
+    source_url: https://www.city.takaoka.toyama.jp/material/files/group/25/2026getsumoku.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高岡市「ごみの収集カレンダー」2026年4月〜2027年3月の PDF 2 本 (燃やせるごみ月・木 / 火・金)。数字がアウトライン図形のため、字の形を目で数字を付けた見本と比べて読む。日付から決めた規則が町名別のごみ出しカレンダー (HTML) の曜日と一致することを全コースで確かめ、expandRange 再展開で全365日を自己照合。PDF を目で読んだマスと照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
+  - date: 2026-12-31
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
+  - date: 2027-01-11
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
+  - date: 2027-02-11
+    cancelled: true
+    note: 表で「−」(この回は収集しない)

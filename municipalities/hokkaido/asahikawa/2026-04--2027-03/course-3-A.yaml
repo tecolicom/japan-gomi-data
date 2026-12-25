@@ -1,0 +1,125 @@
+# 旭川市 パターン3-A。tools/pdf-extractor/asahikawa/build.mjs が生成する (手で編集しない)。
+# 地域とパターンの対応は市のページ https://www.city.asahikawa.hokkaido.jp/kurashi/271/272/273/p005710.html の表による。「の一部」の地域の境は表に書かれていない (市はクリーンセンターへの問い合わせを案内している)。
+# 紙パックは「缶・びん・家庭金物・紙パック」の日に出すが、語彙 (紙 = paper) が紙製容器包装・段ボールの日と重なるので規則に入れていない (taxonomy.yaml の groups に記録)。
+metadata:
+  city: asahikawa
+  course: 3-A
+  course_name_ja: パターン3-A
+  areas:
+    - name: 工業団地
+    - name: 東光各条の5丁目から10丁目
+    - name: 東旭川北の各条
+    - name: 東旭川南の各条
+    - name: 東旭川町上兵村の一部
+      note: 同じ名前の地域がパターン6にもある。境は市の表に書かれていない (クリーンセンターに確認)
+    - name: 東旭川町下兵村の一部
+      note: 同じ名前の地域がパターン6にもある。境は市の表に書かれていない (クリーンセンターに確認)
+    - name: 東旭川町共栄の一部
+      note: 同じ名前の地域がパターン6にもある。境は市の表に書かれていない (クリーンセンターに確認)
+    - name: 東旭川町日の出の一部
+      note: 同じ名前の地域がパターン6 (表記は「東旭川町日ノ出の一部」)にもある。境は市の表に書かれていない (クリーンセンターに確認)
+    - name: 豊岡各条の5丁目から11丁目（豊岡9条5丁目の一部除く）
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ分別収集カレンダー
+    source_url: https://www.city.asahikawa.hokkaido.jp/kurashi/271/272/273/p005710_d/fil/3-A_t.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (旭川市「令和8年度 家庭ごみ分別収集カレンダー」A2 年間版 PDF のマスの塗り色を読み、expandRange 再展開で全 365 日を自己照合。市街地区 8 パターンは A4 月別版 PDF (別ファイル) を画像にした画素の色と全日照合。全 11 パターンで凡例の収集曜日 (目視) と照合。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-04-14
+      - 2026-04-28
+      - 2026-05-12
+      - 2026-05-26
+      - 2026-06-09
+      - 2026-06-23
+      - 2026-07-07
+      - 2026-07-21
+      - 2026-08-04
+      - 2026-08-18
+      - 2026-09-01
+      - 2026-09-15
+      - 2026-09-29
+      - 2026-10-13
+      - 2026-10-27
+      - 2026-11-10
+      - 2026-11-24
+      - 2026-12-08
+      - 2026-12-22
+      - 2027-01-05
+      - 2027-01-19
+      - 2027-02-02
+      - 2027-02-16
+      - 2027-03-02
+      - 2027-03-16
+      - 2027-03-30
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+  - category: spray_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: plastic
+    pattern: weekly
+    days: &a2
+      - FR
+  - category: pet_bottle
+    pattern: weekly
+    days: *a2
+  - category: beverage_can
+    pattern: weekly
+    days: &a3
+      - WE
+  - category: glass_bottle
+    pattern: weekly
+    days: *a3
+  - category: metal
+    pattern: weekly
+    days: *a3
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-07
+      - 2026-04-21
+      - 2026-05-05
+      - 2026-05-19
+      - 2026-06-02
+      - 2026-06-16
+      - 2026-06-30
+      - 2026-07-14
+      - 2026-07-28
+      - 2026-08-11
+      - 2026-08-25
+      - 2026-09-08
+      - 2026-09-22
+      - 2026-10-06
+      - 2026-10-20
+      - 2026-11-03
+      - 2026-11-17
+      - 2026-12-01
+      - 2026-12-15
+      - 2026-12-29
+      - 2027-01-12
+      - 2027-01-26
+      - 2027-02-09
+      - 2027-02-23
+      - 2027-03-09
+      - 2027-03-23
+overrides:
+  - date: 2026-12-30
+    cancelled: true
+    note: 年末年始の休み (カレンダーのマスが白い)
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み (カレンダーのマスが白い)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (カレンダーのマスが白い)

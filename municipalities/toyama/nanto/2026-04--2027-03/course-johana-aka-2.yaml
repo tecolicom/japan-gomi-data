@@ -1,0 +1,136 @@
+metadata:
+  city: nanto
+  course: johana-aka-2
+  course_name_ja: 城端 赤コース・不2/資2
+  areas:
+    - name: 金戸（団地除く）
+      yomi: かねと
+      machiaza_id: 162108-0063000
+      note: 城端地域
+    - name: 野下
+      note: 城端地域
+    - name: 西上（本通り除く・南）
+      note: 城端地域
+    - name: 西新田
+      note: 城端地域
+    - name: 栄町
+      note: 城端地域
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ収集カレンダー
+    source_url: https://www.city.nanto.toyama.jp/material/files/group/12/jyouhana2026.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の文字と塗りつぶしの色を座標で読み、規則と overrides の再展開が全 365 日で一致することを build で確かめた。燃えるごみの色と曜日の食い違いは収集休みと★注記で全件説明がつく。PDF の目視との照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-07-31
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-07-31
+    category: pet_bottle
+    note: カレンダー実日付
+  - date: 2026-07-31
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-07-31
+    category: beverage_can
+    note: カレンダー実日付
+  - date: 2026-07-31
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-08-07
+    category: non_burnable
+    note: カレンダー実日付
+  - date: 2026-08-14
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-08
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-08
+    category: pet_bottle
+    note: カレンダー実日付
+  - date: 2027-01-08
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-08
+    category: beverage_can
+    note: カレンダー実日付
+  - date: 2027-01-08
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-15
+    category: non_burnable
+    note: カレンダー実日付
+  - date: 2027-01-22
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-22
+    category: pet_bottle
+    note: カレンダー実日付
+  - date: 2027-01-22
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-22
+    category: beverage_can
+    note: カレンダー実日付
+  - date: 2027-01-22
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-29
+    category: non_burnable
+    note: カレンダー実日付
