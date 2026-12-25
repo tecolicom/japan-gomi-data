@@ -1,0 +1,114 @@
+metadata:
+  city: matsuyama
+  course: "13"
+  course_name_ja: 垣生地区
+  areas:
+    - name: 西垣生町
+      yomi: にしはぶまち
+      machiaza_id: 382019-0233000
+    - name: 東垣生町
+      yomi: ひがしはぶまち
+      machiaza_id: 382019-0255000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026habu.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: weekly
+    days:
+      - TH
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-06
+      - 2026-04-20
+      - 2026-05-04
+      - 2026-05-18
+      - 2026-06-01
+      - 2026-06-15
+      - 2026-06-29
+      - 2026-07-13
+      - 2026-07-27
+      - 2026-08-10
+      - 2026-08-24
+      - 2026-09-07
+      - 2026-09-21
+      - 2026-10-05
+      - 2026-10-19
+      - 2026-11-02
+      - 2026-11-16
+      - 2026-11-30
+      - 2026-12-14
+      - 2026-12-28
+      - 2027-01-11
+      - 2027-01-25
+      - 2027-02-08
+      - 2027-02-22
+      - 2027-03-08
+      - 2027-03-22
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-13
+      - 2026-04-27
+      - 2026-05-11
+      - 2026-05-25
+      - 2026-06-08
+      - 2026-06-22
+      - 2026-07-06
+      - 2026-07-20
+      - 2026-08-03
+      - 2026-08-17
+      - 2026-08-31
+      - 2026-09-14
+      - 2026-09-28
+      - 2026-10-12
+      - 2026-10-26
+      - 2026-11-09
+      - 2026-11-23
+      - 2026-12-07
+      - 2026-12-21
+      - 2027-01-04
+      - 2027-01-18
+      - 2027-02-01
+      - 2027-02-15
+      - 2027-03-01
+      - 2027-03-15
+      - 2027-03-29
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-05-13
+      - 2026-08-12
+      - 2026-11-11
+      - 2027-02-10
+overrides:
+  - date: 2026-10-07
+    cancelled: true
+    note: 松山地域の秋祭りのため収集なし (カレンダーの書き込み「10月7日は ごみ収集はありません」)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止

@@ -1,0 +1,210 @@
+metadata:
+  city: matsuyama
+  course: "5"
+  course_name_ja: 雄郡地区
+  areas:
+    - name: 生石町（雄郡地区）
+      yomi: いくしまち
+      machiaza_id: 382019-0017000
+      note: 生石町は新玉地区・雄郡地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 泉町
+      yomi: いずみまち
+      machiaza_id: 382019-0021000
+    - name: 永代町
+      yomi: えいだいまち
+      machiaza_id: 382019-0047000
+    - name: 小栗1丁目
+      yomi: おぐり
+      machiaza_id: 382019-0060001
+    - name: 小栗2丁目
+      yomi: おぐり
+      machiaza_id: 382019-0060002
+    - name: 小栗3丁目
+      yomi: おぐり
+      machiaza_id: 382019-0060003
+    - name: 小栗4丁目
+      yomi: おぐり
+      machiaza_id: 382019-0060004
+    - name: 小栗5丁目
+      yomi: おぐり
+      machiaza_id: 382019-0060005
+    - name: 小栗6丁目（雄郡地区）
+      yomi: おぐり
+      machiaza_id: 382019-0060006
+      note: 小栗6丁目は雄郡地区・石井西地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 小栗7丁目
+      yomi: おぐり
+      machiaza_id: 382019-0060007
+    - name: 小栗町
+      yomi: おぐりまち
+      machiaza_id: 382019-0061000
+    - name: 春日町
+      yomi: かすがまち
+      machiaza_id: 382019-0068000
+    - name: 北藤原町
+      yomi: きたふじわらまち
+      machiaza_id: 382019-0098000
+    - name: 空港通1丁目
+      yomi: くうこうどおり
+      machiaza_id: 382019-0106001
+    - name: 空港通2丁目
+      yomi: くうこうどおり
+      machiaza_id: 382019-0106002
+    - name: 末広町
+      yomi: すえひろまち
+      machiaza_id: 382019-0155000
+    - name: 竹原2丁目
+      yomi: たけわら
+      machiaza_id: 382019-0175002
+    - name: 竹原3丁目
+      yomi: たけわら
+      machiaza_id: 382019-0175003
+    - name: 竹原4丁目
+      yomi: たけわら
+      machiaza_id: 382019-0175004
+    - name: 竹原町
+      yomi: たけわらまち
+      machiaza_id: 382019-0177000
+    - name: 竹原町1丁目
+      yomi: たけわらまち
+      machiaza_id: 382019-0177001
+    - name: 土居田町
+      yomi: どいだまち
+      machiaza_id: 382019-0195000
+    - name: 土橋町
+      yomi: どばしまち
+      machiaza_id: 382019-0212000
+    - name: 針田町
+      yomi: はりたまち
+      machiaza_id: 382019-0246000
+    - name: 藤原1丁目
+      yomi: ふじわら
+      machiaza_id: 382019-0267001
+    - name: 藤原2丁目
+      yomi: ふじわら
+      machiaza_id: 382019-0267002
+    - name: 藤原町
+      yomi: ふじわらまち
+      machiaza_id: 382019-0268000
+    - name: 保免中1丁目（雄郡地区）
+      yomi: ほうめんなか
+      machiaza_id: 382019-0284001
+      note: 保免中1丁目は雄郡地区・余土地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 真砂町
+      yomi: まさごちょう
+      machiaza_id: 382019-0294000
+    - name: 室町
+      yomi: むろまち
+      machiaza_id: 382019-0332000
+    - name: 室町1丁目
+      yomi: むろまち
+      machiaza_id: 382019-0332001
+    - name: 室町2丁目
+      yomi: むろまち
+      machiaza_id: 382019-0332002
+    - name: 雄郡1丁目
+      yomi: ゆうぐん
+      machiaza_id: 382019-0346001
+    - name: 雄郡2丁目
+      yomi: ゆうぐん
+      machiaza_id: 382019-0346002
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026yugun.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - FR
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-07
+      - 2026-04-21
+      - 2026-05-05
+      - 2026-05-19
+      - 2026-06-02
+      - 2026-06-16
+      - 2026-06-30
+      - 2026-07-14
+      - 2026-07-28
+      - 2026-08-11
+      - 2026-08-25
+      - 2026-09-08
+      - 2026-09-22
+      - 2026-10-06
+      - 2026-10-20
+      - 2026-11-03
+      - 2026-11-17
+      - 2026-12-01
+      - 2026-12-15
+      - 2026-12-29
+      - 2027-01-12
+      - 2027-01-26
+      - 2027-02-09
+      - 2027-02-23
+      - 2027-03-09
+      - 2027-03-23
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-14
+      - 2026-04-28
+      - 2026-05-12
+      - 2026-05-26
+      - 2026-06-09
+      - 2026-06-23
+      - 2026-07-07
+      - 2026-07-21
+      - 2026-08-04
+      - 2026-08-18
+      - 2026-09-01
+      - 2026-09-15
+      - 2026-09-29
+      - 2026-10-13
+      - 2026-10-27
+      - 2026-11-10
+      - 2026-11-24
+      - 2026-12-08
+      - 2026-12-22
+      - 2027-01-05
+      - 2027-01-19
+      - 2027-02-02
+      - 2027-02-16
+      - 2027-03-02
+      - 2027-03-16
+      - 2027-03-30
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-06-03
+      - 2026-09-02
+      - 2026-12-02
+      - 2027-03-03
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止

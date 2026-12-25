@@ -1,0 +1,85 @@
+metadata:
+  city: namerikawa
+  course: yama
+  course_name_ja: 山加積地区
+  areas:
+    - name: 小森
+      yomi: こもり
+    - name: 田林
+      yomi: たばやし
+    - name: 東福寺
+      yomi: とうふくじ
+    - name: 東福寺野
+      yomi: とうふくじの
+    - name: 本江
+      yomi: ほんごう
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度 ごみ収集カレンダー
+    source_url: https://www.city.namerikawa.toyama.jp/material/files/group/10/2026_yama.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (規則は PDF の見出しの収集区分表、休みは月の下の赤い注記の書き写しから作り、暦の画像の札と「収集しません」の印を色で読んだものと 365 日すべて一致することを確かめた。各地区 1 か月を目で読んだ見本とも一致。町内会は市の地区の対応表と照合。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「5月4日の可燃ごみは休みます。」)
+  - date: 2026-12-31
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「12月31日の可燃ごみは休みます。」)
+  - date: 2027-01-01
+    cancelled: true
+    note: 資源1は休み (カレンダーの注記「1月1日の資源ごみ1は休みます。」)
