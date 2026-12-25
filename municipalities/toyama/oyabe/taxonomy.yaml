@@ -1,0 +1,50 @@
+# 小矢部市。分別ガイドブック (research/gaido0312.pdf) 2 ページ「家庭ごみの出し方ルール」の区分を正典語彙へ割り当てる (語彙追加なし)。
+#  可燃ごみ = burnable (地区ごとに週 2 回。月・木 / 火・金)
+#  カレンダー下の表「不燃・資源・有害ごみの収集日」(地区ごとに月 1 回の土曜日) に出すもの:
+#   不燃ごみ 金属 = metal / ガラス・その他 = non_burnable
+#   資源ごみ プラスチック資源 = plastic / 紙製容器包装・紙パック = paper / 缶 (飲料缶) = beverage_can / びん類 = glass_bottle / ペットボトル = pet_bottle
+#   有害ごみ = hazardous (ガイドブックはスプレー缶・カセットボンベも有害ごみに入れているので spray_can は立てない)
+#  段ボール・新聞・雑誌は持ち込みか集団回収、埋立ごみは不燃物処理場への持ち込み (有料) で、収集日が無いので収録しない。
+#  令和7年10月から、プラスチック製容器包装と不燃ごみのプラスチック類を「プラスチック資源」として一緒に収集する (市のページ)。
+categories:
+  - burnable
+  - metal
+  - non_burnable
+  - plastic
+  - paper
+  - beverage_can
+  - glass_bottle
+  - pet_bottle
+  - hazardous
+overrides:
+  burnable:
+    label: 可燃ごみ
+    short: 可燃
+  metal:
+    label: 金属（不燃ごみ）
+    short: 金属
+  non_burnable:
+    label: ガラス・その他（不燃ごみ）
+    short: ガラス他
+  plastic:
+    label: プラスチック資源
+    short: プラ
+  paper:
+    label: 紙製容器包装・紙パック
+    short: 紙容器
+  beverage_can:
+    label: 缶（飲料缶）
+    short: 缶
+  glass_bottle:
+    label: びん類
+    short: びん
+  hazardous:
+    label: 有害ごみ（スプレー缶・電池・蛍光灯など）
+    short: 有害
+groups:
+  - label: 不燃ごみ
+    members: [metal, non_burnable]
+    note: 地区ごとの第n土曜日に、月 1 回。資源ごみ・有害ごみと同じ日
+  - label: 資源ごみ
+    members: [plastic, paper, beverage_can, glass_bottle, pet_bottle]
+    note: 地区ごとの第n土曜日に、月 1 回。不燃ごみ・有害ごみと同じ日

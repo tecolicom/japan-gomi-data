@@ -28,25 +28,18 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
 - **shinagawa** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 令和9年版ごみ・リサイクルカレンダー → https://www.city.shinagawa.tokyo.jp/PC/kurashi/gomi/1009407/1003963/1003949.html
 
-## 確認できず — 要点検
-
-ページが取れない。移転・削除の可能性があるので**未公開と混同しない**。 (1 自治体)
-
-- **yokoze-town** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
-  - HTTP 403 — https://www.town.yokoze.saitama.jp/kurashi/gomi-recycle/1042
-
 ## 監視先がページでない — 要設定
 
 監視先が CSV / PDF / テキスト等でリンクを持たないため、次の版が出ても検出できない。survey.yaml の `schedule_url` を、そのファイルが置かれている**案内ページ**に直すこと。 (2 自治体)
 
+- **minano-town** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
+  - リンク無し — https://www.town.minano.saitama.jp/section/seikatu/265/
 - **tokyo-ota** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - リンク無し — https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_shigengomiyoubi.xlsx
-- **tsurugashima** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
-  - リンク無し — https://www.city.tsurugashima.lg.jp/kurashi-tetsuduki/gomi-recycle/bunbetsu-calendar/
 
 ## 未検出
 
-次の版はまだ見当たらない。 (40 自治体)
+次の版はまだ見当たらない。 (42 自治体)
 
 - **arakawa** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.city.arakawa.tokyo.jp/portal/gomi/index.html
@@ -86,8 +79,6 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
   - 探した年: 2027 / 令和9 — https://www.city.kurashiki.okayama.jp/kurashi/kankyo/1003645/1013690/1003647/1003660.html
 - **minakami-town** (gunma) — 収録 `2026-10--2027-03` (2027-03 末) / 現行 令和8年度後期
   - 探した年: 2027 / 令和9 — https://www.town.minakami.gunma.jp/life/09sumai/gomi/2017-0117-1345-71.html
-- **minano-town** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
-  - 探した年: 2027 / 令和9 — https://www.town.minano.saitama.jp/section/seikatu/265/
 - **mitaka** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.city.mitaka.lg.jp/c_categories/index01004001001.html
 - **moroyama-town** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
@@ -112,6 +103,8 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
   - 探した年: 2027 / 令和9 — https://www.city.ome.tokyo.jp/soshiki/23/1182.html
 - **sabae** (fukui) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.city.sabae.fukui.jp/kurashi_tetsuduki/gomi_risaikuru/kateigomi/index.html
+- **sagamihara** (kanagawa) — 収録 `2026-10--2027-03` (2027-03 末) / 現行 令和8年10月1日からの収集曜日
+  - 探した年: 2027 / 令和9 — https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/recycle/1026493/katei/1008306.html
 - **sakata** (yamagata) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度ごみカレンダー
   - 探した年: 2027 / 令和9 — https://www.city.sakata.lg.jp/kurashi/gomi/gomical/kensaku/index.html
 - **suginami** (tokyo) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
@@ -126,6 +119,10 @@ git 履歴が記録になる (公開時期の実測値がここに貯まる)。
   - 探した年: 2027 / 令和9 — https://www.city.toshima.lg.jp/150/kurashi/gomi/shigen/2303021832.html
 - **toyama** (toyama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.city.toyama.lg.jp/kurashi/gomi/1010228/1010232/index.html
+- **tsurugashima** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
+  - 探した年: 2027 / 令和9 — https://www.city.tsurugashima.lg.jp/kurashi-tetsuduki/gomi-recycle/bunbetsu-calendar/
 - **yokohama** (kanagawa) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
   - 探した年: 2027 / 令和9 — https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/gomi/
+- **yokoze-town** (saitama) — 収録 `2026-04--2027-03` (2027-03 末) / 現行 令和8年度
+  - 探した年: 2027 / 令和9 — https://www.town.yokoze.saitama.jp/kurashi/gomi-recycle/1042
 

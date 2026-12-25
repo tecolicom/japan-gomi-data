@@ -1,0 +1,106 @@
+metadata:
+  city: nanto
+  course: inami-wesa-a
+  course_name_ja: 井波 水・土/A
+  areas:
+    - name: 松島
+      yomi: まつしま
+      machiaza_id: 162108-0244000
+      note: 井波地域
+    - name: 山下
+      yomi: やました
+      machiaza_id: 162108-0261000
+      note: 井波地域
+    - name: 栄町
+      note: 井波地域
+    - name: 栄町住宅
+      note: 井波地域
+    - name: ビレッジハウス井波
+      note: 井波地域
+    - name: 東町
+      note: 井波地域
+    - name: 五領島
+      note: 井波地域
+    - name: 上山見
+      note: 井波地域
+    - name: 山見住宅
+      note: 井波地域
+    - name: 下山見
+      note: 井波地域
+    - name: 京願町
+      note: 井波地域
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ収集カレンダー
+    source_url: https://www.city.nanto.toyama.jp/material/files/group/12/inami2026.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の文字と塗りつぶしの色を座標で読み、規則と overrides の再展開が全 365 日で一致することを build で確かめた。燃えるごみの色と曜日の食い違いは収集休みと★注記で全件説明がつく。PDF の目視との照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+overrides:
+  - date: 2026-05-06
+    category: null
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: non_burnable
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: pet_bottle
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: beverage_can
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: paper
+    note: カレンダー実日付
+  - date: 2027-01-02
+    cancelled: true
+    note: 収集なし

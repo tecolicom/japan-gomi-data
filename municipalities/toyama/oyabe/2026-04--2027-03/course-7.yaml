@@ -1,0 +1,120 @@
+metadata:
+  city: oyabe
+  course: "7"
+  course_name_ja: 北蟹谷・津沢・東蟹谷 (可燃 火・金、不燃・資源・有害 第4土曜日の地区)
+  areas:
+    - name: 津沢
+      yomi: つざわ
+      note: 地区はカレンダーの地区名のまま。どの町 (大字・町内会) がどの地区に入るかはカレンダーに書かれていない
+    - name: 北蟹谷
+      note: 地区はカレンダーの地区名のまま。どの町 (大字・町内会) がどの地区に入るかはカレンダーに書かれていない
+    - name: 東蟹谷
+      note: 地区はカレンダーの地区名のまま。どの町 (大字・町内会) がどの地区に入るかはカレンダーに書かれていない
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 ごみ収集カレンダー (火・金曜日収集地区)
+    source_url: https://www.city.oyabe.toyama.jp/kurashi/1002145/1002146/1002153/1002155.html
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の丸と白抜きの数字の 2 通りで可燃の日を読み、見出しの曜日と「収集しない日」から組み立てた日と全日一致。土曜日の表の日付は列の「第N土曜日」と塗りの凡例で全部確かめた。別のエージェントが画像から読んだ転記 (blind-transcript.json) と全日一致 (verify.mjs)。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: metal
+    pattern: monthly_nth
+    days: &a1
+      - SA
+    occurrences: &a2
+      - 4
+  - category: non_burnable
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: plastic
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: paper
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: beverage_can
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: pet_bottle
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: hazardous
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+overrides:
+  - date: 2026-08-22
+    cancelled: true
+    note: この月は第5土曜日に収集
+  - date: 2026-08-29
+    category: metal
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2026-08-29
+    category: non_burnable
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2026-08-29
+    category: plastic
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2026-08-29
+    category: paper
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2026-08-29
+    category: beverage_can
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2026-08-29
+    category: glass_bottle
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2026-08-29
+    category: pet_bottle
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2026-08-29
+    category: hazardous
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集しない日 (カレンダーの記載)
+  - date: 2027-01-23
+    cancelled: true
+    note: この月は第5土曜日に収集
+  - date: 2027-01-30
+    category: metal
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2027-01-30
+    category: non_burnable
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2027-01-30
+    category: plastic
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2027-01-30
+    category: paper
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2027-01-30
+    category: beverage_can
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2027-01-30
+    category: glass_bottle
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2027-01-30
+    category: pet_bottle
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2027-01-30
+    category: hazardous
+    note: この月は第5土曜日 (カレンダーの表で色を付けた日)
+  - date: 2027-02-23
+    cancelled: true
+    note: 収集しない日 (カレンダーの記載)
