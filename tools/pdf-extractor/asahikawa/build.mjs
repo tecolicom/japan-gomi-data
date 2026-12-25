@@ -74,12 +74,14 @@ for (const x of EXTRA_AREAS) {
   }
   areaRows.push({ name: x.name, pattern: x.pattern, extraNote: x.note });
 }
-// 同じ名前の地域が 2 つのパターンに載っている (「の一部」の地域)。境は表に無いので、どちらにも載せて note を付ける。
+// 同じ名前の地域が 2 つのパターンに載っている (「の一部」の地域)。境は表に無いので、どちらにも載せて note を付け、
+// 名前に曜日を添える (4 で。市の資料で違うのは曜日だけなので)。
 // 表の中で書き方が揺れている組 (「日の出」と「日ノ出」、「東鷹栖の各条」と「東鷹栖各条」) も同じ名前とみる
 const sameName = (s) => s.replace(/ノ/g, 'の').replace(/の/g, '');
 for (const r of areaRows) {
-  const others = areaRows.filter((x) => sameName(x.name) === sameName(r.name) && x.pattern !== r.pattern)
-    .map((x) => (x.name === r.name ? `パターン${x.pattern}` : `パターン${x.pattern} (表記は「${x.name}」)`));
+  const twins = areaRows.filter((x) => sameName(x.name) === sameName(r.name) && x.pattern !== r.pattern);
+  r.twins = twins.map((x) => x.pattern);
+  const others = twins.map((x) => (x.name === r.name ? `パターン${x.pattern}` : `パターン${x.pattern} (表記は「${x.name}」)`));
   const notes = [];
   if (r.extraNote) notes.push(r.extraNote);
   if (others.length) notes.push(`同じ名前の地域が${others.join('・')}にもある。境は市の表に書かれていない (クリーンセンターに確認)`);
@@ -89,8 +91,9 @@ const abr = JSON.parse(readFileSync(join(CACHE, 'abr-town.json'), 'utf8')).towns
 const z2h = (s) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
 // 地域名が ABR の町字 (大字・町) とちょうど同じ名前のときだけ読みを付ける。
 // 町字 ID は、その名前の下に「N条」で分かれた町字が無いとき (名前が町字の範囲と一致するとき) だけ付ける
-function areaOf({ name, note }) {
-  const out = { name };
+function areaOf({ name, note, pattern, twins }) {
+  const w = weekdayLabel(pattern, twins);
+  const out = { name: w ? `${name}（${w.label}）` : name };
   const hits = abr.filter((t) => z2h(t.oaza) === name);
   if (hits.length) {
     const kana = [...new Set(hits.map((t) => t.kana).filter(Boolean))];
@@ -101,8 +104,23 @@ function areaOf({ name, note }) {
       out.machiaza_id = ids.length === 1 ? ids[0] : ids;
     }
   }
-  if (note) out.note = note;
+  if (note) out.note = w ? `かっこの中は${w.what}の曜日。${note}` : note;
   return out;
+}
+// 同じ名前の地域があるときに名前へ添える曜日。燃やせるごみの曜日が違えばそれを、同じならプラスチックの曜日を使う
+const DAY = { SU: '日', MO: '月', TU: '火', WE: '水', TH: '木', FR: '金', SA: '土' };
+const rulesOf = new Map(); // パターン → rules (3 で入れる)
+const weeklyOf = (pat, cat) => {
+  const r = rulesOf.get(pat).find((x) => x.category === cat && x.pattern === 'weekly');
+  if (!r) throw new Error(`${pat}: ${cat} が毎週の規則でない`);
+  return r.days.map((d) => DAY[d]).join('・');
+};
+function weekdayLabel(pat, twins) {
+  if (!twins.length) return null;
+  const differs = (cat) => twins.every((t) => weeklyOf(t, cat) !== weeklyOf(pat, cat));
+  if (differs('burnable')) return { label: weeklyOf(pat, 'burnable'), what: '燃やせるごみ' };
+  if (differs('plastic')) return { label: `プラスチック ${weeklyOf(pat, 'plastic')}`, what: 'プラスチック製容器包装・ペットボトル' };
+  throw new Error(`${pat}: 同じ名前の地域を持つ ${twins} と、燃やせるごみでもプラスチックでも曜日が分かれない`);
 }
 const byYomi = (a, b) => {
   const ka = (a.yomi ?? '￿') + '\u0000' + a.name, kb = (b.yomi ?? '￿') + '\u0000' + b.name;
@@ -111,8 +129,7 @@ const byYomi = (a, b) => {
 
 // ── 3. パターンごとに規則へ ──
 const KIND_GROUPS = Object.values(SYMBOLS).filter((c) => c.length > 1);
-const docs = [];
-const summary = [];
+const parts = [];
 for (const pat of PATTERNS) {
   const events = readPattern(pat);
   for (const d of dates) if (!events[d]) throw new Error(`${pat}: ${d} のマスが読めていない`);
@@ -148,6 +165,14 @@ for (const pat of PATTERNS) {
     if (got !== exp) throw new Error(`${pat} 自己照合NG ${d}: got[${got}] exp[${exp}]`);
   }
 
+  rulesOf.set(pat, rules);
+  parts.push({ pat, rules, overrides });
+}
+
+// ── 4. 地域を付けて書き出す (名前に添える曜日は、ほかのパターンの規則も要るので最後に決める) ──
+const docs = [];
+const summary = [];
+for (const { pat, rules, overrides } of parts) {
   const areas = areaRows.filter((r) => r.pattern === pat).map(areaOf).sort(byYomi);
   if (!areas.length) throw new Error(`${pat}: 地域の表にこのパターンの地域が無い`);
   docs.push(courseDoc({

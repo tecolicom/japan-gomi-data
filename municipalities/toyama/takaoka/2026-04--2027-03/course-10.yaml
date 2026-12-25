@@ -23,7 +23,7 @@ metadata:
     - name: 御馬出町
       yomi: おんまだしまち
       machiaza_id: 162027-0043000
-    - name: 片原横町
+    - name: 片原横町（火・金）
       yomi: かたはらよこまち
       machiaza_id: 162027-0047000
       note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
@@ -33,7 +33,7 @@ metadata:
     - name: 上北島
       yomi: かみきたじま
       machiaza_id: 162027-0053000
-    - name: 木舟町
+    - name: 木舟町（火・金）
       yomi: きふねまち
       machiaza_id: 162027-0071000
       note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
@@ -48,7 +48,7 @@ metadata:
       machiaza_id: 162027-0404000
     - name: 三ヶ
       yomi: さんが
-    - name: 三番町
+    - name: 三番町（火・金）
       yomi: さんばんまち
       machiaza_id: 162027-0096000
       note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
@@ -61,7 +61,7 @@ metadata:
     - name: 福田
       yomi: ふくた
       machiaza_id: 162027-0265000
-    - name: 堀上町
+    - name: 堀上町（火・金）
       yomi: ほりかみちょう
       machiaza_id: 162027-0295000
       note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある

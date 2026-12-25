@@ -34,7 +34,7 @@ metadata:
     - name: 京町
       yomi: きょうまち
       machiaza_id: 162027-0073000
-    - name: 熊野町
+    - name: 熊野町（火・金）
       yomi: くまのまち
       machiaza_id: 162027-0075000
       note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある

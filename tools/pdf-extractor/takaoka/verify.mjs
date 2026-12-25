@@ -51,7 +51,11 @@ const pdfRules = (burn, district) => {
 const areas = docs.flatMap((d) => d.metadata.areas.map((a) => ({ a, d, used: 0 })));
 let aFail = 0;
 for (const t of towns) {
-  const cands = areas.filter((x) => x.a.name === t.name || x.a.name === `${t.name}（${t.district}地区）`);
+  // 同じ地区の中で燃やせるごみの曜日が割れる町は「町名（月・木）」のように、HTML のその行の曜日が名前に付いていること
+  const split = towns.some((x) => x.name === t.name && x.district === t.district && x.burnText !== t.burnText);
+  const wd = t.burnText.match(/^毎週(.)曜日・(.)曜日$/);
+  const names = split ? [`${t.name}（${wd[1]}・${wd[2]}）`] : [t.name, `${t.name}（${t.district}地区）`];
+  const cands = areas.filter((x) => names.includes(x.a.name));
   const corr = PDF_CORRECTIONS.find((c) => c.name === t.name);
   if (corr && t.district !== corr.htmlDistrict) throw new Error(`A: ${t.name} の HTML の地区が ${t.district} (${corr.htmlDistrict} のはず)`);
   const want = corr ? pdfRules(t.burn, corr.district) : htmlRules(t);
