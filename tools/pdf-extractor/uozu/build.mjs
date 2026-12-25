@@ -242,6 +242,7 @@ COURSES.forEach((c, i) => {
     else overrides.push({ date: d, note: noteOf(e) });
   }
   // 大町・村木地区の 6/4 は欄外の町内会だけ休止。町内会は住所と対応しないので、可燃は残して注記を付ける
+  // (例外の note は公開ページに出ないので、利用者向けの文は meta.yaml の notices に書いてある)
   if (c.cal.file === '078276.pdf' && !c.derived) {
     const d = '2026-06-04';
     if (!c.ev.get(d).cats.has('burnable') || overrides.some((o) => o.date === d)) throw new Error(`大町・村木 ${d}: 可燃の日でないか、ほかの例外がある`);
@@ -264,12 +265,6 @@ COURSES.forEach((c, i) => {
     for (const r of rules) {
       if (r.category === 'burnable') r.note = `片貝地区の凡例の注記「${OSUGANUMA.burnable}」による (片貝地区は水・土)`;
       if (r.category === 'non_burnable') r.note = `片貝地区の凡例の注記「${OSUGANUMA.vinyl}」による (片貝地区は第1・3・4・5金曜日)`;
-    }
-  }
-  // 例外の note は公開カレンダーに出ないので、6/4 に休みの町内会があることを、公開ページに出る area の note にも書く
-  if (c.cal.file === '078276.pdf' && !c.derived) {
-    for (const a of areas) {
-      a.note = `カレンダーの欄外「${OMACHI_JUNE4.join('')}」の町内会は、2026年6月4日の収集が休み (日ごとのカレンダーには収集日として出ます)`;
     }
   }
   totalAreas += areas.length;
