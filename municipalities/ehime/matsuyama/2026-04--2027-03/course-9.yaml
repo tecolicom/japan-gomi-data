@@ -1,0 +1,217 @@
+metadata:
+  city: matsuyama
+  course: "9"
+  course_name_ja: 桑原地区
+  areas:
+    - name: 石手白石（桑原地区）
+      yomi: いしてしらいし
+      machiaza_id: 382019-0019000
+      note: 石手白石は道後地区・桑原地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 枝松5丁目（桑原地区）
+      yomi: えだまつ
+      machiaza_id: 382019-0048005
+      note: 枝松5丁目は素鵞地区・桑原地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 桑原1丁目
+      yomi: くわばら
+      machiaza_id: 382019-0115001
+    - name: 桑原2丁目
+      yomi: くわばら
+      machiaza_id: 382019-0115002
+    - name: 桑原3丁目
+      yomi: くわばら
+      machiaza_id: 382019-0115003
+    - name: 桑原4丁目
+      yomi: くわばら
+      machiaza_id: 382019-0115004
+    - name: 桑原5丁目
+      yomi: くわばら
+      machiaza_id: 382019-0115005
+    - name: 桑原6丁目
+      yomi: くわばら
+      machiaza_id: 382019-0115006
+    - name: 桑原7丁目
+      yomi: くわばら
+      machiaza_id: 382019-0115007
+    - name: 三町1丁目
+      yomi: さんちょう
+      machiaza_id: 382019-0134001
+    - name: 三町2丁目
+      yomi: さんちょう
+      machiaza_id: 382019-0134002
+    - name: 三町3丁目
+      yomi: さんちょう
+      machiaza_id: 382019-0134003
+    - name: 正円寺1丁目
+      yomi: しょうえんじ
+      machiaza_id: 382019-0144001
+    - name: 正円寺2丁目
+      yomi: しょうえんじ
+      machiaza_id: 382019-0144002
+    - name: 正円寺3丁目
+      yomi: しょうえんじ
+      machiaza_id: 382019-0144003
+    - name: 正円寺4丁目
+      yomi: しょうえんじ
+      machiaza_id: 382019-0144004
+    - name: 樽味1丁目
+      yomi: たるみ
+      machiaza_id: 382019-0184001
+    - name: 樽味2丁目
+      yomi: たるみ
+      machiaza_id: 382019-0184002
+    - name: 樽味3丁目
+      yomi: たるみ
+      machiaza_id: 382019-0184003
+    - name: 樽味4丁目
+      yomi: たるみ
+      machiaza_id: 382019-0184004
+    - name: 束本1丁目
+      yomi: つかもと
+      machiaza_id: 382019-0187001
+    - name: 束本2丁目
+      yomi: つかもと
+      machiaza_id: 382019-0187002
+    - name: 畑寺1丁目
+      yomi: はたでら
+      machiaza_id: 382019-0240001
+    - name: 畑寺2丁目
+      yomi: はたでら
+      machiaza_id: 382019-0240002
+    - name: 畑寺3丁目
+      yomi: はたでら
+      machiaza_id: 382019-0240003
+    - name: 畑寺4丁目
+      yomi: はたでら
+      machiaza_id: 382019-0240004
+    - name: 畑寺町
+      yomi: はたでらまち
+      machiaza_id: 382019-0241000
+    - name: 東野1丁目
+      yomi: ひがしの
+      machiaza_id: 382019-0254001
+    - name: 東野2丁目
+      yomi: ひがしの
+      machiaza_id: 382019-0254002
+    - name: 東野3丁目（桑原地区）
+      yomi: ひがしの
+      machiaza_id: 382019-0254003
+      note: 東野3丁目は桑原地区・湯山地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 東野4丁目
+      yomi: ひがしの
+      machiaza_id: 382019-0254004
+    - name: 東野5丁目
+      yomi: ひがしの
+      machiaza_id: 382019-0254005
+    - name: 東野6丁目
+      yomi: ひがしの
+      machiaza_id: 382019-0254006
+    - name: 福音寺町（桑原地区）
+      yomi: ふくおんじまち
+      machiaza_id: 382019-0263000
+      note: 福音寺町は久米地区・桑原地区・素鵞地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 松末1丁目
+      yomi: まつすえ
+      machiaza_id: 382019-0296001
+    - name: 松末2丁目
+      yomi: まつすえ
+      machiaza_id: 382019-0296002
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026kuwabara.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - TU
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-01
+      - 2026-04-15
+      - 2026-04-29
+      - 2026-05-13
+      - 2026-05-27
+      - 2026-06-10
+      - 2026-06-24
+      - 2026-07-08
+      - 2026-07-22
+      - 2026-08-05
+      - 2026-08-19
+      - 2026-09-02
+      - 2026-09-16
+      - 2026-09-30
+      - 2026-10-14
+      - 2026-10-28
+      - 2026-11-11
+      - 2026-11-25
+      - 2026-12-09
+      - 2026-12-23
+      - 2027-01-06
+      - 2027-01-20
+      - 2027-02-03
+      - 2027-02-17
+      - 2027-03-03
+      - 2027-03-17
+      - 2027-03-31
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-08
+      - 2026-04-22
+      - 2026-05-06
+      - 2026-05-20
+      - 2026-06-03
+      - 2026-06-17
+      - 2026-07-01
+      - 2026-07-15
+      - 2026-07-29
+      - 2026-08-12
+      - 2026-08-26
+      - 2026-09-09
+      - 2026-09-23
+      - 2026-10-21
+      - 2026-11-04
+      - 2026-11-18
+      - 2026-12-02
+      - 2026-12-16
+      - 2026-12-30
+      - 2027-01-13
+      - 2027-01-27
+      - 2027-02-10
+      - 2027-02-24
+      - 2027-03-10
+      - 2027-03-24
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 4
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-06-12
+      - 2026-09-11
+      - 2026-12-11
+      - 2027-03-12
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止

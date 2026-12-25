@@ -1,0 +1,100 @@
+metadata:
+  city: imizu
+  course: oshima1-c
+  course_name_ja: 大島地区① 小島２～４区 (燃えるごみ 月・木)
+  areas:
+    - name: 小島２～４区
+      note: 大島地区①のカレンダー。大島地区の「資源回収」(第1日曜日、上記全域) は缶・びん・ペットボトル・紙製容器包装・ダンボール・牛乳パック・新聞紙・雑誌。ダンボール・牛乳パック・新聞紙・雑誌は「紙」(paper) に含めた
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 大島地区①
+    source_url: https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/97e71876-ba65-4937-b96f-150208c47b62/download/162116_household_waste_collection_calendar_oshima_r8.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - SU
+    occurrences:
+      - 1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - SU
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - SU
+    occurrences:
+      - 1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - SU
+    occurrences:
+      - 1
+overrides:
+  - date: 2026-05-03
+    cancelled: true
+    note: 5月の第1日曜日は5月10日 (カレンダーの注記)
+  - date: 2026-05-10
+    category: pet_bottle
+    note: 5月の第1日曜日は5月10日 (カレンダーの注記)
+  - date: 2026-05-10
+    category: glass_bottle
+    note: 5月の第1日曜日は5月10日 (カレンダーの注記)
+  - date: 2026-05-10
+    category: beverage_can
+    note: 5月の第1日曜日は5月10日 (カレンダーの注記)
+  - date: 2026-05-10
+    category: paper
+    note: 5月の第1日曜日は5月10日 (カレンダーの注記)
+  - date: 2026-09-23
+    cancelled: true
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: plastic
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません
+  - date: 2027-01-03
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません
+  - date: 2027-01-10
+    category: pet_bottle
+    note: 1月の第1日曜日は1月10日 (カレンダーの注記)
+  - date: 2027-01-10
+    category: glass_bottle
+    note: 1月の第1日曜日は1月10日 (カレンダーの注記)
+  - date: 2027-01-10
+    category: beverage_can
+    note: 1月の第1日曜日は1月10日 (カレンダーの注記)
+  - date: 2027-01-10
+    category: paper
+    note: 1月の第1日曜日は1月10日 (カレンダーの注記)

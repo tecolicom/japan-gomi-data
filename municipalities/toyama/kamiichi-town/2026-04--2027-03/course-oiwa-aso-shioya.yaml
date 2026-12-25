@@ -1,0 +1,57 @@
+metadata:
+  city: kamiichi-town
+  course: oiwa-aso-shioya
+  course_name_ja: 大岩（浅生、塩谷）
+  areas:
+    - name: 浅生
+      yomi: あそ
+    - name: 塩谷
+      yomi: しおのたに
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度(2026年度）上市町ごみの収集カレンダー
+    source_url: https://www.town.kamiichi.toyama.jp/page/7056.html
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (規則はカレンダーの凡例の枠 (札の記号ごとの曜日と地区) の下の欄 から作り、休みは暦のマスの「収集なし」と「可燃のみ」から作った。規則 + 休みを 365 日に展開したものが暦のマスの札とすべての日で一致することを確かめた。「可燃のみ」の日はごみの出し方の特別収集日と一致。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - FR
+  - category: non_burnable
+    pattern: weekly
+    days:
+      - FR
+  - category: plastic
+    pattern: weekly
+    days:
+      - FR
+  - category: beverage_can
+    pattern: weekly
+    days:
+      - FR
+  - category: spray_can
+    pattern: weekly
+    days:
+      - FR
+  - category: metal
+    pattern: weekly
+    days:
+      - FR
+  - category: glass_bottle
+    pattern: weekly
+    days:
+      - FR
+  - category: pet_bottle
+    pattern: weekly
+    days:
+      - FR
+  - category: paper
+    pattern: weekly
+    days:
+      - FR
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)

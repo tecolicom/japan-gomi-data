@@ -1,0 +1,121 @@
+metadata:
+  city: matsuyama
+  course: "27"
+  course_name_ja: 浮穴地区
+  areas:
+    - name: 井門町
+      yomi: いどまち
+      machiaza_id: 382019-0029000
+    - name: 土居町（浮穴地区）
+      yomi: どいまち
+      machiaza_id: 382019-0196000
+      note: 土居町は石井東地区・久米地区・浮穴地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 南高井町（浮穴地区）
+      yomi: みなみたかいまち
+      machiaza_id: 382019-0317000
+      note: 南高井町は浮穴地区・久谷地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 森松町
+      yomi: もりまつまち
+      machiaza_id: 382019-0337000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026ukena.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: plastic
+    pattern: weekly
+    days:
+      - MO
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-03
+      - 2026-04-17
+      - 2026-05-01
+      - 2026-05-15
+      - 2026-05-29
+      - 2026-06-12
+      - 2026-06-26
+      - 2026-07-10
+      - 2026-07-24
+      - 2026-08-07
+      - 2026-08-21
+      - 2026-09-04
+      - 2026-09-18
+      - 2026-10-02
+      - 2026-10-16
+      - 2026-10-30
+      - 2026-11-13
+      - 2026-11-27
+      - 2026-12-11
+      - 2026-12-25
+      - 2027-01-08
+      - 2027-01-22
+      - 2027-02-05
+      - 2027-02-19
+      - 2027-03-05
+      - 2027-03-19
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-10
+      - 2026-04-24
+      - 2026-05-08
+      - 2026-05-22
+      - 2026-06-05
+      - 2026-06-19
+      - 2026-07-03
+      - 2026-07-17
+      - 2026-07-31
+      - 2026-08-14
+      - 2026-08-28
+      - 2026-09-11
+      - 2026-09-25
+      - 2026-10-09
+      - 2026-10-23
+      - 2026-11-06
+      - 2026-11-20
+      - 2026-12-04
+      - 2026-12-18
+      - 2027-01-15
+      - 2027-01-29
+      - 2027-02-12
+      - 2027-02-26
+      - 2027-03-12
+      - 2027-03-26
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-04-21
+      - 2026-07-21
+      - 2026-10-20
+      - 2027-01-19
+overrides:
+  - date: 2026-10-07
+    cancelled: true
+    note: 松山地域の秋祭りのため収集なし (カレンダーの書き込み「10月7日は ごみ収集はありません」)
+  - date: 2027-01-02
+    cancelled: true
+    note: 年始休止

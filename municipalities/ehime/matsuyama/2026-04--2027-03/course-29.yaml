@@ -1,0 +1,224 @@
+metadata:
+  city: matsuyama
+  course: "29"
+  course_name_ja: 石井西地区
+  areas:
+    - name: 朝生田町1丁目
+      yomi: あそだまち
+      machiaza_id: 382019-0011001
+    - name: 朝生田町2丁目
+      yomi: あそだまち
+      machiaza_id: 382019-0011002
+    - name: 朝生田町3丁目（石井西地区）
+      yomi: あそだまち
+      machiaza_id: 382019-0011003
+      note: 朝生田町3丁目は石井西地区・素鵞地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 朝生田町4丁目
+      yomi: あそだまち
+      machiaza_id: 382019-0011004
+    - name: 朝生田町5丁目
+      yomi: あそだまち
+      machiaza_id: 382019-0011005
+    - name: 朝生田町6丁目
+      yomi: あそだまち
+      machiaza_id: 382019-0011006
+    - name: 朝生田町7丁目
+      yomi: あそだまち
+      machiaza_id: 382019-0011007
+    - name: 天山3丁目（石井西地区）
+      yomi: あまやま
+      machiaza_id: 382019-0012003
+      note: 天山3丁目は石井東地区・石井西地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 和泉北1丁目
+      yomi: いづみきた
+      machiaza_id: 382019-0027001
+    - name: 和泉北2丁目
+      yomi: いづみきた
+      machiaza_id: 382019-0027002
+    - name: 和泉北3丁目
+      yomi: いづみきた
+      machiaza_id: 382019-0027003
+    - name: 和泉北4丁目
+      yomi: いづみきた
+      machiaza_id: 382019-0027004
+    - name: 和泉南1丁目
+      yomi: いづみみなみ
+      machiaza_id: 382019-0028001
+    - name: 和泉南2丁目
+      yomi: いづみみなみ
+      machiaza_id: 382019-0028002
+    - name: 和泉南3丁目
+      yomi: いづみみなみ
+      machiaza_id: 382019-0028003
+    - name: 和泉南4丁目
+      yomi: いづみみなみ
+      machiaza_id: 382019-0028004
+    - name: 和泉南5丁目
+      yomi: いづみみなみ
+      machiaza_id: 382019-0028005
+    - name: 和泉南6丁目
+      yomi: いづみみなみ
+      machiaza_id: 382019-0028006
+    - name: 小栗6丁目（石井西地区）
+      yomi: おぐり
+      machiaza_id: 382019-0060006
+      note: 小栗6丁目は雄郡地区・石井西地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 北井門5丁目（石井西地区）
+      yomi: きたいど
+      machiaza_id: 382019-0092005
+      note: 北井門5丁目は石井東地区・石井西地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 西石井1丁目
+      yomi: にしいしい
+      machiaza_id: 382019-0227001
+    - name: 西石井2丁目
+      yomi: にしいしい
+      machiaza_id: 382019-0227002
+    - name: 西石井3丁目
+      yomi: にしいしい
+      machiaza_id: 382019-0227003
+    - name: 西石井4丁目
+      yomi: にしいしい
+      machiaza_id: 382019-0227004
+    - name: 西石井5丁目
+      yomi: にしいしい
+      machiaza_id: 382019-0227005
+    - name: 西石井6丁目
+      yomi: にしいしい
+      machiaza_id: 382019-0227006
+    - name: 古川北1丁目
+      yomi: ふるかわきた
+      machiaza_id: 382019-0273001
+    - name: 古川北2丁目
+      yomi: ふるかわきた
+      machiaza_id: 382019-0273002
+    - name: 古川北3丁目
+      yomi: ふるかわきた
+      machiaza_id: 382019-0273003
+    - name: 古川北4丁目
+      yomi: ふるかわきた
+      machiaza_id: 382019-0273004
+    - name: 古川西1丁目
+      yomi: ふるかわにし
+      machiaza_id: 382019-0274001
+    - name: 古川西2丁目
+      yomi: ふるかわにし
+      machiaza_id: 382019-0274002
+    - name: 古川西3丁目
+      yomi: ふるかわにし
+      machiaza_id: 382019-0274003
+    - name: 古川南1丁目（石井西地区）
+      yomi: ふるかわみなみ
+      machiaza_id: 382019-0275001
+      note: 古川南1丁目は石井西地区・石井東地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 古川南2丁目
+      yomi: ふるかわみなみ
+      machiaza_id: 382019-0275002
+    - name: 古川南3丁目
+      yomi: ふるかわみなみ
+      machiaza_id: 382019-0275003
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026ishiinishi.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: weekly
+    days:
+      - TH
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - SA
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-13
+      - 2026-04-27
+      - 2026-05-11
+      - 2026-05-25
+      - 2026-06-08
+      - 2026-06-22
+      - 2026-07-06
+      - 2026-07-20
+      - 2026-08-03
+      - 2026-08-17
+      - 2026-08-31
+      - 2026-09-14
+      - 2026-09-28
+      - 2026-10-12
+      - 2026-10-26
+      - 2026-11-09
+      - 2026-11-23
+      - 2026-12-07
+      - 2026-12-21
+      - 2027-01-04
+      - 2027-01-18
+      - 2027-02-01
+      - 2027-02-15
+      - 2027-03-01
+      - 2027-03-15
+      - 2027-03-29
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-06
+      - 2026-04-20
+      - 2026-05-04
+      - 2026-05-18
+      - 2026-06-01
+      - 2026-06-15
+      - 2026-06-29
+      - 2026-07-13
+      - 2026-07-27
+      - 2026-08-10
+      - 2026-08-24
+      - 2026-09-07
+      - 2026-09-21
+      - 2026-10-05
+      - 2026-10-19
+      - 2026-11-02
+      - 2026-11-16
+      - 2026-11-30
+      - 2026-12-14
+      - 2026-12-28
+      - 2027-01-11
+      - 2027-01-25
+      - 2027-02-08
+      - 2027-02-22
+      - 2027-03-08
+      - 2027-03-22
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-04-22
+      - 2026-07-22
+      - 2026-10-28
+      - 2027-01-27
+overrides:
+  - date: 2026-10-07
+    cancelled: true
+    note: 松山地域の秋祭りのため収集なし (カレンダーの書き込み「10月7日は ごみ収集はありません」)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止
+  - date: 2027-01-02
+    cancelled: true
+    note: 年始休止

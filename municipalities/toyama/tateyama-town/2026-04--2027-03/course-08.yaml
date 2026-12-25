@@ -1,0 +1,117 @@
+metadata:
+  city: tateyama-town
+  course: "08"
+  course_name_ja: 利田・新川 毎月収集の集落
+  areas:
+    - name: 浅生
+      yomi: あそ
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 五郎丸
+      yomi: ごろうまる
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 曽我
+      yomi: そが
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 田添
+      yomi: たぞえ
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 寺田
+      yomi: てらだ
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 寺田ことぶき町
+      yomi: てらだことぶきまち
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 日置
+      yomi: ひおき
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 鉾木
+      yomi: ほこのき
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 横沢
+      yomi: よこざわ
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 総曲輪
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 下利田
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 上利田
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 利田新町
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 日水南台
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 中利田
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 新下利田
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 利田高陽台
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+    - name: 寺田さつき台
+      note: 不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)。可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ・資源物収集カレンダー
+    source_url: https://www.town.tateyama.toyama.jp/material/files/group/5/R8calender.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (暦のマスの札と地区名を 365 日すべて読み、町の名前を見出しの区域表・プラの表・毎月収集の集落一覧と突き合わせて日程を作り、畳んだ規則を展開し直して全日一致を確かめた。見出しの規則と、目で読んだ見本とも照合。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - FR
+  - category: paper
+    pattern: weekly
+    days:
+      - FR
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: カレンダーのマスに「収集休」(この日はすべての区分が休み)
+  - date: 2026-12-31
+    cancelled: true
+    note: カレンダーのマスに「収集休」(この日はすべての区分が休み)
+  - date: 2027-01-01
+    cancelled: true
+    note: カレンダーのマスに「収集休」(この日はすべての区分が休み)

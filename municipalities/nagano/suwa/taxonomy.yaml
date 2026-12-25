@@ -1,0 +1,50 @@
+# 諏訪市。公式区分は「燃やすごみ」と「資源物」の 2 つの日程。
+# 資源物は同じ日に品目ごとのコンテナ・網カゴへ出すので、品目を正典語彙に 1 対 1 で当てた。
+# 表示名は冊子 (令和８年度 家庭ごみ収集カレンダー) の品目名で上書きする。
+# 蛍光管・電球は「月の第1回目の収集日のみ」、乾電池は「月の第2回目の収集日のみ」。
+# 正典語彙は hazardous 1 つなので両方の日に同じ語彙が出る。
+# どちらの日にも正しい名前になるよう、表示名に回の区別を書いた。
+# 燃やすごみの日に別車両で集める「草類・剪定木」と、ステーションに出せない大型可燃物・大型の金属類・リチウム蓄電池などは収録しない (meta.yaml)。
+# 小型家電はコンテナに入れば金属類 (metal) として資源物の日に出せる。
+categories:
+  - burnable
+  - paper
+  - cloth
+  - plastic
+  - pet_bottle
+  - beverage_can
+  - glass_bottle
+  - metal
+  - non_burnable
+  - hazardous
+overrides:
+  burnable:
+    label: 燃やすごみ
+    short: 燃やす
+  paper:
+    label: 紙類
+    short: 紙
+  cloth:
+    label: 古着
+    short: 古着
+  plastic:
+    label: プラスチック類
+    short: プラ
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+  beverage_can:
+    label: カン類
+    short: カン
+  glass_bottle:
+    label: ビン類
+    short: ビン
+  metal:
+    label: 金属類
+    short: 金属
+  non_burnable:
+    label: ガラスくず・陶磁器くず
+    short: ガラス陶磁器
+  hazardous:
+    label: 蛍光管・電球 (月の第1回目のみ)・乾電池 (月の第2回目のみ)
+    short: 有害

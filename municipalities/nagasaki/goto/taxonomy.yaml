@@ -1,0 +1,60 @@
+# 五島市。ごみカレンダー (令和8年度) の凡例の区分:
+#   燃やすごみ / 燃やせないごみ / 有害ごみ / 粗大ごみ (予約制のため rules 対象外) /
+#   資源ごみ1 (かん・びん・ペットボトル) / 資源ごみ2 (発泡スチロール製品) /
+#   資源ごみ3 (古紙類・古布類) / 資源ごみ4 (金属製品・小型家電製品)
+# 資源ごみ1 は同じ日に出す 3 品目なので、正典語彙 3 つ (beverage_can・glass_bottle・pet_bottle) に分けた。
+# 資源ごみ3 は古紙と古布を同じ日に出すので paper_cloth (紙・布) 1 つにした。
+# 資源ごみ4 は metal。
+# 資源ごみ2 (発泡スチロール製品) に当たる正典語彙は無い。材質がプラスチックなので plastic に当て、表示名を市の区分名にした。
+# 五島市にはほかにプラスチックの収集区分が無い (プラスチック・ビニールは燃やすごみ) ので、plastic が出るのは発泡スチロール製品の日だけで、表示名がほかの区分の日に出ることはない。
+# この当て方は語彙の追加ではないが、上流の確認待ち (PR で相談)。
+categories:
+  - burnable
+  - non_burnable
+  - hazardous
+  - metal
+  - beverage_can
+  - glass_bottle
+  - pet_bottle
+  - plastic
+  - paper_cloth
+overrides:
+  burnable:
+    label: 燃やすごみ
+    short: 燃やす
+  non_burnable:
+    label: 燃やせないごみ
+    short: 燃やせない
+  hazardous:
+    label: 有害ごみ
+    short: 有害
+  metal:
+    label: 金属製品・小型家電製品
+    short: 金属
+  beverage_can:
+    label: かん
+    short: かん
+  glass_bottle:
+    label: びん
+    short: びん
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+  plastic:
+    label: 発泡スチロール製品
+    short: 発泡
+  paper_cloth:
+    label: 古紙類・古布類
+    short: 古紙古布
+groups:
+  - label: 資源ごみ1（かん・びん・ペットボトル）
+    short: 資源1
+    members: [beverage_can, glass_bottle, pet_bottle]
+  - label: 資源ごみ2・3・4
+    short: 資源234
+    members: [plastic, paper_cloth, metal]
+    note: 椛島地区のカレンダーの表記。ほかの地区では別の日なので適用されない
+  - label: 分別をしたすべてのごみ
+    short: すべて
+    members: [burnable, non_burnable, hazardous, metal, beverage_can, glass_bottle, pet_bottle, plastic, paper_cloth]
+    note: 半泊地区・黄島・赤島地区のカレンダーの表記。粗大ごみ (予約制) を除く全区分と読んだ (内訳はカレンダーに書かれていない)

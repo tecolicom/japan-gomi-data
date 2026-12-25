@@ -1,0 +1,54 @@
+# 相模原市。令和8年10月1日からの区分 (変更チラシ chirashi_2026.pdf、research/pdf-yearend-and-chirashi.txt):
+#   燃やすしかないごみ（一般ごみ） 週2回 = burnable
+#   資源 週1回 (びん類・かん類・金物類・布類・蛍光管・使用済食用油・紙類。種類ごとに分けて出す)
+#     = glass_bottle + beverage_can + metal + cloth + paper (同じ日)。蛍光管と使用済食用油に当たる語彙は無いので groups の note に書く
+#   プラスチック 週1回 (プラ製容器包装と製品プラスチック) = plastic
+#   ペットボトル・有害ごみ 週1回 (ペットボトル / 電池類・プラスチック製ライター・水銀体温計など) = pet_bottle + hazardous (同じ日)
+# どの語彙も市の 1 区分にだけ対応するので、表示名がほかの区分の日に出ることはない。
+categories:
+  - burnable
+  - glass_bottle
+  - beverage_can
+  - metal
+  - cloth
+  - paper
+  - plastic
+  - pet_bottle
+  - hazardous
+overrides:
+  burnable:
+    label: 燃やすしかないごみ
+    short: 燃やす
+  glass_bottle:
+    label: びん類
+    short: びん
+  beverage_can:
+    label: かん類
+    short: かん
+  metal:
+    label: 金物類
+    short: 金物
+  cloth:
+    label: 布類
+    short: 布
+  paper:
+    label: 紙類
+    short: 紙
+  plastic:
+    label: プラスチック
+    short: プラ
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+  hazardous:
+    label: 有害ごみ
+    short: 有害
+groups:
+  - label: 資源
+    short: 資源
+    members: [glass_bottle, beverage_can, metal, cloth, paper]
+    note: 市の区分名。蛍光管と使用済食用油も同じ日に出す (当てる語彙が無いのでデータには入れていない)
+  - label: ペットボトル・有害ごみ
+    short: ペット・有害
+    members: [pet_bottle, hazardous]
+    note: 市の区分名。同じ日に、種類ごとに分けて出す
