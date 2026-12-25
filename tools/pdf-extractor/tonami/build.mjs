@@ -149,15 +149,9 @@ for (const c of COURSES) {
   if (!row) throw new Error(`course ${c.id}: 地区 ${c.district} が早分かり表に無い`);
   const group = row.groups.find((g) => g.key === c.group);
   if (!group) throw new Error(`course ${c.id}: ${c.district} に可燃の組 ${c.group} が無い`);
-  let w = winterOf.get(`${c.district}/${c.unit}`);
-  if (c.winterMissing) {
-    // 冬期の表に行が無い常会: 1・2月の資源ごみ・プラスチックごみは不明 (斜線と同じ扱い)
-    if (w) throw new Error(`course ${c.id}: winterMissing なのに冬期の表に ${c.district}/${c.unit} がある`);
-    w = { resource: null, plastic: null, remark: '', missing: true };
-  } else {
-    if (!w) throw new Error(`course ${c.id}: 冬期の表に ${c.district}/${c.unit} が無い`);
-    usedWinter.add(`${c.district}/${c.unit}`);
-  }
+  const w = winterOf.get(`${c.district}/${c.unit}`);
+  if (!w) throw new Error(`course ${c.id}: 冬期の表に ${c.district}/${c.unit} が無い`);
+  usedWinter.add(`${c.district}/${c.unit}`);
 
   const res = parseNth(row.resource), pla = parseNth(row.plastic);
   const rules = [{ category: 'burnable', pattern: 'weekly', days: parseWeekly(group.burnable) }];
@@ -221,13 +215,6 @@ for (const c of COURSES) {
             on[kind] = winter;
             why.push(`冬期 (${mo}月) の${labelOf(kind)}は第${v.occurrences.join('・')}${JA_OF[v.days[0]]}曜日に実施 (冬期収集表)`);
           }
-        } else if (v.kind === 'unknown' && normalOn[kind] && w.missing) {
-          // 冬期の表に行が無い常会 (鷹栖のその他の常会): 不明の区間にすると同じ日の燃えるごみまで消えるので、
-          // その日は燃えるごみだけを載せ、資源ごみ・プラが不明なことを override と areas の note に書く (進行管理役のエージェントの判断。Kazumasa Utashiro の方針「分からない点は分からないまま注記する」に沿う。meta.yaml)
-          if (on[kind]) {
-            on[kind] = false;
-            why.push(`冬期収集表の${c.district}地区には${c.unit}の行が無く、${mo}月に${labelOf(kind)}を実施するかは一次ソースから確定できない (燃えるごみだけを載せた)`);
-          }
         } else if (v.kind === 'unknown' && normalOn[kind]) {
           unknown.push({
             from: d, to: d,
@@ -279,7 +266,6 @@ for (const c of COURSES) {
   const areas = c.areas.map(areaOf);
   const notes = [
     c.note,
-    w.missing ? `冬期収集表に${c.district}地区の${c.unit}の行が無いため、1月・2月に資源ごみ・プラスチックごみを収集するかは分からない (その月の資源ごみ・プラの日は載せていない。燃えるごみは載せている)` : null,
     w.remark && /会館前|集積場|集会場/.test(w.remark) ? `冬期 (1月・2月) の出し場所: ${w.remark.replace(/^\(※\)/, '')}` : null,
   ].filter(Boolean);
   if (notes.length) for (const a of areas) a.note = notes.join(' / ');
