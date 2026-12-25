@@ -1,0 +1,89 @@
+metadata:
+  city: toyama-asahi-town
+  course: "13"
+  course_name_ja: 山崎（殿町を除く）
+  areas:
+    - name: 山崎（殿町を除く）
+      note: カレンダーの地区名のまま。どの大字・町内会がこの地区に入るかはカレンダーに書かれていない
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度 家庭ごみ・資源物 収集カレンダー (山崎（殿町を除く）)
+    source_url: https://www.town.asahi.toyama.jp/material/files/group/6/13yamazakinozokuR8gomikarenda-.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(朝日町「令和８年度 家庭ごみ・資源物 収集カレンダー」地区別 PDF。マスの品目名 (テキスト層) で日付ごとの品目を読み、上の枠の収集日の文から作った規則との差を overrides にした。rules + overrides の再展開で全365日を自己照合。マスの塗り色 (図形) を品目名と別に読んで全日照合 (verify.mjs)。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+      - 4
+      - 5
+  - category: metal
+    pattern: monthly_nth
+    days: &a1
+      - TH
+    occurrences: &a2
+      - 2
+  - category: oversized
+    pattern: monthly_nth
+    days: *a1
+    occurrences: *a2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days: &a3
+      - FR
+    occurrences: &a4
+      - 2
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days: *a3
+    occurrences: *a4
+  - category: plastic
+    pattern: monthly_nth
+    days: *a3
+    occurrences: *a4
+  - category: paper
+    pattern: monthly_nth
+    days: *a3
+    occurrences: *a4
+overrides:
+  - date: 2026-08-14
+    category: null
+    note: カレンダーの注記「第２金曜(14日)の資源物収集は休みです」
+  - date: 2026-12-11
+    category: null
+    note: 資源物は12月から3月までは4回目の金曜日のみ (カレンダーの資源物の欄)
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2027-01-08
+    category: null
+    note: 資源物は12月から3月までは4回目の金曜日のみ (カレンダーの資源物の欄)
+  - date: 2027-02-11
+    cancelled: true
+    note: 収集なし (カレンダーのマスが空)
+  - date: 2027-02-12
+    category: null
+    note: 資源物は12月から3月までは4回目の金曜日のみ (カレンダーの資源物の欄)
+  - date: 2027-02-18
+    category: metal
+    note: 金属・粗大は２回目が祝日の場合は３回目 (カレンダーの金属・粗大の欄)
+  - date: 2027-02-18
+    category: oversized
+    note: 金属・粗大は２回目が祝日の場合は３回目 (カレンダーの金属・粗大の欄)
+  - date: 2027-03-12
+    category: null
+    note: 資源物は12月から3月までは4回目の金曜日のみ (カレンダーの資源物の欄)

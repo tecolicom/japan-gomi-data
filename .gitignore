@@ -17,3 +17,4 @@ __pycache__/
 .DS_Store
 /ics/
 /cal/
+tools/html-extractor/sagamihara/cache/

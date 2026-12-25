@@ -1,0 +1,50 @@
+# 朝日町。カレンダー上の 4 つの枠 (品目の説明) と、町のページ「家庭ごみの出し方」(3201.html、2026-03-12 更新) の区分を正典語彙へ割り当てる (語彙追加なし)。
+#  燃やせるごみ = burnable (地区ごとに週 2〜3 回)
+#  ビニ・プラ (枠の説明「ビニール・プラスチック / ゴム・ポリ製品」、町のページの「燃やせないごみ（ビニール・プラスチック類）」) = non_burnable (月 3〜4 回)
+#  金属・粗大 (枠の説明「金属・ガラス・粗大ごみ類」、町のページの「燃やせないごみ（金属、ガラス類、粗大ごみ）」) = metal + oversized (月 1 回)
+#   陶器・ガラス類もこの日に出す (町のページ)。ラベルに書いて metal に含める
+#  資源物 (枠の説明「びん類・スチール缶 / プラスチック資源・紙製容器包装」) = glass_bottle + beverage_can + plastic + paper (月 2 回の金曜、冬は 1 回)
+#   町内会の回収場所に回収かごがある所だけ (町のページ「プラスチック資源一括回収」)。資源物回収広場 (泊・殿町・舟川新) にはいつでも出せる
+#  ペットボトル・アルミ缶・段ボール・新聞・雑誌・紙パック・小型家電は、資源物回収広場・拠点回収・集団回収で、地区の収集日が無いので収録しない。
+#  令和8年4月から、プラスチック製品もプラスチック製容器包装と一緒に「プラスチック資源」として資源物の日に出す (町のページ)。
+categories:
+  - burnable
+  - non_burnable
+  - metal
+  - oversized
+  - glass_bottle
+  - beverage_can
+  - plastic
+  - paper
+overrides:
+  burnable:
+    label: 燃やせるごみ
+    short: 燃やせる
+  non_burnable:
+    label: ビニ・プラ（ビニール・プラスチック・ゴム・ポリ製品）
+    short: ビニ・プラ
+  metal:
+    label: 金属・ガラス・陶器
+    short: 金属
+  oversized:
+    label: 粗大ごみ
+    short: 粗大
+  glass_bottle:
+    label: びん類
+    short: びん
+  beverage_can:
+    label: スチール缶
+    short: 缶
+  plastic:
+    label: プラスチック資源
+    short: プラ
+  paper:
+    label: 紙製容器包装
+    short: 紙容器
+groups:
+  - label: 金属・粗大
+    members: [metal, oversized]
+    note: 地区ごとに月 1 回 (枠の曜日の 2 回目。祝日なら 3 回目)
+  - label: 資源物
+    members: [glass_bottle, beverage_can, plastic, paper]
+    note: 地区ごとに金曜日の月 2 回 (12 月〜3 月は 1 回)。回収かごのある町内会の回収場所だけ
