@@ -9,6 +9,9 @@ source:
   schedule_url: https://www.vill.katashina.gunma.jp/gaiyou/kakuka/nourin/files/r8gominittei.pdf
   # 年末年始: 広報かたしな 令和8年12月号 8 ページ「年末年始のごみの収集日程について」
   yearend_url: https://www.vill.katashina.gunma.jp/kouhou/files/121212WEBPDF.pdf
+# 利用者向けの備考 (町全体。公開ページの町のページの上に 1 回だけ出る)
+notices:
+  - 可燃ゴミの収集は、地区によって週2日か週3日です。6区と7区は、7月から9月だけ週3日です。
 notes:
   # course-*.yaml は tools/pdf-extractor/katashina-vill が生成する。直したいときは生成器を直して make regen する
   - |-

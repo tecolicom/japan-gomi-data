@@ -181,7 +181,7 @@ for (const [k, p] of Object.entries(PDFS)) {
   }
 }
 
-const NOTE_AREA = '地区はカレンダーの地区名のまま。どの町 (大字・町内会) がどの地区に入るかはカレンダーに書かれていない';
+// area は市のカレンダーの地区名のまま。どの町がどの地区に入るかが書かれていないことは meta.yaml の notices に書く
 const docs = courses.map((c, i) => {
   // 日程 (日付 → 品目)
   const ev = new Map(dates.map((d) => [d, []]));
@@ -213,7 +213,7 @@ const docs = courses.map((c, i) => {
   }
   const areas = c.districts.map((name) => {
     const yomi = yomiOf(name);
-    return { name, ...(yomi ? { yomi } : {}), note: NOTE_AREA };
+    return { name, ...(yomi ? { yomi } : {}) };
   }).sort((a, b) => ((a.yomi ?? a.name) < (b.yomi ?? b.name) ? -1 : (a.yomi ?? a.name) > (b.yomi ?? b.name) ? 1 : 0));
   return courseDoc({
     city: 'oyabe',

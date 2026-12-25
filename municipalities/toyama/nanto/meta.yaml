@@ -6,6 +6,9 @@ source:
   # 市公式「令和8年度（2026年度）ごみ収集カレンダー」(市民協働課、更新日 2026-02-16)。地域別の PDF 7 本と福野地域の地区名一覧へのリンクがある
   index_url: https://www.city.nanto.toyama.jp/soshiki/shiminkyodo/2/5/6906.html
   schedule_url: https://www.city.nanto.toyama.jp/soshiki/shiminkyodo/2/5/6906.html
+# 利用者向けの備考 (町全体。公開ページの町のページの上に 1 回だけ出る)
+notices:
+  - 燃えるごみの収集は、地区によって週2日か週3日です。
 notes:
   # course-*.yaml は tools/pdf-extractor/nanto が生成する。直したいときは生成器を直して再生成する
   - |-

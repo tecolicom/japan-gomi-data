@@ -9,6 +9,9 @@ source:
   schedule_url: https://www.city.oyabe.toyama.jp/_res/projects/default_project/_page_/001/002/155/getumoku.pdf
   # 「【お詫びと訂正】12/31可燃ごみの回収について」(2026-12-14 更新)
   yearend_url: https://www.city.oyabe.toyama.jp/kurashi/1002145/1002146/1002153/1008093.html
+# 利用者向けの備考 (町全体。公開ページの町のページの上に 1 回だけ出る)
+notices:
+  - 地区名は、市のカレンダーに載っているとおりです。どの町がどの地区に入るかはカレンダーに書かれていないので、分からないときは市か町内会に確かめてください。
 notes:
   # course-*.yaml は tools/pdf-extractor/oyabe が生成する。直したいときは生成器を直して make regen する
   # 一次ソース

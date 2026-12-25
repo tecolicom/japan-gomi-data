@@ -239,8 +239,6 @@ export const COURSES = [
 //  4. 冬期収集表: 東野尻地区の一部は資源ごみ休止の冬もプラを「第１水・第３水」(第3水は資源ごみの日) に、
 //     南般若地区の秋南・大窪はプラを「第4水」(資源ごみの日) に実施する。
 export const PLASTIC_ON_RESOURCE_DAY = true;
-// 公開カレンダーで町名を引いたときに出る注記 (areas[].note)
-export const PLASTIC_AREA_NOTE =
-  'プラスチックごみは資源ごみの日にも出せる (市のお知らせ「令和６年４月からプラスチックごみの出し方が変わります！」による)';
+// 利用者には meta.yaml の notices (町全体の備考) で知らせる
 export const RESOURCE_CATS = ['glass_bottle', 'beverage_can', 'pet_bottle', 'paper', 'metal', 'non_burnable', 'hazardous', 'spray_can'];
 export const CAT_ORDER = ['burnable', 'plastic', ...RESOURCE_CATS];

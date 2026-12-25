@@ -7,6 +7,10 @@ source:
   index_url: https://www.town.asahi.toyama.jp/soshiki/jumin_kodomo/kankyo/gomikankei/3200.html
   # 一次ソース: 令和８年度 家庭ごみ・資源物 収集カレンダー (地区別 14 本)。代表として「境・宮崎」。各コースの source_url はその地区の PDF
   schedule_url: https://www.town.asahi.toyama.jp/material/files/group/6/sakaimiyazakiR8karenda.pdf
+# 利用者向けの備考 (町全体。公開ページの町のページの上に 1 回だけ出る)
+notices:
+  - 燃やせるごみの収集は、地区によって週2日か週3日です。
+  - 地区名は、町のカレンダーに載っているとおりです。どの集落や町内会がどの地区に入るかはカレンダーに書かれていないので、分からないときは町か町内会に確かめてください。
 notes:
   # course-*.yaml は tools/pdf-extractor/toyama-asahi-town が生成する。直したいときは生成器を直して make regen する
   # 一次ソース
