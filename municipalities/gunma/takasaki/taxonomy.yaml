@@ -1,0 +1,56 @@
+# 高崎市。「ごみかわら版」2026 (地域別 7 版) の区分を正典語彙へ割り当てる (語彙追加なし)。
+#   燃やせるごみ = burnable / 燃やせないごみ = non_burnable
+#   資源物 = 古紙 (新聞・ダンボール・紙パック・雑誌・雑がみ・シュレッダー) = paper / ペットボトル = pet_bottle /
+#            飲料缶 = beverage_can / びん類 = glass_bottle
+#   危険物 = スプレー缶・カセットボンベ・使い捨てライター = spray_can / 蛍光灯・電池類 = hazardous
+#   新町地域の「白色トレイ」= plastic (表示名「白色トレイ」。新町地域にしか出ない)
+# 地域で日の組み合わせが違う:
+#   高崎・箕郷・群馬・榛名: 燃やせないごみ・資源物・危険物が同じ日 (毎月 2 回)
+#   新町: 古紙は燃やせるごみの日。燃やせないごみ・ペットボトル・飲料缶・びん類・白色トレイ・危険物が同じ日
+#   倉渕: 燃やせないごみは区ごとに月 1 回 (第n水曜)。資源物・危険物は全区共通で第4日曜 (12月は第3日曜)
+#   吉井: 古紙・ペットボトルは「資源物 (紙類・ペットボトル)」の日 (燃やせるごみの集積所)。
+#         飲料缶・びん類・危険物は燃やせないごみの日 (燃やせないごみの集積所)
+# どの語彙も市の 1 区分 (またはその一部) にだけ対応し、収集日の違う区分を 1 つの語彙にまとめていない。
+categories:
+  - burnable
+  - non_burnable
+  - paper
+  - pet_bottle
+  - beverage_can
+  - glass_bottle
+  - plastic
+  - spray_can
+  - hazardous
+overrides:
+  burnable:
+    label: 燃やせるごみ
+    short: 燃やせる
+  non_burnable:
+    label: 燃やせないごみ
+    short: 燃やせない
+  paper:
+    label: 古紙
+    short: 古紙
+  beverage_can:
+    label: 飲料缶
+    short: 缶
+  glass_bottle:
+    label: びん類
+    short: びん
+  plastic:
+    label: 白色トレイ
+    short: トレイ
+  spray_can:
+    label: スプレー缶・カセットボンベ・ライター
+    short: スプレー
+  hazardous:
+    label: 蛍光灯・電池類
+    short: 電池蛍光
+groups:
+  - label: 資源物
+    short: 資源
+    members: [paper, pet_bottle, beverage_can, glass_bottle]
+    note: 新町地域の古紙は燃やせるごみの日、吉井地域の古紙・ペットボトルは別の日
+  - label: 危険物
+    short: 危険
+    members: [spray_can, hazardous]

@@ -1,0 +1,218 @@
+metadata:
+  city: takasaki
+  course: tu-fr-nb-unknown
+  course_name_ja: 燃やせる 火・金 / 燃やせない 不明 (第1・3水 か 第1・3月)
+  areas:
+    - name: 栄町（主要地方道　前橋高崎線より西側）
+      yomi: さかえちょう
+      machiaza_id: 102024-0062000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)
+unknown_periods:
+  - from: 2026-04-01
+    to: 2026-04-01
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-04-06
+    to: 2026-04-06
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-04-15
+    to: 2026-04-15
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-04-20
+    to: 2026-04-20
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-05-04
+    to: 2026-05-04
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-05-06
+    to: 2026-05-06
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-05-18
+    to: 2026-05-18
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-05-20
+    to: 2026-05-20
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-06-01
+    to: 2026-06-01
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-06-03
+    to: 2026-06-03
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-06-15
+    to: 2026-06-15
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-06-17
+    to: 2026-06-17
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-07-01
+    to: 2026-07-01
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-07-06
+    to: 2026-07-06
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-07-15
+    to: 2026-07-15
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-07-20
+    to: 2026-07-20
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-08-03
+    to: 2026-08-03
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-08-05
+    to: 2026-08-05
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-08-17
+    to: 2026-08-17
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-08-19
+    to: 2026-08-19
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-09-02
+    to: 2026-09-02
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-09-07
+    to: 2026-09-07
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-09-16
+    to: 2026-09-16
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-09-21
+    to: 2026-09-21
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-10-05
+    to: 2026-10-05
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-10-07
+    to: 2026-10-07
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-10-19
+    to: 2026-10-19
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-10-21
+    to: 2026-10-21
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-11-02
+    to: 2026-11-02
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-11-04
+    to: 2026-11-04
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-11-16
+    to: 2026-11-16
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-11-18
+    to: 2026-11-18
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-12-02
+    to: 2026-12-02
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-12-07
+    to: 2026-12-07
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-12-16
+    to: 2026-12-16
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2026-12-21
+    to: 2026-12-21
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-01-04
+    to: 2027-01-04
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-01-06
+    to: 2027-01-06
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-01-18
+    to: 2027-01-18
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-01-20
+    to: 2027-01-20
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-02-01
+    to: 2027-02-01
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-02-03
+    to: 2027-02-03
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-02-15
+    to: 2027-02-15
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-02-17
+    to: 2027-02-17
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-03-01
+    to: 2027-03-01
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-03-03
+    to: 2027-03-03
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-03-15
+    to: 2027-03-15
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+  - from: 2027-03-17
+    to: 2027-03-17
+    reason: 燃やせないごみ・資源物の日が資料で食い違う。町内会別ごみ収集表は第1・3水曜、年間収集カレンダー (令和8年度、高崎地域) は栄町を第1・3月曜の欄にだけ書く。市に確認してください
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
