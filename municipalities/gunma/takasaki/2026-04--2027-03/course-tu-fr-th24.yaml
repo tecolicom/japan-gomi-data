@@ -1,0 +1,182 @@
+metadata:
+  city: takasaki
+  course: tu-fr-th24
+  course_name_ja: 燃やせる 火・金 / 燃やせない 第2・4木
+  areas:
+    - name: 井野町（1）
+      yomi: いのまち
+      machiaza_id: 102024-0013000
+    - name: 井野町（2）
+      yomi: いのまち
+      machiaza_id: 102024-0013000
+    - name: 井野町（3）
+      yomi: いのまち
+      machiaza_id: 102024-0013000
+    - name: 井野町（4）
+      yomi: いのまち
+      machiaza_id: 102024-0013000
+    - name: 井野町（5）
+      yomi: いのまち
+      machiaza_id: 102024-0013000
+    - name: 井野町（6）
+      yomi: いのまち
+      machiaza_id: 102024-0013000
+    - name: 大八木町
+      yomi: おおやぎまち
+      machiaza_id: 102024-0022000
+    - name: 沖町
+      yomi: おきまち
+      machiaza_id: 102024-0023000
+    - name: 菊地町
+      yomi: きくぢまち
+      machiaza_id: 102024-0042000
+    - name: 北新波町
+      yomi: きたあらなみまち
+      machiaza_id: 102024-0043000
+    - name: 行力町
+      yomi: ぎょうりきまち
+      machiaza_id: 102024-0050000
+    - name: 小八木町（1）
+      yomi: こやぎまち
+      machiaza_id: 102024-0061000
+    - name: 小八木町（2）
+      yomi: こやぎまち
+      machiaza_id: 102024-0061000
+    - name: 正観寺町
+      yomi: しょうかんじまち
+      machiaza_id: 102024-0086000
+    - name: 問屋町一丁目
+      yomi: とんやまち
+      machiaza_id: 102024-0119001
+    - name: 問屋町二丁目
+      yomi: とんやまち
+      machiaza_id: 102024-0119002
+    - name: 問屋町三丁目
+      yomi: とんやまち
+      machiaza_id: 102024-0119003
+    - name: 問屋町四丁目
+      yomi: とんやまち
+      machiaza_id: 102024-0119004
+    - name: 問屋町西一丁目
+      yomi: とんやまちにし
+      machiaza_id: 102024-0120001
+    - name: 問屋町西二丁目
+      yomi: とんやまちにし
+      machiaza_id: 102024-0120002
+    - name: 浜川町（1）
+      yomi: はまがわまち
+      machiaza_id: 102024-0141000
+    - name: 浜川町（2）
+      yomi: はまがわまち
+      machiaza_id: 102024-0141000
+    - name: 浜尻町（1）
+      yomi: はまじりまち
+      machiaza_id: 102024-0142000
+    - name: 浜尻町（2）
+      yomi: はまじりまち
+      machiaza_id: 102024-0142000
+    - name: 浜尻町（3）
+      yomi: はまじりまち
+      machiaza_id: 102024-0142000
+    - name: 緑町一丁目
+      yomi: みどりちょう
+      machiaza_id: 102024-0175001
+    - name: 緑町二丁目
+      yomi: みどりちょう
+      machiaza_id: 102024-0175002
+    - name: 緑町三丁目
+      yomi: みどりちょう
+      machiaza_id: 102024-0175003
+    - name: 緑町四丁目
+      yomi: みどりちょう
+      machiaza_id: 102024-0175004
+    - name: 南新波町
+      yomi: みなみあらなみまち
+      machiaza_id: 102024-0176000
+    - name: 楽間町（1）
+      yomi: らくままち
+      machiaza_id: 102024-0229000
+    - name: 楽間町（2）
+      yomi: らくままち
+      machiaza_id: 102024-0229000
+    - name: 我峰町
+      yomi: わがみねまち
+      machiaza_id: 102024-0233000
+    - name: 群馬地域 後疋間
+      yomi: うしろひきままち
+      machiaza_id: 102024-0017000
+    - name: 群馬地域 北原
+      yomi: きたはらまち
+      machiaza_id: 102024-0046000
+    - name: 群馬地域 塚田
+      yomi: つかだまち
+      machiaza_id: 102024-0110000
+    - name: 群馬地域 稲荷台
+      yomi: とうかだいまち
+      machiaza_id: 102024-0116000
+    - name: 群馬地域 西国分
+      yomi: にしこくぶまち
+      machiaza_id: 102024-0133000
+    - name: 群馬地域 東国分
+      yomi: ひがしこくぶまち
+      machiaza_id: 102024-0146000
+    - name: 群馬地域 引間
+      yomi: ひきままち
+      machiaza_id: 102024-0148000
+    - name: 群馬地域 冷水
+      yomi: ひやみずまち
+      machiaza_id: 102024-0152000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: &a1
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences: *a1
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)

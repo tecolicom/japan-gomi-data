@@ -1,0 +1,74 @@
+metadata:
+  city: takasaki
+  course: yoshii-tu-fr-mo13-res-we24
+  course_name_ja: 吉井地域 燃やせる 火・金 / 燃やせない 第1・3月 / 資源物 第2・4水
+  areas:
+    - name: 吉井地域 岩崎
+      yomi: よしいまちいわざき
+      machiaza_id: 102024-0199000
+    - name: 吉井地域 小根
+    - name: 吉井地域 上奥平
+      yomi: よしいまちかみおくだいら
+      machiaza_id: 102024-0203000
+    - name: 吉井地域 坂口
+      yomi: よしいまちさかぐち
+      machiaza_id: 102024-0207000
+    - name: 吉井地域 下奥平
+      yomi: よしいまちしもおくだいら
+      machiaza_id: 102024-0210000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: &a2
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: &a1
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a2
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a2
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences: *a2
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)

@@ -1,0 +1,44 @@
+# 名護市。公式区分は 6 つの収集日 (燃やしていいごみ / 燃えないごみ・金属類・有害危険ごみ / 空き缶 /
+# 空きびん・ガラス類 / ペットボトル / 古紙・古着)。
+# 同じ日に出す区分 (燃えないごみ・金属類・有害危険ごみ、古紙類・古着) は、ハンドブックで別々の品目
+# (それぞれ指定袋・カゴ・紙ひもなど出し方が違う) なので、正典語彙に 1 対 1 で分けた。
+# 表示名はハンドブックの品目名で上書きする。
+# 粗大ごみ (予約制) は収録しない。
+categories:
+  - burnable
+  - non_burnable
+  - metal
+  - hazardous
+  - beverage_can
+  - glass_bottle
+  - pet_bottle
+  - paper
+  - cloth
+overrides:
+  burnable:
+    label: 燃やしていいごみ
+    short: 燃やす
+  non_burnable:
+    label: 燃えないごみ
+    short: 燃えない
+  metal:
+    label: 金属類
+    short: 金属
+  hazardous:
+    label: 有害危険ごみ
+    short: 有害
+  beverage_can:
+    label: 空き缶
+    short: 缶
+  glass_bottle:
+    label: 空きびん・ガラス類
+    short: びん
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+  paper:
+    label: 古紙類
+    short: 古紙
+  cloth:
+    label: 古着
+    short: 古着

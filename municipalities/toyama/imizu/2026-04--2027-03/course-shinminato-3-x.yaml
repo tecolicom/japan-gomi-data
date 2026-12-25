@@ -1,0 +1,69 @@
+metadata:
+  city: imizu
+  course: shinminato-3-x
+  course_name_ja: 新湊地区 南長徳寺自治会1区 (燃えるごみの曜日は不明)
+  areas:
+    - name: 南長徳寺自治会1区
+      note: 新湊地区のカレンダー。燃えるごみの曜日は、このカレンダーの「燃えるごみ」の囲みに名前が無く分からない。市 (環境課) に確かめてください
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 新湊地区
+    source_url: https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/89409f56-1e81-4054-93c2-2f787df8a6e5/download/162116_household_waste_collection_calendar_shinminato_r8.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
+rules:
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+overrides:
+  - date: 2026-09-23
+    cancelled: true
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: non_burnable
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: plastic
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: pet_bottle
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: glass_bottle
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)

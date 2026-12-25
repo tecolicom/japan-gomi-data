@@ -1,0 +1,41 @@
+# 仙台市。集積所に出す区分は 4 つ: 家庭ごみ (週 2 回) / プラスチック資源 (週 1 回) /
+# 缶・びん・ペットボトル・廃乾電池類 (週 1 回) / 紙類 (月 2 回、第n 曜日)。
+# 缶・びん・ペットボトル・廃乾電池類は黄色の回収容器 1 つにまとめて入れる区分で、
+# 金属製品 (18ℓまで)・スプレー缶・電池類・水銀体温計・蛍光管も含む。正典語彙に分けて同じ日に置き、
+# どの語彙の日にも正しい名前になるよう、表示名はすべて区分名にした。
+# 家庭ごみには割れ物・せともの・小型家電 (30cm 以下) なども入る (燃やせないごみの別収集は無い)。
+# 粗大ごみ (申込制) は収録しない。
+categories:
+  - burnable
+  - plastic
+  - beverage_can
+  - glass_bottle
+  - pet_bottle
+  - metal
+  - hazardous
+  - paper
+overrides:
+  burnable:
+    label: 家庭ごみ
+    short: 家庭
+  plastic:
+    label: プラスチック資源
+    short: プラ
+  beverage_can:
+    label: 缶・びん・ペットボトル・廃乾電池類 (缶)
+    short: 缶
+  glass_bottle:
+    label: 缶・びん・ペットボトル・廃乾電池類 (びん)
+    short: びん
+  pet_bottle:
+    label: 缶・びん・ペットボトル・廃乾電池類 (ペットボトル)
+    short: ペット
+  metal:
+    label: 缶・びん・ペットボトル・廃乾電池類 (金属製品)
+    short: 金属
+  hazardous:
+    label: 缶・びん・ペットボトル・廃乾電池類 (電池・蛍光管など)
+    short: 電池
+  paper:
+    label: 紙類
+    short: 紙

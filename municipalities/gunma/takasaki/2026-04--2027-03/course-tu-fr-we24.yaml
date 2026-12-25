@@ -1,0 +1,132 @@
+metadata:
+  city: takasaki
+  course: tu-fr-we24
+  course_name_ja: 燃やせる 火・金 / 燃やせない 第2・4水
+  areas:
+    - name: 飯塚町（1）
+      yomi: いいづかまち
+      machiaza_id: 102024-0009000
+    - name: 飯塚町（2）
+      yomi: いいづかまち
+      machiaza_id: 102024-0009000
+    - name: 貝沢町（1）
+      yomi: かいざわまち
+      machiaza_id: 102024-0024000
+    - name: 貝沢町（2）
+      yomi: かいざわまち
+      machiaza_id: 102024-0024000
+    - name: 貝沢町（5）
+      yomi: かいざわまち
+      machiaza_id: 102024-0024000
+    - name: 上大類町
+      yomi: かみおおるいまち
+      machiaza_id: 102024-0031000
+    - name: 琴平参道
+    - name: 昭和町（2・JR信越本線の北側）
+      yomi: しょうわまち
+      machiaza_id: 102024-0087000
+    - name: 新後閑町
+      yomi: しごかまち
+      machiaza_id: 102024-0065000
+      note: 琴平参道を含む
+    - name: 末広町（3・JR信越本線の北側）
+      yomi: すえひろちょう
+      machiaza_id: 102024-0097000
+    - name: 東貝沢町一丁目（市道　日光・新保線の北側）
+      yomi: ひがしかいざわまち
+      machiaza_id: 102024-0145001
+    - name: 東貝沢町二丁目（貝沢2）
+      yomi: ひがしかいざわまち
+      machiaza_id: 102024-0145002
+      note: 年間収集カレンダー (高崎地域) は東貝沢町を一丁目しか書かない (町内会別ごみ収集表だけによる)
+    - name: 和田多中町（住居表示1番から4番）
+      yomi: わだたなかまち
+      machiaza_id: 102024-0234000
+      note: 表の注記「（例）住所：和田多中町1番○○号等」
+    - name: 上大島町
+      yomi: かみおおしままち
+      machiaza_id: 102024-0030000
+    - name: 上里見町
+      yomi: かみさとみまち
+      machiaza_id: 102024-0034000
+    - name: 神戸町
+      yomi: ごうどまち
+      machiaza_id: 102024-0060000
+    - name: 下里見町
+      yomi: しもさとみまち
+      machiaza_id: 102024-0074000
+    - name: 十文字町
+      yomi: じゅうもんじまち
+      machiaza_id: 102024-0083000
+    - name: 白岩町
+      yomi: しらいわまち
+      machiaza_id: 102024-0088000
+    - name: 高浜町
+      yomi: たかはままち
+      machiaza_id: 102024-0106000
+    - name: 中里見町
+      yomi: なかさとみまち
+      machiaza_id: 102024-0127000
+    - name: 本郷町
+      yomi: ほんごうまち
+      machiaza_id: 102024-0157000
+    - name: 三ツ子沢町
+      yomi: みつごさわまち
+      machiaza_id: 102024-0173000
+    - name: 宮沢町
+      yomi: みやざわまち
+      machiaza_id: 102024-0179000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 (ごみかわら版・年間収集カレンダー 2026)
+    source_url: https://www.city.takasaki.gunma.jp/page/5492.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高崎市「町内会別ごみ収集表」(5492.html) の曜日・第n曜日から生成し、expandRange 再展開を別実装の日付計算と全日照合。令和8年度の地域別「年間収集カレンダー」6 本 (新町地域を除く) の燃やせないごみ・資源物の日付と町内会の割り当てと照合。品目の組は地域別「ごみかわら版」2026 による)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: &a1
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences: *a1
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (令和8年12月30日〜令和9年1月3日)

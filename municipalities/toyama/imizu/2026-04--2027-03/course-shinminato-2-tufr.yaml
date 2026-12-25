@@ -1,0 +1,113 @@
+metadata:
+  city: imizu
+  course: shinminato-2-tufr
+  course_name_ja: 新湊地区 本町二丁目・本町三丁目 (燃えるごみ 火・金)
+  areas:
+    - name: 本町三丁目
+      yomi: ほんまち
+      machiaza_id: 162116-0147003
+      note: 新湊地区のカレンダー
+    - name: 本町二丁目
+      yomi: ほんまち
+      machiaza_id: 162116-0147002
+      note: 新湊地区のカレンダー
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 新湊地区
+    source_url: https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/89409f56-1e81-4054-93c2-2f787df8a6e5/download/162116_household_waste_collection_calendar_shinminato_r8.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+overrides:
+  - date: 2026-08-10
+    category: non_burnable
+    note: 8月の第2火曜日は8月10日 (カレンダーの注記)
+  - date: 2026-08-10
+    category: plastic
+    note: 8月の第2火曜日は8月10日 (カレンダーの注記)
+  - date: 2026-08-10
+    category: beverage_can
+    note: 8月の第2火曜日は8月10日 (カレンダーの注記)
+  - date: 2026-08-10
+    category: paper
+    note: 8月の第2火曜日は8月10日 (カレンダーの注記)
+  - date: 2026-08-11
+    category: null
+    note: 8月の第2火曜日は8月10日 (カレンダーの注記)
+  - date: 2026-09-22
+    category: null
+    note: 9月の第4火曜日は9月25日 (カレンダーの注記)
+  - date: 2026-09-25
+    category: non_burnable
+    note: 9月の第4火曜日は9月25日 (カレンダーの注記)
+  - date: 2026-09-25
+    category: plastic
+    note: 9月の第4火曜日は9月25日 (カレンダーの注記)
+  - date: 2026-09-25
+    category: pet_bottle
+    note: 9月の第4火曜日は9月25日 (カレンダーの注記)
+  - date: 2026-09-25
+    category: glass_bottle
+    note: 9月の第4火曜日は9月25日 (カレンダーの注記)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません
+  - date: 2027-02-22
+    category: non_burnable
+    note: 2月の第4火曜日は2月22日 (カレンダーの注記)
+  - date: 2027-02-22
+    category: plastic
+    note: 2月の第4火曜日は2月22日 (カレンダーの注記)
+  - date: 2027-02-22
+    category: pet_bottle
+    note: 2月の第4火曜日は2月22日 (カレンダーの注記)
+  - date: 2027-02-22
+    category: glass_bottle
+    note: 2月の第4火曜日は2月22日 (カレンダーの注記)
+  - date: 2027-02-23
+    category: null
+    note: 2月の第4火曜日は2月22日 (カレンダーの注記)

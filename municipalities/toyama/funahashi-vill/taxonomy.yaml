@@ -1,0 +1,46 @@
+# 舟橋村。カレンダーの札と凡例の区分を正典語彙へ次のように割り当てる (語彙追加なし)。
+#  可燃 (燃やせるごみ) = burnable。第2・第4月曜日の「剪定枝」も可燃の札の中にあるので burnable に含めた
+#  プラ (プラスチック資源) = plastic
+#  不燃 (燃やせないごみ) = non_burnable
+#  びん・缶 = glass_bottle / beverage_can
+#  ペットボトル (第2木曜日はペットボトルのみ、第4木曜日はペット・紙容器) = pet_bottle
+#  紙製容器包装 (第4木曜日) と古紙類 (奇数月の第3木曜日) = paper
+# paper は収集日の違う 2 つの区分をまとめているので、どちらの日にも正しい名前「紙類」にした。
+# どちらの区分の日かは規則の note と meta.yaml に書いた。
+# どのラベルも、その語彙が出るすべての日に正しい。
+categories:
+  - burnable
+  - plastic
+  - non_burnable
+  - glass_bottle
+  - beverage_can
+  - pet_bottle
+  - paper
+overrides:
+  burnable:
+    label: 燃やせるごみ
+    short: 可燃
+  plastic:
+    label: プラスチック資源
+    short: プラ
+  non_burnable:
+    label: 燃やせないごみ
+    short: 不燃
+  glass_bottle:
+    label: びん
+    short: びん
+  beverage_can:
+    label: 缶
+    short: 缶
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+  paper:
+    # 第4木曜日 = 紙製容器包装、奇数月の第3木曜日 = 古紙類
+    label: 紙類
+    short: 紙
+groups:
+  - label: びん・缶
+    short: びん・缶
+    members: [glass_bottle, beverage_can]
+    note: カレンダーの凡例「びん・缶」。同じ日に出す

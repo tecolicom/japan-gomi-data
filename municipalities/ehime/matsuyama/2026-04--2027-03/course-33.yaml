@@ -1,0 +1,200 @@
+metadata:
+  city: matsuyama
+  course: "33"
+  course_name_ja: 粟井・河野地区
+  areas:
+    - name: 粟井河原
+      yomi: あわいかわら
+      machiaza_id: 382019-0014000
+    - name: 磯河内
+      yomi: いそこうち
+      machiaza_id: 382019-0022000
+    - name: 牛谷
+      yomi: うしだに
+      machiaza_id: 382019-0040000
+    - name: 大西谷
+      yomi: おおにしだに
+      machiaza_id: 382019-0056000
+    - name: 小川
+      yomi: おがわ
+      machiaza_id: 382019-0058000
+    - name: 片山
+      yomi: かたやま
+      machiaza_id: 382019-0070000
+    - name: 鹿峰
+      yomi: かのみね
+      machiaza_id: 382019-0075000
+    - name: 鴨之池
+      yomi: かものいけ
+      machiaza_id: 382019-0083000
+    - name: 客
+      yomi: きゃく
+      machiaza_id: 382019-0102000
+    - name: 九川
+      yomi: くがわ
+      machiaza_id: 382019-0107000
+    - name: 久保
+      yomi: くぼ
+      machiaza_id: 382019-0109000
+    - name: 河野高山
+      yomi: こうのこやま
+      machiaza_id: 382019-0117000
+    - name: 河野中須賀
+      yomi: こうのなかすか
+      machiaza_id: 382019-0118000
+    - name: 河野別府
+      yomi: こうのべっぷ
+      machiaza_id: 382019-0119000
+    - name: 光洋台
+      yomi: こうようだい
+      machiaza_id: 382019-0120000
+    - name: 小川谷
+      yomi: こがだに
+      machiaza_id: 382019-0121000
+    - name: 佐古
+      yomi: さこ
+      machiaza_id: 382019-0000270
+    - name: 常保免
+      yomi: じょうほうめん
+      machiaza_id: 382019-0148000
+    - name: 苞木
+      yomi: すぼき
+      machiaza_id: 382019-0160000
+    - name: 善応寺
+      yomi: ぜんおうじ
+      machiaza_id: 382019-0162000
+    - name: 常竹
+      yomi: つねたけ
+      machiaza_id: 382019-0190000
+    - name: 夏目
+      yomi: なつめ
+      machiaza_id: 382019-0226000
+    - name: 西谷
+      yomi: にしだに
+      machiaza_id: 382019-0000274
+    - name: 平林
+      yomi: ひらばやし
+      machiaza_id: 382019-0262000
+    - name: 府中
+      yomi: ふちゅう
+      machiaza_id: 382019-0270000
+    - name: 麓
+      yomi: ふもと
+      machiaza_id: 382019-0272000
+    - name: 本谷
+      yomi: ほんだに
+      machiaza_id: 382019-0290000
+    - name: 宮内
+      yomi: みやうち
+      machiaza_id: 382019-0324000
+    - name: 安岡
+      yomi: やすおか
+      machiaza_id: 382019-0338000
+    - name: 柳原
+      yomi: やなぎはら
+      machiaza_id: 382019-0341000
+    - name: 横谷
+      yomi: よこだに
+      machiaza_id: 382019-0000269
+    - name: 和田
+      yomi: わだ
+      machiaza_id: 382019-0363000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026awai_kono.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: weekly
+    days:
+      - WE
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-11
+      - 2026-04-25
+      - 2026-05-09
+      - 2026-05-23
+      - 2026-06-06
+      - 2026-06-20
+      - 2026-07-04
+      - 2026-07-18
+      - 2026-08-01
+      - 2026-08-15
+      - 2026-08-29
+      - 2026-09-12
+      - 2026-09-26
+      - 2026-10-10
+      - 2026-10-24
+      - 2026-11-07
+      - 2026-11-21
+      - 2026-12-05
+      - 2026-12-19
+      - 2027-01-16
+      - 2027-01-30
+      - 2027-02-13
+      - 2027-02-27
+      - 2027-03-13
+      - 2027-03-27
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-04
+      - 2026-04-18
+      - 2026-05-02
+      - 2026-05-16
+      - 2026-05-30
+      - 2026-06-13
+      - 2026-06-27
+      - 2026-07-11
+      - 2026-07-25
+      - 2026-08-08
+      - 2026-08-22
+      - 2026-09-05
+      - 2026-09-19
+      - 2026-10-03
+      - 2026-10-17
+      - 2026-10-31
+      - 2026-11-14
+      - 2026-11-28
+      - 2026-12-12
+      - 2026-12-26
+      - 2027-01-09
+      - 2027-01-23
+      - 2027-02-06
+      - 2027-02-20
+      - 2027-03-06
+      - 2027-03-20
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 4
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-04-23
+      - 2026-07-23
+      - 2026-10-22
+      - 2027-01-28
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止

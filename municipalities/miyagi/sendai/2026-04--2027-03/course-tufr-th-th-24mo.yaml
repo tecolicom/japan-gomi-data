@@ -1,0 +1,132 @@
+metadata:
+  city: sendai
+  course: tufr-th-th-24mo
+  course_name_ja: 家庭ごみ 火・金 / プラ 木 / 缶・びん 木 / 紙類 2・4月
+  areas:
+    - name: 芋沢字黒森山
+      note: 青葉区
+    - name: 芋沢字権現森山
+      note: 青葉区「芋沢字権現森山1～13,56～104」
+    - name: 芋沢字横向山
+      note: 青葉区「芋沢字横向山1～11,156」
+    - name: 芋沢字吉成東
+      note: 青葉区
+    - name: 芋沢字吉成山
+      note: 青葉区
+    - name: 中山台
+      note: 青葉区
+    - name: 中山台西
+      note: 青葉区
+    - name: 中山吉成
+      note: 青葉区
+    - name: 南吉成
+      note: 青葉区
+    - name: 吉成
+      note: 青葉区「吉成（上記以外）」
+    - name: 扇町4丁目
+      note: 宮城野区「扇町4丁目1～3,5～9」
+    - name: 扇町5丁目
+      note: 宮城野区「扇町5丁目3,8」
+    - name: 扇町6丁目
+      note: 宮城野区「扇町6丁目4～6」
+    - name: 扇町7丁目
+      note: 宮城野区
+    - name: 岡田西町
+      note: 宮城野区「岡田西町1-1～1-9,1-45～1-68」
+    - name: 白鳥
+      note: 宮城野区
+    - name: 鶴巻
+      note: 宮城野区
+    - name: 中野4丁目
+      note: 宮城野区「中野4丁目1～3」
+    - name: 中野5丁目
+      note: 宮城野区「中野5丁目1～3,6」
+    - name: 福田町
+      note: 宮城野区「福田町（上記以外）」
+    - name: 福田町南
+      note: 宮城野区
+    - name: 福室字御蔵前二番
+      note: 宮城野区
+    - name: 福室字御蔵前三番
+      note: 宮城野区
+    - name: 福室字小原一番
+      note: 宮城野区
+    - name: 福室字小原二番
+      note: 宮城野区
+    - name: 福室字新原田
+      note: 宮城野区「福室字新原田7-5」
+    - name: 福室字田中東一番
+      note: 宮城野区
+    - name: 福室字田中東二番
+      note: 宮城野区
+    - name: 福室字田中前二番
+      note: 宮城野区
+    - name: 福室字原田一番
+      note: 宮城野区
+    - name: 福室字原田二番
+      note: 宮城野区
+    - name: 福室字平柳
+      note: 宮城野区「福室字平柳1～7,52～末」
+    - name: 福室字弁当二番
+      note: 宮城野区
+    - name: 福室字弁当三番
+      note: 宮城野区
+    - name: 沖野
+      note: 若林区「沖野（上記以外）」
+    - name: 上飯田1丁目
+      note: 若林区「上飯田1丁目1-1～1-23,5-1～5-32,5-78」
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 仙台市 収集曜日一覧 (区別ページ、2026-09-25 更新)
+    source_url: https://www.city.sendai.jp/haiki-shido/kurashi/machi/genryo/gomi/yobi/ichiran.html
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(仙台市「収集曜日一覧」の区別 HTML 5 頁を一次ソースにし、同じ内容の区別 PDF「生活ごみ収集曜日一覧」(令和7年7月1日、別の組版) と全 929 行・4 区分で照合し、食い違いは太白区 茂庭1～2丁目のプラスチック資源 1 件 (area の note に記載)。年末年始は市のお知らせの品目・曜日ごとの「年末最後・年始最初の収集日」と特記 (1/1 の代わりに 1/29) から作り、祝休日は各品目の出し方ページの「祝休日も収集します。」による。expandRange 再展開で全日を自己照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: plastic
+    pattern: weekly
+    days:
+      - TH
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: beverage_can
+    pattern: weekly
+    days: &a1
+      - TH
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: glass_bottle
+    pattern: weekly
+    days: *a1
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: pet_bottle
+    pattern: weekly
+    days: *a1
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: metal
+    pattern: weekly
+    days: *a1
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: hazardous
+    pattern: weekly
+    days: *a1
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+      - 4
+    note: 収録期間は市に未確認 (収集曜日一覧に期限の記載が無く、令和8年度として展開した)
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み (市のお知らせ)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み (市のお知らせ)
