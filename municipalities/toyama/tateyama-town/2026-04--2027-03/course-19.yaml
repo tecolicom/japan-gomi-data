@@ -1,0 +1,27 @@
+metadata:
+  city: tateyama-town
+  course: "19"
+  course_name_ja: ビレッジハウス立山
+  areas:
+    - name: ビレッジハウス立山
+      note: プラ・紙容器・リサイクル・不燃物・小型家電の日は収録していない。どの地区の日に出すかは資料に無い
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ・資源物収集カレンダー
+    source_url: https://www.town.tateyama.toyama.jp/material/files/group/5/R8calender.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (暦のマスの札と地区名を 365 日すべて読み、町の名前を見出しの区域表・プラの表・毎月収集の集落一覧と突き合わせて日程を作り、畳んだ規則を展開し直して全日一致を確かめた。見出しの規則と、目で読んだ見本とも照合。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: カレンダーのマスに「収集休」(この日はすべての区分が休み)
+  - date: 2027-01-01
+    cancelled: true
+    note: カレンダーのマスに「収集休」(この日はすべての区分が休み)

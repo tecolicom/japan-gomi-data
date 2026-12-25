@@ -1,0 +1,108 @@
+metadata:
+  city: tateyama-town
+  course: "01"
+  course_name_ja: 五百石 A区域
+  areas:
+    - name: 五百石1区
+      yomi: ごひゃくこく1
+      note: プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+    - name: 五百石10区
+      yomi: ごひゃくこく10
+      note: プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+    - name: 五百石11区
+      yomi: ごひゃくこく11
+      note: プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+    - name: 五百石12区
+      yomi: ごひゃくこく12
+      note: プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+    - name: 五百石13区
+      yomi: ごひゃくこく13
+      note: プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+    - name: 五百石2区
+      yomi: ごひゃくこく2
+      note: プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+    - name: 五百石3区（旧県道谷口五百石線通りを除く）
+      yomi: ごひゃくこく3
+      note: プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+    - name: 五百石37区
+      yomi: ごひゃくこく37
+      note: プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+    - name: 五百石8区（西区域）
+      yomi: ごひゃくこく8
+      note: 集落一覧の同心8区・前沢9区の1・前沢9区の2が、この区の中にあるか分からない (あればその集落は不燃物・小型家電が毎月第4水曜)。プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+    - name: 五百石9区（草野）
+      yomi: ごひゃくこく9
+      note: 集落一覧の同心8区・前沢9区の1・前沢9区の2が、この区の中にあるか分からない (あればその集落は不燃物・小型家電が毎月第4水曜)。プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度ごみ・資源物収集カレンダー
+    source_url: https://www.town.tateyama.toyama.jp/material/files/group/5/R8calender.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (暦のマスの札と地区名を 365 日すべて読み、町の名前を見出しの区域表・プラの表・毎月収集の集落一覧と突き合わせて日程を作り、畳んだ規則を展開し直して全日一致を確かめた。見出しの規則と、目で読んだ見本とも照合。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - TU
+  - category: paper
+    pattern: weekly
+    days:
+      - TU
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: non_burnable
+    pattern: monthly_specific
+    dates:
+      - 2026-04-22
+      - 2026-06-24
+      - 2026-08-26
+      - 2026-10-28
+      - 2026-12-23
+      - 2027-02-24
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: カレンダーのマスに「収集休」(この日はすべての区分が休み)
+  - date: 2026-05-05
+    cancelled: true
+    note: カレンダーのマスに「収集休」(この日はすべての区分が休み)
+  - date: 2026-12-29
+    cancelled: true
+    note: カレンダーのマスに「プラ・紙容器 収集休」
+  - date: 2026-12-31
+    cancelled: true
+    note: カレンダーのマスに「収集休」(この日はすべての区分が休み)
