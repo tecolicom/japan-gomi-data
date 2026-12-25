@@ -21,6 +21,7 @@ import { downloadAbr, parseAbrCsv } from '../../_lib/abr.mjs';
 import { readDays, plasticColumns, areaList } from './parse.mjs';
 import {
   CACHE, RESEARCH, PERIOD, EDITION_JA, PDF_URL, CALENDAR, VILLAGE_LIST, WAKEKATA, PAGES_HTML, KINDS, VOCAB, CAT_ORDER, UNITS, COURSES,
+  P2, NOTICE_WHY, NOTICE_MONTHLY,
 } from './sources.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -190,12 +191,17 @@ function yomi(name) {
 }
 
 // ── 7. コースにまとめ、規則に畳み、展開し直して照らす ──
+// コースの全部の名前に当てはまる文は meta.yaml の notices に 1 回だけ書き、ここでは付けない
 const BASE_NOTE = (u) => {
+  if (NOTICE_MONTHLY.test(COURSES[u.course])) {
+    if (!u.monthly || u.why !== P2 || u.excluded || u.unknown) throw new Error(`${u.name}: notices の文が当てはまらない`);
+    return '';
+  }
   const parts = [];
   if (u.monthly) parts.push('不燃物・小型家電は毎月第4水曜 (集落一覧 R6.10.17 時点)');
   if (u.excluded) parts.push(`不燃物・小型家電を毎月第4水曜に出す集落 (${u.excluded}) は別のコース`);
   if (u.unknown) parts.push(u.unknown);
-  if (u.why) parts.push(u.why);
+  if (u.why && u.why !== NOTICE_WHY[u.course]) parts.push(u.why);
   return parts.join('。');
 };
 const courseIds = [...new Set(UNITS.map((u) => u.course))].sort();

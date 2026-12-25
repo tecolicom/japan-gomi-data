@@ -57,11 +57,10 @@ const SPLITS = {
     note: '松ヶ崎地区の古紙回収は奇数月だけ (凡例の注記「※松ヶ崎地区は奇数月」)',
     // PDF の下の「古紙回収指定場所」の欄にも「松ケ崎会館 松ケ崎総合センター（※松ケ崎地区は奇数月）」とある。
     // 奇数月なのはこの 2 か所の回収とも読め、「松ヶ崎地区」が area「松ヶ崎」だけか、2 か所に出すほかの集落を含むかは資料に無い。
-    // 決めずに、分けた area と残りの area の両方の note に書く (公開カレンダーに出る)。
+    // 決めずに、分けた area の note と meta.yaml の notices (残りの area の分) に書く (公開ページに出る)。
     // (欄は段組みで、語の並びは行ごとにほかの列と混じるので、3 つの語がそろうことだけを確かめる)
     foot: ['松ケ崎会館', '松ケ崎総合センター', '（※松ケ崎地区は奇数月）'],
     subCaveat: '「※松ヶ崎地区は奇数月」(凡例) の松ヶ崎地区をこの area とした。PDF の古紙回収指定場所の欄では奇数月は松ケ崎会館・松ケ崎総合センターの回収に付いていて、松ヶ崎地区がほかの集落を含むかは資料に無い',
-    restCaveat: '古紙回収指定場所が松ケ崎会館・松ケ崎総合センターの所は奇数月だけ (PDF の古紙回収指定場所の欄「※松ケ崎地区は奇数月」)。この 2 か所に出す集落の範囲は資料に無い',
   },
 };
 
@@ -228,19 +227,19 @@ for (const dist of index) {
     ? [{ name: dist.name, note: '全域' }]
     : parseAreas(dist.areasText, where);
 
-  // 資料で分からないことを、公開カレンダーに出る area の note に書く (規則の note は表示されないため)
+  // 資料で分からないことを、公開ページに出る文に書く (規則の note は表示されないため)。地区の全部の area に
+  // 当てはまる文は、area ごとに繰り返さず meta.yaml の notices に 1 回だけ書く。ここでは、notices の文が
+  // 当てはまる地区が変わっていないことを確かめる
   const caveats = [];
   if (/登録している所のみ/.test(legend.paper.remark || '')) {
     // 相川・佐和田・新穂の PDF には下の欄に「古紙回収指定場所」の一覧がある。両津の PDF には無い
     const foot = (t.foot || []).join('');
-    caveats.push(foot.includes('古紙回収指定場所')
-      ? '古紙回収は地域・団体で登録している所のみ。古紙回収指定場所の一覧はカレンダー PDF の下の欄にある'
-      : '古紙回収は地域・団体で登録している所のみ (どこが登録しているかは資料に無い)');
-  }
+    const want = foot.includes('古紙回収指定場所') ? /^(aikawa|sawata|niibo)-/ : /^ryotsu-/;
+    if (!want.test(dist.id)) throw new Error(`${where}: 古紙回収の登録と指定場所の一覧が notices の文と違う`);
+  } else if (/^(aikawa|sawata|niibo|ryotsu)-/.test(dist.id)) throw new Error(`${where}: 古紙回収の登録の注記が無い (notices の文と違う)`);
   if (legend.oversized.kind === 'designated') {
-    caveats.push(legend.oversized.remark
-      ? '粗大ごみ・発火性危険ごみの指定日は 1 日目が町部、2 日目が村部 (町部・村部の範囲は資料に無いので両日とも載せた)'
-      : '粗大ごみ・発火性危険ごみの指定日は月に 2 日 (土・日)。2 日の分け方は資料に無いので両日とも載せた');
+    if (legend.oversized.remark) caveats.push('粗大ごみ・発火性危険ごみの指定日は 1 日目が町部、2 日目が村部 (町部・村部の範囲は資料に無いので両日とも載せた)');
+    else if (!/^(hamochi-|akadomari$)/.test(dist.id)) throw new Error(`${where}: 粗大ごみの指定日が notices の文と違う`);
   }
   areas = areas.map((a) => (caveats.length ? { ...a, note: [a.note, ...caveats].filter(Boolean).join('。') } : a));
 
@@ -251,7 +250,7 @@ for (const dist of index) {
     const withNote = (a, n) => ({ ...a, note: [a.note, n].filter(Boolean).join('。') });
     const sub = areas.filter((a) => a.name === split.area).map((a) => withNote(a, split.subCaveat));
     if (sub.length !== 1) throw new Error(`${where}: 地区の範囲に「${split.area}」が無い`);
-    areas = areas.filter((a) => a.name !== split.area).map((a) => withNote(a, split.restCaveat));
+    areas = areas.filter((a) => a.name !== split.area);
     const subRules = rules.map((r) => {
       if (r.category !== split.category) return r;
       if (r.pattern !== 'monthly_nth') throw new Error(`${where}: ${split.category} が monthly_nth でない`);

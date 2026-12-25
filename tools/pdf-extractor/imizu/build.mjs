@@ -242,15 +242,17 @@ if (abr.length < 200) throw new Error(`ABR の射水市の町字が少なすぎ�
 const abrStat = { hit: [], miss: 0 };
 const baseOf = (name) => name.replace(/（[^（）]*）$/, '');
 function areaOf(pdf, [name, note], extra) {
-  const notes = [PDFS[pdf].ja + 'のカレンダー', note, extra].filter(Boolean).join('。');
+  // どの地区のカレンダーかはコース名の先頭にあるので、町ごとに繰り返さない (文の中で「このカレンダー」と指すときだけ付ける)
+  const rest = [note, extra].filter(Boolean).join('。');
+  const notes = rest.includes('このカレンダー') ? `${PDFS[pdf].ja}のカレンダー。${rest}` : rest;
   const base = baseOf(name);
-  if (NO_ABR.has(base) || /地区/.test(base)) { abrStat.miss++; return { name, note: notes }; }
+  if (NO_ABR.has(base) || /地区/.test(base)) { abrStat.miss++; return { name, ...(notes && { note: notes }) }; }
   const hits = abr.filter((r) => r.name === base && (!r.post || POST_PREFIX[pdf].some((p) => r.post.startsWith(p))));
   if (hits.length > 1) throw new Error(`ABR: ${base} が ${hits.length} 件`);
-  if (!hits.length) { abrStat.miss++; return { name, note: notes }; }
+  if (!hits.length) { abrStat.miss++; return { name, ...(notes && { note: notes }) }; }
   if (!/^[ァ-ヶー]+$/.test(hits[0].kana)) throw new Error(`ABR: ${base} の読み "${hits[0].kana}" が想定外`);
   abrStat.hit.push(name);
-  return { name, yomi: kata2hira(hits[0].kana), machiaza_id: `${LG_CODE}-${hits[0].id}`, note: notes };
+  return { name, yomi: kata2hira(hits[0].kana), machiaza_id: `${LG_CODE}-${hits[0].id}`, ...(notes && { note: notes }) };
 }
 const sortAreas = (areas) => [
   ...areas.filter((a) => a.yomi).sort((x, y) => (x.yomi < y.yomi ? -1 : x.yomi > y.yomi ? 1 : x.name < y.name ? -1 : 1)),
@@ -289,8 +291,7 @@ for (const c of COURSES) {
     const b = evs.get(d).slice().sort().join();
     if (a !== b) throw new Error(`${c.id} ${d}: 再展開 [${a}] が組み立て [${b}] と違う`);
   }
-  const extra = [c.missing, /^oshima/.test(c.pdf) && c.rows.includes(13) ? OSHIMA_RESOURCE.note : null].filter(Boolean).join('。');
-  const areas = sortAreas(c.areas.map((a) => areaOf(c.pdf, a, extra)));
+  const areas = sortAreas(c.areas.map((a) => areaOf(c.pdf, a, c.missing)));
   const names = areas.map((a) => a.name);
   if (new Set(names).size !== names.length) throw new Error(`${c.id}: area 名が重複`);
   totalAreas += areas.length;

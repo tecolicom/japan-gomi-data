@@ -24,7 +24,8 @@ const VERIFIED_BY =
   '2 表の町内会が 1 対 1 に対応することを検査。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (表の画像を目で読んだ値を verify.mjs に固定))';
 
 // 資源物が月 1 回 (第4月曜) の地区。乾電池は「月の第2回目の収集日のみ」なので、出せる日があるか分からない
-const ONCE_NOTE = '資源物の収集は月 1 回 (第4月曜)。乾電池は「月の第2回目の収集日のみ」とされ、この地区で乾電池を出せる日があるかはカレンダーに書かれていない (未確認)';
+// ことを meta.yaml の notices に書いた。notices に並べた町内会と同じことを build で確かめる
+const ONCE_TOWNS = ['青木沢', '板沢', '上野', '後山', '覗石', '霧ヶ峰農場', '郊外', '沢渡'];
 
 export function loadTables() {
   const py = findPython(['pdfplumber']);
@@ -103,11 +104,12 @@ export function buildCourses(t) {
         if (got !== exp) throw new Error(`${towns[0]} 自己照合NG ${d}: got[${got}] exp[${exp}]`);
       }
       const jd = (ds) => ds.map((x) => ({ MO: '月', TU: '火', WE: '水', TH: '木', FR: '金' })[x]).join('・');
+      if (r.ordinals.length === 1 && [...towns].sort().join() !== [...ONCE_TOWNS].sort().join()) throw new Error(`資源物が月 1 回の町内会が notices と違う: ${towns}`);
       docs.push(courseDoc({
         city: 'suwa',
         course: String(id),
         courseNameJa: `燃やすごみ ${jd(g.days)} / 資源物 ${r.group === '第４' ? '第4' : `第${r.ordinals.join('・')}`}${r.weekday}`,
-        areas: towns.map((name) => (r.ordinals.length === 1 ? { name, note: ONCE_NOTE } : { name })).sort((a, b) => (a.name < b.name ? -1 : 1)),
+        areas: towns.map((name) => ({ name })).sort((a, b) => (a.name < b.name ? -1 : 1)),
         period: PERIOD,
         source: { edition_ja: EDITION_JA, source_url: PDF_URL, extracted_at: EXTRACTED_AT, extracted_by: MODEL, verified_by: VERIFIED_BY },
         rules,
