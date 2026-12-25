@@ -11,6 +11,7 @@ source:
   yearend_url: https://www.city.tonami.lg.jp/info/64935p/
 # 利用者向けの備考 (町全体。公開ページの町のページの上に 1 回だけ出る)
 notices:
+  - 燃えるごみの収集は、地区によって週2日か週3日です。
   - text: プラスチックごみは、資源ごみの日にも出せます。
     source_url: https://www.city.tonami.lg.jp/info/64224p/
 notes:
