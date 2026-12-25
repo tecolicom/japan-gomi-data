@@ -266,6 +266,12 @@ COURSES.forEach((c, i) => {
       if (r.category === 'non_burnable') r.note = `片貝地区の凡例の注記「${OSUGANUMA.vinyl}」による (片貝地区は第1・3・4・5金曜日)`;
     }
   }
+  // 例外の note は公開カレンダーに出ないので、6/4 に休みの町内会があることを、公開ページに出る area の note にも書く
+  if (c.cal.file === '078276.pdf' && !c.derived) {
+    for (const a of areas) {
+      a.note = `カレンダーの欄外「${OMACHI_JUNE4.join('')}」の町内会は、2026年6月4日の収集が休み (日ごとのカレンダーには収集日として出ます)`;
+    }
+  }
   totalAreas += areas.length;
   docs.push(courseDoc({
     city: 'uozu',
