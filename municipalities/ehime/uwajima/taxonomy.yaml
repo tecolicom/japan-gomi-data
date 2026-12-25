@@ -1,0 +1,32 @@
+# 宇和島市。「令和8年度 ごみ出しカレンダー」のアイコンの区分を正典語彙へ割り当てる (語彙追加なし)。
+#  燃 (燃えるごみ) = burnable (プラスチック類・生ごみもこれ)
+#  不 (燃えないごみ) = non_burnable
+#  びん・缶 = glass_bottle + beverage_can (同じ袋に混ぜて出す。スプレー缶・カセットボンベもここ)
+#  ペット (ペットボトル) = pet_bottle
+#  紙 (古紙類) = paper (吉田・津島のカレンダーだけにある)
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。どのラベルも、その語彙が出るすべての日に正しい。
+# beverage_can の表示名を「缶」にした: 市の「びん・缶」には飲料缶のほかに調味料・菓子の缶、スプレー缶・カセットボンベも入る。
+categories:
+  - burnable
+  - non_burnable
+  - glass_bottle
+  - beverage_can
+  - pet_bottle
+  - paper
+overrides:
+  burnable:
+    label: 燃えるごみ
+    short: 燃える
+  non_burnable:
+    label: 燃えないごみ
+    short: 燃えない
+  beverage_can:
+    label: 缶
+    short: 缶
+  paper:
+    label: 古紙類
+    short: 古紙
+groups:
+  - label: びん・缶
+    members: [glass_bottle, beverage_can]
+    note: びんと缶は混ぜて同じ指定袋 (びん・缶用) で出す
