@@ -229,11 +229,6 @@ const blindRowOf = (c) => {
 };
 const winterRowOf = (c) => {
   const w = pdfWinter.find((x) => x.district === norm(c.district) && x.unit === norm(c.unit));
-  if (c.winterMissing) {
-    // 冬期収集表に行が無い常会 (鷹栖のその他の常会): PDF にも無いことを確かめ、空欄 (不明) として扱う
-    if (w) throw new Error(`course ${c.id}: winterMissing なのに冬期収集表 (PDF) に ${c.unit} がある`);
-    return { district: norm(c.district), unit: norm(c.unit), resource: '', plastic: '', remark: '' };
-  }
   if (!w) throw new Error(`course ${c.id}: 冬期収集表 (PDF) に ${c.unit} が無い`);
   return w;
 };
@@ -252,9 +247,7 @@ function expectedOf(c) {
     if (y === 2027 && mo <= 2) {
       const wr = winterCell(w.resource, mo);
       if (wr.kind === 'off') r = false;
-      // 冬期の表に行が無い常会 (鷹栖のその他の常会) は、燃えるごみだけを載せ資源・プラの日を載せない (meta.yaml)
-      if (wr.kind === 'unknown' && c.winterMissing) r = false;
-      if (wr.kind === 'unknown' && !c.winterMissing && on(d, res)) unknown.add(d);
+      if (wr.kind === 'unknown' && on(d, res)) unknown.add(d);
       if (!c.noPlastic) {
         let wp = winterCell(w.plastic, mo);
         if (c.winterPlastic) {
@@ -265,8 +258,7 @@ function expectedOf(c) {
         }
         if (wp.kind === 'off') p = false;
         if (wp.kind === 'nth') p = on(d, wp.r);
-        if (wp.kind === 'unknown' && c.winterMissing) p = false;
-        if (wp.kind === 'unknown' && !c.winterMissing && on(d, pla)) unknown.add(d);
+        if (wp.kind === 'unknown' && on(d, pla)) unknown.add(d);
       }
     }
     const cats = [];
@@ -345,10 +337,14 @@ function check(docs, { quiet = false } = {}) {
       const n = norm(a.name);
       const whole = n === `${norm(c.district)}地区` && (w.unit === '全地区' || b.towns[0] === '全地区');
       const others = n === `${norm(c.district)}地区(その他の常会)` && w.unit === 'その他の常会';
+      // 「鷹栖(市営住宅以外)」: 冬期の表のその地区の行が、このコースの行と「市営住宅」の 2 つだけであること
+      const rest = /^(.+)\((.+)以外\)$/.exec(n);
+      const units = pdfWinter.filter((x) => x.district === norm(c.district)).map((x) => x.unit);
+      const restOk = !!rest && rest[1] === norm(c.district) && units.length === 2 && units.includes(rest[2]) && w.unit !== rest[2];
       const stripped = n.replace(new RegExp(`^${norm(c.district)}`), '').replace(/^\((.+)\)$/, '$1');
       const inTowns = b.towns.includes(n) && b.towns[0] !== '下記以外の地区' && b.towns[0] !== '全地区';
       const inUnit = w.unit.split('・').includes(stripped) || (stripped.length > 1 && w.unit.includes(stripped));
-      if (!(whole || others || inTowns || inUnit)) say('C', `course ${id}: area「${a.name}」が表に無い`);
+      if (!(whole || others || inTowns || inUnit || restOk)) say('C', `course ${id}: area「${a.name}」が表に無い`);
     }
   }
   // C: 出町・油田の町名欄の町はすべてどこかのコースの area にある
@@ -394,7 +390,7 @@ if (process.argv.includes('--mutate')) {
     ['東野尻 (13) 冬期 1 月の第3水のプラを消す', (ds) => { dropOv(by(ds, '13'), (o) => o.category === 'plastic' && String(o.date).startsWith('2027-01')); }],
     ['南般若 秋南・大窪 (35) 冬期 2 月の変更を消す', (ds) => { dropOv(by(ds, '35'), (o) => String(o.date).startsWith('2027-02')); }],
     ['ヴィレッジハウス (34) 不明日を外す', (ds) => { delete by(ds, '34').unknown_periods; }],
-    ['鷹栖 その他の常会 (49) 冬期 1/13 の資源ごみを外す override を消す', (ds) => { dropOv(by(ds, '49'), (o) => o.date === '2027-01-13'); }],
+    ['鷹栖 市営住宅以外 (16) 冬期 1/13 の資源休止を消す', (ds) => { dropOv(by(ds, '16'), (o) => o.date === '2027-01-13'); }],
     ['庄下 (9) 平日 (2026-06-02 火) に休止を足す', (ds) => { by(ds, '9').overrides.push({ date: '2026-06-02', cancelled: true }); }],
     ['area「深江」を出町 日水 (5) から 月木 (8) へ移す', (ds) => {
       const a = by(ds, '5').metadata.areas, i = a.findIndex((x) => x.name === '深江');
