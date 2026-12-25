@@ -117,14 +117,14 @@ function reading(t) {
 
 // 同じ町名が 2 つ以上のコースに出るもの。
 //  地区が違う (大手町 = 定塚・平米 など) → 「町名（地区名地区）」にする
-//  地区が同じ (三番町 = 平米 の月・木と火・金 など) → 判別子が無いので名前はそのまま、note を付ける
+//  地区が同じ (三番町 = 平米 の月・木と火・金 など) → 市の資料で違うのは燃やせるごみの曜日だけなので「町名（月・木）」にし、note も付ける
 const keyOf = (t) => `${t.burn}:${t.nb}`;
 const byName = new Map();
 for (const t of towns) {
   if (!byName.has(t.name)) byName.set(t.name, []);
   byName.get(t.name).push(t);
 }
-const SPLIT_NOTE = '同じ町内に燃やせるごみが月・木の所と火・金の所がある';
+const SPLIT_NOTE = '同じ町内で燃やせるごみの収集日が異なる。ごみを出す日と場所は町内で確認';
 const diag = { dupRows: 0, renamed: [], split: [], yomi: { abr: 0, kana: 0, none: 0 } };
 const courses = new Map();
 for (const [name, ts] of byName) {
@@ -147,7 +147,12 @@ for (const [name, ts] of byName) {
     }
     if (r.yomi) area.yomi = r.yomi;
     if (r.machiaza_id) area.machiaza_id = r.machiaza_id;
-    if (keys.size > 1 && districts.size === 1) { area.note = SPLIT_NOTE; diag.split.push(name); }
+    if (keys.size > 1 && districts.size === 1) {
+      if (new Set(uniq.map((x) => x.burn)).size !== uniq.length) throw new Error(`${name}: 燃やせるごみの曜日だけでは分けきれない`);
+      area.name = `${name}（${BURN[t.burn].label}）`;
+      area.note = SPLIT_NOTE;
+      diag.split.push(area.name);
+    }
     if (t.note) area.note = area.note ? `${area.note}。${t.note}` : t.note;
     diag.yomi[r.from]++;
     const k = keyOf(t);

@@ -188,17 +188,41 @@ function checkAreas(docs) {
   }
   return problems;
 }
-
+// ── 地域名の曜日: 同じ名前の地域が 2 つのパターンにあるときに添えた曜日が、凡例のそのパターンの曜日と同じこと。
+//    添えたあとの名前が全パターンを通して重ならないこと ──
+function checkNames(docs) {
+  const problems = [];
+  const JA = { SU: '日', MO: '月', TU: '火', WE: '水', TH: '木', FR: '金', SA: '土' };
+  const seen = new Map(), base = new Map();
+  let n = 0;
+  for (const { doc } of docs) {
+    const pat = doc.metadata.course;
+    const days = (name) => LEGEND[pat].weekly[name].map((d) => JA[d]).join('・');
+    for (const { name } of doc.metadata.areas) {
+      if (seen.has(name)) problems.push(`地域名 ${name}: ${seen.get(name)} と ${pat} に同じ名前`);
+      seen.set(name, pat);
+      const m = /^(.+)（(プラスチック )?([日月火水木金土](?:・[日月火水木金土])*)）$/.exec(name);
+      const key = (m ? m[1] : name).replace(/[ノの]/g, '');
+      if (base.has(key) && !(m && base.get(key))) problems.push(`地域名 ${name}: 同じ名前の地域があるのに曜日が無い`);
+      base.set(key, !!m);
+      if (!m) continue;
+      n++;
+      const want = days(m[2] ? 'プラスチック製容器包装・ペットボトル' : '燃やせるごみ');
+      if (m[3] !== want) problems.push(`地域名 ${name} (${pat}): 凡例は ${want}`);
+    }
+  }
+  return { problems, n };
+}
 
 const monthly = await readMonthly();
 const docs = loadDocs();
-const a = checkA(docs, monthly), b = checkB(docs), c = checkC(docs), ar = checkAreas(docs);
-const all = [...a.problems, ...b.problems, ...c.problems, ...ar];
+const a = checkA(docs, monthly), b = checkB(docs), c = checkC(docs), ar = checkAreas(docs), nm = checkNames(docs);
+const all = [...a.problems, ...b.problems, ...c.problems, ...ar, ...nm.problems];
 if (all.length) { console.log(all.slice(0, 20).join('\n')); throw new Error(`照合: ${all.length} 件の不一致`); }
 console.log(`照合 A: 月別版 ${MONTHLY_PATTERNS.length} パターン × ${dates.length} 日 (${MONTHLY_PATTERNS.length * 12} ファイル) で不一致 0。収集日 ${a.days} 日・(日付, 品目) の組 ${a.pairs}`);
 console.log(`照合 B: 凡例 ${PATTERNS.length} パターン × ${dates.length} 日で不一致 0。年末年始の休み: ${PATTERNS.map((p) => `${p} ${b.skipped[p].map((d) => d.slice(5)).join(' ')}`).join(' / ')}`);
 console.log(`照合 C: 年末年始の目視 ${c.n} マスで不一致 0`);
-console.log(`地域: ${Object.values(AREA_COUNTS).reduce((x, y) => x + y, 0)} 地域がパターンごとの数と一致`);
+console.log(`地域: ${Object.values(AREA_COUNTS).reduce((x, y) => x + y, 0)} 地域がパターンごとの数と一致。名前に曜日を添えた ${nm.n} 地域は凡例の曜日と一致し、同じ名前は無い`);
 // N = 月別版の区分の読み = 8 パターン × 6 区分 (1 つの色の読み違いで壊れる単位)
 const N = MONTHLY_PATTERNS.length * 6;
 console.log(`  N = ${MONTHLY_PATTERNS.length} パターン × 6 区分 = ${N} → 95% 信頼で読み違い <${ruleOfThreePct(N)}/区分 (照合 A の範囲)`);
@@ -225,6 +249,9 @@ if (process.argv.includes('--mutate')) {
     }],
     ['7 年末の休み 12/30 を外す', (docs) => { const d = find(docs, '7'); d.doc.overrides = []; return true; }],
     ['2-A の地域を 1 行 2-B へ移す', (docs) => { const f = find(docs, '2-A'), t = find(docs, '2-B'); t.doc.metadata.areas.push(f.doc.metadata.areas.pop()); return true; }],
+    ['春光町の一部 (2-A) の名前の曜日 火→金', (docs) => {
+      const x = find(docs, '2-A').doc.metadata.areas.find((v) => v.name.startsWith('春光町')); x.name = x.name.replace('火', '金'); return true;
+    }],
   ];
   let caught = 0;
   for (const [label, fn] of M) {
@@ -232,7 +259,7 @@ if (process.argv.includes('--mutate')) {
     const before = JSON.stringify(docs);
     const changed = fn(docs);
     if (JSON.stringify(docs) === before || !changed) throw new Error(`改竄が空振り: ${label}`);
-    const r = checkA(docs, monthly).problems, rb = checkB(docs).problems, rc = checkC(docs).problems, rd = checkAreas(docs);
+    const r = checkA(docs, monthly).problems, rb = checkB(docs).problems, rc = checkC(docs).problems, rd = [...checkAreas(docs), ...checkNames(docs).problems];
     const by = [r.length && 'A', rb.length && 'B', rc.length && 'C', rd.length && '地域'].filter(Boolean);
     console.log(`  改竄 ${by.length ? `検出 (${by.join('・')})` : '見逃し'}: ${label}`);
     if (by.length) caught++;
