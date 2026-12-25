@@ -1,0 +1,116 @@
+metadata:
+  city: nanto
+  course: fukuno-suwe-a
+  course_name_ja: 福野 日・水/A
+  areas:
+    - name: 年代
+      yomi: ねんだい
+      machiaza_id: 162108-0201000
+      note: 福野地域。福野東部地区
+    - name: 野新
+      yomi: のしん
+      machiaza_id: 162108-0206000
+      note: 福野地域。福野東部地区
+    - name: 苗島
+      yomi: のじま
+      machiaza_id: 162108-0203000
+      note: 福野地域。福野東部地区
+    - name: 百町
+      yomi: ひゃくちょう
+      machiaza_id: 162108-0224000
+      note: 福野地域。福野東部地区
+    - name: 福野軸屋
+      yomi: ふくのじくや
+      machiaza_id: 162108-0228000
+      note: 福野地域。福野東部地区
+    - name: 二日町（日・水）
+      yomi: ふつかまち
+      machiaza_id: 162108-0232000
+      note: 福野地域。福野北部地区。ステーションの場所によって燃えるごみの曜日が違う (火・金 / 日・水)。不燃・資源は福野二日町と合同 (資料の備考)
+    - name: 焼野
+      yomi: やけの
+      machiaza_id: 162108-0257000
+      note: 福野地域。福野東部地区
+    - name: 福野南町（日・水）
+      note: 福野地域。福野中部地区。ステーションの場所によって燃えるごみの曜日が違う (日・火・木 / 日・水)
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ収集カレンダー
+    source_url: https://www.city.nanto.toyama.jp/material/files/group/12/fukuno2026.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の文字と塗りつぶしの色を座標で読み、規則と overrides の再展開が全 365 日で一致することを build で確かめた。燃えるごみの色と曜日の食い違いは収集休みと★注記で全件説明がつく。PDF の目視との照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - SU
+      - WE
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+overrides:
+  - date: 2026-05-03
+    cancelled: true
+    note: 収集なし
+  - date: 2026-08-16
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-03
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-05
+    category: non_burnable
+    note: カレンダー実日付
+  - date: 2027-01-05
+    category: plastic
+    note: カレンダー実日付
+  - date: 2027-01-05
+    category: pet_bottle
+    note: カレンダー実日付
+  - date: 2027-01-05
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2027-01-05
+    category: beverage_can
+    note: カレンダー実日付
+  - date: 2027-01-05
+    category: paper
+    note: カレンダー実日付

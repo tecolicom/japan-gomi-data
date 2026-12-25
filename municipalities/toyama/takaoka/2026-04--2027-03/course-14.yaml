@@ -1,0 +1,252 @@
+metadata:
+  city: takaoka
+  course: "14"
+  course_name_ja: 下関の一部・博労の一部・山王・大滝・五位山・北般若・戸出の一部・是戸・醍醐 (燃やせるごみ 火・金、燃やせないごみ 第2・4水曜日)
+  areas:
+    - name: 泉町
+      yomi: いずみまち
+      machiaza_id: 162027-0020000
+    - name: 永楽町
+      yomi: えいらくまち
+      machiaza_id: 162027-0027000
+    - name: 鐘紡町
+      yomi: かねぼうまち
+      machiaza_id: 162027-0050000
+    - name: 上関
+      yomi: かみぜき
+      machiaza_id: 162027-0055000
+    - name: 上関二区
+      yomi: かみぜき2く
+    - name: 上関ニュータウン
+      yomi: かみぜきにゅーたうん
+    - name: 上関町
+      yomi: かみぜきまち
+      machiaza_id: 162027-0056000
+    - name: 鴨島
+      yomi: かもじま
+      machiaza_id: 162027-0349000
+    - name: 鴨島町
+      yomi: かもじままち
+      machiaza_id: 162027-0062000
+    - name: 鴨島町一区
+      yomi: かもじままち1く
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 清水町1丁目
+      yomi: しみずまち1
+      machiaza_id: 162027-0102001
+    - name: 清水町2丁目
+      yomi: しみずまち2
+      machiaza_id: 162027-0102002
+    - name: 清水町3丁目
+      yomi: しみずまち3
+      machiaza_id: 162027-0102003
+    - name: 白銀町
+      yomi: しろがねちょう
+      machiaza_id: 162027-0119000
+    - name: 関町
+      yomi: せきまち
+      machiaza_id: 162027-0128000
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 醍醐
+      yomi: だいご
+      machiaza_id: 162027-0133000
+    - name: 醍醐須田
+      yomi: だいごすた
+    - name: 戸出
+      yomi: といで
+      machiaza_id: 162027-0152000
+    - name: 戸出葵町
+      yomi: といであおいまち
+    - name: 戸出大清水
+      yomi: といでおおしみず
+      machiaza_id: 162027-0155000
+    - name: 戸出岡御所
+      yomi: といでおかごしょ
+      machiaza_id: 162027-0156000
+    - name: 戸出春日
+      yomi: といでかすが
+      machiaza_id: 162027-0157000
+    - name: 戸出光明寺
+      yomi: といでこうみょうじ
+      machiaza_id: 162027-0158000
+    - name: 戸出石代
+      yomi: といでこくだい
+      machiaza_id: 162027-0159000
+    - name: 戸出竹
+      yomi: といでたけ
+      machiaza_id: 162027-0161000
+    - name: 戸出徳市
+      yomi: といでとくいち
+      machiaza_id: 162027-0163000
+    - name: 戸出西三ケ
+      yomi: といでにしさんが
+    - name: 戸出西部金屋
+      yomi: といでにしぶかなや
+      machiaza_id: 162027-0165000
+    - name: 戸出放寺
+      yomi: といでほうじ
+      machiaza_id: 162027-0168000
+    - name: 戸出町1丁目
+      yomi: といでまち1
+      machiaza_id: 162027-0170001
+    - name: 戸出町2丁目
+      yomi: といでまち2
+      machiaza_id: 162027-0170002
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 戸出町3丁目
+      yomi: といでまち3
+      machiaza_id: 162027-0170003
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 戸出町4丁目
+      yomi: といでまち4
+      machiaza_id: 162027-0170004
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 戸出町5丁目
+      yomi: といでまち5
+      machiaza_id: 162027-0170005
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 戸出町6丁目
+      yomi: といでまち6
+      machiaza_id: 162027-0170006
+    - name: 戸出町7丁目
+      yomi: といでまち7
+      machiaza_id: 162027-0170007
+    - name: 戸出行兼
+      yomi: といでゆきかね
+      machiaza_id: 162027-0171000
+    - name: 戸出吉住
+      yomi: といでよしずみ
+      machiaza_id: 162027-0172000
+    - name: 戸出吉住新
+      yomi: といでよしずみしん
+      machiaza_id: 162027-0173000
+    - name: 戸出六十歩
+      yomi: といでろくじゅうぶ
+      machiaza_id: 162027-0174000
+    - name: 通町
+      yomi: とおりまち
+      machiaza_id: 162027-0177000
+    - name: 利屋町
+      yomi: とぎやまち
+      machiaza_id: 162027-0178000
+    - name: 中島町
+      yomi: なかじままち
+      machiaza_id: 162027-0191000
+    - name: 二番町
+      yomi: にばんまち
+      machiaza_id: 162027-0200000
+    - name: 蓮美町
+      yomi: はすみまち
+      machiaza_id: 162027-0210000
+    - name: 旅篭町
+      yomi: はたごまち
+    - name: 博労本町
+      yomi: ばくろうほんまち
+      machiaza_id: 162027-0208000
+    - name: 博労町
+      yomi: ばくろうまち
+      machiaza_id: 162027-0209000
+    - name: 福岡町荒屋敷
+      yomi: ふくおかまちあらやしき
+      machiaza_id: 162027-0231000
+    - name: 福岡町一歩二歩
+      yomi: ふくおかまちいちぶにぶ
+      machiaza_id: 162027-0232000
+    - name: 福岡町江尻
+      yomi: ふくおかまちえじり
+      machiaza_id: 162027-0234000
+    - name: 福岡町大滝
+      yomi: ふくおかまちおおたき
+      machiaza_id: 162027-0235000
+    - name: 福岡町開馞
+      yomi: ふくおかまちかいほつ
+      machiaza_id: 162027-0393000
+    - name: 福岡町上みの
+      yomi: ふくおかまちかみみの
+    - name: 福岡町木舟
+      yomi: ふくおかまちきぶね
+      machiaza_id: 162027-0241000
+    - name: 福岡町木舟新
+      yomi: ふくおかまちきぶねしん
+    - name: 福岡町小伊勢領
+      yomi: ふくおかまちこいせりょう
+      machiaza_id: 162027-0243000
+    - name: 福岡町小野
+      yomi: ふくおかまちこの
+      machiaza_id: 162027-0244000
+    - name: 福岡町五位
+      yomi: ふくおかまちごい
+      machiaza_id: 162027-0242000
+    - name: 福岡町西明寺
+      yomi: ふくおかまちさいみょうじ
+      machiaza_id: 162027-0245000
+    - name: 福岡町下老子
+      yomi: ふくおかまちしもおいご
+      machiaza_id: 162027-0246000
+    - name: 福岡町沢川
+      yomi: ふくおかまちそうごう
+      machiaza_id: 162027-0250000
+    - name: 福岡町栃丘
+      yomi: ふくおかまちとちおか
+      machiaza_id: 162027-0252000
+    - name: 福岡町西川原島
+      yomi: ふくおかまちにしかわらじま
+      machiaza_id: 162027-0255000
+    - name: 福岡町本領
+      yomi: ふくおかまちほんりょう
+      machiaza_id: 162027-0260000
+    - name: 福岡町みの島
+      yomi: ふくおかまちみのじま
+    - name: 福岡町矢部
+      yomi: ふくおかまちやべ
+      machiaza_id: 162027-0264000
+    - name: 風呂屋町
+      yomi: ふろやちょう
+      machiaza_id: 162027-0290000
+    - name: 南幸町
+      yomi: みなみさいわいまち
+      machiaza_id: 162027-0301000
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 南町
+      yomi: みなみまち
+      machiaza_id: 162027-0360000
+      note: 同じ町内に燃やせるごみが月・木の所と火・金の所がある
+    - name: 戸出青園町
+    - name: 放寺新
+      note: 2026年度のカレンダー PDF に合わせた。市の町名別ページに無く、PDF の戸出地区の欄にだけある町名
+    - name: 醍醐今庄
+    - name: 醍醐夏住
+    - name: 醍醐後正寺
+    - name: 醍醐横越上
+    - name: 醍醐横越下
+    - name: 醍醐油屋
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 2026年4月〜2027年3月
+    source_url: https://www.city.takaoka.toyama.jp/material/files/group/25/2026kakin.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(高岡市「ごみの収集カレンダー」2026年4月〜2027年3月の PDF 2 本 (燃やせるごみ月・木 / 火・金)。数字がアウトライン図形のため、字の形を目で数字を付けた見本と比べて読む。日付から決めた規則が町名別のごみ出しカレンダー (HTML) の曜日と一致することを全コースで確かめ、expandRange 再展開で全365日を自己照合。PDF を目で読んだマスと照合)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
+  - date: 2027-01-01
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
+  - date: 2027-02-23
+    cancelled: true
+    note: 表で「−」(この回は収集しない)
