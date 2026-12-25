@@ -12,7 +12,7 @@ import { courseDoc, writeCourses } from '../../_lib/emit.mjs';
 import { DAY_JA } from '../../_lib/jp.mjs';
 import {
   PERIOD, EDITION_JA, URLS, HAYAWAKARI, BURNABLE_OFF, RESOURCE_MOVES, PLASTIC_MOVES, WINTER, COURSES,
-  RESOURCE_CATS, CAT_ORDER, PLASTIC_ON_RESOURCE_DAY, PLASTIC_AREA_NOTE,
+  RESOURCE_CATS, CAT_ORDER, PLASTIC_ON_RESOURCE_DAY,
 } from './sources.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -281,7 +281,6 @@ for (const c of COURSES) {
     c.note,
     w.missing ? `冬期収集表に${c.district}地区の${c.unit}の行が無いため、1月・2月に資源ごみ・プラスチックごみを収集するかは分からない (その月の資源ごみ・プラの日は載せていない。燃えるごみは載せている)` : null,
     w.remark && /会館前|集積場|集会場/.test(w.remark) ? `冬期 (1月・2月) の出し場所: ${w.remark.replace(/^\(※\)/, '')}` : null,
-    PLASTIC_ON_RESOURCE_DAY ? PLASTIC_AREA_NOTE : null,
   ].filter(Boolean);
   if (notes.length) for (const a of areas) a.note = notes.join(' / ');
   const withYomi = areas.filter((x) => x.yomi).sort((x, y) => (x.yomi < y.yomi ? -1 : x.yomi > y.yomi ? 1 : 0));

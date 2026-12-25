@@ -32,6 +32,10 @@ const CAL_TEMPLATE = readFileSync(join(ROOT, 'scripts/calendar-page.html'), 'utf
 // cal/<handle>/index.html — 自治体のページ。町名からコースを探せる。描画は assets/city.js、
 // データは ics/<handle>/courses.json (コースと町名・読み)
 const CITY_TEMPLATE = readFileSync(join(ROOT, 'scripts/city-page.html'), 'utf8');
+// 町全体に当てはまる利用者向けの備考 (meta.yaml の notices)。無い町のページは変わらない
+const noticesHtml = (ns) => (ns ?? []).map((n) => (typeof n === 'string' ? { text: n } : n)).map((n) =>
+  `\n  <p class="notice">※ ${htmlEsc(n.text)}${n.source_url
+    ? ` <a href="${htmlEsc(n.source_url)}" target="_blank" rel="noopener">公式の案内</a>` : ''}</p>`).join('');
 const htmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // municipalities/<県>/<handle>/ の2階層。handle は leaf 名。ics/ 出力は handle フラット。
@@ -210,6 +214,7 @@ for (const { handle, dir, pref } of handles) {
     .replaceAll('{{URL}}', () => `${SITE}/cal/${handle}/`)
     .replaceAll('{{CITY}}', () => htmlEsc(meta.name_ja))
     .replaceAll('{{NCOURSES}}', () => String(cityCourses.length))
+    .replaceAll('{{NOTICES}}', () => noticesHtml(meta.notices))
     .replaceAll('{{SEARCHABLE}}', () => (searchable ? '' : ' hidden'))
     .replaceAll('{{DESC}}', () => htmlEsc(cityDesc)));
 }

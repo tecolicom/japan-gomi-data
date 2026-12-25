@@ -9,6 +9,10 @@ source:
   schedule_url: https://www.city.tonami.lg.jp/wp-content/uploads/%E3%81%94%E3%81%BF%E5%8F%8E%E9%9B%86%E6%97%A5%E6%97%A9%E5%88%86%E3%81%8B%E3%82%8A%E8%A1%A8-1-scaled.jpg
   # 令和8年度の休止・変更と冬期 (1月・2月) の表の掲載ページ
   yearend_url: https://www.city.tonami.lg.jp/info/64935p/
+# 利用者向けの備考 (町全体。公開ページの町のページの上に 1 回だけ出る)
+notices:
+  - text: プラスチックごみは、資源ごみの日にも出せます。
+    source_url: https://www.city.tonami.lg.jp/info/64224p/
 notes:
   # course-*.yaml は tools/pdf-extractor/tonami が生成する。直したいときは生成器を直して make regen する
   # 一次ソース
@@ -57,7 +61,7 @@ notes:
     (4) 冬期収集表で、東野尻の一部は資源ごみ休止の冬もプラを「第１水・第３水」(第3水は資源ごみの日) に、南般若の秋南・大窪はプラを「第4水」(資源ごみの日) に実施する。
     この判断はリポジトリ管理者 (Kazumasa Utashiro) が了承した (2026-12-14)。
     このお知らせの原本は research/ には無い (ページの本文を読んだ)。2026-12-25 までは「明記した文は無い」と書いていたが、誤りだったので直した。
-    公開カレンダーでも町名の注記 (areas の note) に同じことを書いた。市の資料で別の扱いが分かったら sources.mjs の PLASTIC_ON_RESOURCE_DAY を直す。
+    公開カレンダーには、市全体に当てはまることとして notices に書いた (2026-12-25 までは全部の町名の注記に繰り返していた)。市の資料で別の扱いが分かったら sources.mjs の PLASTIC_ON_RESOURCE_DAY を直す。
   - |-
     資源ごみの日付変更 (5/6→5/7、8/14→8/18、9/23→9/24) は資源ごみの日のプラスチックごみも一緒に動かした。
     プラスチックごみの日付変更 (東山見・雄神の 8/15→8/22、1/2→1/9 など) はプラの列の日だけを動かした。

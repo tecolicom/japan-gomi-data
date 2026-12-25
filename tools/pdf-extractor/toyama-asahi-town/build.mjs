@@ -76,7 +76,7 @@ const yomiOf = (name) => {
   const hit = [...new Set(abr.filter((t) => t.oaza === name && t.kana).map((t) => t.kana))];
   return hit.length === 1 ? hit[0] : undefined;
 };
-const NOTE_AREA = 'カレンダーの地区名のまま。どの大字・町内会がこの地区に入るかはカレンダーに書かれていない';
+// area は町のカレンダーの地区名のまま。どの大字・町内会が入るかが書かれていないことは meta.yaml の notices に書く
 const NOTE_ASAHIGAOKA = 'カレンダー「五箇庄（桜町・旭ヶ丘）」の資源物の欄は「資源物（旭ヶ丘）」。資源物の日は旭ヶ丘の分として載せた';
 const NOTE_SAKURAMACHI = 'カレンダー「五箇庄（桜町・旭ヶ丘）」の資源物の欄は「資源物（旭ヶ丘）」で、桜町の町内会回収場所での資源物の日は書かれていない。' +
   'このコースには資源物の日を載せていない (桜町で資源物の収集があるかは分からない)。' +
@@ -150,8 +150,8 @@ for (const x of readAll()) {
     }
     const areas = c.areas.map((name) => {
       const yomi = yomiOf(name);
-      const note = name === '旭ヶ丘' ? `${NOTE_AREA}。${NOTE_ASAHIGAOKA}` : name === '桜町' ? `${NOTE_AREA}。${NOTE_SAKURAMACHI}` : NOTE_AREA;
-      return { name, ...(yomi ? { yomi } : {}), note };
+      const note = name === '旭ヶ丘' ? NOTE_ASAHIGAOKA : name === '桜町' ? NOTE_SAKURAMACHI : null;
+      return { name, ...(yomi ? { yomi } : {}), ...(note ? { note } : {}) };
     });
     docs.push(courseDoc({
       city: 'toyama-asahi-town',
