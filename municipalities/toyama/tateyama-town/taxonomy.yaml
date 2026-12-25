@@ -1,0 +1,58 @@
+# 立山町。カレンダーの区分は 4 つ。品目は「家庭ごみと資源物(リサイクル)の分け方・出し方」A2 版 (令和8年3月作成) による。
+# 正典語彙へ次のように割り当てる (語彙追加なし)。
+#  可燃ごみ (燃やせるごみ、週2回) = burnable
+#  プラ・紙容器 (プラ資源・紙容器、週1回): プラスチック資源 = plastic / 紙容器包装 = paper
+#  リサイクル (月1回): 空き缶 = beverage_can / 空きびん = glass_bottle / ペットボトル = pet_bottle /
+#    スプレー缶・ライター = spray_can / 充電式電池・ボタン・コイン型電池・電子たばこ = hazardous
+#    リサイクルの日に出す牛乳パックは収録しない (紙の語彙 paper はプラ・紙容器の日に使っていて、日が違う)
+#  不燃物・小型家電 (燃やせないごみ・使用済小型家電、2か月に1回または月1回) = non_burnable
+#  新聞・ダンボール・雑誌は学校の PTA 古紙回収 (町の収集ではない) なので収録しない。
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。どのラベルも、その語彙が出るすべての日に正しい。
+categories:
+  - burnable
+  - plastic
+  - paper
+  - beverage_can
+  - glass_bottle
+  - pet_bottle
+  - spray_can
+  - hazardous
+  - non_burnable
+overrides:
+  burnable:
+    label: 可燃ごみ（燃やせるごみ）
+    short: 可燃
+  plastic:
+    label: プラスチック資源
+    short: プラ
+  paper:
+    label: 紙容器包装
+    short: 紙容器
+  beverage_can:
+    label: 空き缶
+    short: 缶
+  glass_bottle:
+    label: 空きびん
+    short: びん
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+  spray_can:
+    # 分け方・出し方の「その他」の欄の品目。分別表でもライターは「リサイクル」
+    label: スプレー缶・ライター
+    short: スプレー
+  hazardous:
+    # 分け方・出し方の「その他」の欄の品目。分別表でも電子たばこは「リサイクル」。乾電池は不燃物
+    label: 充電式電池・ボタン電池・電子たばこ
+    short: 電池
+  non_burnable:
+    label: 不燃物・小型家電
+    short: 不燃
+groups:
+  - label: プラスチック・紙容器包装
+    short: プラ・紙容器
+    members: [plastic, paper]
+    note: カレンダーの表記「プラ・紙容器」。同じ日に、プラスチックと紙に分けて出す
+  - label: リサイクル
+    members: [beverage_can, glass_bottle, pet_bottle, spray_can, hazardous]
+    note: 月1回、自治会・集落で決められたリサイクルステーションに出す (牛乳パックも同じ日)
