@@ -1,0 +1,46 @@
+# 氷見市。「令和8年度ごみ収集計画表」の列を正典語彙へ割り当てる (語彙追加なし)。
+#  燃やせるごみ (毎週) = burnable
+#  燃やせないごみ (毎月) = non_burnable
+#  資源ごみ「缶・びん・紙製容器包装・段ボール・新聞紙・雑誌類」(1 つの列 = 同じ日) =
+#    beverage_can (缶) / glass_bottle (びん) / paper (紙製容器包装・段ボール・新聞紙・雑誌類)
+#  資源ごみ「プラスチック製容器包装」(緑色の袋) = plastic
+#  年２回収集するごみ (冊子の「リサイクルする小型家電製品類」「金属原料でリサイクルするもの」
+#    「水銀ごみ」「家庭で分解困難な大型プラスチック製品など」) = metal。表示名を市の区分名にする
+#    (中津川市の「硬質ごみ」= metal の前例)。年２回の日だけに出る語彙なので、表示名がほかの日に出ることはない。
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。どのラベルも、その語彙が出るすべての日に正しい。
+categories:
+  - burnable
+  - non_burnable
+  - beverage_can
+  - glass_bottle
+  - paper
+  - plastic
+  - metal
+overrides:
+  burnable:
+    label: 燃やせるごみ
+    short: 燃やせる
+  non_burnable:
+    label: 燃やせないごみ
+    short: 燃やせない
+  beverage_can:
+    label: 缶
+    short: 缶
+  glass_bottle:
+    label: びん
+    short: びん
+  paper:
+    label: 紙製容器包装・段ボール・新聞紙・雑誌類
+    short: 紙
+  plastic:
+    label: プラスチック製容器包装
+    short: プラ
+  metal:
+    label: 年２回収集するごみ
+    short: 年２回
+# 参考情報: 市の括り名 (同日収集の呼称)。データ本体は構成カテゴリへ分解済み。
+groups:
+  - label: 資源ごみ（缶・びん・紙製容器包装・段ボール・新聞紙・雑誌類）
+    short: 資源
+    members: [beverage_can, glass_bottle, paper]
+    note: 計画表の「資源ごみ（毎月）」の 1 列目。同じ日に出す。プラスチック製容器包装は同じ見出しの 2 列目で、日が違う

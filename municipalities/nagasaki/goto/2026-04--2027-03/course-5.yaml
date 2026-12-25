@@ -1,0 +1,109 @@
+metadata:
+  city: goto
+  course: "5"
+  course_name_ja: 黄島・赤島地区
+  areas:
+    - name: 赤島
+      note: 福江地区。カレンダーの「分別をしたすべてのごみ」は内訳が書かれておらず、粗大ごみ以外の全区分の日として収録した (有害ごみ・金属製品も出せるかは未確認)
+    - name: 黄島
+      note: 福江地区。カレンダーの「分別をしたすべてのごみ」は内訳が書かれておらず、粗大ごみ以外の全区分の日として収録した (有害ごみ・金属製品も出せるかは未確認)
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.goto.nagasaki.jp/s038/020/010/010/010/120/05_R8_oushimaakashima.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(五島市「令和8年度 ごみカレンダー」地区別 PDF 15 本。テキスト層の品目名とマスの塗り色を全 5,475 日で突き合わせ (不一致は build が止める)。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (同じ PDF の目視サンプルを verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-04-06
+      - 2026-04-13
+      - 2026-04-20
+      - 2026-04-27
+      - 2026-05-04
+      - 2026-05-11
+      - 2026-05-18
+      - 2026-05-25
+      - 2026-06-01
+      - 2026-06-08
+      - 2026-06-15
+      - 2026-06-22
+      - 2026-06-29
+      - 2026-07-02
+      - 2026-07-06
+      - 2026-07-09
+      - 2026-07-13
+      - 2026-07-16
+      - 2026-07-20
+      - 2026-07-23
+      - 2026-07-27
+      - 2026-07-30
+      - 2026-08-03
+      - 2026-08-06
+      - 2026-08-10
+      - 2026-08-13
+      - 2026-08-17
+      - 2026-08-20
+      - 2026-08-24
+      - 2026-08-27
+      - 2026-08-31
+      - 2026-09-03
+      - 2026-09-07
+      - 2026-09-10
+      - 2026-09-14
+      - 2026-09-17
+      - 2026-09-21
+      - 2026-09-24
+      - 2026-09-28
+      - 2026-10-05
+      - 2026-10-12
+      - 2026-10-19
+      - 2026-10-26
+      - 2026-11-02
+      - 2026-11-09
+      - 2026-11-16
+      - 2026-11-23
+      - 2026-11-30
+      - 2026-12-07
+      - 2026-12-14
+      - 2026-12-21
+      - 2026-12-28
+      - 2027-01-04
+      - 2027-01-11
+      - 2027-01-18
+      - 2027-01-25
+      - 2027-02-01
+      - 2027-02-08
+      - 2027-02-15
+      - 2027-02-22
+      - 2027-03-01
+      - 2027-03-08
+      - 2027-03-15
+      - 2027-03-22
+      - 2027-03-29
+  - category: non_burnable
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+  - category: metal
+    pattern: monthly_specific
+    dates: *a1
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: plastic
+    pattern: monthly_specific
+    dates: *a1
+  - category: paper_cloth
+    pattern: monthly_specific
+    dates: *a1

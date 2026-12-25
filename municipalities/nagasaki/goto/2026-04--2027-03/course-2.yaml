@@ -1,0 +1,130 @@
+metadata:
+  city: goto
+  course: "2"
+  course_name_ja: 福江B地区
+  areas:
+    - name: 一番町
+      note: 福江地区
+    - name: 三尾野第一
+      note: 福江地区
+    - name: 三尾野第二
+      note: 福江地区
+    - name: 中野橋
+      note: 福江地区
+    - name: 久賀島地区
+      note: 福江地区
+    - name: 二番町
+      note: 福江地区
+    - name: 仲町
+      note: 福江地区
+    - name: 南町
+      note: 福江地区
+    - name: 坂の上
+      note: 福江地区
+    - name: 城山町
+      note: 福江地区
+    - name: 大円寺
+      note: 福江地区
+    - name: 大浜地区
+      note: 福江地区
+    - name: 小田
+      note: 福江地区
+    - name: 山崎
+      note: 福江地区
+    - name: 幸町第一
+      note: 福江地区
+    - name: 幸町第二
+      note: 福江地区
+    - name: 新一番町
+      note: 福江地区
+    - name: 新二番町
+      note: 福江地区
+    - name: 新馬場
+      note: 福江地区
+    - name: 木場
+      note: 福江地区
+    - name: 木場第一
+      note: 福江地区
+    - name: 本山地区
+      note: 福江地区。久木山を除く
+    - name: 片山町
+      note: 福江地区
+    - name: 紺屋町
+      note: 福江地区
+    - name: 職人町
+      note: 福江地区
+    - name: 錦町
+      note: 福江地区
+    - name: 鳴木場
+      note: 福江地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.goto.nagasaki.jp/s038/020/010/010/010/120/02_R8_fukueB.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(五島市「令和8年度 ごみカレンダー」地区別 PDF 15 本。テキスト層の品目名とマスの塗り色を全 5,475 日で突き合わせ (不一致は build が止める)。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (同じ PDF の目視サンプルを verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 3
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: カレンダーに収集の印が無い

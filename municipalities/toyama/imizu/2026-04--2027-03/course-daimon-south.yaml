@@ -1,0 +1,166 @@
+metadata:
+  city: imizu
+  course: daimon-south
+  course_name_ja: 大門地区（南部） 西広上・広上・上条・島・上条団地・堀内・下条・ほたる野・土合・牧田・西村・本村・松原・宮新田・山ノ谷・新田・大久保・竹原・梅木・荒町・円池・布目沢・小泉・水戸田・生源寺・市井・若林・竹鼻・開口・藤巻 (燃えるごみ 火・金)
+  areas:
+    - name: 荒町
+      yomi: あらまち
+      machiaza_id: 162116-0005000
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 市井
+      yomi: いちのい
+      machiaza_id: 162116-0009000
+      note: 大門地区（南部）のカレンダー。水戸田地区
+    - name: 梅木
+      yomi: うめのき
+      machiaza_id: 162116-0015000
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 開口
+      yomi: かいぐち
+      machiaza_id: 162116-0025000
+      note: 大門地区（南部）のカレンダー。水戸田地区
+    - name: 下条
+      yomi: げじょう
+      machiaza_id: 162116-0045000
+      note: 大門地区（南部）のカレンダー。浅井地区
+    - name: 小泉
+      yomi: こいずみ
+      machiaza_id: 162116-0047000
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 島
+      yomi: しま
+      machiaza_id: 162116-0059000
+      note: 大門地区（南部）のカレンダー。浅井地区
+    - name: 生源寺
+      yomi: しょうげんじ
+      machiaza_id: 162116-0064000
+      note: 大門地区（南部）のカレンダー。水戸田地区
+    - name: 上条
+      yomi: じょうじょう
+      machiaza_id: 162116-0174000
+      note: 大門地区（南部）のカレンダー。浅井地区
+    - name: 竹鼻
+      yomi: たけはな
+      machiaza_id: 162116-0081000
+      note: 大門地区（南部）のカレンダー。水戸田地区
+    - name: 円池
+      yomi: つぶらいけ
+      machiaza_id: 162116-0087000
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 土合
+      yomi: どあい
+      machiaza_id: 162116-0175000
+      note: 大門地区（南部）のカレンダー。浅井地区。北部は大門地区（北部）のカレンダー (資料は「土合北部のみ」)。北部の範囲は資料に無い
+    - name: 西広上
+      yomi: にしひろかみ
+      machiaza_id: 162116-0106000
+      note: 大門地区（南部）のカレンダー。浅井地区
+    - name: 布目沢
+      yomi: ぬのめさわ
+      machiaza_id: 162116-0109000
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 広上
+      yomi: ひろかみ
+      machiaza_id: 162116-0121000
+      note: 大門地区（南部）のカレンダー。浅井地区
+    - name: 藤巻
+      yomi: ふじまき
+      machiaza_id: 162116-0123000
+      note: 大門地区（南部）のカレンダー。水戸田地区
+    - name: 堀内
+      yomi: ほりのうち
+      machiaza_id: 162116-0132000
+      note: 大門地区（南部）のカレンダー。浅井地区
+    - name: 水戸田
+      yomi: みとだ
+      machiaza_id: 162116-0150000
+      note: 大門地区（南部）のカレンダー。水戸田地区
+    - name: 若林
+      yomi: わかばやし
+      machiaza_id: 162116-0165000
+      note: 大門地区（南部）のカレンダー。水戸田地区
+    - name: 上条団地
+      note: 大門地区（南部）のカレンダー。浅井地区
+    - name: ほたる野
+      note: 大門地区（南部）のカレンダー。浅井地区
+    - name: 牧田
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 西村
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 本村
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 松原
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 宮新田
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 山ノ谷
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 新田
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 大久保
+      note: 大門地区（南部）のカレンダー。櫛田地区
+    - name: 竹原
+      note: 大門地区（南部）のカレンダー。櫛田地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 大門地区（南部）
+    source_url: https://opendata.city.imizu.toyama.jp/dataset/2842674d-6a87-4d55-a33a-ee6edb715f7f/resource/01168a2c-9d1b-461c-9f79-a76a9ac47cff/download/162116_household_waste_collection_calendar_daimon_south_r8.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+overrides:
+  - date: 2026-09-23
+    cancelled: true
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: beverage_can
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません

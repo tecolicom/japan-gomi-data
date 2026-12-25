@@ -1,0 +1,144 @@
+metadata:
+  city: kamiichi-town
+  course: ka-fb-pb-sb
+  course_name_ja: 可燃A・不燃B・プラB・資源B
+  areas:
+    - name: 柿沢新
+      yomi: かきざわしん
+    - name: 片地
+      yomi: かたじ
+    - name: 川原田
+      yomi: かわはらだ
+    - name: 北島（8・9班を除く）
+      yomi: きたじま
+      note: 凡例のプラBは「北島1〜7班」と書く。北島は 1〜9 班と読んだ (町に未確認)
+    - name: 黒川
+      yomi: くろがわ
+    - name: 郷柿沢
+      yomi: ごうかきざわ
+    - name: 斉神新
+      yomi: さいのかみしん
+    - name: 正印
+      yomi: しょいん
+    - name: 正印新
+      yomi: しょいんしん
+    - name: 砂林開
+      yomi: すなばやしびらき
+    - name: 田島野
+      yomi: たじまの
+    - name: 野開発
+      yomi: のかいほつ
+    - name: 野島
+      yomi: のじま
+    - name: 広市新
+      yomi: ひろいちしん
+    - name: 広野
+      yomi: ひろの
+    - name: 広野新
+      yomi: ひろのしん
+    - name: 永代
+    - name: 三杉町
+    - name: 松原野
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度(2026年度）上市町ごみの収集カレンダー
+    source_url: https://www.town.kamiichi.toyama.jp/page/7056.html
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (規則はカレンダーの凡例の枠 (札の記号ごとの曜日と地区) から作り、休みは暦のマスの「収集なし」と「可燃のみ」から作った。規則 + 休みを 365 日に展開したものが暦のマスの札とすべての日で一致することを確かめた。「可燃のみ」の日はごみの出し方の特別収集日と一致。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: weekly
+    days:
+      - TU
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-05-06
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-08-11
+    cancelled: true
+    note: 燃やせるごみの特別収集日 (カレンダーの「可燃のみ」。対象地区の燃やせるごみだけを収集し、ほかの収集はない)
+  - date: 2026-09-21
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-09-22
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-09-23
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-10-12
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-11-03
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-11-23
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
+  - date: 2027-02-23
+    cancelled: true
+    note: 収集なし (カレンダーの印。土曜日・日曜日・収集なしの祝休日はすべてのごみ収集がありません)
