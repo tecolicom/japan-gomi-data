@@ -4,6 +4,7 @@ metadata:
   course_name_ja: 内子 5区（中町通り沿い以外）・6〜11区
   areas:
     - name: 5区（中町通り沿い以外）
+      note: 中町通り沿いの範囲は町の資料に無い (環境政策室に問い合わせ)
     - name: 6区
     - name: 7区
     - name: 8区
