@@ -1,0 +1,74 @@
+metadata:
+  city: nanto
+  course: johana-aka-b
+  course_name_ja: 城端 赤コース・B
+  areas:
+    - name: 野田
+      yomi: のだ
+      machiaza_id: 162108-0207000
+      note: 城端地域
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ収集カレンダー
+    source_url: https://www.city.nanto.toyama.jp/material/files/group/12/jyouhana2026.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の文字と塗りつぶしの色を座標で読み、規則と overrides の再展開が全 365 日で一致することを build で確かめた。燃えるごみの色と曜日の食い違いは収集休みと★注記で全件説明がつく。PDF の目視との照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 収集なし
+  - date: 2026-08-14
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし

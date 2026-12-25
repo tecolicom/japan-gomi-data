@@ -1,0 +1,111 @@
+metadata:
+  city: nanto
+  course: inami-moth-b
+  course_name_ja: 井波 月・木/B
+  areas:
+    - name: 安室
+      yomi: あじつ
+      machiaza_id: 162108-0003000
+      note: 井波地域。山野地区
+    - name: 井波軸屋
+      yomi: いなみじくや
+      machiaza_id: 162108-0021000
+      note: 井波地域。山野地区
+    - name: 岩屋
+      yomi: いわや
+      machiaza_id: 162108-0031000
+      note: 井波地域。山野地区
+    - name: 志観寺
+      yomi: しかんじ
+      machiaza_id: 162108-0100000
+      note: 井波地域。南山見地区
+    - name: 清水明
+      yomi: しみずみょう
+      machiaza_id: 162108-0107000
+      note: 井波地域。山野地区
+    - name: 清玄寺
+      yomi: せいげんじ
+      machiaza_id: 162108-0124000
+      note: 井波地域。南山見地区
+    - name: 専勝寺
+      yomi: せんしょうじ
+      machiaza_id: 162108-0126000
+      note: 井波地域。山野地区
+    - name: 高屋
+      yomi: たかや
+      machiaza_id: 162108-0137000
+      note: 井波地域。山野地区
+    - name: 坪野
+      yomi: つぼの
+      machiaza_id: 162108-0153000
+      note: 井波地域。山野地区
+    - name: 山斐
+      yomi: やまひ
+      machiaza_id: 162108-0263000
+      note: 井波地域。山野地区
+    - name: 連代寺
+      yomi: れんだいじ
+      machiaza_id: 162108-0273000
+      note: 井波地域。南山見地区
+    - name: 飛騨屋
+      note: 井波地域。山野地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ収集カレンダー
+    source_url: https://www.city.nanto.toyama.jp/material/files/group/12/inami2026.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の文字と塗りつぶしの色を座標で読み、規則と overrides の再展開が全 365 日で一致することを build で確かめた。燃えるごみの色と曜日の食い違いは収集休みと★注記で全件説明がつく。PDF の目視との照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 3
+overrides:
+  - date: 2026-05-06
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-07
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
