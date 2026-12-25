@@ -1,0 +1,94 @@
+metadata:
+  city: nanto
+  course: fukumitsu-moth-s1-we
+  course_name_ja: 福光 月・木/収集日が同じ地区 s1-WE
+  areas:
+    - name: 石黒地区
+      note: 福光地域
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ収集カレンダー
+    source_url: https://www.city.nanto.toyama.jp/material/files/group/12/fukumitu2026.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の文字と塗りつぶしの色を座標で読み、規則と overrides の再展開が全 365 日で一致することを build で確かめた。燃えるごみの色と曜日の食い違いは収集休みと★注記で全件説明がつく。PDF の目視との照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-06
+    cancelled: true
+    note: 収集なし
+  - date: 2026-05-07
+    category: non_burnable
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: plastic
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: pet_bottle
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: glass_bottle
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: beverage_can
+    note: カレンダー実日付
+  - date: 2026-05-07
+    category: paper
+    note: カレンダー実日付
+  - date: 2026-09-21
+    cancelled: true
+    note: 収集なし
+  - date: 2026-11-23
+    cancelled: true
+    note: 収集なし
+  - date: 2026-12-31
+    cancelled: true
+    note: 収集なし
+  - date: 2027-03-22
+    cancelled: true
+    note: 収集なし

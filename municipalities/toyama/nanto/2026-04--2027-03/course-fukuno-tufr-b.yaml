@@ -1,0 +1,135 @@
+metadata:
+  city: nanto
+  course: fukuno-tufr-b
+  course_name_ja: 福野 火・金/B
+  areas:
+    - name: 石田
+      yomi: いしだ
+      machiaza_id: 162108-0015000
+      note: 福野地域。福野南部地区
+    - name: 岩武新（火・金）
+      yomi: いわたけしん
+      machiaza_id: 162108-0030000
+      note: 福野地域。福野北部地区。ステーションの場所によって燃えるごみの曜日が違う (火・金 / 日・水)
+    - name: 院林（火・金）
+      yomi: いんばやし
+      machiaza_id: 162108-0033000
+      note: 福野地域。福野南部地区。ステーションの場所によって燃えるごみの曜日が違う (月・木 / 火・金 / 日・水)
+    - name: 川除新
+      yomi: かわよけしん
+      machiaza_id: 162108-0074000
+      note: 福野地域。福野北部地区
+    - name: 桐木
+      yomi: きりのき
+      machiaza_id: 162108-0080000
+      note: 福野地域。福野西部地区
+    - name: 下吉江
+      yomi: しもよしえ
+      machiaza_id: 162108-0111000
+      note: 福野地域。福野西部地区
+    - name: 新邸
+      yomi: しんてい
+      machiaza_id: 162108-0118000
+      note: 福野地域。福野西部地区
+    - name: 寺家
+      yomi: じけ
+      machiaza_id: 162108-0101000
+      note: 福野地域。福野南部地区
+    - name: 高儀（火・金）
+      yomi: たかぎ
+      machiaza_id: 162108-0131000
+      note: 福野地域。福野北部地区。ステーションの場所によって燃えるごみの曜日が違う (火・金 / 月・水・金)
+    - name: 田尻
+      yomi: たじり
+      machiaza_id: 162108-0140000
+      note: 福野地域。福野西部地区
+    - name: 田屋
+      yomi: たや
+      machiaza_id: 162108-0150000
+      note: 福野地域。福野南部地区
+    - name: 長源寺
+      yomi: ちょうげんじ
+      machiaza_id: 162108-0151000
+      note: 福野地域。福野北部地区
+    - name: 広安
+      yomi: ひろやす
+      machiaza_id: 162108-0226000
+      note: 福野地域。福野南部地区
+    - name: 布袋
+      yomi: ほてい
+      machiaza_id: 162108-0238000
+      note: 福野地域。福野西部地区
+    - name: 三ツ屋
+      yomi: みつや
+      machiaza_id: 162108-0249000
+      note: 福野地域。福野西部地区
+    - name: 森
+      yomi: もり
+      machiaza_id: 162108-0253000
+      note: 福野地域。福野西部地区
+    - name: 野尻古村（火・金）
+      note: 福野地域。福野北部地区。ステーションの場所によって燃えるごみの曜日が違う (火・金 / 日・水)
+    - name: 野尻川原（火・金）
+      note: 福野地域。福野北部地区。ステーションの場所によって燃えるごみの曜日が違う (火・金 / 日・水)
+    - name: ビレッジハウス福野
+      note: 福野地域。福野南部地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度 家庭ごみ収集カレンダー
+    source_url: https://www.city.nanto.toyama.jp/material/files/group/12/fukuno2026.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (PDF の文字と塗りつぶしの色を座標で読み、規則と overrides の再展開が全 365 日で一致することを build で確かめた。燃えるごみの色と曜日の食い違いは収集休みと★注記で全件説明がつく。PDF の目視との照合は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - FR
+    occurrences:
+      - 3
+overrides:
+  - date: 2026-08-14
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-01
+    cancelled: true
+    note: 収集なし
+  - date: 2027-01-05
+    category: plastic
+    note: カレンダー実日付
