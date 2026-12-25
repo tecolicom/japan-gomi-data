@@ -1,0 +1,67 @@
+# 魚津市。地区別カレンダーの日付のセルに印刷された表示名を正典語彙へ割り当てる (語彙追加なし)。
+# 対応は各カレンダーの凡例「区分 / カレンダーの表示 / 収集場所 / 出し方の注意点」による。
+#  可燃 (もやせるごみ。凡例の例示は「紙類・布類など」) = burnable
+#  ビニ・プラ (もやせないごみ「ビニール・プラスチック類・ゴム類」) = non_burnable
+#  金物・粗大 (もやせないごみ「金物、陶器、ガラス類・粗大ごみ」) = metal / oversized
+#    凡例の注意点「スプレー缶は、使い切り、穴を開けて、…「スプレー缶」と記入して「金物・粗大ごみ」へ！」により spray_can も同じ日
+#  びん・缶 (資源物「びん類・缶類」) = glass_bottle / beverage_can
+#  容器・資源 (資源物「プラスチック資源」「紙製容器包装・ペットボトル」) = plastic / paper / pet_bottle
+#    上野方地区のカレンダーの 5 日だけ「容器包装」と印刷された文字が重なっている。同じ品目として扱った (meta.yaml)
+# どの表示も 1 つの日付のセルにまとめて印刷されるので、同じ表示から分けた語彙は必ず同じ日になる。
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。
+categories:
+  - burnable
+  - non_burnable
+  - metal
+  - oversized
+  - spray_can
+  - glass_bottle
+  - beverage_can
+  - plastic
+  - paper
+  - pet_bottle
+overrides:
+  burnable:
+    label: もやせるごみ
+    short: 可燃
+  non_burnable:
+    label: ビニール・プラスチック類・ゴム類
+    short: ビニ・プラ
+  metal:
+    label: 金物・陶器・ガラス類
+    short: 金物
+  oversized:
+    label: 粗大ごみ
+    short: 粗大
+  spray_can:
+    label: スプレー缶
+    short: スプレー
+  glass_bottle:
+    label: びん類
+    short: びん
+  beverage_can:
+    label: 缶類
+    short: 缶
+  plastic:
+    label: プラスチック資源
+    short: プラ
+  paper:
+    label: 紙製容器包装
+    short: 紙容器
+  pet_bottle:
+    label: ペットボトル
+    short: ペット
+# 参考情報: 市の括り名 (カレンダーの表示)。データ本体は構成カテゴリへ分解済み。
+groups:
+  - label: 金物・粗大
+    short: 金物・粗大
+    members: [metal, oversized, spray_can]
+    note: カレンダーの表示「金物・粗大」。もやせないごみのうち金物・陶器・ガラス類と粗大ごみ。スプレー缶もこの日に出す (凡例)
+  - label: びん・缶
+    short: びん・缶
+    members: [glass_bottle, beverage_can]
+    note: カレンダーの表示「びん・缶」。資源物
+  - label: 容器・資源
+    short: 容器・資源
+    members: [plastic, paper, pet_bottle]
+    note: カレンダーの表示「容器・資源」。資源物のプラスチック資源と紙製容器包装・ペットボトル。凡例は「ごみステーションと場所が異なる場合があります」と書く

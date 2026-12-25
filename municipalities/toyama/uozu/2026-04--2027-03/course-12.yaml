@@ -1,0 +1,196 @@
+metadata:
+  city: uozu
+  course: "12"
+  course_name_ja: 天神・西布施
+  areas:
+    - name: 青柳
+      yomi: あおやなぎ
+      machiaza_id: 162043-0004000
+    - name: 大沢
+      yomi: おおさわ
+      machiaza_id: 162043-0022000
+    - name: 小川寺
+      yomi: おがわじ
+      machiaza_id: 162043-0025000
+    - name: 木下新
+      yomi: きのしたしん
+      machiaza_id: 162043-0044000
+    - name: 黒沢
+      yomi: くろさわ
+      machiaza_id: 162043-0045000
+    - name: 天神野新
+      yomi: てんじんのしん
+      machiaza_id: 162043-0073000
+    - name: 長引野
+      yomi: ながびきの
+      machiaza_id: 162043-0080000
+    - name: 東尾崎
+      yomi: ひがしおざき
+      machiaza_id: 162043-0087000
+    - name: 東山
+      yomi: ひがしやま
+      machiaza_id: 162043-0088000
+    - name: 布施爪
+      yomi: ふせづめ
+      machiaza_id: 162043-0092000
+    - name: 蛇田
+      yomi: へびた
+      machiaza_id: 162043-0099000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 2026年度地区別ごみ・資源物収集カレンダー
+    source_url: https://www.city.uozu.toyama.jp/attach/EDIT/078/078285.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (地区別カレンダー PDF のテキスト層から日付のセルと品目名の位置を組み立て、規則 + 例外の再展開が全日一致することを build で確認。セルの塗り色 (文字とは別の描画命令) と品目名を 10 地区の全セルで照合して不一致 0。経田地区と山手4地区は、別のエージェントが画像だけを見て転記した表と全日照合して日程の不一致 0。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - WE
+      - SA
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+      - 4
+      - 5
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+  - category: oversized
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+  - category: spray_can
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2026-04-30
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-05-04
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-05-06
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-07-20
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-07-21
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-08-13
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-08-20
+    category: beverage_can
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-08-20
+    category: glass_bottle
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-08-20
+    category: paper
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-08-20
+    category: pet_bottle
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-08-20
+    category: plastic
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-09-18
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-09-21
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-10-12
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-10-19
+    category: metal
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-10-19
+    category: oversized
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-10-19
+    category: spray_can
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-10-20
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2026-11-23
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2026-11-24
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2027-01-02
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2027-01-11
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2027-01-18
+    category: metal
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2027-01-18
+    category: oversized
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2027-01-18
+    category: spray_can
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2027-01-19
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
+  - date: 2027-03-22
+    cancelled: true
+    note: カレンダーに「収集しません」
+  - date: 2027-03-23
+    category: non_burnable
+    note: 振替日 (カレンダーの注意①「振替日は午後収集になることがあります」)
