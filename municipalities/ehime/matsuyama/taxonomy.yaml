@@ -1,0 +1,58 @@
+# 松山市。カレンダーの品目を正典語彙へ割り当てる (語彙追加なし)。
+# 松山・北条地域 (本土、コース 1〜33) — 1 マスに 1 品目
+#  可燃 (可燃ごみ) = burnable
+#  プラ (プラスチック製容器包装) = plastic
+#  ペット (ペットボトル) = pet_bottle
+#  紙類 (新聞・チラシ / 紙パック / 段ボール / 本類・雑がみ) = paper
+#  金・ガ (金物・ガラス類: 缶・びん・割れガラス・刃物・一斗缶など) = metal
+#  埋立 (埋立ごみ: 陶磁器・植木鉢・ブロックなど) = non_burnable
+#  水銀 (水銀ごみ: 蛍光灯・乾電池・水銀体温計など) = hazardous
+#  粗大ごみは申込制の戸別収集 (年 6 回) なので収録しない
+# 中島地域 (忽那諸島、コース 34〜43) — 可燃ごみ以外は月 2 回の「第n曜ごみ」の日にまとめて出す
+#  1 つ目の日: 缶類・金物・ガラス類・埋立・水銀・粗大ごみ・ペットボトル・プラスチック製容器包装
+#  2 つ目の日: 紙類・びん類・ペットボトル・プラスチック製容器包装
+#  缶類 = beverage_can、びん類 = glass_bottle、粗大ごみ = oversized (中島地域は集積場所に出す月 1 回の収集)。
+#  ほかは本土と同じ語彙
+# 収集日の違う区分を 1 つの語彙にまとめたものは無い。どのラベルも、その語彙が出るすべての日に正しい。
+# 中島地域の「金物・ガラス類」は缶類・びん類を別に出すので、本土の「金物・ガラス類」より中身が狭い (同じ名前のまま)。
+# 令和9年4月からの分別変更 (「プラスチック製容器包装」→「プラスチック」、「水銀ごみ」→「電池・電球類」) は収録期間の外。
+categories:
+  - burnable
+  - plastic
+  - pet_bottle
+  - paper
+  - metal
+  - beverage_can
+  - glass_bottle
+  - non_burnable
+  - hazardous
+  - oversized
+overrides:
+  plastic:
+    label: プラスチック製容器包装
+    short: プラ
+  paper:
+    label: 紙類
+    short: 紙類
+  metal:
+    label: 金物・ガラス類
+    short: 金・ガ
+  beverage_can:
+    label: 缶類
+    short: 缶
+  glass_bottle:
+    label: びん類
+    short: びん
+  non_burnable:
+    label: 埋立ごみ
+    short: 埋立
+  hazardous:
+    label: 水銀ごみ
+    short: 水銀
+groups:
+  - label: 第n曜ごみ (缶類・金物・ガラス類など)
+    members: [beverage_can, metal, non_burnable, hazardous, oversized]
+    note: 中島地域。月 1 回、缶類・金物・ガラス類・埋立・水銀・粗大ごみを同じ日に出す (ペットボトルとプラスチック製容器包装もこの日)
+  - label: 第n曜ごみ (紙類・びん類など)
+    members: [paper, glass_bottle]
+    note: 中島地域。月 1 回、紙類・びん類を同じ日に出す (ペットボトルとプラスチック製容器包装もこの日)

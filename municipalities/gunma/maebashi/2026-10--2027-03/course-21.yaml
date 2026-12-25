@@ -1,0 +1,155 @@
+metadata:
+  city: maebashi
+  course: "21"
+  course_name_ja: No.21
+  areas:
+    - name: 市之関町
+      yomi: いちのせきまち
+      machiaza_id: 102016-0023000
+    - name: 大胡町
+      yomi: おおごまち
+      machiaza_id: 102016-0029000
+    - name: 柏倉町
+      yomi: かしわぐらまち
+      machiaza_id: 102016-0038000
+    - name: 粕川町上東田面
+      yomi: かすかわまちかみひがしたなぼ
+      machiaza_id: 102016-0042000
+    - name: 粕川町下東田面
+      yomi: かすかわまちしもひがしたなぼ
+      machiaza_id: 102016-0044000
+    - name: 粕川町膳
+      yomi: かすかわまちぜん
+      machiaza_id: 102016-0045000
+    - name: 粕川町月田
+      yomi: かすかわまちつきだ
+      machiaza_id: 102016-0046000
+    - name: 粕川町中之沢
+      yomi: かすかわまちなかのさわ
+      machiaza_id: 102016-0048000
+    - name: 粕川町中
+      yomi: かすかわまちなか
+      machiaza_id: 102016-0047000
+    - name: 粕川町西田面
+      yomi: かすかわまちにしたなぼ
+      machiaza_id: 102016-0049000
+    - name: 粕川町一日市
+      yomi: かすかわまちひといち
+      machiaza_id: 102016-0050000
+    - name: 粕川町前皆戸
+      yomi: かすかわまちまえがいと
+      machiaza_id: 102016-0052000
+    - name: 粕川町室沢
+      yomi: かすかわまちむろさわ
+      machiaza_id: 102016-0053000
+    - name: 上大屋町
+      yomi: かみおおやまち
+      machiaza_id: 102016-0059000
+    - name: 河原浜町
+      yomi: かわらはままち
+      machiaza_id: 102016-0073000
+    - name: 滝窪町
+      yomi: たきくぼまち
+      machiaza_id: 102016-0119000
+    - name: 苗ヶ島町
+      yomi: なえがしままち
+      machiaza_id: 102016-0131000
+    - name: 馬場町
+      yomi: ばばまち
+      machiaza_id: 102016-0144000
+    - name: 東金丸町
+      yomi: ひがしかなまるまち
+      machiaza_id: 102016-0148000
+    - name: 樋越町
+      yomi: ひごしまち
+      machiaza_id: 102016-0151000
+    - name: 三夜沢町
+      yomi: みよさわまち
+      machiaza_id: 102016-0182000
+  period: 2026-10--2027-03
+  source:
+    edition_ja: 令和8年度下半期
+    source_url: https://www.city.maebashi.gunma.jp/material/files/group/47/tekisutoshimohannki21.txt
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(前橋市「家庭用 資源・ごみ収集カレンダー」令和8年度下半期のテキスト版 24 本から生成し、expandRange 再展開で全日を自己照合。PDF 版 24 本 (別組版のマス目、テキスト層の日と英語・日本語の品目名) と全コース全日で照合。町名の対応表は PDF 版のページとテキスト版のページの 2 つの表を突き合わせた)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: monthly_specific
+    dates:
+      - 2026-10-01
+      - 2026-10-15
+      - 2026-10-22
+      - 2026-10-29
+      - 2026-11-05
+      - 2026-11-19
+      - 2026-11-26
+      - 2026-12-03
+      - 2026-12-17
+      - 2026-12-24
+      - 2027-01-07
+      - 2027-01-21
+      - 2027-01-28
+      - 2027-02-04
+      - 2027-02-18
+      - 2027-03-04
+      - 2027-03-18
+      - 2027-03-25
+  - category: non_burnable
+    pattern: monthly_specific
+    dates:
+      - 2026-10-08
+      - 2026-11-12
+      - 2026-12-10
+      - 2027-01-14
+      - 2027-02-25
+      - 2027-03-11
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-10-14
+      - 2026-10-28
+      - 2026-11-11
+      - 2026-11-25
+      - 2026-12-09
+      - 2026-12-23
+      - 2027-01-13
+      - 2027-01-27
+      - 2027-02-10
+      - 2027-02-24
+      - 2027-03-10
+      - 2027-03-24
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+  - category: paper_cloth
+    pattern: monthly_specific
+    dates:
+      - 2026-10-07
+      - 2026-10-21
+      - 2026-11-04
+      - 2026-11-18
+      - 2026-12-02
+      - 2026-12-16
+      - 2027-01-06
+      - 2027-01-20
+      - 2027-02-03
+      - 2027-02-17
+      - 2027-03-03
+      - 2027-03-17
+      - 2027-03-31
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 休み (カレンダーの㊡。収集がなく清掃工場も閉場)

@@ -1,0 +1,126 @@
+metadata:
+  city: maebashi
+  course: "2"
+  course_name_ja: No.2
+  areas:
+    - name: 朝日町1丁目
+      yomi: あさひちょう
+      machiaza_id: 102016-0007001
+    - name: 朝日町2丁目
+      yomi: あさひちょう
+      machiaza_id: 102016-0007002
+    - name: 朝日町3丁目
+      yomi: あさひちょう
+      machiaza_id: 102016-0007003
+    - name: 朝日町4丁目
+      yomi: あさひちょう
+      machiaza_id: 102016-0007004
+    - name: 新井町
+      yomi: あらいまち
+      machiaza_id: 102016-0012000
+    - name: 荒子町
+      yomi: あらこまち
+      machiaza_id: 102016-0014000
+    - name: 飯土井町
+      yomi: いいどいまち
+      machiaza_id: 102016-0017000
+    - name: 下大屋町
+      yomi: しもおおやまち
+      machiaza_id: 102016-0097000
+    - name: 西大室町
+      yomi: にしおおむろまち
+      machiaza_id: 102016-0135000
+    - name: 二之宮町
+      yomi: にのみやまち
+      machiaza_id: 102016-0139000
+    - name: 東大室町
+      yomi: ひがしおおむろまち
+      machiaza_id: 102016-0146000
+  period: 2026-10--2027-03
+  source:
+    edition_ja: 令和8年度下半期
+    source_url: https://www.city.maebashi.gunma.jp/material/files/group/47/tekisutoshimohannki02.txt
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(前橋市「家庭用 資源・ごみ収集カレンダー」令和8年度下半期のテキスト版 24 本から生成し、expandRange 再展開で全日を自己照合。PDF 版 24 本 (別組版のマス目、テキスト層の日と英語・日本語の品目名) と全コース全日で照合。町名の対応表は PDF 版のページとテキスト版のページの 2 つの表を突き合わせた)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: monthly_specific
+    dates:
+      - 2026-10-07
+      - 2026-10-21
+      - 2026-10-28
+      - 2026-11-04
+      - 2026-11-18
+      - 2026-11-25
+      - 2026-12-02
+      - 2026-12-16
+      - 2026-12-23
+      - 2027-01-06
+      - 2027-01-20
+      - 2027-01-27
+      - 2027-02-03
+      - 2027-02-17
+      - 2027-02-24
+      - 2027-03-03
+      - 2027-03-17
+      - 2027-03-24
+      - 2027-03-31
+  - category: non_burnable
+    pattern: monthly_specific
+    dates:
+      - 2026-10-14
+      - 2026-11-11
+      - 2026-12-09
+      - 2027-01-13
+      - 2027-02-10
+      - 2027-03-10
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-10-05
+      - 2026-10-19
+      - 2026-11-02
+      - 2026-11-16
+      - 2026-11-30
+      - 2026-12-14
+      - 2026-12-28
+      - 2027-01-11
+      - 2027-01-25
+      - 2027-02-08
+      - 2027-02-22
+      - 2027-03-08
+      - 2027-03-22
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+  - category: paper_cloth
+    pattern: monthly_specific
+    dates:
+      - 2026-10-01
+      - 2026-10-15
+      - 2026-10-29
+      - 2026-11-12
+      - 2026-11-26
+      - 2026-12-10
+      - 2026-12-24
+      - 2027-01-14
+      - 2027-01-28
+      - 2027-02-18
+      - 2027-03-04
+      - 2027-03-18
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 休み (カレンダーの㊡。収集がなく清掃工場も閉場)

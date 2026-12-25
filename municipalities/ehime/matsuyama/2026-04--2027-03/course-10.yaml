@@ -1,0 +1,238 @@
+metadata:
+  city: matsuyama
+  course: "10"
+  course_name_ja: 道後・湯築地区
+  areas:
+    - name: 石手1丁目
+      yomi: いして
+      machiaza_id: 382019-0018001
+    - name: 石手2丁目
+      yomi: いして
+      machiaza_id: 382019-0018002
+    - name: 石手3丁目
+      yomi: いして
+      machiaza_id: 382019-0018003
+    - name: 石手4丁目
+      yomi: いして
+      machiaza_id: 382019-0018004
+    - name: 石手5丁目
+      yomi: いして
+      machiaza_id: 382019-0018005
+    - name: 石手白石（道後地区）
+      yomi: いしてしらいし
+      machiaza_id: 382019-0019000
+      note: 石手白石は道後地区・桑原地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 祝谷2丁目
+      yomi: いわいだに
+      machiaza_id: 382019-0033002
+    - name: 祝谷3丁目
+      yomi: いわいだに
+      machiaza_id: 382019-0033003
+    - name: 祝谷4丁目
+      yomi: いわいだに
+      machiaza_id: 382019-0033004
+    - name: 祝谷5丁目
+      yomi: いわいだに
+      machiaza_id: 382019-0033005
+    - name: 祝谷6丁目
+      yomi: いわいだに
+      machiaza_id: 382019-0033006
+    - name: 祝谷西町
+      yomi: いわいだににしまち
+      machiaza_id: 382019-0034000
+    - name: 祝谷東町
+      yomi: いわいだにひがしまち
+      machiaza_id: 382019-0035000
+    - name: 祝谷町1丁目
+      yomi: いわいだにまち
+      machiaza_id: 382019-0036001
+    - name: 岩崎町1丁目
+      yomi: いわさきまち
+      machiaza_id: 382019-0037001
+    - name: 岩崎町2丁目
+      yomi: いわさきまち
+      machiaza_id: 382019-0037002
+    - name: 上市1丁目
+      yomi: かみいち
+      machiaza_id: 382019-0077001
+    - name: 上市2丁目
+      yomi: かみいち
+      machiaza_id: 382019-0077002
+    - name: 桜谷町
+      yomi: さくらだにちょう
+      machiaza_id: 382019-0130000
+    - name: 新石手
+      yomi: しんいして
+      machiaza_id: 382019-0151000
+    - name: 常光寺町
+      yomi: じょうこうじちょう
+      machiaza_id: 382019-0145000
+    - name: 道後一万（道後地区）
+      yomi: どうごいちまん
+      machiaza_id: 382019-0198000
+      note: 道後一万は東雲地区・道後地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 道後今市（道後地区）
+      yomi: どうごいまいち
+      machiaza_id: 382019-0199000
+      note: 道後今市は道後地区・東雲地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 道後北代
+      yomi: どうごきたしろ
+      machiaza_id: 382019-0200000
+    - name: 道後喜多町
+      yomi: どうごきたまち
+      machiaza_id: 382019-0201000
+    - name: 道後公園
+      yomi: どうごこうえん
+      machiaza_id: 382019-0202000
+    - name: 道後鷺谷町
+      yomi: どうごさぎだにちょう
+      machiaza_id: 382019-0203000
+    - name: 道後多幸町
+      yomi: どうごたこうちょう
+      machiaza_id: 382019-0204000
+    - name: 道後樋又
+      yomi: どうごひまた
+      machiaza_id: 382019-0205000
+    - name: 道後姫塚
+      yomi: どうごひめづか
+      machiaza_id: 382019-0206000
+    - name: 道後町1丁目
+      yomi: どうごまち
+      machiaza_id: 382019-0207001
+    - name: 道後町2丁目
+      yomi: どうごまち
+      machiaza_id: 382019-0207002
+    - name: 道後緑台
+      yomi: どうごみどりだい
+      machiaza_id: 382019-0208000
+    - name: 道後湯月町
+      yomi: どうごゆづきちょう
+      machiaza_id: 382019-0209000
+    - name: 道後湯之町
+      yomi: どうごゆのまち
+      machiaza_id: 382019-0210000
+    - name: 溝辺町（道後地区）
+      yomi: みぞのべまち
+      machiaza_id: 382019-0302000
+      note: 溝辺町は湯山地区・道後地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 南町1丁目（道後地区）
+      yomi: みなみまち
+      machiaza_id: 382019-0321001
+      note: 南町1丁目は東雲地区・道後地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 南町2丁目（道後地区）
+      yomi: みなみまち
+      machiaza_id: 382019-0321002
+      note: 南町2丁目は東雲地区・道後地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 持田町1丁目
+      yomi: もちだまち
+      machiaza_id: 382019-0333001
+    - name: 持田町3丁目（道後地区）
+      yomi: もちだまち
+      machiaza_id: 382019-0333003
+      note: 持田町3丁目は東雲地区・道後地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 紅葉町（道後地区）
+      yomi: もみじまち
+      machiaza_id: 382019-0336000
+      note: 紅葉町は道後地区・八坂地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 山田町
+      yomi: やまだちょう
+      machiaza_id: 382019-0344000
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026dogo_yuzuki.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - WE
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-03
+      - 2026-04-17
+      - 2026-05-01
+      - 2026-05-15
+      - 2026-05-29
+      - 2026-06-12
+      - 2026-06-26
+      - 2026-07-10
+      - 2026-07-24
+      - 2026-08-07
+      - 2026-08-21
+      - 2026-09-04
+      - 2026-09-18
+      - 2026-10-02
+      - 2026-10-16
+      - 2026-10-30
+      - 2026-11-13
+      - 2026-11-27
+      - 2026-12-11
+      - 2026-12-25
+      - 2027-01-08
+      - 2027-01-22
+      - 2027-02-05
+      - 2027-02-19
+      - 2027-03-05
+      - 2027-03-19
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-10
+      - 2026-04-24
+      - 2026-05-08
+      - 2026-05-22
+      - 2026-06-05
+      - 2026-06-19
+      - 2026-07-03
+      - 2026-07-17
+      - 2026-07-31
+      - 2026-08-14
+      - 2026-08-28
+      - 2026-09-11
+      - 2026-09-25
+      - 2026-10-09
+      - 2026-10-23
+      - 2026-11-06
+      - 2026-11-20
+      - 2026-12-04
+      - 2026-12-18
+      - 2027-01-15
+      - 2027-01-29
+      - 2027-02-12
+      - 2027-02-26
+      - 2027-03-12
+      - 2027-03-26
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 4
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-06-09
+      - 2026-09-08
+      - 2026-12-08
+      - 2027-03-09
+overrides:
+  - date: 2026-10-07
+    cancelled: true
+    note: 松山地域の秋祭りのため収集なし (カレンダーの書き込み「10月7日は ごみ収集はありません」)

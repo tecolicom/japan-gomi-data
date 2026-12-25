@@ -1,0 +1,168 @@
+metadata:
+  city: maebashi
+  course: "16"
+  course_name_ja: No.16
+  areas:
+    - name: 朝倉町
+      yomi: あさくらまち
+      machiaza_id: 102016-0005000
+    - name: 天川原町1丁目
+      yomi: あまがわばらまち
+      machiaza_id: 102016-0010001
+      note: 旧六供町の一部を除く
+    - name: 天川原町2丁目
+      yomi: あまがわばらまち
+      machiaza_id: 102016-0010002
+      note: 旧六供町の一部を除く
+    - name: 荒牧町
+      yomi: あらまきまち
+      machiaza_id: 102016-0016000
+      note: 南橘中北側の一部を除く。南橘中第2グラウンド近くの一部を除く
+    - name: 荒牧町1丁目
+      yomi: あらまきまち
+      machiaza_id: 102016-0016001
+      note: 一部を除く
+    - name: 荒牧町2丁目
+      yomi: あらまきまち
+      machiaza_id: 102016-0016002
+    - name: 荒牧町3丁目
+      yomi: あらまきまち
+      machiaza_id: 102016-0016003
+    - name: 荒牧町4丁目
+      yomi: あらまきまち
+      machiaza_id: 102016-0016004
+      note: 一部を除く
+    - name: 上小出町3丁目（一部の地域）
+      yomi: かみこいでまち
+      machiaza_id: 102016-0061003
+    - name: 上佐鳥町
+      yomi: かみさどりまち
+      machiaza_id: 102016-0062000
+    - name: 後閑町
+      yomi: ごかんまち
+      machiaza_id: 102016-0082000
+    - name: 下佐鳥町
+      yomi: しもさどりまち
+      machiaza_id: 102016-0101000
+    - name: 関根町2丁目（一部）
+      yomi: せきねまち
+      machiaza_id: 102016-0111002
+    - name: 千代田町1丁目
+      yomi: ちよだまち
+      machiaza_id: 102016-0121001
+    - name: 千代田町2丁目
+      yomi: ちよだまち
+      machiaza_id: 102016-0121002
+    - name: 千代田町3丁目
+      yomi: ちよだまち
+      machiaza_id: 102016-0121003
+    - name: 千代田町4丁目
+      yomi: ちよだまち
+      machiaza_id: 102016-0121004
+    - name: 千代田町5丁目
+      yomi: ちよだまち
+      machiaza_id: 102016-0121005
+    - name: 中内町
+      yomi: なかうちまち
+      machiaza_id: 102016-0132000
+    - name: 西善町
+      yomi: にしぜんまち
+      machiaza_id: 102016-0137000
+      note: 391付近を除く
+    - name: 橳島町
+      yomi: ぬでじままち
+      machiaza_id: 102016-0140000
+      note: 市の町名の表の表記は「ぬで島町」
+    - name: 東善町
+      yomi: ひがしぜんまち
+      machiaza_id: 102016-0149000
+    - name: 宮地町
+      yomi: みやぢまち
+      machiaza_id: 102016-0181000
+    - name: 六供町（天川原町一丁目自治会）
+  period: 2026-10--2027-03
+  source:
+    edition_ja: 令和8年度下半期
+    source_url: https://www.city.maebashi.gunma.jp/material/files/group/47/tekisutoshimohannki16.txt
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(前橋市「家庭用 資源・ごみ収集カレンダー」令和8年度下半期のテキスト版 24 本から生成し、expandRange 再展開で全日を自己照合。PDF 版 24 本 (別組版のマス目、テキスト層の日と英語・日本語の品目名) と全コース全日で照合。町名の対応表は PDF 版のページとテキスト版のページの 2 つの表を突き合わせた)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: monthly_specific
+    dates:
+      - 2026-10-07
+      - 2026-10-14
+      - 2026-10-28
+      - 2026-11-04
+      - 2026-11-11
+      - 2026-11-18
+      - 2026-12-02
+      - 2026-12-09
+      - 2026-12-23
+      - 2027-01-06
+      - 2027-01-13
+      - 2027-01-20
+      - 2027-02-03
+      - 2027-02-10
+      - 2027-02-17
+      - 2027-03-03
+      - 2027-03-10
+      - 2027-03-17
+      - 2027-03-31
+  - category: non_burnable
+    pattern: monthly_specific
+    dates:
+      - 2026-10-21
+      - 2026-11-25
+      - 2026-12-16
+      - 2027-01-27
+      - 2027-02-24
+      - 2027-03-24
+  - category: glass_bottle
+    pattern: monthly_specific
+    dates: &a1
+      - 2026-10-01
+      - 2026-10-15
+      - 2026-10-29
+      - 2026-11-12
+      - 2026-11-26
+      - 2026-12-10
+      - 2026-12-24
+      - 2027-01-14
+      - 2027-01-28
+      - 2027-02-18
+      - 2027-03-04
+      - 2027-03-18
+  - category: beverage_can
+    pattern: monthly_specific
+    dates: *a1
+  - category: pet_bottle
+    pattern: monthly_specific
+    dates: *a1
+  - category: hazardous
+    pattern: monthly_specific
+    dates: *a1
+  - category: paper_cloth
+    pattern: monthly_specific
+    dates:
+      - 2026-10-05
+      - 2026-10-26
+      - 2026-11-09
+      - 2026-11-30
+      - 2026-12-14
+      - 2026-12-28
+      - 2027-01-18
+      - 2027-02-01
+      - 2027-02-15
+      - 2027-03-01
+      - 2027-03-15
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 休み (カレンダーの㊡。収集がなく清掃工場も閉場)

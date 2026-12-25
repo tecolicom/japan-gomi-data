@@ -1,0 +1,113 @@
+metadata:
+  city: goto
+  course: "15"
+  course_name_ja: 奈留地区
+  areas:
+    - name: 内西海
+      note: 奈留地区
+    - name: 前島
+      note: 奈留地区
+    - name: 南越
+      note: 奈留地区
+    - name: 夏井
+      note: 奈留地区
+    - name: 外西海
+      note: 奈留地区
+    - name: 大串
+      note: 奈留地区
+    - name: 大林
+      note: 奈留地区
+    - name: 奈木
+      note: 奈留地区
+    - name: 東風泊
+      note: 奈留地区
+    - name: 樫木山
+      note: 奈留地区
+    - name: 江上
+      note: 奈留地区
+    - name: 泊
+      note: 奈留地区
+    - name: 浦
+      note: 奈留地区
+    - name: 浦向
+      note: 奈留地区
+    - name: 田岸
+      note: 奈留地区
+    - name: 白這
+      note: 奈留地区
+    - name: 相ノ浦
+      note: 奈留地区
+    - name: 矢神
+      note: 奈留地区
+    - name: 船廻
+      note: 奈留地区
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度
+    source_url: https://www.city.goto.nagasaki.jp/s038/020/010/010/010/120/15_R8_naru.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5(五島市「令和8年度 ごみカレンダー」地区別 PDF 15 本。テキスト層の品目名とマスの塗り色を全 5,475 日で突き合わせ (不一致は build が止める)。expandRange 再展開で全日を自己照合。日付レベルの独立照合ソースは無い (同じ PDF の目視サンプルを verify.mjs に固定)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+  - category: hazardous
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: カレンダーに収集の印が無い

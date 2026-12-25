@@ -1,0 +1,189 @@
+metadata:
+  city: matsuyama
+  course: "4"
+  course_name_ja: 素鵞地区
+  areas:
+    - name: 朝生田町3丁目（素鵞地区）
+      yomi: あそだまち
+      machiaza_id: 382019-0011003
+      note: 朝生田町3丁目は石井西地区・素鵞地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 枝松1丁目
+      yomi: えだまつ
+      machiaza_id: 382019-0048001
+    - name: 枝松2丁目
+      yomi: えだまつ
+      machiaza_id: 382019-0048002
+    - name: 枝松3丁目
+      yomi: えだまつ
+      machiaza_id: 382019-0048003
+    - name: 枝松4丁目
+      yomi: えだまつ
+      machiaza_id: 382019-0048004
+    - name: 枝松5丁目（素鵞地区）
+      yomi: えだまつ
+      machiaza_id: 382019-0048005
+      note: 枝松5丁目は素鵞地区・桑原地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+    - name: 枝松6丁目
+      yomi: えだまつ
+      machiaza_id: 382019-0048006
+    - name: 祇園町
+      yomi: ぎおんまち
+      machiaza_id: 382019-0089000
+    - name: 小坂1丁目
+      yomi: こさか
+      machiaza_id: 382019-0122001
+    - name: 小坂2丁目
+      yomi: こさか
+      machiaza_id: 382019-0122002
+    - name: 小坂3丁目
+      yomi: こさか
+      machiaza_id: 382019-0122003
+    - name: 小坂4丁目
+      yomi: こさか
+      machiaza_id: 382019-0122004
+    - name: 小坂5丁目
+      yomi: こさか
+      machiaza_id: 382019-0122005
+    - name: 拓川町
+      yomi: たくせんちょう
+      machiaza_id: 382019-0174000
+    - name: 立花1丁目
+      yomi: たちばな
+      machiaza_id: 382019-0178001
+    - name: 立花2丁目
+      yomi: たちばな
+      machiaza_id: 382019-0178002
+    - name: 立花3丁目
+      yomi: たちばな
+      machiaza_id: 382019-0178003
+    - name: 立花4丁目
+      yomi: たちばな
+      machiaza_id: 382019-0178004
+    - name: 立花5丁目
+      yomi: たちばな
+      machiaza_id: 382019-0178005
+    - name: 立花6丁目
+      yomi: たちばな
+      machiaza_id: 382019-0178006
+    - name: 中村1丁目
+      yomi: なかむら
+      machiaza_id: 382019-0225001
+    - name: 中村2丁目
+      yomi: なかむら
+      machiaza_id: 382019-0225002
+    - name: 中村3丁目
+      yomi: なかむら
+      machiaza_id: 382019-0225003
+    - name: 中村4丁目
+      yomi: なかむら
+      machiaza_id: 382019-0225004
+    - name: 中村5丁目
+      yomi: なかむら
+      machiaza_id: 382019-0225005
+    - name: 日の出町
+      yomi: ひのでまち
+      machiaza_id: 382019-0257000
+    - name: 福音寺町（素鵞地区）
+      yomi: ふくおんじまち
+      machiaza_id: 382019-0263000
+      note: 福音寺町は久米地区・桑原地区・素鵞地区に分かれる。境は市の資料に無い (清掃課に問い合わせ)
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和8年度(2026年度) 地区別ごみカレンダー
+    source_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.html
+    pdf_url: https://www.city.matsuyama.ehime.jp/kurashi/gomi/dashikata/gomicalender/r8gomicaletikubetu.files/2026soga.pdf
+    extracted_at: 2026-12-15
+    extracted_by: claude-opus-5-5
+    verified_by: "claude-opus-5-5 (松山市「地区別ごみカレンダー」令和8年度の地区別 PDF のテキスト層から 1 日 1 マスの品目の文字を読み、規則の再展開が全 365 日の読み取りと一致することを自己照合。照合 A: 同じマスのアイコンの色 (文字と別の道) と全 43 コース × 365 日で照合し不一致 0。照合 B: 外国語版「ごみ収集曜日一覧表」英語版 (令和7年版、別組版) の曜日・第n と照合し不一致 0。詳細は meta.yaml)"
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: plastic
+    pattern: weekly
+    days:
+      - TH
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_specific
+    dates:
+      - 2026-04-08
+      - 2026-04-22
+      - 2026-05-06
+      - 2026-05-20
+      - 2026-06-03
+      - 2026-06-17
+      - 2026-07-01
+      - 2026-07-15
+      - 2026-07-29
+      - 2026-08-12
+      - 2026-08-26
+      - 2026-09-09
+      - 2026-09-23
+      - 2026-10-21
+      - 2026-11-04
+      - 2026-11-18
+      - 2026-12-02
+      - 2026-12-16
+      - 2026-12-30
+      - 2027-01-13
+      - 2027-01-27
+      - 2027-02-10
+      - 2027-02-24
+      - 2027-03-10
+      - 2027-03-24
+  - category: metal
+    pattern: monthly_specific
+    dates:
+      - 2026-04-01
+      - 2026-04-15
+      - 2026-04-29
+      - 2026-05-13
+      - 2026-05-27
+      - 2026-06-10
+      - 2026-06-24
+      - 2026-07-08
+      - 2026-07-22
+      - 2026-08-05
+      - 2026-08-19
+      - 2026-09-02
+      - 2026-09-16
+      - 2026-09-30
+      - 2026-10-14
+      - 2026-10-28
+      - 2026-11-11
+      - 2026-11-25
+      - 2026-12-09
+      - 2026-12-23
+      - 2027-01-06
+      - 2027-01-20
+      - 2027-02-03
+      - 2027-02-17
+      - 2027-03-03
+      - 2027-03-17
+      - 2027-03-31
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+  - category: hazardous
+    pattern: monthly_specific
+    dates:
+      - 2026-05-25
+      - 2026-08-24
+      - 2026-11-23
+      - 2027-02-22
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年始休止

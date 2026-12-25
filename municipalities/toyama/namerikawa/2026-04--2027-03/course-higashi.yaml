@@ -1,0 +1,128 @@
+metadata:
+  city: namerikawa
+  course: higashi
+  course_name_ja: 滑川東地区
+  areas:
+    - name: 吾妻町
+      yomi: あづまちょう
+    - name: 荒町
+      yomi: あらまち
+    - name: 今町
+      yomi: いままち
+    - name: 北町
+      yomi: きたまち
+    - name: 四間町
+      yomi: しけんちょう
+    - name: 清水町1区
+      yomi: しみずちょう1
+    - name: 清水町2区
+      yomi: しみずちょう2
+    - name: 下小泉町1区
+      yomi: しもこいずみまち1
+    - name: 神明町
+      yomi: しんめいまち
+    - name: 寺家町
+      yomi: じけいまち
+    - name: 神家町
+      yomi: じんかまち
+    - name: 辰野
+      yomi: たつの
+    - name: 坪川新
+      yomi: つぼかわしん
+    - name: 常盤町1区
+      yomi: ときわちょう1
+    - name: 常盤町2区
+      yomi: ときわちょう2
+    - name: 常盤町3区
+      yomi: ときわちょう3
+    - name: 常盤町4区
+      yomi: ときわちょう4
+    - name: 中川原
+      yomi: なかがわら
+    - name: 中町1区
+      yomi: なかまち1
+    - name: 中町2区
+      yomi: なかまち2
+    - name: 武平太町
+      yomi: ぶへいたまち
+    - name: 三穂町
+      yomi: みほまち
+    - name: 大河区
+    - name: 晒屋
+    - name: 吾妻団地
+    - name: 公園通り
+    - name: 辰野新町
+    - name: 辰野北
+    - name: 柳原新町
+    - name: 泉ヶ丘
+    - name: アイリスタウン
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度 ごみ収集カレンダー
+    source_url: https://www.city.namerikawa.toyama.jp/material/files/group/10/2026_higashi.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (規則は PDF の見出しの収集区分表、休みは月の下の赤い注記の書き写しから作り、暦の画像の札と「収集しません」の印を色で読んだものと 365 日すべて一致することを確かめた。各地区 1 か月を目で読んだ見本とも一致。町内会は市の地区の対応表と照合。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+overrides:
+  - date: 2026-05-04
+    cancelled: true
+    note: 資源1は休み (カレンダーの注記「5月4日の資源1、5日の可燃ごみは休みます。」)
+  - date: 2026-05-05
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「5月4日の資源1、5日の可燃ごみは休みます。」)
+  - date: 2027-01-01
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「1月1日の可燃ごみは休みます。」)

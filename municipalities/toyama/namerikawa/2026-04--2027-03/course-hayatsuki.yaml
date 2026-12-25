@@ -1,0 +1,92 @@
+metadata:
+  city: namerikawa
+  course: hayatsuki
+  course_name_ja: 早月加積地区
+  areas:
+    - name: 追分
+      yomi: おいわけ
+    - name: 大掛
+      yomi: おおがけ
+    - name: 大窪
+      yomi: おおくぼ
+    - name: 大島
+      yomi: おおじま
+    - name: 笠木
+      yomi: かさぎ
+    - name: 栗山
+      yomi: くりやま
+    - name: 三ケ
+      yomi: さんが
+    - name: 中村
+      yomi: なかむら
+    - name: 吉浦
+      yomi: よしうら
+    - name: 四ツ屋
+      yomi: よつや
+  period: 2026-04--2027-03
+  source:
+    edition_ja: 令和８年度 ごみ収集カレンダー
+    source_url: https://www.city.namerikawa.toyama.jp/material/files/group/10/2026_hayatsuki.pdf
+    extracted_at: 2026-12-14
+    extracted_by: claude-opus-5-5
+    verified_by: claude-opus-5-5 (規則は PDF の見出しの収集区分表、休みは月の下の赤い注記の書き写しから作り、暦の画像の札と「収集しません」の印を色で読んだものと 365 日すべて一致することを確かめた。各地区 1 か月を目で読んだ見本とも一致。町内会は市の地区の対応表と照合。詳細は meta.yaml)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TH
+    occurrences:
+      - 1
+      - 3
+  - category: paper_cloth
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+overrides:
+  - date: 2026-05-05
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「5月5日の可燃ごみは休みます。」)
+  - date: 2027-01-01
+    cancelled: true
+    note: 可燃は休み (カレンダーの注記「1月1日の可燃ごみは休みます。」)
