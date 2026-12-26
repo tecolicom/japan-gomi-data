@@ -210,7 +210,9 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
       }).join('') + '</div>';
   }
 
-  let view = 'month';
+  // 最初に出す形は URL の ?view= で選べる (値はボタンの data-view。month / year / weeks / rows)。無いか知らない値なら月ごと
+  const asked = new URLSearchParams(location.search).get('view');
+  let view = [...document.querySelectorAll('#viewtoggle button')].some((b) => b.dataset.view === asked) ? asked : 'month';
   const grid = document.getElementById('grid');
   async function render() {
     const joined = { weeks: weeksView, rows: rowsView }[view], html = await joined?.();
@@ -242,9 +244,14 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   document.getElementById('viewtoggle').addEventListener('click', (e) => {
     if (!e.target.dataset.view) return;
     view = e.target.dataset.view;
+    // 見ている形のまま人に渡せるように URL も変える。相対の「?view=」は <base href> から解決されてしまうので、今の URL から作る。
+    // 履歴は増やさない (「戻る」で前のページに戻れるように)
+    const url = new URL(location.href);
+    url.searchParams.set('view', view);
+    history.replaceState(history.state, '', url);
     render();
   });
   for (const mq of [wide, middle]) mq.addEventListener('change', () => { if (view === 'weeks') render(); });
   document.getElementById('viewtoggle').hidden = false;
-  render();
+  return render();
 }).catch(() => err('カレンダーデータの読み込みに失敗しました (再読み込みしてください)。'));
