@@ -107,14 +107,19 @@ function areaOf(name, u) {
     if (out.machiaza_id.length === 1) out.machiaza_id = out.machiaza_id[0];
   }
   // 東N号 (南〜北N線 で分かれる)・北N線・新栄団地は ABR の町字と範囲が一致しないので付けない
-  const notes = [];
-  if (!u.b) notes.push(`燃やせるごみの日は不明 (${u.bWhy.text})。町に確認を`);
-  if (!u.nb) notes.push(`燃やせないゴミの日は不明 (${u.nbWhy.text})。町に確認を`);
-  if (notes.length) out.note = notes.join('。');
+  const unknown = [];
+  if (!u.b) unknown.push(['燃やせるごみ', u.bWhy.text]);
+  if (!u.nb) unknown.push(['燃やせないゴミ', u.nbWhy.text]);
+  if (unknown.length) {
+    out.note = `${unknown.map(([kind]) => kind).join('と')}の日は、町の表では分かりません。町に確認してください。`;
+    out.note_detail = `${unknown.map(([, why]) => why).join('。')}。`;
+  }
   return out;
 }
+// 読みの順 (読みの無い町は後ろ)。名前の中の数字は大きさで比べる (東2号の次が東3号で、東10号は東9号の次)
+const sortName = ({ yomi, name }) => `${yomi ?? '\uffff'}\u0000${name.replace(/\d+/g, (n) => n.padStart(4, '0'))}`;
 const byYomi = (a, b) => {
-  const ka = (a.yomi ?? '￿') + '\u0000' + a.name, kb = (b.yomi ?? '￿') + '\u0000' + b.name;
+  const ka = sortName(a), kb = sortName(b);
   return ka < kb ? -1 : ka > kb ? 1 : 0;
 };
 
@@ -204,7 +209,7 @@ groups.forEach(({ rules, units }, i) => {
 });
 console.log(`generated ${writeCourses(OUTDIR, PERIOD, docs)} courses / areas ${docs.reduce((n, d) => n + d.metadata.areas.length, 0)}`);
 
-// 分からないことを YAML の冒頭のコメントにも書く (データの中では unknown_periods の reason と area の note に入っている)
+// 分からないことを YAML の冒頭のコメントにも書く (データの中では unknown_periods の reason と、area の note・note_detail に入っている)
 for (const doc of docs) {
   const file = join(OUTDIR, PERIOD, `course-${doc.metadata.course}.yaml`);
   const lines = [
@@ -214,6 +219,6 @@ for (const doc of docs) {
     '# - 収録期間。一覧は 2017-03 作成で期間が書かれていない。2026-12 時点で町のページに載っている一覧を令和8年度に当てはめた',
     '# - 資源ごみの品目 (ペットボトル・プラ・缶・びん・紙・布) は同じ土曜日とした。日程の一覧は「資源ごみ (リサイクル資源)」としか書かず、品目は分別一覧の「資源：○○」による',
   ];
-  for (const a of doc.metadata.areas) if (a.note) lines.push(`# - ${a.name}: ${a.note}`);
+  for (const a of doc.metadata.areas) if (a.note) lines.push(`# - ${a.name}: ${a.note}${a.note_detail}`);
   writeFileSync(file, lines.join('\n') + '\n' + readFileSync(file, 'utf8'));
 }

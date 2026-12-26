@@ -51,6 +51,11 @@
                 "type": "string",
                 "minLength": 1
               },
+              "note_detail": {
+                "description": "note の理由や根拠。町のページでは「理由」を開いたときだけ出る。note には、利用者が読んですぐ分かる短い文だけを書く",
+                "type": "string",
+                "minLength": 1
+              },
               "machiaza_id": {
                 "description": "アドレス・ベース・レジストリの町字ID (lg_code6桁-machiaza_id7桁)。area が複数町字をまとめる場合は配列で複数持つ。単一値(文字列)も後方互換で許容。町字レベルの正規キー",
                 "anyOf": [

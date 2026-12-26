@@ -13,7 +13,7 @@
 // 単位ごとに「どの表のどのマスのどの語に当たるか」を書いた。build はその語が本当にそのマスにあるか、
 // 表の語が 1 つ残らずどれかの単位に使われているかを確かめる。
 //
-// 表どうしが食い違う所・どの表にも無い所は推測で埋めない (UNITS の nb: null と reason。build が area の note にする)。
+// 表どうしが食い違う所・どの表にも無い所は推測で埋めない (UNITS の nb: null と reason。build が area の note と note_detail にする)。
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

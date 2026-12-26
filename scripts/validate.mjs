@@ -203,9 +203,9 @@ for (const { handle, dir } of handles) {
         if (iso(u.to) < iso(u.from)) fail(rel, `unknown_periods の from/to が逆転: ${iso(u.from)}〜${iso(u.to)}`);
         if (outside(u.from) && outside(u.to)) fail(rel, `unknown_periods ${iso(u.from)}〜${iso(u.to)} が収録期間 ${entry} と重ならない`);
       }
-      // areas の name/note の括弧バランス (全角・半角を別々に検査。抽出の削り残し検出)
+      // areas の name/note/note_detail の括弧バランス (全角・半角を別々に検査。抽出の削り残し検出)
       for (const a of doc.metadata.areas ?? []) {
-        for (const v of [a.name, a.note]) {
+        for (const v of [a.name, a.note, a.note_detail]) {
           if (!v) continue;
           const c = (str, ch) => str.split(ch).length - 1;
           if (c(v, '（') !== c(v, '）') || c(v, '(') !== c(v, ')'))
