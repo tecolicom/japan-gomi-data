@@ -127,7 +127,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
 
   // 週を途切れさせずにつなげた 1 年分。月が変わるたびにマスを少し右下へずらし、空いた所に曜日を置く。
   // 割り付けは印刷用 PDF と同じ計算 (year-columns.mjs)。列の数は画面の幅で決める。
-  const wide = matchMedia('(min-width: 1000px)'), middle = matchMedia('(min-width: 620px)');
+  const wide = matchMedia('(min-width: 1180px)'), middle = matchMedia('(min-width: 620px)');
   async function weeksView() {
     const { yearColumns, dayGroups, WEEKDAYS } = await import('./year-columns.mjs');
     const groups = dayGroups(d), closed = new Set(d.closed || []);
