@@ -35,6 +35,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   // PDF を画面に出せないブラウザ (navigator.pdfViewerEnabled が false) ではタブを開かず、そのまま保存する。
   document.getElementById('pdf').addEventListener('click', async function () {
     const idle = '印刷用PDF', viewer = navigator.pdfViewerEnabled !== false;
+    const flat = view === 'rows'; // 横一列を見ているときは横一列、ほかの表示では連続の形を出す
     const tab = viewer ? window.open('', '_blank') : null;
     const say = (s) => { try { tab.document.body.textContent = s; } catch { /* タブが無いか、もう閉じられた */ } };
     if (tab) {
@@ -46,7 +47,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     this.textContent = '作っています…';
     try {
       const { makePdf } = await part('print-pdf.mjs');
-      const { href, name } = await makePdf(latestOnly(), document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`);
+      const { href, name } = await makePdf(latestOnly(), document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`, flat);
       const opened = tab && !tab.closed;
       // ふだんはボタン 1 つだけにする。タブを開けなかったときだけ、このタブで開くリンクを出す
       // (別タブを開けないアプリ内ブラウザでも動くように)
@@ -156,31 +157,35 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   // 週を途切れさせずにつなげた 1 年分。月が変わるたびにマスを少し右下へずらし、空いた所に曜日を置く。
   // 割り付けは印刷用 PDF と同じ計算 (year-columns.mjs)。列の数は画面の幅で決める。
   const wide = matchMedia('(min-width: 1180px)'), middle = matchMedia('(min-width: 620px)');
+  const closed = new Set(d.closed || []);
+  const dayColor = (dow) => (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '');
+  // 1 日分のマス。cls は月の外枠 (t b l r)、k はずらす回数、head はマスの上に出す曜日
+  const dayCell = (c, cls, groups, k = 0, head = '') =>
+    `<div class="${[...cls, ...(isUnknown(c.iso) ? ['unk'] : [])].join(' ')}" style="--k:${k}" data-date="${c.iso}">` +
+    (cls.includes('b') || cls.includes('r') ? '<b></b>' : '') + head +
+    `<div class="dnum${dayColor(c.dow)}">${c.d}</div>` +
+    (closed.has(c.iso) ? '<span class="closed">休</span>' : '') +
+    groups.filter((g) => g.cats.some((x) => (days[c.iso] || []).includes(x))).map((g) =>
+      `<span class="chip" style="background:${g.color}" title="${esc(g.items.join('、'))}">${esc(g.short)}</span>`).join('') + '</div>';
+  const groupLegend = (groups) => { document.getElementById('legend').innerHTML = legendOf(groups.map((g) => ({ ...g, label: g.items.join('、') }))); };
+
   async function weeksView() {
     const { yearColumns, dayGroups, WEEKDAYS } = await part('year-columns.mjs');
-    const groups = dayGroups(latestOnly()), closed = new Set(d.closed || []);
+    const groups = dayGroups(latestOnly());
     const cols = yearColumns(d.period, wide.matches ? undefined : middle.matches ? 2 : 1);
     const rows = Math.max(...cols.map((c) => c.rows.length)), most = Math.max(...cols.map((c) => c.months.length));
     grid.style.setProperty('--n', most - 1);
     // 1 日に札が 3 つ以上重なるコースでは、次の週にはみ出さないように、どの行も高くする
     const chips = Math.max(...Object.values(days).map((cs) => groups.filter((g) => g.cats.some((x) => cs.includes(x))).length));
     grid.style.setProperty('--row', `${Math.max(56, 18 + 16 * chips)}px`);
-    document.getElementById('legend').innerHTML = legendOf(groups.map((g) => ({ ...g, label: g.items.join('、') })));
+    groupLegend(groups);
     return cols.map((col) => {
       const base = col.rows[0].find(Boolean).mi;
       const at = (r, k) => (k >= 0 && k < 7 ? col.rows[r]?.[k]?.mi : undefined);
       const cells = col.rows.flatMap((row, r) => row.map((c, k) => {
         if (!c) return '<div></div>';
         const cls = [['t', -1, 0], ['b', 1, 0], ['l', 0, -1], ['r', 0, 1]].filter(([, dr, dk]) => at(r + dr, k + dk) !== c.mi).map(([n]) => n);
-        if (isUnknown(c.iso)) cls.push('unk');
-        const day = c.dow === 0 ? ' sun' : c.dow === 6 ? ' sat' : '';
-        return `<div class="${cls.join(' ')}" style="--k:${c.mi - base}" data-date="${c.iso}">` +
-          (cls.includes('b') || cls.includes('r') ? '<b></b>' : '') +
-          (c.d <= 7 ? `<i class="wd${day}">${WEEKDAYS[c.dow]}</i>` : '') +
-          `<div class="dnum${day}">${c.d}</div>` +
-          (closed.has(c.iso) ? '<span class="closed">休</span>' : '') +
-          groups.filter((g) => g.cats.some((x) => (days[c.iso] || []).includes(x))).map((g) =>
-            `<span class="chip" style="background:${g.color}" title="${esc(g.items.join('、'))}">${esc(g.short)}</span>`).join('') + '</div>';
+        return dayCell(c, cls, groups, c.mi - base, c.d <= 7 ? `<i class="wd${dayColor(c.dow)}">${WEEKDAYS[c.dow]}</i>` : '');
       })).join('');
       return `<section style="--n:${col.months.length - 1};--rows:${col.months.length === most ? rows : col.rows.length}"><div class="mnames">${col.months.map(({ y, m }, k) =>
         `<h3 style="--k:${k}" aria-label="${y}年${m}月">${(base + k === 0 || m === 1) ? `<small>${y}</small>` : ''}${m}</h3>`).join('')}</div>` +
@@ -188,14 +193,30 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     }).join('');
   }
 
+  // 1 か月を横一列にし、曜日を縦にそろえた 1 年分。印刷用 PDF と同じ割り付け (monthRows)。
+  // 画面に入りきらない幅では、月の数字を左に残したまま横に動かす (calendar.css の #grid.flat)
+  async function rowsView() {
+    const { monthRows, dayGroups, WEEKDAYS } = await part('year-columns.mjs');
+    const groups = dayGroups(latestOnly()), { months: ms, rows } = monthRows(d.period);
+    groupLegend(groups);
+    return `<div class="weeks" style="--cols:${rows[0].length}"><span></span>` +
+      rows[0].map((_, i) => `<i class="wd${dayColor(i % 7)}">${WEEKDAYS[i % 7]}</i>`).join('') +
+      rows.map((row, r) => {
+        const { y, m } = ms[r];
+        return `<h3 aria-label="${y}年${m}月">${r === 0 || m === 1 ? `<small>${y}</small>` : ''}${m}</h3>` + row.map((c, k) => (c
+          ? dayCell(c, ['t', 'b', ...(row[k - 1] ? [] : ['l']), ...(row[k + 1] ? [] : ['r']), ...(c.dow === 0 ? ['w'] : [])], groups)
+          : '<div></div>')).join('');
+      }).join('') + '</div>';
+  }
+
   let view = 'month';
   const grid = document.getElementById('grid');
   async function render() {
-    const html = view === 'weeks' ? await weeksView() : null;
-    if (view !== 'weeks') document.getElementById('legend').innerHTML = legendOf(Object.values(d.labels));
-    document.body.classList.toggle('wide', view === 'weeks');
-    if (view === 'weeks') {
-      grid.className = 'cont';
+    const joined = { weeks: weeksView, rows: rowsView }[view], html = await joined?.();
+    if (!joined) document.getElementById('legend').innerHTML = legendOf(Object.values(d.labels));
+    document.body.classList.toggle('wide', !!joined);
+    if (joined) {
+      grid.className = view === 'rows' ? 'flat' : 'cont';
       grid.innerHTML = html;
     } else if (view === 'year') {
       grid.className = 'year';
@@ -218,7 +239,10 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   document.getElementById('prev').addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
   document.getElementById('next').addEventListener('click', () => { if (idx < months.length - 1) { idx++; render(); } });
   document.getElementById('viewtoggle').addEventListener('click', (e) => {
-    if (e.target.dataset.view) { view = e.target.dataset.view; render(); }
+    if (!e.target.dataset.view) return;
+    view = e.target.dataset.view;
+    document.getElementById('pdfopen')?.remove(); // 前に選んでいた形の PDF を残さない
+    render();
   });
   for (const mq of [wide, middle]) mq.addEventListener('change', () => { if (view === 'weeks') render(); });
   document.getElementById('viewtoggle').hidden = false;

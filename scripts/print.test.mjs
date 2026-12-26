@@ -59,23 +59,25 @@ async function loadEnv() {
     fontBytes: asset('fonts/BIZUDPGothic-Regular-subset.ttf'), pageUrl: 'https://example.jp/cal/', today: '2026-12-26' };
 }
 
-test('buildPdf: 2 つの形が A4 1 枚ずつで、日と品目がデータと一致し、マスと月名が重ならない', async () => {
+test('buildPdf: どちらの形も A4 1 枚で、日と品目がデータと一致し、マスと月名が重ならない', async () => {
   const env = await loadEnv(), { pdfLib } = env;
   const d = sample();
-  const r = await buildPdf(d, env);
-  const doc = await pdfLib.PDFDocument.load(r.bytes);
-  assert.equal(doc.getPageCount(), 2);
   const hit = (a, b) => a.x < b.x + b.w - 0.01 && b.x < a.x + a.w - 0.01 && a.y < b.y + b.h - 0.01 && b.y < a.y + a.h - 0.01;
-  r.sheets.forEach((sheet, n) => {
-    assert.deepEqual(doc.getPage(n).getSize(), { width: 841.89, height: 595.28 });
-    assert.deepEqual(sheet.geometry.map((c) => c.iso), datesOf(d.period));
-    for (const c of sheet.geometry) assert.deepEqual([...c.cats].sort(), [...(d.days[c.iso] || [])].sort(), c.iso);
-    sheet.geometry.forEach((a, i) => {
+  for (const flat of [false, true]) {
+    const r = await buildPdf(d, env, flat);
+    const doc = await pdfLib.PDFDocument.load(r.bytes);
+    assert.equal(doc.getPageCount(), 1);
+    assert.deepEqual(doc.getPage(0).getSize(), { width: 841.89, height: 595.28 });
+    assert.deepEqual(r.geometry.map((c) => c.iso), datesOf(d.period));
+    for (const c of r.geometry) assert.deepEqual([...c.cats].sort(), [...(d.days[c.iso] || [])].sort(), c.iso);
+    r.geometry.forEach((a, i) => {
       assert.ok(a.x >= 0 && a.x + a.w <= 841.89 && a.y + a.h <= 595.28, a.iso);
-      assert.ok(!sheet.tags.some((t) => hit(a, t)), `${a.iso} と月名`);
-      assert.ok(!sheet.geometry.slice(i + 1).some((b) => hit(a, b)), a.iso);
+      assert.ok(!r.tags.some((t) => hit(a, t)), `${a.iso} と月名`);
+      assert.ok(!r.geometry.slice(i + 1).some((b) => hit(a, b)), a.iso);
     });
-  });
+    // 横一列の形だけが、1 か月を 1 行に置く
+    assert.equal(new Set(r.geometry.map((c) => c.y)).size === 12, flat);
+  }
 });
 
 test('monthRows: 1 か月が 1 行で、同じ列は同じ曜日になる', () => {

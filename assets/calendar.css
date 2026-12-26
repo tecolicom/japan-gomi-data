@@ -75,6 +75,17 @@ body.wide main { max-width: 1440px; }
   font-size: 12px; line-height: 20px; text-align: center; }
 /* 1 列で 12 か月をつなげる幅では、右へのずれが積もってマスが細るので、縦の隙間だけにする */
 @media (max-width: 619px) { #grid.cont { padding-right: 0; } .weeks > [style] { left: 0; } .mnames h3 { transform: none; } }
+/* 1 か月を横一列にした 1 年分。入りきらない幅では表だけを横に動かし、月の数字は左に残す。高さは全部の月でそろえる */
+#grid.flat { overflow-x: auto; }
+.flat .weeks { grid-template-columns: 30px repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(54px, 1fr);
+  min-width: calc(31px + var(--cols) * 32px); padding: 0 1px 1px 0; }
+.flat .weeks > div { padding: 4px 1px 3px; }
+.flat .weeks > .wd { position: static; font-size: 11px; line-height: 18px; height: 18px; }
+.flat h3 { position: sticky; left: 0; z-index: 1; margin: 0; background: var(--bg); display: flex; flex-direction: column; justify-content: center;
+  text-align: center; font-size: 21px; line-height: 1; }
+.flat h3 small { font-size: 10px; font-weight: normal; margin-bottom: 2px; }
+.flat .weeks .chip { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; line-height: 1.25; padding: 1px 0; font-feature-settings: 'palt'; }
+.flat .weeks > .w::before { border-left-color: color-mix(in srgb, var(--sub) 55%, var(--line)); }
 table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 th { padding: 4px 0; font-size: 12.5px; }
 th.sun { color: var(--sun); } th.sat { color: var(--sat); }

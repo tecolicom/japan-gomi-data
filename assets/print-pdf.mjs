@@ -1,4 +1,4 @@
-// 1 コースの 1 年分の PDF を作る。1 枚目は週を途切れさせずにつなげた形、2 枚目は 1 か月を横一列にして曜日を縦にそろえた形。
+// 1 コースの 1 年分を A4 横 1 枚の PDF にする。週を途切れさせずにつなげた形と、1 か月を横一列にして曜日を縦にそろえた形 (flat) がある。
 // ブラウザ (calendar.js) と Node (検査) の
 // 両方で動き、同じデータからは同じ紙面になる。長さの単位は pt、座標は左上が原点 (書くときに PDF の向きへ直す)。
 import { yearColumns, monthRows, dayGroups, patternText, monthsOf, WEEKDAYS } from './year-columns.mjs';
@@ -60,18 +60,19 @@ const mix = (h, to, t) => '#' + hex(h).map((v, i) => Math.round((v + (hex(to)[i]
 /**
  * @param d ics/<handle>/<course>.json の中身
  * @param env { pdfLib, fontkit, fontBytes, pageUrl, today }
- * @returns { bytes, sheets, ...sheets[0] } sheets は紙ごとの割り付け (検査で使う)
+ * @param flat true なら 1 か月を横一列にした形
+ * @returns { bytes, ... } bytes のほかは割り付け (検査で使う)
  */
-export async function buildPdf(d, env) {
+export async function buildPdf(d, env, flat = false) {
   const doc = await env.pdfLib.PDFDocument.create();
   doc.registerFontkit(env.fontkit);
   const font = await doc.embedFont(env.fontBytes, { subset: true });
-  const sheets = [false, true].map((flat) => drawSheet(doc, font, d, env, flat));
+  const sheet = drawSheet(doc, font, d, env, flat);
   const span = monthsOf(d.period), ym = ({ y, m }) => `${y}年${m}月`;
   doc.setTitle(`${d.city} ${d.course_name_ja || `コース ${d.course}`} ごみ収集日 ${ym(span[0])}〜${ym(span[span.length - 1])}`);
   doc.setLanguage('ja');
   doc.setCreator('japan-gomi-data');
-  return { bytes: await doc.save(), sheets, ...sheets[0] };
+  return { bytes: await doc.save(), ...sheet };
 }
 
 // 紙 1 枚を描く。flat は 1 か月を横一列にする形
@@ -328,11 +329,11 @@ const loadTools = () => (tools ??= (async () => {
 })().catch((e) => { tools = undefined; throw e; }));
 
 /** PDF を作る。返り値は、開くための URL と、保存するときのファイル名 */
-export async function makePdf(d, pageUrl) {
+export async function makePdf(d, pageUrl, flat) {
   const now = new Date(), two = (n) => String(n).padStart(2, '0');
   const env = { ...await loadTools(), pageUrl, today: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}` };
-  const { bytes } = await buildPdf(d, env);
-  const name = `${d.city}_${d.course_name_ja || d.course}_${d.period.replace('--', '_')}.pdf`.replace(/[\\/:*?"<>|\s]+/g, '_');
+  const { bytes } = await buildPdf(d, env, flat);
+  const name = `${d.city}_${d.course_name_ja || d.course}_${d.period.replace('--', '_')}${flat ? '_横一列' : ''}.pdf`.replace(/[\\/:*?"<>|\s]+/g, '_');
   // Blob でなく File にすると、表示画面から保存したときの名前に使うブラウザがある (Firefox)
   return { href: URL.createObjectURL(new File([bytes], name, { type: 'application/pdf' })), name };
 }
