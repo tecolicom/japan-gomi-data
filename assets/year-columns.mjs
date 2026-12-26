@@ -41,6 +41,19 @@ export function yearColumns(period, n) {
   return cols;
 }
 
+// 1 か月を横一列にし、曜日を縦にそろえる割り付け。月が何曜日から始まるかで左の空きが決まり、いちばん長くて 37 列になる。
+// 形は yearColumns の 1 列分と同じ (rows の 1 行が 1 か月)
+export function monthRows(period) {
+  const months = monthsOf(period);
+  const rows = months.map(({ y, m }, mi) => {
+    const lead = new Date(y, m - 1, 1).getDay();
+    return [...Array(lead).fill(null), ...Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) =>
+      ({ y, m, d: i + 1, iso: isoOf(y, m, i + 1), dow: (lead + i) % 7, mi }))];
+  });
+  const width = Math.max(0, ...rows.map((r) => r.length));
+  return { months, rows: rows.map((r) => [...r, ...Array(width - r.length).fill(null)]) };
+}
+
 // いつも同じ日に出す品目を 1 つにまとめる。1 マスに 10 品目が並ぶ町でも、まとめると 4 つ以内にほぼ収まる。
 // 名前は、自治体がその組に付けた括り名 (taxonomy の groups) があればそれを使い、無ければ品目名から作る。
 // 並びは収集日の多い順。
