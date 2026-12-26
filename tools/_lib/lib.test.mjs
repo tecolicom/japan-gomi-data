@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { parseWeeklyJa, parseMonthlyNthJa, townBase, normalizeTownName } from './jp.mjs';
 import { categoriesOn, expandRange, parsePeriod, isUnknown, nthOfMonth, cancelledOverrides } from './schedule.mjs';
 import { foldCourses, courseDoc } from './emit.mjs';
-import { diffRange, ruleOfThreePct, sampleSizeFor, sampleStratified } from './verify.mjs';
+import { diffRange, ruleOfThreePct, sampleSizeFor, sampleStratified, checkYearendTable } from './verify.mjs';
 import { classifyRules } from './classify.mjs';
 import { periodDates } from './schedule.mjs';
 
@@ -262,4 +262,20 @@ test('classifyRules: events が期間を覆っていなければ落とす', () =
   for (const d of dates) if (new Date(d + 'T00:00:00').getDay() !== 0) sparse.set(d, []);
   assert.throws(() => classifyRules({ dates, events: sparse, catOrder: ['burnable'] }),
     /events に .* が無い/);
+});
+
+test('checkYearendTable: 最終日・開始日の表と展開を両方向で比べる', () => {
+  const doc = (names, overrides) => ({
+    metadata: { areas: names.map((name) => ({ name })), period: '2026-04--2027-03' },
+    rules: [{ category: 'burnable', pattern: 'weekly', days: ['TH'] }], overrides,
+  });
+  const check = (rows, courses, notInTable) => checkYearendTable({ year: 2027, columns: [['burnable']], rows, courses, notInTable }).problems;
+  const closed = [{ date: '2026-12-31', cancelled: true }];
+  const rows = [[['本町*', '東2-3'], [24], [7]]];
+  const names = ['本町', '本町1丁目', '東2丁目', '東3丁目'];
+  assert.deepEqual(check(rows, [doc(names, closed)]), []);
+  assert.equal(check(rows, [doc(names, [])]).length, 4);                       // 休みを入れ忘れると最終日が 12/31 になる
+  assert.equal(check(rows, [doc([...names, '西町'], closed)]).length, 1);      // 表のどの行にも当たらない area
+  assert.deepEqual(check(rows, [doc([...names, '西町'], closed)], ['西町']), []);
+  assert.equal(check([...rows, [['北町'], [24], [7]]], [doc(names, closed)]).length, 1); // area に当たらない町名
 });

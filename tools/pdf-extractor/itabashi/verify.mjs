@@ -6,6 +6,7 @@
 //   B. 日付レベルの全数照合 索引ページの曜日規則を**独立に展開**し、公開した course YAML を
 //                           収録期間の全日で突き合わせる。PDF のグリッド (塗り色) と
 //                           HTML の規則 (文字) は別経路なので、読み違いが出る。
+//   C. 年末年始の表との照合 区の「収集最終日・収集開始日」の表を全行で突き合わせる。
 //
 // 「不一致 0」を信じてよいかは --tamper で確かめる。
 //
@@ -16,10 +17,12 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { parse as yamlParse } from 'yaml';
 import { findPython } from '../../_lib/python.mjs';
-import { expandRange, periodDates, isUnknown } from '../../_lib/schedule.mjs';
+import { expandRange, periodDates } from '../../_lib/schedule.mjs';
+import { checkYearendTable } from '../../_lib/verify.mjs';
 import { DAY_JA } from '../../_lib/jp.mjs';
 import { parseIndexTable, splitAreas, ruleKey } from './parse.mjs';
 import { AREAS, PERIOD, GROUP_CATEGORIES, CAT_ORDER } from './sources.mjs';
+import { YEAREND_CLOSED, YEAREND_BURNABLE_ONLY, YEAREND_COLUMNS, YEAREND_TABLE } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(HERE, 'cache');
@@ -98,19 +101,28 @@ function checkDates(indexRows, courseDocs) {
   for (const [id, r] of byArea) {
     const doc = byId.get(id);
     if (!doc) { console.log(`  ✗ 生成物に無いコース: ${id}`); diffs++; continue; }
-    const want = expandRange(PERIOD, rulesFromIndexRow(r), [], doc.unknown_periods);
-    const have = expandRange(PERIOD, doc.rules, [], doc.unknown_periods);
+    const want = expandRange(PERIOD, rulesFromIndexRow(r), []);
+    const have = expandRange(PERIOD, doc.rules, doc.overrides, doc.unknown_periods);
     for (const iso of dates) {
-      if (isUnknown(iso, doc.unknown_periods)) continue;
-      const w = [...(want.get(iso) ?? [])].sort().join(',');
+      const w = (YEAREND_CLOSED.includes(iso) ? [] : [...(want.get(iso) ?? [])])
+        .filter((c) => iso !== YEAREND_BURNABLE_ONLY || c === 'burnable').sort().join(',');
       const h = [...(have.get(iso) ?? [])].sort().join(',');
       if (w !== h) { console.log(`  ✗ ${doc.metadata.course_name_ja} ${iso}: 索引 [${w}] ≠ 生成物 [${h}]`); diffs++; }
       checked++;
     }
   }
-  const perArea = dates.filter((d) => !isUnknown(d, courseDocs[0]?.unknown_periods)).length;
-  console.log(`B. 索引の規則との日付レベル全数照合: ${byArea.size} 地域 × ${perArea} 日 = ${checked} 日枠 / 不一致 ${diffs}`);
+  console.log(`B. 索引の規則との日付レベル全数照合: ${byArea.size} 地域 × ${dates.length} 日 = ${checked} 日枠 / 不一致 ${diffs}`);
   return diffs;
+}
+
+// ---------------------------------------------------------------------------
+// C. 区の年末年始の表 (収集最終日・収集開始日) との照合
+// ---------------------------------------------------------------------------
+function checkYearend(table, courseDocs) {
+  const r = checkYearendTable({ year: 2027, columns: YEAREND_COLUMNS, rows: table, courses: courseDocs });
+  for (const p of r.problems) console.log(`  ✗ ${p}`);
+  console.log(`C. 年末年始の表との照合: ${table.length} 行 / ${r.areas} 町丁目 / ${r.cells} セル / 不一致 ${r.problems.length}`);
+  return r.problems.length;
 }
 
 // ---------------------------------------------------------------------------
@@ -118,7 +130,7 @@ function checkDates(indexRows, courseDocs) {
 const tamper = process.argv.includes('--tamper');
 
 if (!tamper) {
-  const total = checkAreas(rows, pdfByArea) + checkDates(rows, courses);
+  const total = checkAreas(rows, pdfByArea) + checkDates(rows, courses) + checkYearend(YEAREND_TABLE, courses);
   console.log(total === 0 ? '\n照合: すべて一致' : `\n照合: 不一致 ${total} 件`);
   if (total) process.exit(1);
 } else {
@@ -176,8 +188,17 @@ if (!tamper) {
     console.log(`[5] 生成物から東12 を削除 (${courses.length} → ${t.length} コース)`);
     expectFail('  B. 日付レベル全数照合', checkDates(rows, t));
   }
+  // 6) 可燃が木曜の地域の 12/31 を休みにする → C が落ちるはず
+  {
+    const t = clone(courses);
+    const doc = t.find((d) => d.rules.some((r) => r.category === 'burnable' && r.days.includes('TH')));
+    if (doc.overrides.some((o) => o.date === YEAREND_BURNABLE_ONLY)) throw new Error('改竄が空振り');
+    doc.overrides.push({ date: YEAREND_BURNABLE_ONLY, cancelled: true });
+    console.log(`[6] 生成物 ${doc.metadata.course_name_ja} の 12/31 を休みにする`);
+    expectFail('  C. 年末年始の表との照合', checkYearend(YEAREND_TABLE, t));
+  }
   console.log(failures === 0
-    ? '改竄検査: 5 通りすべてで検査が反応した'
+    ? '改竄検査: 6 通りすべてで検査が反応した'
     : `改竄検査: ${failures} 通りで検査が反応しなかった`);
   if (failures) process.exit(1);
 }
