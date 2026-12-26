@@ -24,6 +24,7 @@
   <div class="acts" id="acts" hidden>
     <a id="webcal" href="#">カレンダーに追加</a>
     <button class="ghost" id="copy">購読 URL をコピー</button>
+    <button class="ghost" id="pdf">印刷用PDFを作る</button>
     <a id="source" class="ghost" href="#" target="_blank" rel="noopener" hidden>元データを見る</a>
     <a id="yaml" class="ghost" href="#" target="_blank" rel="noopener" hidden>収録データ (YAML)</a>
   </div>
@@ -33,7 +34,11 @@
 
 <p id="err" hidden></p>
 
-<div class="viewtoggle" id="viewtoggle" hidden><button id="toggle">1年分を表示</button></div>
+<div class="viewtoggle" id="viewtoggle" hidden>
+  <button data-view="month">月ごと</button>
+  <button data-view="year">1年分</button>
+  <button data-view="weeks">1年分をつなげて表示</button>
+</div>
 <div class="calnav" id="calnav" hidden>
   <button id="prev">← 前月</button>
   <h2 id="mtitle"></h2>

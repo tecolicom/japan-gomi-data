@@ -55,7 +55,7 @@ for (const { handle, dir, pref } of handles) {
   // survey.yaml のみの「調査済み・未収録」ディレクトリは配信対象外
   if (!existsSync(join(dir, 'meta.yaml'))) continue;
   const meta = loadYaml(join(dir, 'meta.yaml'));
-  const taxOv = (loadYaml(join(dir, 'taxonomy.yaml')).overrides) || {};
+  const { overrides: taxOv = {}, groups: taxGroups = [] } = loadYaml(join(dir, 'taxonomy.yaml'));
   // slug -> { courseLabel, dtstamp, events: [{day,next,title}] }
   const bySlug = new Map();
 
@@ -87,7 +87,7 @@ for (const { handle, dir, pref } of handles) {
       // (西東京で 10/1 以降に「出典」を辿ると令和7年度版のページに飛んだ)。
       // areas も最新を採る — 「今どの町がこのコースか」を表す値なので、
       // 版をまたいで足し合わせると、コースから外れた町を含んだままになる。
-      const rec = bySlug.get(slug) || { events: [] };
+      const rec = bySlug.get(slug) || { events: [], closed: [] };
       Object.assign(rec, {
         courseLabel: `${m.course} ${m.course_name_ja ?? ''}`.trim(),
         dtstamp: `${iso(m.source.extracted_at).replace(/-/g, '')}T000000Z`,
@@ -110,6 +110,8 @@ for (const { handle, dir, pref } of handles) {
           cats,
         });
       }
+      // 休みと書かれている日 (年末年始など)。days に無いだけの日と違い、一次ソースが「休」と告げている日
+      rec.closed.push(...overrides.filter((o) => o.cancelled && /休/.test(o.note ?? '')).map((o) => iso(o.date)));
       // 不明区間は収集日を出さない代わりに、確認を促す案内を 1 件置く。
       // 黙って消すと「収集なし」に見えるため (収集ありの断定と同じ誤り)。
       for (const u of unknown) {
@@ -148,6 +150,10 @@ for (const { handle, dir, pref } of handles) {
     writeFileSync(join(outDir, `${slug}.ics`), L.join('\r\n') + '\r\n');
     // 同名 .json — カレンダービュー (calendar.html) 用。日付→種別キーと自治体別ラベル・色
     const usedCats = [...new Set(rec.events.flatMap((ev) => ev.cats))];
+    // 自治体が同日一括の収集に付けた括り名のうち、このコースで全品目が同じ日に揃うもの (判定の決まりは taxonomy.schema.json)
+    const dayKey = (c) => rec.events.filter((ev) => ev.cats.includes(c)).map((ev) => ev.day).join();
+    const groups = taxGroups.filter((g) => usedCats.includes(g.members[0]) && g.members.every((c) => dayKey(c) === dayKey(g.members[0])))
+      .map(({ label, short, members }) => ({ label, short, members }));
     const isoDay = (y) => `${y.slice(0, 4)}-${y.slice(4, 6)}-${y.slice(6, 8)}`;
     writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({
       city: meta.name_ja, pref, handle,
@@ -162,6 +168,8 @@ for (const { handle, dir, pref } of handles) {
       // days は「収集がある日」だけ。不明区間の案内は混ぜず unknown に分けて出す
       // (days に空配列で入れると「収集なしが確定した日」と区別できなくなる)
       days: Object.fromEntries(rec.events.filter((ev) => ev.cats.length).map((ev) => [isoDay(ev.day), ev.cats])),
+      ...(groups.length ? { groups } : {}),
+      ...(rec.closed.length ? { closed: rec.closed } : {}),
       ...(rec.events.some((ev) => ev.unknown) ? {
         unknown: rec.events.filter((ev) => ev.unknown).map((ev) => ({
           from: isoDay(ev.day), to: isoDay(ev.lastDay), reason: ev.note,
