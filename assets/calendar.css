@@ -19,6 +19,8 @@ a { color: var(--accent-ink); }
 header.top { margin-bottom: 14px; }
 .crumb { font-size: 13px; margin-bottom: 10px; }
 h1 { font-size: 20px; margin: 0 0 2px; line-height: 1.4; }
+/* コースの番号。名前の前に小さく置く */
+h1 small, .course h3 small { margin-right: 2px; font-size: 13px; font-weight: normal; color: var(--sub); }
 .areas { font-size: 13px; color: var(--sub); margin: 0 0 10px; }
 .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
 .acts a, .acts button { font-size: 13.5px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--accent);
@@ -49,11 +51,17 @@ body.wide main { max-width: 1440px; }
 .mnames h3 { position: relative; margin: 0; text-align: center; font-size: 31px; line-height: 1; transform: translateX(calc(var(--k) * var(--step))); }
 .mnames h3 small { position: absolute; inset: auto 0 calc(100% + 5px); font-size: 10px; font-weight: normal; }
 .weeks { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: var(--row); align-content: start; }
-.weeks > div { position: relative; min-width: 0; padding: 3px 2px 0; }
-.weeks > [style] { border: 0 solid var(--line); border-width: 1px 0 0 1px;
-  transform: translate(calc(var(--k) * var(--step)), calc(var(--k) * var(--step))); }
-.weeks > .t { border-top-color: var(--sub); } .weeks > .l { border-left-color: var(--sub); }
-.weeks > .b { border-bottom: 1px solid var(--sub); } .weeks > .r { border-right: 1px solid var(--sub); }
+.weeks > div { position: relative; min-width: 0; padding: 4px 2px 0 3px; }
+/* ずらしは transform にしない。倍率 110% などで半端な位置になり、線がにじむ (left / top なら画面の点にそろう) */
+.weeks > [style] { left: calc(var(--k) * var(--step)); top: calc(var(--k) * var(--step)); }
+/* 線は、薄い線 (::before) の上に月の外枠を重ねる。1 つの border に 2 色を混ぜると、角が斜めに分かれて外枠が欠ける。
+   外枠の上と左 (::after) はマスの内側、右と下 (b) はすぐ外側に引き、隣のマスの線と同じ位置でつながるようにする */
+.weeks > [style]::before, .weeks > [style]::after, .weeks b { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  border: 0 solid var(--sub); pointer-events: none; }
+.weeks > [style]::before { border-color: var(--line); border-width: 1px 0 0 1px; }
+.weeks > .t::after { border-top-width: 1px; } .weeks > .l::after { border-left-width: 1px; }
+.weeks b { box-sizing: content-box; }
+.weeks > .b b { border-bottom-width: 1px; } .weeks > .r b { border-right-width: 1px; }
 .weeks .wd { position: absolute; left: 0; right: 0; top: calc(-1 * var(--step)); height: calc(var(--step) - 1px); text-align: center;
   font-style: normal; font-size: 10px; line-height: calc(var(--step) - 1px); color: var(--sub); }
 .weeks .wd.sun { color: var(--sun); } .weeks .wd.sat { color: var(--sat); }
@@ -65,7 +73,7 @@ body.wide main { max-width: 1440px; }
 .closed { display: block; width: 22px; margin: 0 auto; border: 1px solid var(--sun); border-radius: 50%; color: var(--sun);
   font-size: 12px; line-height: 20px; text-align: center; }
 /* 1 列で 12 か月をつなげる幅では、右へのずれが積もってマスが細るので、縦の隙間だけにする */
-@media (max-width: 619px) { #grid.cont { padding-right: 0; } .weeks > [style] { transform: translateY(calc(var(--k) * var(--step))); } .mnames h3 { transform: none; } }
+@media (max-width: 619px) { #grid.cont { padding-right: 0; } .weeks > [style] { left: 0; } .mnames h3 { transform: none; } }
 table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 th { padding: 4px 0; font-size: 12.5px; }
 th.sun { color: var(--sun); } th.sat { color: var(--sat); }

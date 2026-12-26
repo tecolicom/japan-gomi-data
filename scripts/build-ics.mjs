@@ -7,6 +7,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as yamlParse } from 'yaml';
 import { expandRange, PERIOD_RE, parsePeriod, iso, pad2 as pad } from '../tools/_lib/schedule.mjs';
+import { courseNo } from './course-no.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const loadYaml = (p) => yamlParse(readFileSync(p, 'utf8'), {
@@ -142,6 +143,7 @@ for (const { handle, dir, pref } of handles) {
     }
   }
   const cityCourses = [];
+  const names = [...bySlug.values()].map((r) => r.courseNameJa);
   for (const [slug, rec] of bySlug) {
     if (slug === 'courses') throw new Error(`${handle}: course "courses" は ics/<handle>/courses.json と衝突する`);
     const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//tecoli//gomi//JP', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
@@ -191,7 +193,12 @@ for (const { handle, dir, pref } of handles) {
     if (!/^[a-z0-9-]+$/.test(handle) || !/^[a-z0-9-]+$/.test(slug)) {
       throw new Error(`パスに使えない handle / course: ${handle}/${slug}`);
     }
-    const calTitle = `${meta.name_ja} ${rec.courseNameJa ? `${rec.course} (${rec.courseNameJa})` : `コース ${rec.course}`}`;
+    // 見出しは番号を小さく前に置く。ページの題は小さい字が使えないので、名前だけにする (同名のコースがあるときは番号も)
+    const no = courseNo(rec.course, rec.courseNameJa, names);
+    const name = rec.courseNameJa || `コース ${rec.course}`;
+    const same = names.filter((n) => n && n === rec.courseNameJa).length > 1;
+    const calTitle = `${meta.name_ja} ${same ? `${no} ` : ''}${name}`;
+    const heading = `${htmlEsc(meta.name_ja)} ${no ? `<small>${htmlEsc(no)}</small> ` : ''}${htmlEsc(name)}`;
     const calDesc = rec.areas.length
       ? `対象地区: ${rec.areas.slice(0, 8).join('、')}${rec.areas.length > 8 ? ` ほか (${rec.areas.length} 区域)` : ''}`
       : `${meta.name_ja} のごみ収集カレンダー`;
@@ -205,6 +212,7 @@ for (const { handle, dir, pref } of handles) {
       .replaceAll('{{CITY}}', () => htmlEsc(meta.name_ja))
       .replaceAll('{{URL}}', () => `${SITE}/cal/${handle}/${slug}/`)
       .replaceAll('{{TITLE}}', () => htmlEsc(calTitle))
+      .replaceAll('{{HEADING}}', () => heading)
       .replaceAll('{{DESC}}', () => htmlEsc(calDesc)));
     indexRows.push({
       code: meta.code, pref, handle, name_ja: meta.name_ja,
@@ -212,7 +220,7 @@ for (const { handle, dir, pref } of handles) {
       areas: rec.areas.join('；'),
       ics: `${ICS_BASE}/${handle}/${slug}.ics`,
     });
-    cityCourses.push({ course: rec.course, slug, name: rec.courseNameJa, areas: rec.areaDetail });
+    cityCourses.push({ course: rec.course, slug, no, name: rec.courseNameJa, areas: rec.areaDetail });
     count++;
   }
   if (!cityCourses.length) continue;

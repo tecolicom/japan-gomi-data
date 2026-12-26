@@ -99,6 +99,23 @@ test('buildPdf: 1 日に 5 種類が重なっても、札が読める大きさ�
   }
 });
 
+test('buildPdf: 2 種類の日は、どの札も日付の下に縦に並び、読める大きさになる (行が低くなる 15 か月でも)', async () => {
+  for (const period of ['2026-04--2027-03', '2026-01--2027-03']) {
+    const days = {};
+    for (const iso of datesOf(period)) {
+      const dow = new Date(iso + 'T00:00:00').getDay();
+      if (dow === 2) days[iso] = ['burn', 'non'];
+      if (dow === 5) days[iso] = ['burn', 'mix'];
+    }
+    const labels = Object.fromEntries([['burn', '可燃'], ['non', '燃やさない'], ['mix', 'びん缶ペット']].map(([k, s]) => [k, { label: s, short: s, color: '#5B9BB0' }]));
+    const r = await buildPdf({ city: '見本市', course: '1', areas: [], period, days, labels }, await loadEnv());
+    for (const c of r.geometry.filter((x) => x.groups.length === 2)) {
+      assert.ok(c.chips.every((k) => k.y - c.y > 9 && k.size >= 5.6), `${period} ${c.iso} ${c.chips.map((k) => `${k.text} ${k.size}`)}`);
+      assert.ok(c.chips[1].y >= c.chips[0].y + c.chips[0].h);
+    }
+  }
+});
+
 test('ページから読む部品が、全部同じ版の置き場から読まれる', () => {
   // 1 つでも抜けると、公開の直後にブラウザに残った古い部品と混ざる
   for (const page of ['calendar-page.html', 'city-page.html']) {

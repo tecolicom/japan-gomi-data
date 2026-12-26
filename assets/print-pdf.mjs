@@ -43,6 +43,10 @@ function setMarks(groups) {
     const words = g.names.flatMap((n) => n.split(/[・、]/)), head = words[0];
     g.shorter = [...new Set([g.short, ...(g.names.length > 1 ? [`${g.names[0]}他`] : []), ...(words.length > 1 ? [`${head}他`] : [])])];
     g.mark = words.length === 1 ? mark1(head) : words.length === 2 ? words.map((w) => mark1(w)[0]).join('') : `${mark1(head)[0]}他`;
+    // 2 つ縦に並べる日のための、印より長い名前。「燃えない・プラ」→「不燃プラ」、「びん缶ペット」→「びん缶他」
+    const cut = words.length === 1 && !/燃/.test(head) ? breaksOf(head).filter((k) => k <= 3).pop() : 0;
+    const mid = words.length === 2 ? words.map(mark1).join('') : cut ? `${head.slice(0, cut)}他` : '';
+    g.mid = mid.length > 2 && mid.length <= 4 ? [mid] : [];
   }
   const count = (m) => groups.filter((g) => g.mark === m).length;
   const clash = new Set(groups.map((g) => g.mark).filter((m) => count(m) > 1));
@@ -90,9 +94,8 @@ export async function buildPdf(d, env) {
   setTints(groups);
   const minSize = { v: 99 };
   // 札に入れる名前の割り付け。{ lines, z: 行の字の大きさ, size: 横幅に合わせて縮めた後の大きさ } を返す
-  const roomOf = (w) => w - 2.4;
-  function layLabel(g, w, h, max, labels) {
-    const room = roomOf(w), one = Math.min(max, h < 9 ? h - 1.1 : h - 2.4), two = Math.min(max, (h - 2.6) / 2);
+  function layLabel(g, w, h, max, labels, room = w - 2.4) {
+    const one = Math.min(max, h < 9 ? h - 1.1 : h - 2.4), two = Math.min(max, (h - 2.6) / 2);
     const fit = (s, z) => Math.min(z, z * room / (widthOf(s, z) * 0.68));
     if (!labels) { // ふつうの割り付け。1 行に入らず高さに余裕があれば 2 行に割る
       let label = g.short;
@@ -101,8 +104,8 @@ export async function buildPdf(d, env) {
       const cut = /(ほか|ない)$/.test(label) ? label.length - 2
         : label.lastIndexOf('・', Math.ceil(label.length / 2) + 1) + 1 || (label.length > 5 ? Math.ceil(label.length / 2) : 0);
       const parts = [label.slice(0, cut), label.slice(cut)], both = Math.min(...parts.map((p) => fit(p, two)));
-      if (cut > 0 && cut < label.length && both > fit(label, one) + 0.4) return { lines: parts, z: two, size: both };
-      return { lines: [label], z: one, size: fit(label, one) };
+      if (cut > 0 && cut < label.length && both > fit(label, one) + 0.4) return { lines: parts, z: two, size: both, room };
+      return { lines: [label], z: one, size: fit(label, one), room };
     }
     // 読める大きさに届かないときの割り付け。長い名前から順に試し、語の切れ目で 2 行に割る。届くものが無ければ最も大きいもの
     let best;
@@ -110,6 +113,7 @@ export async function buildPdf(d, env) {
       const options = [{ lines: [label], z: one, size: fit(label, one) },
         ...breaksOf(label).map((k) => [label.slice(0, k), label.slice(k)]).map((lines) => ({ lines, z: two, size: Math.min(...lines.map((p) => fit(p, two))) }))];
       const top = options.reduce((a, b) => (b.size > a.size + 0.2 ? b : a));
+      top.room = room;
       top.marked = label === g.mark && label !== g.short;
       if (!best || top.size > best.size) best = top;
       if (top.size >= READABLE) return top;
@@ -117,10 +121,10 @@ export async function buildPdf(d, env) {
     return best;
   }
   function chip(g, x, y, w, h, lay = layLabel(g, w, h, 9.5)) {
-    const { lines, z } = lay;
+    const { lines, z, room } = lay;
     rect(x, y, w, h, { fill: g.tint });
     lines.forEach((s, i) => {
-      const r = text(s, x + w / 2, y + h / 2 + z * 0.37 + (i - (lines.length - 1) / 2) * (z + 0.8), z, { align: 'center', maxW: roomOf(w) });
+      const r = text(s, x + w / 2, y + h / 2 + z * 0.37 + (i - (lines.length - 1) / 2) * (z + 0.8), z, { align: 'center', maxW: room });
       if (r.size < minSize.v) Object.assign(minSize, { v: r.size, s, h });
     });
   }
@@ -134,7 +138,9 @@ export async function buildPdf(d, env) {
     const place = (beside, grid, marks) => {
       const out = [], put = (g, x, y, w, h) => {
         let lay = layLabel(g, w, h, 9.5);
-        if (marks !== undefined && lay.size < READABLE) lay = layLabel(g, w, h, 9.5, marks ? [...g.shorter, g.mark] : g.shorter);
+        // 2 つの日は縦に並べるほか無いので、札の左右の空きを詰め、印の前に少し長い名前も試す
+        const two = gs.length === 2;
+        if (marks !== undefined && lay.size < READABLE) lay = layLabel(g, w, h, 9.5, [...g.shorter, ...(two ? g.mid : []), ...(marks ? [g.mark] : [])], two ? w - 1.4 : undefined);
         out.push({ g, x, y, w, h, lay });
       };
       if (beside) put(beside, DX + 1.2, 1.3, cw - DX - 2.2, 8.4);
@@ -149,14 +155,14 @@ export async function buildPdf(d, env) {
       out.size = Math.min(99, ...out.map((o) => o.lay.size));
       return out;
     };
-    // 札が 3 つ以上の日と、行が低い暦で 2 つの日は、いちばん名前の短い札を日付の右に置いて、下の札の高さを確保する
-    const beside = gs.length > 2 || (gs.length === 2 && ch < 27) ? gs.reduce((a, g) => (g.short.length < a.short.length ? g : a)) : null;
+    // 札が 3 つ以上の日は、いちばん名前の短い札を日付の右に置いて、下の札の高さを確保する。2 つまでは日付の下に縦に並べる
+    const beside = gs.length > 2 ? gs.reduce((a, g) => (g.short.length < a.short.length ? g : a)) : null;
     let plan = place(beside, false);
     if (plan.size < READABLE) {
       // 字が小さくなりすぎる日だけ置き直す。名前のまま入る置き方、次に短い印を使う置き方の順に探す
       const tries = [];
       for (const marks of [false, true]) for (const grid of gs.length > 2 ? [false, true] : [false]) {
-        for (const b of gs.length > 2 ? [beside, ...gs.filter((g) => g !== beside)] : [null, ...(gs.length === 2 ? gs : [])]) tries.push([b, grid, marks]);
+        for (const b of gs.length > 2 ? [beside, ...gs.filter((g) => g !== beside)] : [null]) tries.push([b, grid, marks]);
       }
       for (const t of tries) {
         const p = place(...t);
@@ -196,16 +202,22 @@ export async function buildPdf(d, env) {
   const ly0 = y;
   y += lrows * lh + 9;
   const foot = 25 + (d.unknown?.length ? 10 : 0);
-  const cols = yearColumns(d.period);
-  const maxRows = Math.max(...cols.map((c) => c.rows.length)), maxMonths = Math.max(...cols.map((c) => c.months.length));
   // 月が変わるたびに、月名の札ごと右下へずらす。ずらす幅は縦横とも同じで、空いた境目に曜日を置く。
   // マスの大きさは全部同じで、月数が同じ列どうしは高さもそろう。どの列も同じようにずれるので、
   // 右端の列の右に余るずれの幅は 1 回分でよい (列と列の間には要らない)
-  const step = 8.6, drift = step * (maxMonths - 1), gapX = 8;
-  const cw = Math.min(56, ((W - 2 * M - drift - (cols.length - 1) * gapX) / cols.length - STRIP) / 7);
-  const colW = STRIP + 7 * cw;
-  const ch = Math.min(46, (H - M - foot - y - HEAD - drift) / maxRows); // 行の高さは全列で同じ
+  const step = 8.6, gapX = 8;
+  const fitColumns = (n) => {
+    const cols = yearColumns(d.period, n), maxRows = Math.max(...cols.map((c) => c.rows.length)), maxMonths = Math.max(...cols.map((c) => c.months.length));
+    const drift = step * (maxMonths - 1);
+    return { cols, maxRows, maxMonths, cw: Math.min(56, ((W - 2 * M - drift - (cols.length - 1) * gapX) / cols.length - STRIP) / 7),
+      ch: Math.min(46, (H - M - foot - y - HEAD - drift) / maxRows) }; // 行の高さは全列で同じ
+  };
   const groupsOf = (iso) => groups.filter((g) => g.cats.some((x) => (d.days[iso] || []).includes(x)));
+  // 12 か月を超えると 1 列が 4 か月になって行が低い。札を 2 つ縦に並べる高さ (マスで 26.3) が取れなければ、3 か月ずつに分け直す
+  let fitted = fitColumns();
+  if (fitted.maxMonths > 3 && fitted.ch < 26.3 && Object.keys(d.days).some((iso) => groupsOf(iso).length === 2)) fitted = fitColumns(Math.ceil(monthsOf(d.period).length / 3));
+  const { cols, maxRows, maxMonths, cw, ch } = fitted;
+  const colW = STRIP + 7 * cw;
   const marked = new Set(Object.keys(d.days).flatMap((iso) => planDay(groupsOf(iso), cw, ch)).filter((o) => o.lay.marked).map((o) => o.g));
 
   // ---- 何の日に何を出すか。暦で印を使った組には、名前の右にその印も載せる
