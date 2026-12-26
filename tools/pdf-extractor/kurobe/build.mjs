@@ -73,9 +73,14 @@ function diffOverrides(rules, events, rest) {
   for (const iso of dates) {
     const predicted = sortCats(categoriesOn(new Date(iso + 'T00:00:00'), rules, []));
     const actual = events[iso];
+    // 「休」のマスは、もともと収集の無い曜日でも残す (暦が休みと告げている日と、ただの空きを区別するため)
+    if (rest.includes(iso)) {
+      overrides.push({ date: iso, cancelled: true, note: '休 (カレンダーに「休」)' });
+      continue;
+    }
     if (predicted.join() === actual.join()) continue;
     if (!actual.length) {
-      overrides.push({ date: iso, cancelled: true, note: rest.includes(iso) ? '休 (カレンダーに「休」)' : '収集なし (カレンダーのマスが空)' });
+      overrides.push({ date: iso, cancelled: true, note: '収集なし (カレンダーのマスが空)' });
       continue;
     }
     for (const c of predicted) if (weekly.has(c) && !actual.includes(c)) stuck.add(c);

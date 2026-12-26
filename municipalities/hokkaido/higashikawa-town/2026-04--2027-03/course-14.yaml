@@ -1,6 +1,6 @@
 # 東川町 コース 14。tools/pdf-extractor/higashikawa-town/build.mjs が生成する (手で編集しない)。
 # 分からないこと (推測で埋めていない):
-# - 祝日と年末年始に収集するか。町の収集日一覧に書かれていない。収集のある曜日の祝日と 12/29〜1/5 を unknown_periods にした
+# - 祝日に収集するか。町の収集日一覧に書かれていない。収集のある曜日の祝日を unknown_periods にした
 # - 収録期間。一覧は 2017-03 作成で期間が書かれていない。2026-12 時点で町のページに載っている一覧を令和8年度に当てはめた
 # - 資源ごみの品目 (ペットボトル・プラ・缶・びん・紙・布) は同じ土曜日とした。日程の一覧は「資源ごみ (リサイクル資源)」としか書かず、品目は分別一覧の「資源：○○」による
 metadata:
@@ -19,7 +19,7 @@ metadata:
     source_url: https://higashikawa-town.jp/storage/files/files/03-gomisyusyubi(2).pdf
     extracted_at: 2026-12-15
     extracted_by: claude-opus-5-5
-    verified_by: claude-opus-5-5 (東川町「ごみ収集日のご案内」PDF のテキスト層を読み、目で読んだ表 (verify.mjs) と全マス照合。一覧は曜日の規則だけで日付が無く、日付を並べた資料も公開されていないので、日付レベルの独立照合は無い。祝日・年末年始の扱いは一次ソースに無いため不明 (unknown_periods)。詳細は meta.yaml)
+    verified_by: claude-opus-5-5 (東川町「ごみ収集日のご案内」PDF のテキスト層を読み、目で読んだ表 (verify.mjs) と全マス照合。一覧は曜日の規則だけで日付が無く、日付を並べた資料も公開されていないので、日付レベルの独立照合は無い。年末年始の休みは広報ひがしかわ 2026年12月号による。祝日の扱いは一次ソースに無いため不明 (unknown_periods)。詳細は meta.yaml)
 rules:
   - category: burnable
     pattern: weekly
@@ -58,11 +58,14 @@ rules:
     pattern: monthly_nth
     days: *a1
     occurrences: *a2
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始の休み
 unknown_periods:
-  - from: 2026-12-29
-    to: 2027-01-05
-    reason: 東川町の収集日一覧は年末年始の扱いを書いていない。町のページ・広報ひがしかわ・回覧にも年末年始の収集の案内が見つからない (2026-12-15 時点)。役場の閉庁 (12/29〜1/3) と、町の小型家電の受け入れを休む 12/31〜1/5 を合わせた区間を不明とした
-    source_url: https://higashikawa-town.jp/storage/files/files/03-gomisyusyubi(2).pdf
   - from: 2027-02-11
     to: 2027-02-11
     reason: 祝日 (建国記念の日)。東川町の収集日一覧は祝日に収集するかを書いていない

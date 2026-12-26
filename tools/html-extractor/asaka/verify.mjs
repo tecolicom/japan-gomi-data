@@ -2,9 +2,13 @@
 // HTML列: 区域 / 資源 / プラスチック資源=燃やせないごみ / 燃やすごみ。
 // CSV列 : 地名 / 燃やすごみ / プラスチック資源 / 燃やせないごみと有害ごみ / 資源。
 // 照合: HTML資源=CSV資源, HTMLプラ=CSVプラ=CSV燃やせない, HTML燃やす=CSV燃やす。地区の過不足も検出。
-import { readFileSync } from 'node:fs';
+// 最後に、生成済みの course YAML を展開し、市の「年末年始のごみ収集日程」の表と比べる。
+import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parse as yamlParse } from 'yaml';
+import { checkYearendTable } from '../../_lib/verify.mjs';
+import { YEAREND_BY_WEEKDAY, YEAREND_NOT_IN_TABLE } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DOWSET = (s) => new Set((s || '').split(/[・\s　、]+/).filter(Boolean));
@@ -50,3 +54,25 @@ for (const [k, h] of htmlMap) {
   if (!eqSet(h.burn, c.burn)) { console.log(`  [燃やす≠] ${h.raw}: HTML=${[...h.burn]} CSV=${[...c.burn]}`); issues++; }
 }
 console.log(issues ? `\n${issues} 件の差分 (要確認)` : '\n全地区で4分別×曜日が完全一致 ✓');
+
+// --- 年末年始 ---
+const OUTDIR = join(HERE, '..', '..', '..', 'municipalities', 'saitama', 'asaka', '2026-04--2027-03');
+const courses = readdirSync(OUTDIR).filter((f) => f.startsWith('course-'))
+  .map((f) => yamlParse(readFileSync(join(OUTDIR, f), 'utf8')));
+const daysOf = (doc, cat) => doc.rules.find((r) => r.category === cat).days.join(',');
+const rows = [], notInTable = [], used = new Set();
+for (const doc of courses) {
+  const key = ['burnable', 'paper', 'plastic'].map((c) => daysOf(doc, c)).join('|');
+  const names = doc.metadata.areas.map((a) => a.name);
+  used.add(key);
+  if (YEAREND_NOT_IN_TABLE.includes(key)) notInTable.push(...names);
+  else if (YEAREND_BY_WEEKDAY[key]) rows.push([names, ...YEAREND_BY_WEEKDAY[key]]);
+  else throw new Error(`年末年始の表に無い曜日の組: ${key}`);
+}
+if (used.size !== Object.keys(YEAREND_BY_WEEKDAY).length + YEAREND_NOT_IN_TABLE.length) throw new Error('年末年始の表の曜日の組に、使われないものがある');
+const yearend = checkYearendTable({
+  year: 2027, columns: [['burnable'], ['paper'], ['plastic', 'non_burnable']], rows, courses, notInTable,
+});
+for (const p of yearend.problems) console.log(`  [年末年始≠] ${p}`);
+console.log(`年末年始の表との照合: ${yearend.areas} 地区 / ${yearend.cells} セル / 不一致 ${yearend.problems.length}`);
+if (issues || yearend.problems.length) process.exit(1);

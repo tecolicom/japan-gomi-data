@@ -13,13 +13,14 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { findPython } from '../../_lib/python.mjs';
 import { courseDoc, writeCourses } from '../../_lib/emit.mjs';
-import { expandRange, periodDates, isUnknown } from '../../_lib/schedule.mjs';
+import { expandRange, periodDates } from '../../_lib/schedule.mjs';
 import { parseCsv, splitAreas, csvRuleKey, sheetRuleKey, daysOf, dayIdx } from './parse.mjs';
 import {
   SHEETS, PERIOD, EDITION_JA, INDEX_URL, LG_CODE, CAT_ORDER, DISTRICTS,
-  GROUP_CATEGORIES, YEAREND_UNKNOWN, YEAREND_BLANK,
+  GROUP_CATEGORIES, YEAREND_BLANK,
   DISTRICT_OVERRIDES, CSV_ROWS_REPLACED,
 } from './sources.mjs';
+import { yearendOverrides } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(HERE, 'cache');
@@ -186,21 +187,23 @@ for (let n = 1; n <= DISTRICTS; n++) {
         + '都カタログ CSV (CC BY 4.0) と 12 地区 × 4 品目で照合し、中国語版と韓国語版の突合、'
         + '日本語版画像の目視でも確認した。ただし**豊洲・塩浜の地区割は CSV と食い違い、'
         + '現行版であるシートを採った** (meta.yaml に記録)。'
-        + '年末年始は区が確定を留保しているため unknown_periods とした)',
+        + '年末年始の休みと臨時収集は区の発表 (2026-10-09 更新) により、こうとう区報の一覧と全地区で照合した)',
     },
     rules,
-    unknownPeriods: [YEAREND_UNKNOWN],
+    overrides: yearendOverrides(n, rules),
   }));
 }
 
 console.log(`コース ${docs.length} / area ${covered.size}`);
 
 // 検査 4: 自己検証 — 生成した rules を展開し直すと抽出結果と一致するか。
+// 年末年始の休みと臨時収集の日 (overrides) はシートに無いので比べない (verify.mjs が区の発表と比べる)。
 {
   let checked = 0;
   for (const doc of docs) {
     const d = byDistrict.get(Number(doc.metadata.course));
-    const got = expandRange(PERIOD, doc.rules, [], doc.unknown_periods);
+    const got = expandRange(PERIOD, doc.rules, doc.overrides);
+    const changed = new Set(doc.overrides.map((o) => o.date));
     const nb = new Set(d.dates);
     const weeklyDays = {};
     for (const [group, cats] of Object.entries(GROUP_CATEGORIES)) {
@@ -208,7 +211,7 @@ console.log(`コース ${docs.length} / area ${covered.size}`);
       for (const c of cats) weeklyDays[c] = d.weekly[group].map((i) => DOW[i]);
     }
     for (const iso of dates) {
-      if (isUnknown(iso, doc.unknown_periods)) continue;
+      if (changed.has(iso)) continue;
       const dow = DOW[(new Date(`${iso}T00:00:00`).getDay() + 6) % 7];
       const want = new Set();
       for (const [c, days] of Object.entries(weeklyDays)) if (days.includes(dow)) want.add(c);

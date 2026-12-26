@@ -13,13 +13,14 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { findPython } from '../../_lib/python.mjs';
 import { courseDoc, writeCourses } from '../../_lib/emit.mjs';
-import { expandRange, periodDates, isUnknown } from '../../_lib/schedule.mjs';
+import { expandRange, periodDates } from '../../_lib/schedule.mjs';
 import { classifyRules } from '../../_lib/classify.mjs';
 import { parseIndexTable, splitAreas, ruleKey, pdfRuleKey } from './parse.mjs';
 import {
   AREAS, PERIOD, EDITION_JA, LG_CODE, CAT_ORDER,
-  GROUP_CATEGORIES, YEAREND_UNKNOWN, YEAREND_BLANK, TOWNS_NOT_PUBLISHED,
+  GROUP_CATEGORIES, YEAREND_BLANK, TOWNS_NOT_PUBLISHED,
 } from './sources.mjs';
+import { yearendOverrides } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(HERE, 'cache');
@@ -155,29 +156,28 @@ for (const a of AREAS) {
         'Claude (板橋区「地域別 資源回収・ごみ収集曜日カレンダー(令和8年度版)」の地域別 PDF 24 本から、'
         + 'カレンダー本体の塗りセルで実収集日を抽出し規則化した。'
         + '同 PDF がテキスト層に持つ曜日規則と、索引ページの HTML 表 (町丁目 70 行 × 3 品目) の'
-        + '両方に照合して不一致 0。年末年始は区が確定を留保しているため unknown_periods とした)',
+        + '両方に照合して不一致 0。年末年始は区の発表 (2026-11-02 更新) により、地域別の表と全行で照合した)',
     },
     rules,
-    unknownPeriods: [YEAREND_UNKNOWN],
+    overrides: yearendOverrides(rules),
   }));
 }
 
 console.log(`コース ${docs.length} / area ${covered.size} / のべ収集日 ${totalEvents}`);
 
 // 検査 4: 自己検証 — 生成した rules を展開し直すと抽出した実日付と一致するか。
-// unknown_periods の中は展開されないので、比較対象からも外す。
+// PDF が空にしている年末年始の 3 日 (YEAREND_BLANK) は、区の発表のほうが新しいので比べない (verify.mjs が発表の表と比べる)。
 {
   let checked = 0;
   for (const doc of docs) {
     const p = byArea.get(doc.metadata.course);
-    const got = expandRange(PERIOD, doc.rules, [], doc.unknown_periods);
+    const got = expandRange(PERIOD, doc.rules, doc.overrides);
     const want = new Map();
     for (const [iso, groups] of Object.entries(p.events)) {
-      if (isUnknown(iso, doc.unknown_periods)) continue;
       want.set(iso, [...new Set(groups.flatMap((g) => GROUP_CATEGORIES[g]))].sort());
     }
     for (const iso of dates) {
-      if (isUnknown(iso, doc.unknown_periods)) continue;
+      if (YEAREND_BLANK.includes(iso)) continue;
       const w = (want.get(iso) ?? []).join(',');
       const h = [...(got.get(iso) ?? [])].sort().join(',');
       if (w !== h) throw new Error(`自己検証で不一致: ${doc.metadata.course_name_ja} ${iso} PDF[${w}] ≠ 展開[${h}]`);

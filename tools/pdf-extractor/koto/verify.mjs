@@ -7,6 +7,9 @@
 //                       400dpi で画像化して目視転記し、生成物と突き合わせる。
 //                       **別の版面**なので A より独立性が強い。
 //
+//   C. 展開との突合     生成物を収録期間の全日に展開し、抽出結果 + 区の発表の臨時収集と突き合わせる。
+//   D. 年末年始の一覧   こうとう区報の「12月最終日・1月開始日」の一覧と全地区で突き合わせる。
+//
 // 目視転記は JA_SHEET に固定保持する (一過性にしない)。転記したのは
 //   ① 12 地区 × 4 品目の曜日規則 (48 セル)
 //   ② 12 月・1 月の隔週日付 — **年末年始の端**を狙う (playbook §6「サンプルは端を狙う」)。
@@ -19,8 +22,10 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { parse as yamlParse } from 'yaml';
 import { findPython } from '../../_lib/python.mjs';
-import { expandRange, isUnknown, periodDates } from '../../_lib/schedule.mjs';
+import { expandRange, periodDates } from '../../_lib/schedule.mjs';
+import { checkYearendTable } from '../../_lib/verify.mjs';
 import { SHEETS, PERIOD, GROUP_CATEGORIES, DISTRICTS } from './sources.mjs';
+import { YEAREND_CLOSED, YEAREND_EXTRA, YEAREND_COLUMNS, YEAREND_BY_DISTRICT } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(HERE, 'cache');
@@ -150,12 +155,11 @@ function checkExpand(base, courseDocs) {
   for (const d of base) {
     const doc = byId.get(d.district);
     if (!doc) { console.log(`  ✗ 生成物に地区${d.district} が無い`); diffs++; continue; }
-    const got = expandRange(PERIOD, doc.rules, [], doc.unknown_periods);
-    const nb = new Set(d.dates);
+    const got = expandRange(PERIOD, doc.rules, doc.overrides, doc.unknown_periods);
+    const nb = new Set([...d.dates.filter((x) => !YEAREND_CLOSED.includes(x)), ...(YEAREND_EXTRA[d.district] ?? [])]);
     // **収録期間の全日を回す。** 生成物が出した日だけを回すと、生成物から日付が
     // 消えたときにループが訪れず不一致にならない (改竄検査で実際に空振りした)。
     for (const iso of all) {
-      if (isUnknown(iso, doc.unknown_periods)) continue;
       const hasNb = (got.get(iso) ?? []).includes('non_burnable');
       if (hasNb !== nb.has(iso)) {
         console.log(`  ✗ 地区${d.district} ${iso}: 燃やさないごみ 展開=${hasNb} シート=${nb.has(iso)}`);
@@ -169,6 +173,18 @@ function checkExpand(base, courseDocs) {
 }
 
 // ---------------------------------------------------------------------------
+// D. こうとう区報の「12月最終日・1月開始日」の一覧との照合
+// ---------------------------------------------------------------------------
+function checkYearend(table, courseDocs) {
+  const byId = new Map(courseDocs.map((d) => [Number(d.metadata.course), d]));
+  const rows = table.map(([last, first], i) => [byId.get(i + 1).metadata.areas.map((a) => a.name), last, first]);
+  const r = checkYearendTable({ year: 2027, columns: YEAREND_COLUMNS, rows, courses: courseDocs });
+  for (const p of r.problems) console.log(`  ✗ ${p}`);
+  console.log(`D. 年末年始の一覧との照合: ${table.length} 地区 / ${r.areas} area / ${r.cells} セル / 不一致 ${r.problems.length}`);
+  return r.problems.length;
+}
+
+// ---------------------------------------------------------------------------
 
 const tamper = process.argv.includes('--tamper');
 const base = sheets.zh;
@@ -177,7 +193,8 @@ const others = Object.fromEntries(Object.entries(sheets).filter(([k]) => k !== '
 if (base.length !== DISTRICTS) throw new Error(`地区が ${base.length} 個`);
 
 if (!tamper) {
-  const total = checkCrossLang(base, others) + checkJaSheet(JA_SHEET, courses) + checkExpand(base, courses);
+  const total = checkCrossLang(base, others) + checkJaSheet(JA_SHEET, courses) + checkExpand(base, courses)
+    + checkYearend(YEAREND_BY_DISTRICT, courses);
   console.log(total === 0 ? '\n照合: すべて一致' : `\n照合: 不一致 ${total} 件`);
   if (total) process.exit(1);
 } else {
@@ -235,8 +252,18 @@ if (!tamper) {
     console.log(`[5] 生成物 地区9 の燃やさないごみを 1 日削除 (${before} → ${r.dates.length})`);
     expectFail('  C. 展開と抽出結果の突合', checkExpand(base, t));
   }
+  // 6) 生成物の臨時収集を 1 つ外す → D が落ちるはず
+  {
+    const t = clone(courses);
+    const doc = t.find((d) => d.metadata.course === '4');
+    const before = doc.overrides.length;
+    doc.overrides = doc.overrides.filter((o) => o.date !== '2027-01-07');
+    if (doc.overrides.length === before) throw new Error('改竄が空振り');
+    console.log('[6] 生成物 地区4 の 1/7 の臨時収集を外す');
+    expectFail('  D. 年末年始の一覧との照合', checkYearend(YEAREND_BY_DISTRICT, t));
+  }
   console.log(failures === 0
-    ? '改竄検査: 5 通りすべてで検査が反応した'
+    ? '改竄検査: 6 通りすべてで検査が反応した'
     : `改竄検査: ${failures} 通りで検査が反応しなかった`);
   if (failures) process.exit(1);
 }

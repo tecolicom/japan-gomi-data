@@ -110,7 +110,8 @@ function parseCsv(text) {
   if (field !== '' || row.length) { row.push(field); if (row.some(f => f !== '')) rows.push(row); }
   return rows;
 }
-fetch('ics/index.csv').then(r => r.text()).then(text => {
+// 収集日などのデータも 10 分ほどブラウザに残るので、読む前に毎回サーバーへ新しいものが無いか確かめる (変わっていなければ中身は送られない)
+fetch('ics/index.csv', { cache: 'no-cache' }).then(r => r.text()).then(text => {
   const rows = parseCsv(text);
   const head = rows[0];
   const col = Object.fromEntries(head.map((h, i) => [h, i]));

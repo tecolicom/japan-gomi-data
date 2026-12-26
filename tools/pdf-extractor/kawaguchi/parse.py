@@ -182,7 +182,7 @@ def parse_banngou(path):
             for key in sorted(rows):
                 ws = rows[key]
                 for (tb, nb) in COLS:
-                    towns = [w for w in ws if tb[0] <= w['x0'] < tb[1] and re.search(r'[一-龥ｦ-ﾟ]', w['text']) and len(w['text']) > 1]
+                    towns = [w for w in ws if tb[0] <= w['x0'] < tb[1] and re.search(r'[一-龥ｦ-ﾟ]', w['text'])]  # 1 字の町 (芝・辻・峯) もある
                     nums = [w for w in ws if nb[0] <= w['x0'] < nb[1] and re.fullmatch(r'[0-9０-９]{1,2}', w['text'])]
                     if not towns or not nums:
                         continue

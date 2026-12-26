@@ -12,19 +12,21 @@
 <meta property="og:description" content="{{DESC}}">
 <meta property="og:url" content="{{URL}}">
 <meta property="og:image" content="{{SITE}}/docs/images/social-preview.png">
-<link rel="stylesheet" href="assets/calendar.css">
+<link rel="stylesheet" href="{{ASSETS}}/calendar.css" onerror="this.onerror=null;this.href='assets/calendar.css'">
 </head>
 <body>
 <main>
 <header class="top">
   <p class="crumb"><a href="./">japan-gomi-data</a> › <a href="cal/{{HANDLE}}/">{{CITY}}</a> › 収集カレンダー</p>
-  <h1 id="title">{{TITLE}}</h1>
+  <h1 id="title">{{HEADING}}</h1>
   <p class="areas" id="areas"></p>
   <p class="period" id="period" hidden></p>
   <div class="acts" id="acts" hidden>
     <a id="webcal" href="#">カレンダーに追加</a>
     <button class="ghost" id="copy">購読 URL をコピー</button>
-    <a id="source" class="ghost" href="#" target="_blank" rel="noopener" hidden>元データを見る</a>
+    <button class="ghost" data-pdf="weeks">印刷用PDF</button>
+    <button class="ghost" data-pdf="rows">印刷用PDF（横一列）</button>
+    <a id="source" class="ghost" href="#" target="_blank" rel="noopener" hidden>自治体の資料</a>
     <a id="yaml" class="ghost" href="#" target="_blank" rel="noopener" hidden>収録データ (YAML)</a>
   </div>
 </header>
@@ -33,7 +35,12 @@
 
 <p id="err" hidden></p>
 
-<div class="viewtoggle" id="viewtoggle" hidden><button id="toggle">1年分を表示</button></div>
+<div class="viewtoggle" id="viewtoggle" hidden>
+  <button data-view="month">月ごと</button>
+  <button data-view="year">1年分</button>
+  <button data-view="weeks">1年分（連続）</button>
+  <button data-view="rows">1年分（横一列）</button>
+</div>
 <div class="calnav" id="calnav" hidden>
   <button id="prev">← 前月</button>
   <h2 id="mtitle"></h2>
@@ -48,6 +55,6 @@
   <a href="https://github.com/tecolicom/japan-gomi-data/issues">GitHub Issues</a> へどうぞ。</p>
 </footer>
 </main>
-<script src="assets/calendar.js"></script>
+<script src="{{ASSETS}}/calendar.js" onerror="document.body.append(Object.assign(document.createElement('script'),{src:'assets/calendar.js'}))"></script>
 </body>
 </html>

@@ -4,7 +4,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cachedFetch } from '../../_lib/fetch.mjs';
 import { writeAbrTownJson } from '../../_lib/abr.mjs';
-import { LANDING_URL, YEAREND_PAGE_URL, PRIMARY, CROSS_LANG, BOOKLET, ABR_PREF, LG_CODE } from './sources.mjs';
+import { LANDING_URL, PRIMARY, CROSS_LANG, BOOKLET, ABR_PREF, LG_CODE } from './sources.mjs';
+import { YEAREND_PAGE_URL } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(HERE, 'cache');
