@@ -204,7 +204,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
       rows.map((row, r) => {
         const { y, m } = ms[r];
         return `<h3 aria-label="${y}年${m}月">${r === 0 || m === 1 ? `<small>${y}</small>` : ''}${m}</h3>` + row.map((c, k) => (c
-          ? dayCell(c, ['t', 'b', ...(row[k - 1] ? [] : ['l']), ...(row[k + 1] ? [] : ['r']), ...(c.dow === 0 ? ['w'] : [])], groups)
+          ? dayCell(c, ['t', 'b', ...(row[k - 1] ? [] : ['l']), ...(row[k + 1] ? [] : ['r']), ...(c.dow === 0 ? ['w'] : []), ...(c.dow === 6 ? ['e'] : [])], groups)
           : '<div></div>')).join('');
       }).join('') + '</div>';
   }
