@@ -51,8 +51,14 @@ for ci,(a,b) in enumerate(COLS):
                 n=19
                 while ImageFont.truetype(FP,n).getlength(g[0])>CW-8: n-=1
                 d.text((X+CW/2,Y+CH-14),g[0],font=ImageFont.truetype(FP,n),fill=BLACK,anchor='mm')
-            if day.day==1:
-                d.text((ox+GUT-8,Y+CH/2),f'{day.month}月',font=f(26),fill=ORANGE,anchor='rm')
+
+    ms=[]
+    for wk in W[ci]:
+        for day in wk:
+            if a<=day<=b and day.month not in ms: ms.append(day.month)
+    H=nrow*CH
+    for k,m in enumerate(ms):
+        d.text((ox+GUT-8,y0+(k+0.5)*H/len(ms)),f'{m}月',font=f(26),fill=ORANGE,anchor='rm')
     # month boundaries
     for r,wk in enumerate(W[ci]):
         for c,day in enumerate(wk):
@@ -64,5 +70,6 @@ for ci,(a,b) in enumerate(COLS):
     # outer frame of in-range
 d.text((20,height-70),'日付と品目の出典: 黒部市「令和８年度 家庭ごみ・資源物の収集カレンダー」田家地区 (https://www.city.kurobe.toyama.jp/attach/EDIT/050/050020.pdf)',font=f(20),fill=(80,80,80))
 d.text((20,height-40),'見本の作成: japan-gomi-data。マスの外に書かれた案内文 (講座の案内など) は省いた。',font=f(20),fill=(80,80,80))
-im.save('kurobe-tanke-sample.png')
+import sys
+im.save(sys.argv[1] if len(sys.argv)>1 else 'kurobe-tanke-sample.png')
 print(im.size)
