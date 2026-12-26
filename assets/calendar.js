@@ -46,7 +46,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     this.textContent = '作っています…';
     try {
       const { makePdf } = await part('print-pdf.mjs');
-      const { href, name } = await makePdf(d, document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`);
+      const { href, name } = await makePdf(latestOnly(), document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`);
       const opened = tab && !tab.closed;
       // ふだんはボタン 1 つだけにする。タブを開けなかったときだけ、このタブで開くリンクを出す
       // (別タブを開けないアプリ内ブラウザでも動くように)
@@ -68,10 +68,12 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
 
   // 収録期間。一次ソースが裏付ける範囲そのもので、自治体ごとに異なる
   // (4月起点 / 10月起点 / 暦年 / 半期)。この範囲の外は展開していない。
-  const per = parsePeriod(d.period);
-  if (per) {
+  // 次の版が並んでいる間は periods に全部が入る。period は最新の版で、1 年分の表示と PDF はこれを使う。
+  const periods = d.periods || [d.period];
+  const pers = periods.map(parsePeriod).filter(Boolean);
+  if (pers.length) {
     document.getElementById('period').textContent =
-      `収録期間: ${per.fromJa}〜${per.toJa} (この範囲の外は一次ソースの裏付けが無いため収録していません)`;
+      `収録期間: ${pers.map((p) => `${p.fromJa}〜${p.toJa}`).join('、')} (この範囲の外は一次ソースの裏付けが無いため収録していません)`;
     document.getElementById('period').hidden = false;
   }
 
@@ -94,8 +96,16 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   const days = d.days;
   // 表示する月は収録期間から作る。収集日の有無から導くと、収集ゼロの月や
   // 丸ごと unknown の月が黙って抜け落ちてしまう。
-  const months = monthsOf(d.period) || [...new Set(Object.keys(days).map((k) => k.slice(0, 7)))].sort();
+  const latest = monthsOf(d.period);
+  const months = latest ? periods.flatMap(monthsOf) : [...new Set(Object.keys(days).map((k) => k.slice(0, 7)))].sort();
   if (!months.length) return err('収集日データがありません。');
+  // 1 年分をつなげた表示と PDF に渡す、最新の版だけのデータ。前の版の収集日が混ざると「毎週 月・木」などを読み取れない
+  function latestOnly() {
+    if (periods.length < 2) return d;
+    const has = (iso) => latest.includes(iso.slice(0, 7));
+    return { ...d, days: Object.fromEntries(Object.entries(days).filter(([k]) => has(k))),
+      closed: (d.closed || []).filter(has), unknown: unknown.filter((u) => has(u.from) || has(u.to)) };
+  }
 
   function monthsOf(p) {
     const m = /^(\d{4})-(\d{2})--(\d{4})-(\d{2})$/.exec(p || '');
@@ -148,7 +158,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   const wide = matchMedia('(min-width: 1180px)'), middle = matchMedia('(min-width: 620px)');
   async function weeksView() {
     const { yearColumns, dayGroups, WEEKDAYS } = await part('year-columns.mjs');
-    const groups = dayGroups(d), closed = new Set(d.closed || []);
+    const groups = dayGroups(latestOnly()), closed = new Set(d.closed || []);
     const cols = yearColumns(d.period, wide.matches ? undefined : middle.matches ? 2 : 1);
     const rows = Math.max(...cols.map((c) => c.rows.length)), most = Math.max(...cols.map((c) => c.months.length));
     grid.style.setProperty('--n', most - 1);
@@ -190,6 +200,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     } else if (view === 'year') {
       grid.className = 'year';
       grid.innerHTML = months.map((mk, mi) => {
+        if (latest && !latest.includes(mk)) return '';
         const [y, m] = mk.split('-').map(Number);
         return `<div><h3>${y}年${m}月</h3>${monthTable(mi)}</div>`;
       }).join('');

@@ -1,0 +1,89 @@
+metadata:
+  city: kawaguchi
+  course: "9"
+  course_name_ja: 安行領根岸（根岸第１町会）、木曽呂（藤堤下）、北園町、在家町、本前川３丁目（根岸第１町会）、柳根町
+  areas:
+    - name: 安行領根岸（根岸第１町会）
+      yomi: あんぎょうりょうねぎし
+    - name: 木曽呂（藤堤下）
+      yomi: きぞろ
+    - name: 北園町
+      yomi: きたぞのちょう
+    - name: 在家町
+      yomi: ざいけちょう
+    - name: 本前川３丁目（根岸第１町会）
+      yomi: ほんまえかわ
+    - name: 柳根町
+      yomi: やなねちょう
+  period: 2027-01--2027-12
+  source:
+    pdf_url: https://www.city.kawaguchi.lg.jp/material/files/group/94/27karenda9.pdf
+    extracted_at: 2026-12-26
+    extracted_by: Claude
+    verified_by: Claude(地区別カレンダーPDFを画面に表示した画像から、上部に印字された曜日の規則を目で、カレンダー本体を色で別々に読み、2027暦年を全日照合して相違ゼロ。PDFのテキスト層は未使用。年始の休みは本体の「収集なし」による。年末 12/29〜12/31 は市の告知待ちで不明)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: hazardous
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - WE
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 2
+      - 4
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+  - category: cloth
+    pattern: monthly_nth
+    days:
+      - MO
+    occurrences:
+      - 1
+      - 3
+unknown_periods:
+  - from: 2027-12-14
+    to: 2027-12-14
+    reason: カレンダーのこの日のマスに「金属 紙」の字があるが、収集日の地色が付いていない。上部の規則は第1・3火曜日で、この日 (第2火曜日) は当たらない
+    source_url: https://www.city.kawaguchi.lg.jp/material/files/group/94/27karenda9.pdf
+  - from: 2027-12-29
+    to: 2027-12-31
+    reason: カレンダーは「※注意」とだけ書き、「年末の収集日は反映されていませんので、『年末・年始ごみ収集のお知らせ』をご覧ください」と注記している。令和9年度のお知らせはまだ出ていない
+    source_url: https://www.city.kawaguchi.lg.jp/material/files/group/94/27karenda9.pdf

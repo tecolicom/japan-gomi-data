@@ -100,7 +100,8 @@ for (const { handle, dir, pref } of handles) {
       // (西東京で 10/1 以降に「出典」を辿ると令和7年度版のページに飛んだ)。
       // areas も最新を採る — 「今どの町がこのコースか」を表す値なので、
       // 版をまたいで足し合わせると、コースから外れた町を含んだままになる。
-      const rec = bySlug.get(slug) || { events: [], closed: [] };
+      const rec = bySlug.get(slug) || { events: [], closed: [], periods: [] };
+      rec.periods.push(m.period);
       Object.assign(rec, {
         courseLabel: `${m.course} ${m.course_name_ja ?? ''}`.trim(),
         dtstamp: `${iso(m.source.extracted_at).replace(/-/g, '')}T000000Z`,
@@ -173,6 +174,8 @@ for (const { handle, dir, pref } of handles) {
       city: meta.name_ja, pref, handle,
       course: rec.course, course_name_ja: rec.courseNameJa, areas: rec.areas,
       period: rec.period, yaml_path: rec.yamlPath,
+      // 次の版を並べて収録している間は、今の版の月もページで見られるように全部の期間を渡す
+      ...(rec.periods.length > 1 ? { periods: rec.periods } : {}),
       source_url: rec.sourceUrl,
       labels: Object.fromEntries(usedCats.map((c) => [c, {
         label: taxOv?.[c]?.label ?? vocab[c]?.label ?? c,
