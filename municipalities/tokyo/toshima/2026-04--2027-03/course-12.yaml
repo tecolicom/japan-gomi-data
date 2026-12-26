@@ -30,7 +30,7 @@ metadata:
     source_url: https://www.city.toshima.lg.jp/documents/27707/20260716110355.pdf
     extracted_at: 2026-10-23
     extracted_by: claude-opus-5
-    verified_by: Claude (豊島区「資源回収・ごみ収集のお知らせ」外国語版リーフレット p2 の曜日一覧を機械抽出。同じ表の別言語版 5 種 (ベトナム/ミャンマー/ネパール/タイ/ヒンディー) と全数照合し、保存版冊子の曜日一覧 (画像 PDF) の目視転記 58 行とも全数照合した。祝日は区が「年末年始を除き通常収集」と明記しているため休止日なし。年末年始は区が未公表のため unknown_periods)
+    verified_by: Claude (豊島区「資源回収・ごみ収集のお知らせ」外国語版リーフレット p2 の曜日一覧を機械抽出。同じ表の別言語版 5 種 (ベトナム/ミャンマー/ネパール/タイ/ヒンディー) と全数照合し、保存版冊子の曜日一覧 (画像 PDF) の目視転記 58 行とも全数照合した。祝日は区が「年末年始を除き通常収集」と明記しているため休止日なし。年末年始の休みは区の発表 (2026-11-18 更新) により、最終日・開始日の一覧と全行で照合した)
 rules:
   - category: burnable
     pattern: weekly
@@ -61,8 +61,13 @@ rules:
   - category: pet_bottle
     pattern: weekly
     days: *a2
-unknown_periods:
-  - from: 2026-12-29
-    to: 2027-01-04
-    reason: 区の年末年始の休止日が未公表 (2026-10-23 時点で年末年始のページは令和7年度版のまま。前年度は 2025-12-31〜2026-01-04 を休止)。一次ソースの「祝日(年末年始を除く)も収集します」により、年末年始だけは曜日規則どおりと言えない。
-    source_url: https://www.city.toshima.lg.jp/150/kurashi/gomi/shigen/2211020850.html
+overrides:
+  - date: 2026-12-31
+    cancelled: true
+    note: 年末年始の休み
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始の休み
+  - date: 2027-01-02
+    cancelled: true
+    note: 年末年始の休み

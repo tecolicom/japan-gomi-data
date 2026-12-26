@@ -10,14 +10,15 @@ const norm = (s) => String(s).normalize('NFKC').replace(/ヶ/g, 'け').replace(/
   .replace(/[\s・･]/g, '').toLowerCase();
 const AREA_PREVIEW = 12;   // 絞り込み前に見せる町名の数 (残りは「ほか N」で開く)
 
-fetch(`ics/${handle}/courses.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+// 収集日などのデータも 10 分ほどブラウザに残るので、読む前に毎回サーバーへ新しいものが無いか確かめる (変わっていなければ中身は送られない)
+fetch(`ics/${handle}/courses.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
   if (d.official_url) {
     $('official').innerHTML = `${esc(d.city)}の公式案内: <a href="${esc(d.official_url)}" target="_blank" rel="noopener">${esc(d.official_url)}</a>`;
     $('official').hidden = false;
   }
   const courses = d.courses.map((c) => ({
     ...c,
-    label: c.name ? `${c.course} (${c.name})` : `コース ${c.course}`,
+    label: `${c.no ? `<small>${esc(c.no)}</small> ` : ''}${esc(c.name || `コース ${c.course}`)}`,
     key: norm(`${c.course} ${c.name}`),
     areas: c.areas.map(([name, yomi, note]) => ({ name, note, key: norm(name), ykey: norm(yomi) })),
   }));
@@ -38,7 +39,7 @@ fetch(`ics/${handle}/courses.json`).then((r) => { if (!r.ok) throw 0; return r.j
         ? `<details class="areas"><summary>対象地区: ${head} ほか ${more.length} 区域</summary>${more.map((a) => areaHtml(a)).join('、')}</details>`
         : `<p class="areas">対象地区: ${head}</p>`;
     }
-    return `<div class="course"><h3><a href="cal/${handle}/${c.slug}/">${esc(c.label)}</a></h3>${areas}
+    return `<div class="course"><h3><a href="cal/${handle}/${c.slug}/">${c.label}</a></h3>${areas}
       <div class="acts">
         <a href="cal/${handle}/${c.slug}/">カレンダーを見る</a>
         <a class="ghost" href="${esc(ics.replace(/^https:/, 'webcal:'))}">カレンダーに追加</a>

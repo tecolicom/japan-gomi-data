@@ -98,6 +98,9 @@ overrides:
   - date: 2027-01-02
     cancelled: true
     note: 休 (カレンダーに「休」)
+  - date: 2027-01-03
+    cancelled: true
+    note: 休 (カレンダーに「休」)
   - date: 2027-01-04
     category: non_burnable
     note: カレンダーの日付 (基準日と違う)

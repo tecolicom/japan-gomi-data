@@ -1,11 +1,13 @@
 // course YAML → 全日イベントの静的 .ics を生成する。
 // 展開ロジック (categoriesOn) は tools/_lib/schedule.mjs の正典実装を使う
 // (city.tecoli の src/lib/gomi-schedule.ts categoriesOn() と等価)。
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, statSync, existsSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { cpSync, readFileSync, readdirSync, writeFileSync, mkdirSync, statSync, existsSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as yamlParse } from 'yaml';
 import { expandRange, PERIOD_RE, parsePeriod, iso, pad2 as pad } from '../tools/_lib/schedule.mjs';
+import { courseNo } from './course-no.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const loadYaml = (p) => yamlParse(readFileSync(p, 'utf8'), {
@@ -28,10 +30,21 @@ if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
 // (全国 5 万コース規模でも 1 ページ約 2 KB に収める)。
 const CAL_OUT = join(ROOT, 'cal');
 if (existsSync(CAL_OUT)) rmSync(CAL_OUT, { recursive: true, force: true });
-const CAL_TEMPLATE = readFileSync(join(ROOT, 'scripts/calendar-page.html'), 'utf8');
+// ページが読む部品の置き場 cal/assets/<版>/。GitHub Pages のファイルは 1 つずつ別々に 10 分ほどブラウザや配信側に残るので、
+// 同じアドレスのままだと、公開の直後に新しいページと古い部品が混ざる。assets/ の中身から作った版の印を置き場の名前にし、
+// 中身が変わったら全部がそろって新しいアドレスになるようにする。部品どうしは相対パスで読むので、必ず同じ置き場にそろう。
+// 公開すると前の版の置き場は消える。ブラウザや配信側に残った前のページがそれを読みに行ったときは、ページの onerror と
+// calendar.js の part() が、いつも最新がある assets/ から読み直す。
+// (?v= を付ける形は、配信側が ? から後ろを区別せず、古い中身を返すことがあるので使わない)
+const V = readdirSync(join(ROOT, 'assets'), { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
+  .map((f) => join(f.parentPath ?? f.path, f.name)).sort()
+  .reduce((h, p) => h.update(`${relative(ROOT, p)}\0`).update(readFileSync(p)), createHash('sha256')).digest('hex').slice(0, 10);
+cpSync(join(ROOT, 'assets'), join(CAL_OUT, 'assets', V), { recursive: true });
+const template = (name) => readFileSync(join(ROOT, 'scripts', name), 'utf8').replaceAll('{{ASSETS}}', `cal/assets/${V}`);
+const CAL_TEMPLATE = template('calendar-page.html');
 // cal/<handle>/index.html — 自治体のページ。町名からコースを探せる。描画は assets/city.js、
 // データは ics/<handle>/courses.json (コースと町名・読み)
-const CITY_TEMPLATE = readFileSync(join(ROOT, 'scripts/city-page.html'), 'utf8');
+const CITY_TEMPLATE = template('city-page.html');
 // 町全体に当てはまる利用者向けの備考 (meta.yaml の notices)。無い町のページは変わらない
 const noticesHtml = (ns) => (ns ?? []).map((n) => (typeof n === 'string' ? { text: n } : n)).map((n) =>
   `\n  <p class="notice">※ ${htmlEsc(n.text)}${n.source_url
@@ -55,7 +68,7 @@ for (const { handle, dir, pref } of handles) {
   // survey.yaml のみの「調査済み・未収録」ディレクトリは配信対象外
   if (!existsSync(join(dir, 'meta.yaml'))) continue;
   const meta = loadYaml(join(dir, 'meta.yaml'));
-  const taxOv = (loadYaml(join(dir, 'taxonomy.yaml')).overrides) || {};
+  const { overrides: taxOv = {}, groups: taxGroups = [] } = loadYaml(join(dir, 'taxonomy.yaml'));
   // slug -> { courseLabel, dtstamp, events: [{day,next,title}] }
   const bySlug = new Map();
 
@@ -87,7 +100,8 @@ for (const { handle, dir, pref } of handles) {
       // (西東京で 10/1 以降に「出典」を辿ると令和7年度版のページに飛んだ)。
       // areas も最新を採る — 「今どの町がこのコースか」を表す値なので、
       // 版をまたいで足し合わせると、コースから外れた町を含んだままになる。
-      const rec = bySlug.get(slug) || { events: [] };
+      const rec = bySlug.get(slug) || { events: [], closed: [], periods: [] };
+      rec.periods.push(m.period);
       Object.assign(rec, {
         courseLabel: `${m.course} ${m.course_name_ja ?? ''}`.trim(),
         dtstamp: `${iso(m.source.extracted_at).replace(/-/g, '')}T000000Z`,
@@ -110,6 +124,8 @@ for (const { handle, dir, pref } of handles) {
           cats,
         });
       }
+      // 休みと書かれている日 (年末年始など)。days に無いだけの日と違い、一次ソースが「休」と告げている日
+      rec.closed.push(...overrides.filter((o) => o.cancelled && /休/.test(o.note ?? '')).map((o) => iso(o.date)));
       // 不明区間は収集日を出さない代わりに、確認を促す案内を 1 件置く。
       // 黙って消すと「収集なし」に見えるため (収集ありの断定と同じ誤り)。
       for (const u of unknown) {
@@ -128,6 +144,7 @@ for (const { handle, dir, pref } of handles) {
     }
   }
   const cityCourses = [];
+  const names = [...bySlug.values()].map((r) => r.courseNameJa);
   for (const [slug, rec] of bySlug) {
     if (slug === 'courses') throw new Error(`${handle}: course "courses" は ics/<handle>/courses.json と衝突する`);
     const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//tecoli//gomi//JP', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
@@ -148,11 +165,17 @@ for (const { handle, dir, pref } of handles) {
     writeFileSync(join(outDir, `${slug}.ics`), L.join('\r\n') + '\r\n');
     // 同名 .json — カレンダービュー (calendar.html) 用。日付→種別キーと自治体別ラベル・色
     const usedCats = [...new Set(rec.events.flatMap((ev) => ev.cats))];
+    // 自治体が同日一括の収集に付けた括り名のうち、このコースで全品目が同じ日に揃うもの (判定の決まりは taxonomy.schema.json)
+    const dayKey = (c) => rec.events.filter((ev) => ev.cats.includes(c)).map((ev) => ev.day).join();
+    const groups = taxGroups.filter((g) => usedCats.includes(g.members[0]) && g.members.every((c) => dayKey(c) === dayKey(g.members[0])))
+      .map(({ label, short, members }) => ({ label, short, members }));
     const isoDay = (y) => `${y.slice(0, 4)}-${y.slice(4, 6)}-${y.slice(6, 8)}`;
     writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({
       city: meta.name_ja, pref, handle,
       course: rec.course, course_name_ja: rec.courseNameJa, areas: rec.areas,
       period: rec.period, yaml_path: rec.yamlPath,
+      // 次の版を並べて収録している間は、今の版の月もページで見られるように全部の期間を渡す
+      ...(rec.periods.length > 1 ? { periods: rec.periods } : {}),
       source_url: rec.sourceUrl,
       labels: Object.fromEntries(usedCats.map((c) => [c, {
         label: taxOv?.[c]?.label ?? vocab[c]?.label ?? c,
@@ -162,6 +185,8 @@ for (const { handle, dir, pref } of handles) {
       // days は「収集がある日」だけ。不明区間の案内は混ぜず unknown に分けて出す
       // (days に空配列で入れると「収集なしが確定した日」と区別できなくなる)
       days: Object.fromEntries(rec.events.filter((ev) => ev.cats.length).map((ev) => [isoDay(ev.day), ev.cats])),
+      ...(groups.length ? { groups } : {}),
+      ...(rec.closed.length ? { closed: rec.closed } : {}),
       ...(rec.events.some((ev) => ev.unknown) ? {
         unknown: rec.events.filter((ev) => ev.unknown).map((ev) => ({
           from: isoDay(ev.day), to: isoDay(ev.lastDay), reason: ev.note,
@@ -171,7 +196,12 @@ for (const { handle, dir, pref } of handles) {
     if (!/^[a-z0-9-]+$/.test(handle) || !/^[a-z0-9-]+$/.test(slug)) {
       throw new Error(`パスに使えない handle / course: ${handle}/${slug}`);
     }
-    const calTitle = `${meta.name_ja} ${rec.courseNameJa ? `${rec.course} (${rec.courseNameJa})` : `コース ${rec.course}`}`;
+    // 見出しは番号を小さく前に置く。ページの題は小さい字が使えないので、名前だけにする (同名のコースがあるときは番号も)
+    const no = courseNo(rec.course, rec.courseNameJa, names);
+    const name = rec.courseNameJa || `コース ${rec.course}`;
+    const same = names.filter((n) => n && n === rec.courseNameJa).length > 1;
+    const calTitle = `${meta.name_ja} ${same ? `${no} ` : ''}${name}`;
+    const heading = `${htmlEsc(meta.name_ja)} ${no ? `<small>${htmlEsc(no)}</small> ` : ''}${htmlEsc(name)}`;
     const calDesc = rec.areas.length
       ? `対象地区: ${rec.areas.slice(0, 8).join('、')}${rec.areas.length > 8 ? ` ほか (${rec.areas.length} 区域)` : ''}`
       : `${meta.name_ja} のごみ収集カレンダー`;
@@ -185,6 +215,7 @@ for (const { handle, dir, pref } of handles) {
       .replaceAll('{{CITY}}', () => htmlEsc(meta.name_ja))
       .replaceAll('{{URL}}', () => `${SITE}/cal/${handle}/${slug}/`)
       .replaceAll('{{TITLE}}', () => htmlEsc(calTitle))
+      .replaceAll('{{HEADING}}', () => heading)
       .replaceAll('{{DESC}}', () => htmlEsc(calDesc)));
     indexRows.push({
       code: meta.code, pref, handle, name_ja: meta.name_ja,
@@ -192,7 +223,7 @@ for (const { handle, dir, pref } of handles) {
       areas: rec.areas.join('；'),
       ics: `${ICS_BASE}/${handle}/${slug}.ics`,
     });
-    cityCourses.push({ course: rec.course, slug, name: rec.courseNameJa, areas: rec.areaDetail });
+    cityCourses.push({ course: rec.course, slug, no, name: rec.courseNameJa, areas: rec.areaDetail });
     count++;
   }
   if (!cityCourses.length) continue;

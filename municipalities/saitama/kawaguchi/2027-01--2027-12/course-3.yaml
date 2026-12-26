@@ -1,0 +1,83 @@
+metadata:
+  city: kawaguchi
+  course: "3"
+  course_name_ja: コンフォール西鳩ヶ谷、桜町１・２丁目、並木１〜４丁目、並木元町、南鳩ヶ谷１・２丁目
+  areas:
+    - name: コンフォール西鳩ヶ谷
+      yomi: こんふぉーるにしはとがや
+    - name: 桜町１・２丁目
+      yomi: さくらちょう
+    - name: 並木１〜４丁目
+      yomi: なみき
+    - name: 並木元町
+      yomi: なみきもとまち
+    - name: 南鳩ヶ谷１・２丁目
+      yomi: みなみはとがや
+  period: 2027-01--2027-12
+  source:
+    pdf_url: https://www.city.kawaguchi.lg.jp/material/files/group/94/27karenda3.pdf
+    extracted_at: 2026-12-26
+    extracted_by: Claude
+    verified_by: Claude(地区別カレンダーPDFを画面に表示した画像から、上部に印字された曜日の規則を目で、カレンダー本体を色で別々に読み、2027暦年を全日照合して相違ゼロ。PDFのテキスト層は未使用。年始の休みは本体の「収集なし」による。年末 12/29〜12/31 は市の告知待ちで不明)
+rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: hazardous
+    pattern: weekly
+    days:
+      - MO
+      - TH
+  - category: plastic
+    pattern: weekly
+    days:
+      - WE
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 1
+      - 3
+  - category: metal
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+  - category: cloth
+    pattern: monthly_nth
+    days:
+      - TU
+    occurrences:
+      - 2
+      - 4
+unknown_periods:
+  - from: 2027-12-29
+    to: 2027-12-31
+    reason: カレンダーは「※注意」とだけ書き、「年末の収集日は反映されていませんので、『年末・年始ごみ収集のお知らせ』をご覧ください」と注記している。令和9年度のお知らせはまだ出ていない
+    source_url: https://www.city.kawaguchi.lg.jp/material/files/group/94/27karenda3.pdf
