@@ -244,5 +244,15 @@ course-slug は小文字化 + 最初のハイフン除去 (A-1→a1)。
 - `ics/` を handle フラットにしているのは**公開済み ICS URL を変えないため** (購読者のカレンダーに永続登録される)。
   全国 1,741 自治体でも配信 (GitHub Pages) に支障はない。GitHub の Web UI は 1,000 エントリ超で省略表示になるが、
   探索は index.csv が担うので構造は変えない。
+- **`ics/cities.json`** と **`ics/<handle>/places.json`** — 町名からコースを引くための索引 (build:ics が生成)。
+  プログラムや AI エージェントが、`index.csv` を全部読まずに町名からコースを探すためのもの。
+  1. `ics/cities.json` で市区町村の `handle` を引く (名前・読み・団体コード)
+  2. `ics/<handle>/places.json` の `areas` で町名を引く。`stem` は書き方をそろえた町名、`chome` は丁目の一覧、
+     `yomi` は読み (`stem` と違うときだけ)、`ward` は政令指定都市の区、`slug` がコース
+  3. `ics/<handle>/<slug>.json` の `days` を日付で引く
+  引き方の実装は `tools/_lib/places.mjs` の `searchPlaces()` (依存なし)。**`slug` が 2 つ以上なら、収集日の違う地区に
+  分かれているので、決めずに利用者に確かめる。** `partial` が付いた地区は町の一部だけの日程。
+  日付を答えるときは `period` の外と `unknown` の区間を「収集なし」と言わないこと。
+  どれだけの町名が引けるかは `npm run check:places` で測れる。
 - **`ics/stats.json`** — 全自治体の横断比較統計 (build:ics が生成)。品目別の収集頻度・種別呼称の異名分布
   (可燃ごみの呼び名は全国5通り 等)・収集グループ・facts の一覧。全国横断ページや読み物の裏付けデータ。
