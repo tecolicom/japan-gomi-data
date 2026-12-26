@@ -94,7 +94,8 @@ test('何日分かをまとめて聞く', async () => {
   await assert.rejects(getSchedule(read, { id: 'mihon/1', days: 99 }, NOON), /days は/);
 });
 
-const send = (path, init) => handleRequest(new Request(`https://gomi.example${path}`, init), { read, now: () => NOON });
+const site = { title: '見本の窓口', yomi: 'みほんのまどぐち', url: 'https://pages.example/data/', credit: '見本のデータ' };
+const send = (path, init) => handleRequest(new Request(`https://gomi.example${path}`, init), { read, now: () => NOON, site });
 const rpc = async (method, params, { id } = { id: 1 }) => {
   const res = await send('/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id, method, params }) });
   return [res.status, res.status === 202 ? null : await res.json()];
@@ -103,6 +104,7 @@ const rpc = async (method, params, { id } = { id: 1 }) => {
 test('MCP', async () => {
   const [, init] = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } });
   assert.equal(init.result.protocolVersion, '2025-06-18');
+  assert.equal(init.result.serverInfo.title, '見本の窓口 (日本のごみ収集日)');
   assert.equal((await rpc('initialize', { protocolVersion: '1999-01-01' }))[1].result.protocolVersion, '2025-11-25');
   assert.deepEqual(await rpc('notifications/initialized', {}, {}), [202, null]);
   assert.deepEqual((await rpc('tools/list'))[1].result.tools.map((t) => t.name), ['find_place', 'get_schedule']);
@@ -112,27 +114,75 @@ test('MCP', async () => {
   assert.equal(answer.say, '今日、12月28日月曜日は、燃やせるごみの日です。');
   assert.equal((await rpc('tools/call', { name: 'get_schedule', arguments: { id: 'x/y' } }))[1].result.isError, true);
   assert.equal((await rpc('tools/call', { name: 'delete_all' }))[1].error.code, -32602);
+  assert.equal((await rpc('tools/call', null))[1].error.code, -32602);
   assert.equal((await rpc('resources/list'))[1].error.code, -32601);
   assert.equal((await send('/mcp')).status, 405);
   assert.equal((await send('/mcp', { method: 'POST', body: '{' })).status, 400);
   assert.equal((await send('/mcp', { method: 'POST', body: 'x'.repeat(10_001) })).status, 413);
 });
 
+// 2026-07-28 版の手順。挨拶をせず、毎回の _meta とヘッダーで版を伝えてくる
+const modern = async (method, params = {}, { version = '2026-07-28', headers = {}, meta = {} } = {}) => {
+  const res = await send('/mcp', {
+    method: 'POST',
+    headers: { 'mcp-protocol-version': version, 'mcp-method': method, ...(params.name ? { 'mcp-name': params.name } : {}), ...headers },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 7, method, params: { ...params, _meta: {
+      'io.modelcontextprotocol/protocolVersion': version, 'io.modelcontextprotocol/clientCapabilities': {}, ...meta,
+    } } }),
+  });
+  const { result, error } = await res.json();
+  return [res.status, error?.code, result ?? error];
+};
+test('MCP (2026-07-28 版)', async () => {
+  const [, , hello] = await modern('server/discover');
+  assert.deepEqual([hello.resultType, hello.supportedVersions, hello.capabilities, hello.cacheScope], ['complete', ['2026-07-28'], { tools: {} }, 'public']);
+  assert.equal(hello._meta['io.modelcontextprotocol/serverInfo'].title, '見本の窓口 (日本のごみ収集日)');
+  const [, , list] = await modern('tools/list');
+  assert.deepEqual([list.resultType, list.tools.length, list.ttlMs > 0], ['complete', 2, true]);
+  const call = { name: 'get_schedule', arguments: { id: 'mihon/1' } };
+  const [, , answer] = await modern('tools/call', call);
+  assert.equal(answer.resultType, 'complete');
+  assert.equal(JSON.parse(answer.content[0].text).say, '今日、12月28日月曜日は、燃やせるごみの日です。');
+  assert.equal((await modern('tools/call', call, { headers: { 'mcp-name': `=?base64?${btoa('get_schedule')}?=` } }))[0], 200);
+  // ヘッダーと本文の食い違い、知らない版、足りない項目、知らない頼み
+  for (const headers of [{ 'mcp-name': 'find_place' }, { 'mcp-method': 'tools/list' }, { 'mcp-protocol-version': '2025-11-25' }, { 'mcp-name': '=?base64?*?=' }]) {
+    assert.deepEqual((await modern('tools/call', call, { headers })).slice(0, 2), [400, -32020]);
+  }
+  const [status, code, error] = await modern('tools/list', {}, { version: '2099-01-01' });
+  assert.deepEqual([status, code, error.data.supported[0]], [400, -32022, '2026-07-28']);
+  assert.deepEqual((await modern('tools/list', {}, { meta: { 'io.modelcontextprotocol/clientCapabilities': undefined } })).slice(0, 2), [400, -32602]);
+  assert.deepEqual((await modern('ping')).slice(0, 2), [404, -32601]);
+  const bare = await send('/mcp', { method: 'POST', headers: { 'mcp-protocol-version': '2026-07-28' }, body: '{"jsonrpc":"2.0","id":1,"method":"tools/call"}' });
+  assert.equal(bare.status, 400);
+});
+
 test('普通の URL', async () => {
   const find = await send(`/api/v1/find?${new URLSearchParams({ city: '見本市', area: '石瀬' })}`);
   assert.equal(find.headers.get('access-control-allow-origin'), '*');
-  assert.equal((await find.json()).id, 'mihon/1');
+  const found = await find.json();
+  assert.deepEqual([found.id, found.credit], ['mihon/1', '見本のデータ']);
   assert.equal(await (await send('/api/v1/day?id=mihon/1&format=text')).text(), '今日、12月28日月曜日は、燃やせるごみの日です。\n');
   assert.equal((await send('/api/v1/day?id=mihon/1&date=xx')).status, 400);
   assert.equal((await send('/api/v1/find')).status, 400);
   assert.equal((await send(`/api/v1/find?city=${'a'.repeat(61)}`)).status, 400);
   assert.equal((await send('/api/v1/day', { method: 'POST' })).status, 405);
-  assert.equal((await send('/nothing')).status, 404);
+  assert.match(await (await send('/api')).text(), /^見本の窓口 \(みほんのまどぐち\) — 日本のごみ収集日/);
+});
+
+test('人が開いたらカレンダーのページへ転送する', async () => {
+  const to = async (path, init) => { const r = await send(path, init); return [r.status, r.headers.get('location')]; };
+  assert.deepEqual(await to('/'), [302, 'https://pages.example/data/']);
+  assert.deepEqual(await to('/calendar.html?a=1'), [302, 'https://pages.example/data/calendar.html?a=1']);
+  assert.deepEqual(await to('/', { method: 'HEAD' }), [302, 'https://pages.example/data/']);
+  // よその住所へは飛ばさない
+  for (const path of ['//evil.example/', '/https://evil.example/', '/%2e%2e/x']) assert.match((await to(path))[1], /^https:\/\/pages\.example\/data\//);
+  for (const path of ['/api/v1/nothing', '/api/', '/mcp/', '/.well-known/oauth-protected-resource']) assert.deepEqual(await to(path), [404, null]);
+  assert.deepEqual(await to('/', { method: 'POST' }), [404, null]);
 });
 
 test('日程を読めないときは、中の事情を出さずに失敗する', async () => {
   const broken = { read: async () => { throw new Error('ics: 503 secret'); }, now: () => NOON };
-  const res = await handleRequest(new Request('https://gomi.example/api/v1/day?id=mihon/1'), broken);
+  const res = await handleRequest(new Request('https://gomi.example/api/v1/day?id=mihon/1'), { ...broken, site });
   assert.equal(res.status, 502);
   assert.doesNotMatch(await res.text(), /503|secret/);
 });

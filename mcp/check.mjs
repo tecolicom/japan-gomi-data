@@ -3,7 +3,7 @@
 //   node mcp/check.mjs --live   公開中のファイルを読んで、町名からその日のごみまでを数件
 import { readFileSync, readdirSync } from 'node:fs';
 import { answerDay, findPlace, getSchedule } from './gomi.mjs';
-import { ICS_DIR, readIcs } from './read-ics.mjs';
+import { ICS_DIR, SITE, readIcs } from './read-ics.mjs';
 
 const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
 let failures = 0;
@@ -59,9 +59,8 @@ const memo = new Map();
 const cache = async (path) => { if (!memo.has(path)) memo.set(path, await readIcs(path)); return memo.get(path); };
 
 async function checkLive() {
-  const base = 'https://tecolicom.github.io/japan-gomi-data/ics/';
   const read = async (path) => {
-    const res = await fetch(base + path);
+    const res = await fetch(`${SITE.url}ics/${path}`);
     if (!res.ok) throw new Error(`${res.status} ${path}`);
     return res.json();
   };

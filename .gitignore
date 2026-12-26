@@ -18,3 +18,4 @@ __pycache__/
 /ics/
 /cal/
 tools/html-extractor/sagamihara/cache/
+.wrangler/

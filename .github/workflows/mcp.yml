@@ -25,3 +25,8 @@ jobs:
         run: npm run check:mcp
       - name: 公開中のファイルを読んで答える
         run: node mcp/check.mjs --live
+      - name: 手元で動かして、外から聞く
+        run: |
+          node mcp/local.mjs 8788 &
+          sleep 2
+          node mcp/smoke.mjs http://localhost:8788

@@ -18,5 +18,7 @@ const reader = (base) => async (path) => {
 };
 
 export default {
-  fetch: (request, env) => handleRequest(request, { read: reader(env.ICS_BASE), now: Date.now }),
+  fetch: (request, env) => handleRequest(request, {
+    read: reader(`${env.SITE_URL}ics/`), now: Date.now, site: { title: env.TITLE, yomi: env.YOMI, url: env.SITE_URL, credit: env.CREDIT },
+  }),
 };
