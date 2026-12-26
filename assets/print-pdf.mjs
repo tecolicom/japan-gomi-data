@@ -21,7 +21,7 @@ function setTints(groups) {
   }
 }
 
-const READABLE = 5.2; // マスの札の名前をこれより小さくしない (pt)。届かない日だけ、置き方と名前を変える
+const READABLE = 5.6; // マスの札の名前をこれより小さくしない (pt)。届かない日だけ、置き方と名前を変える
 
 // 札の名前を 2 行に割ってよい位置。中黒の後ろと、語の種類 (かな・カナ・漢字) の変わり目。送りがなの前では割らない
 function breaksOf(s) {
@@ -97,7 +97,7 @@ export async function buildPdf(d, env) {
     if (!labels) { // ふつうの割り付け。1 行に入らず高さに余裕があれば 2 行に割る
       let label = g.short;
       // 同じ日に札が重なって低いときは、2 つ目からの名前を「他」に縮める (札の色と先頭の名前で上の表と結び付く)
-      if (h < 13 && g.names.length > 1 && fit(label, one) < 6) label = `${g.names[0]}他`;
+      if (h < 13 && g.names.length > 1 && fit(label, one) < 6.4) label = `${g.names[0]}他`;
       const cut = /(ほか|ない)$/.test(label) ? label.length - 2
         : label.lastIndexOf('・', Math.ceil(label.length / 2) + 1) + 1 || (label.length > 5 ? Math.ceil(label.length / 2) : 0);
       const parts = [label.slice(0, cut), label.slice(cut)], both = Math.min(...parts.map((p) => fit(p, two)));
