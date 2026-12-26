@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja" data-city="takaoka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>高岡市のごみ収集カレンダー — japan-gomi-data</title>
+<meta name="description" content="高岡市のごみ収集日。町名から収集コースを探して、カレンダーで見る・購読する (15 コース)">
+<link rel="canonical" href="https://tecolicom.github.io/japan-gomi-data/cal/takaoka/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="高岡市のごみ収集カレンダー">
+<meta property="og:description" content="高岡市のごみ収集日。町名から収集コースを探して、カレンダーで見る・購読する (15 コース)">
+<meta property="og:url" content="https://tecolicom.github.io/japan-gomi-data/cal/takaoka/">
+<meta property="og:image" content="https://tecolicom.github.io/japan-gomi-data/docs/images/social-preview.png">
+<link rel="stylesheet" href="cal/assets/0f43130990/calendar.css" onerror="this.onerror=null;this.href='assets/calendar.css'">
+</head>
+<body>
+<main>
+<header class="top">
+  <p class="crumb"><a href="./">japan-gomi-data</a> › 高岡市</p>
+  <h1>高岡市のごみ収集カレンダー</h1>
+  <p class="areas">収集コース 15</p>
+</header>
+
+<div class="find">
+  <label for="q">町名で探す</label>
+  <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+  <p class="hint" id="qhint">町名の一部か読み (ひらがな) を入れると、その町のコースに絞り込みます。</p>
+</div>
+
+<p id="err" hidden></p>
+<div id="list"></div>
+
+<footer>
+  <p id="official" hidden></p>
+  <p>収集日は自治体の公式発表から機械生成したもので、カレンダー購読 (.ics) と同一の内容です。誤りに気づいた場合は
+  <a href="https://github.com/tecolicom/japan-gomi-data/issues">GitHub Issues</a> へどうぞ。</p>
+</footer>
+</main>
+<script src="cal/assets/0f43130990/city.js" onerror="document.body.append(Object.assign(document.createElement('script'),{src:'assets/city.js'}))"></script>
+</body>
+</html>
