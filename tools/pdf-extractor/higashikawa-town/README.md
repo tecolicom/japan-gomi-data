@@ -11,8 +11,9 @@ node verify.mjs --mutate                # 照合 A・B と改竄試験
 | ファイル | 役割 |
 |---|---|
 | `sources.mjs` | URL・PDF の SHA-256・不明にする区間、**単位の対応表 (UNITS)** |
+| `yearend.mjs` | 年末年始の休み (広報ひがしかわ 12月号から書き写したもの) |
 | `extract.py` | PDF のテキスト層 → 表のマスごとの語 (JSON)。マスの境目は罫線の rect から取る |
-| `build.mjs` | 単位 → 規則 → コースに畳む。祝日・年末年始を unknown_periods に。ABR で area を引く |
+| `build.mjs` | 単位 → 規則 → コースに畳む。年末年始を休みに、祝日を unknown_periods に。ABR で area を引く |
 | `verify.mjs` | 照合 A (目で読んだ表とテキスト層)・照合 B (単位の規則を独自に展開して YAML と比べる)・改竄試験 |
 
 ## 単位の対応表
@@ -32,7 +33,6 @@ node verify.mjs --mutate                # 照合 A・B と改竄試験
 一次ソースに無いので推測で埋めていない。meta.yaml に詳しく書いた。
 
 - 祝日に収集するか → 収集のある曜日の祝日を unknown_periods
-- 年末年始 → 12/29〜1/5 を unknown_periods
 - 収録期間 → 一覧に年度が無い (2017-03 作成)。掲載中の一覧を令和8年度に当てはめた
 - 資源ごみの 6 品目が同じ日か → 同じ日とした (分別一覧の「資源：○○」)
 

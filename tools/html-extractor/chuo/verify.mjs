@@ -6,6 +6,7 @@
 //                           全数比較できる。**収録しない粗大ごみも照合には使う** (無料の 5 列目)。
 //   B. 版どうしの照合       英語版 ↔ 中国語版。
 //   C. 生成物との照合       course YAML を収録期間の全日に展開し、HTML の曜日と突き合わせる。
+//   D. 年末年始の表との照合 区の「年末年始収集予定表」(取り終り・取り始め) を全行で突き合わせる。
 //
 // **鮮度の裁定は先に決めてある。** HTML (Last-Modified 2026-07-30) はパンフレット
 // (令和8年1月発行) より新しいので、食い違ったら HTML を正とする。
@@ -17,9 +18,11 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { parse as yamlParse } from 'yaml';
 import { findPython } from '../../_lib/python.mjs';
-import { expandRange, periodDates, isUnknown } from '../../_lib/schedule.mjs';
+import { expandRange, periodDates } from '../../_lib/schedule.mjs';
+import { checkYearendTable } from '../../_lib/verify.mjs';
 import { parsePage, parseDays, splitChome, areaName } from './parse.mjs';
 import { PERIOD, AREAS_JA, PAMPHLETS, COLUMNS, EMITTED, GROUP_CATEGORIES } from './sources.mjs';
+import { YEAREND_CLOSED, YEAREND_COLUMNS, YEAREND_TABLE, YEAREND_NOT_IN_TABLE } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(HERE, 'cache');
@@ -142,7 +145,7 @@ function checkExpand(srcRows, courseDocs) {
   for (const doc of courseDocs) {
     for (const a of doc.metadata.areas) {
       if (byArea.has(a.name)) throw new Error(`area 名が重複: ${a.name}`);
-      byArea.set(a.name, { rules: doc.rules, unknown: doc.unknown_periods ?? [] });
+      byArea.set(a.name, { rules: doc.rules, overrides: doc.overrides ?? [], unknown: doc.unknown_periods ?? [] });
     }
   }
   const want = expectedAreas(srcRows);
@@ -162,13 +165,12 @@ function checkExpand(srcRows, courseDocs) {
   for (const [n, days] of want) {
     const entry = byArea.get(n);
     if (!entry) continue;
-    const got = expandRange(PERIOD, entry.rules, [], entry.unknown);
+    const got = expandRange(PERIOD, entry.rules, entry.overrides, entry.unknown);
     for (const iso of dates) {
-      if (isUnknown(iso, entry.unknown)) continue; // 年末年始の不明区間は曜日表と比べられない
       const dow = DOW[(new Date(`${iso}T00:00:00`).getDay() + 6) % 7];
       const exp = new Set();
       EMITTED.forEach((group, ci) => {
-        if (parseDays(days[ci]).map((x) => DOW[x]).includes(dow)) {
+        if (!YEAREND_CLOSED.includes(iso) && parseDays(days[ci]).map((x) => DOW[x]).includes(dow)) {
           for (const cat of GROUP_CATEGORIES[group]) exp.add(cat);
         }
       });
@@ -185,11 +187,21 @@ function checkExpand(srcRows, courseDocs) {
 }
 
 // ---------------------------------------------------------------------------
+// D. 生成物 ↔ 区の「年末年始収集予定表」(全行)
+// ---------------------------------------------------------------------------
+function checkYearend(table, courseDocs) {
+  const r = checkYearendTable({ year: 2027, columns: YEAREND_COLUMNS, rows: table, courses: courseDocs, notInTable: YEAREND_NOT_IN_TABLE });
+  for (const p of r.problems) console.log(`  ✗ ${p}`);
+  console.log(`D. 年末年始の表との照合: ${table.length} 行 / ${r.areas} area / ${r.cells} セル / 不一致 ${r.problems.length}`);
+  return r.problems.length;
+}
+
+// ---------------------------------------------------------------------------
 
 const tamper = process.argv.includes('--tamper');
 
 if (!tamper) {
-  const total = checkPamphlets(htmlAreas, pamph) + checkCrossLang(pamph) + checkExpand(rows, courses);
+  const total = checkPamphlets(htmlAreas, pamph) + checkCrossLang(pamph) + checkExpand(rows, courses) + checkYearend(YEAREND_TABLE, courses);
   console.log(total === 0 ? '\n照合: すべて一致' : `\n照合: 不一致 ${total} 件`);
   if (total) process.exit(1);
 } else {
@@ -248,8 +260,18 @@ if (!tamper) {
     console.log(`[5] 生成物 course ${doc.metadata.course} から area「${dropped}」を削除`);
     expectFail('  C. 生成物との照合', checkExpand(rows, t));
   }
+  // 6) 生成物から年末年始の休みを 1 日外す → D が落ちるはず
+  {
+    const t = clone(courses);
+    const doc = t.find((d) => d.metadata.course === '1');
+    const before = doc.overrides.length;
+    doc.overrides.shift();
+    if (doc.overrides.length === before) throw new Error('改竄が空振り');
+    console.log(`[6] 生成物 course 1 の年末年始の休みを 1 日外す (${before} → ${doc.overrides.length})`);
+    expectFail('  D. 年末年始の表との照合', checkYearend(YEAREND_TABLE, t));
+  }
   console.log(failures === 0
-    ? '改竄検査: 5 通りすべてで検査が反応した'
+    ? '改竄検査: 6 通りすべてで検査が反応した'
     : `改竄検査: ${failures} 通りで検査が反応しなかった`);
   if (failures) process.exit(1);
 }

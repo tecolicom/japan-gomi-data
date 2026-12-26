@@ -10,9 +10,10 @@ import { periodDates, expandRange, signatureKey } from '../../_lib/schedule.mjs'
 import { courseDoc, writeCourses } from '../../_lib/emit.mjs';
 import { findPython } from '../../_lib/python.mjs';
 import {
-  HERE, CACHE, FILES, PERIOD, EDITION_JA, SCHEDULE_PDF, SCHEDULE_PDF_SHA256, YEAREND_UNKNOWN, HOLIDAY_REASON,
+  HERE, CACHE, FILES, PERIOD, EDITION_JA, SCHEDULE_PDF, SCHEDULE_PDF_SHA256, HOLIDAY_REASON,
   CAT_ORDER, RESOURCE_CATS, UNITS,
 } from './sources.mjs';
+import { YEAREND_CLOSED, yearendOverrides } from './yearend.mjs';
 
 const EXTRACTED_AT = process.env.EXTRACTED_AT;
 if (!EXTRACTED_AT) throw new Error('EXTRACTED_AT を環境変数で渡す (Date.now は使わない)');
@@ -21,7 +22,7 @@ const MODEL = 'claude-opus-5-5';
 const VERIFIED_BY =
   `${MODEL} (東川町「ごみ収集日のご案内」PDF のテキスト層を読み、目で読んだ表 (verify.mjs) と全マス照合。` +
   '一覧は曜日の規則だけで日付が無く、日付を並べた資料も公開されていないので、日付レベルの独立照合は無い。' +
-  '祝日・年末年始の扱いは一次ソースに無いため不明 (unknown_periods)。詳細は meta.yaml)';
+  '年末年始の休みは広報ひがしかわ 2026年12月号による。祝日の扱いは一次ソースに無いため不明 (unknown_periods)。詳細は meta.yaml)';
 
 const DOW = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
 const NTH_JA = ['', '第1', '第2', '第3', '第4', '第5'];
@@ -117,7 +118,7 @@ const byYomi = (a, b) => {
   return ka < kb ? -1 : ka > kb ? 1 : 0;
 };
 
-// ── 5. 祝日・年末年始 → unknown_periods ──
+// ── 5. 祝日 → unknown_periods (元日は年末年始の休みに入るので除く) ──
 const holidays = (() => {
   const text = new TextDecoder('shift_jis').decode(readFileSync(join(CACHE, FILES.holiday)));
   const out = new Map();
@@ -136,13 +137,12 @@ function unknownOf(rules) {
   const ex = expandRange(PERIOD, rules, [], []);
   const out = [];
   for (const d of dates) {
-    if (d >= YEAREND_UNKNOWN.from && d <= YEAREND_UNKNOWN.to) continue;
+    if (YEAREND_CLOSED.includes(d)) continue;
     if (holidays.has(d) && ex.has(d)) {
       out.push({ from: d, to: d, reason: HOLIDAY_REASON(holidays.get(d)), source_url: SCHEDULE_PDF });
     }
   }
-  out.push({ ...YEAREND_UNKNOWN, source_url: SCHEDULE_PDF });
-  return out.sort((a, b) => (a.from < b.from ? -1 : 1));
+  return out;
 }
 
 // ── 6. コースに畳む ──
@@ -173,10 +173,12 @@ function courseName(rules) {
 const docs = [];
 groups.forEach(({ rules, units }, i) => {
   const unknown = unknownOf(rules);
+  const overrides = yearendOverrides(rules);
   // 自己検証: 展開が単位の規則どおりであること (不明区間を除く全日)
-  const ex = expandRange(PERIOD, rules, [], unknown);
+  const ex = expandRange(PERIOD, rules, overrides, unknown);
   for (const d of dates) {
     if (unknown.some((x) => x.from <= d && d <= x.to)) { if (ex.has(d)) throw new Error(`不明の日 ${d} が展開に出る`); continue; }
+    if (YEAREND_CLOSED.includes(d)) { if (ex.has(d)) throw new Error(`年末年始の休み ${d} が展開に出る`); continue; }
     const want = new Set();
     const u = units[0];
     const w = dowOf(d), n = Math.floor((Number(d.slice(8)) - 1) / 7) + 1;
@@ -195,6 +197,7 @@ groups.forEach(({ rules, units }, i) => {
     period: PERIOD,
     source: { edition_ja: EDITION_JA, source_url: SCHEDULE_PDF, extracted_at: EXTRACTED_AT, extracted_by: MODEL, verified_by: VERIFIED_BY },
     rules,
+    overrides,
     unknownPeriods: unknown,
   }));
   console.log(`${i + 1} ${courseName(rules)}: areas ${areas.length} / unknown ${unknown.length}`);
@@ -207,7 +210,7 @@ for (const doc of docs) {
   const lines = [
     `# 東川町 コース ${doc.metadata.course}。tools/pdf-extractor/higashikawa-town/build.mjs が生成する (手で編集しない)。`,
     '# 分からないこと (推測で埋めていない):',
-    '# - 祝日と年末年始に収集するか。町の収集日一覧に書かれていない。収集のある曜日の祝日と 12/29〜1/5 を unknown_periods にした',
+    '# - 祝日に収集するか。町の収集日一覧に書かれていない。収集のある曜日の祝日を unknown_periods にした',
     '# - 収録期間。一覧は 2017-03 作成で期間が書かれていない。2026-12 時点で町のページに載っている一覧を令和8年度に当てはめた',
     '# - 資源ごみの品目 (ペットボトル・プラ・缶・びん・紙・布) は同じ土曜日とした。日程の一覧は「資源ごみ (リサイクル資源)」としか書かず、品目は分別一覧の「資源：○○」による',
   ];
