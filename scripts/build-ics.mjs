@@ -68,6 +68,8 @@ for (const { handle, dir, pref } of handles) {
   // survey.yaml のみの「調査済み・未収録」ディレクトリは配信対象外
   if (!existsSync(join(dir, 'meta.yaml'))) continue;
   const meta = loadYaml(join(dir, 'meta.yaml'));
+  // 調べた経緯や分からなかったことを読める場所。README.md が無い町もあるので、町のフォルダを開く (README.md があれば一覧の下に出る)
+  const folder = `https://github.com/tecolicom/japan-gomi-data/tree/main/municipalities/${pref}/${handle}`;
   const { overrides: taxOv = {}, groups: taxGroups = [] } = loadYaml(join(dir, 'taxonomy.yaml'));
   // slug -> { courseLabel, dtstamp, events: [{day,next,title}] }
   const bySlug = new Map();
@@ -213,6 +215,7 @@ for (const { handle, dir, pref } of handles) {
       .replaceAll('{{SITE}}', () => SITE)
       .replaceAll('{{HANDLE}}', () => handle)
       .replaceAll('{{CITY}}', () => htmlEsc(meta.name_ja))
+      .replaceAll('{{FOLDER}}', () => folder)
       .replaceAll('{{URL}}', () => `${SITE}/cal/${handle}/${slug}/`)
       .replaceAll('{{TITLE}}', () => htmlEsc(calTitle))
       .replaceAll('{{HEADING}}', () => heading)
@@ -244,6 +247,7 @@ for (const { handle, dir, pref } of handles) {
     .replaceAll('{{SITE}}', () => SITE)
     .replaceAll('{{URL}}', () => `${SITE}/cal/${handle}/`)
     .replaceAll('{{CITY}}', () => htmlEsc(meta.name_ja))
+    .replaceAll('{{FOLDER}}', () => folder)
     .replaceAll('{{NCOURSES}}', () => String(cityCourses.length))
     .replaceAll('{{NOTICES}}', () => noticesHtml(meta.notices))
     .replaceAll('{{SEARCHABLE}}', () => (searchable ? '' : ' hidden'))
