@@ -101,6 +101,9 @@ overrides:
   - date: 2027-01-02
     cancelled: true
     note: 休 (カレンダーに「休」)
+  - date: 2027-01-03
+    cancelled: true
+    note: 休 (カレンダーに「休」)
   - date: 2027-02-11
     cancelled: true
     note: 収集なし (カレンダーのマスが空)
