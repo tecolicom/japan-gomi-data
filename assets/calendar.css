@@ -62,7 +62,8 @@ body.wide main { max-width: 1440px; }
 .weeks > .t::after { border-top-width: 1px; } .weeks > .l::after { border-left-width: 1px; }
 .weeks b { box-sizing: content-box; }
 .weeks > .b b { border-bottom-width: 1px; } .weeks > .r b { border-right-width: 1px; }
-.weeks .wd { position: absolute; left: 0; right: 0; top: calc(-1 * var(--step)); height: calc(var(--step) - 1px); text-align: center;
+/* 曜日は、上の月の枠より、自分の月の枠に近く置く */
+.weeks .wd { position: absolute; left: 0; right: 0; top: calc(2px - var(--step)); height: calc(var(--step) - 1px); text-align: center;
   font-style: normal; font-size: 10px; line-height: calc(var(--step) - 1px); color: var(--sub); }
 .weeks .wd.sun { color: var(--sun); } .weeks .wd.sat { color: var(--sat); }
 .weeks .dnum { font-size: 11.5px; margin-bottom: 2px; }
