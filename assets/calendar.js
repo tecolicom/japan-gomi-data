@@ -154,6 +154,9 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     const cols = yearColumns(d.period, wide.matches ? undefined : middle.matches ? 2 : 1);
     const rows = Math.max(...cols.map((c) => c.rows.length)), most = Math.max(...cols.map((c) => c.months.length));
     grid.style.setProperty('--n', most - 1);
+    // 1 日に札が 3 つ以上重なるコースでは、次の週にはみ出さないように、どの行も高くする
+    const chips = Math.max(...Object.values(days).map((cs) => groups.filter((g) => g.cats.some((x) => cs.includes(x))).length));
+    grid.style.setProperty('--row', `${Math.max(56, 18 + 16 * chips)}px`);
     document.getElementById('legend').innerHTML = legendOf(groups.map((g) => ({ ...g, label: g.items.join('、') })));
     return cols.map((col) => {
       const base = col.rows[0].find(Boolean).mi;
@@ -165,13 +168,13 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
         const day = c.dow === 0 ? ' sun' : c.dow === 6 ? ' sat' : '';
         return `<div class="${cls.join(' ')}" style="--k:${c.mi - base}" data-date="${c.iso}">` +
           (c.d <= 7 ? `<i class="wd${day}">${WEEKDAYS[c.dow]}</i>` : '') +
-          `<div class="dnum${day}">${c.d === 1 ? `<b>${c.m}/1</b>` : c.d}</div>` +
+          `<div class="dnum${day}">${c.d}</div>` +
           (closed.has(c.iso) ? '<span class="closed">休</span>' : '') +
           groups.filter((g) => g.cats.some((x) => (days[c.iso] || []).includes(x))).map((g) =>
             `<span class="chip" style="background:${g.color}" title="${esc(g.items.join('、'))}">${esc(g.short)}</span>`).join('') + '</div>';
       })).join('');
       return `<section style="--n:${col.months.length - 1};--rows:${col.months.length === most ? rows : col.rows.length}"><div class="mnames">${col.months.map(({ y, m }, k) =>
-        `<h3 style="--k:${k}">${(base + k === 0 || m === 1) ? `<small>${y}年</small>` : ''}${m}<span>月</span></h3>`).join('')}</div>` +
+        `<h3 style="--k:${k}" aria-label="${y}年${m}月">${(base + k === 0 || m === 1) ? `<small>${y}</small>` : ''}${m}</h3>`).join('')}</div>` +
         `<div class="weeks">${cells}</div></section>`;
     }).join('');
   }
