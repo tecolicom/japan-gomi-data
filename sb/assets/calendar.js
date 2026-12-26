@@ -33,7 +33,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   // 印刷用 PDF は新しいタブで見せる。作り終えてから window.open すると、押した操作から時間が空いて
   // ポップアップとして止められるので、押した瞬間に空のタブを開いておき、できたら PDF に差し替える。
   // PDF を画面に出せないブラウザ (navigator.pdfViewerEnabled が false) ではタブを開かず、そのまま保存する。
-  // 出す形は押したボタンで決まり、画面の表示とは関係しない。
+  // 出す形は押したボタンで決まり (data-pdf。weeks は連続、rows は横一列)、画面の表示とは関係しない。
   for (const button of document.querySelectorAll('[data-pdf]')) button.addEventListener('click', async function () {
     const idle = (this.dataset.idle ??= this.textContent), flat = this.dataset.pdf === 'rows', viewer = navigator.pdfViewerEnabled !== false;
     const tab = viewer ? window.open('', '_blank') : null;
