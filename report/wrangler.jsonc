@@ -1,0 +1,28 @@
+{
+  // ── フォークして使うときに変える所 ──
+  "name": "japan-gomi-report",
+  // 受け口の住所。自分の Cloudflare にあるドメインだけが使える
+  "routes": [{ "pattern": "gomi-report.tecoli.com", "custom_domain": true }],
+  "workers_dev": false,
+  "vars": {
+    // 知らせ方のページがある所。ここ以外からの送信は断る
+    "PAGE_ORIGIN": "https://tecolicom.github.io",
+    // Discord のチャンネルがフォーラムなら true、ふつうのテキストチャンネルなら false
+    "FORUM": true
+  },
+  // 1 回の計算の上限 (ミリ秒)。有料プランだけの設定なので、無料プランではこの行を消す
+  "limits": { "cpu_ms": 50 },
+
+  // ── ふつうは変えない所 ──
+  // DISCORD_WEBHOOK_URL と TURNSTILE_SECRET は、ここに書かずに wrangler secret put で入れる
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "preview_urls": false,
+  // 連投の制限 (60 秒あたり)。数えるのは Cloudflare の拠点ごとで、おおよその数
+  "ratelimits": [
+    { "name": "PER_SENDER", "namespace_id": "7401", "simple": { "limit": 3, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "7402", "simple": { "limit": 20, "period": 60 } }
+  ],
+  // 呼び出しの記録は残さない。エラーは残す
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}

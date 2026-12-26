@@ -9,14 +9,14 @@
 // globals パッケージは足さず、使っている Node 組み込みだけを列挙する。
 const nodeGlobals = Object.fromEntries([
   'process', 'console', 'Buffer', 'URL', 'URLSearchParams', 'TextDecoder', 'TextEncoder',
-  'fetch', 'Response', 'Request', 'Headers', 'AbortController', 'structuredClone',
+  'fetch', 'Response', 'Request', 'Headers', 'AbortController', 'AbortSignal', 'crypto', 'structuredClone',
   'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'queueMicrotask',
   '__dirname', '__filename', 'global', 'globalThis',
 ].map((k) => [k, 'readonly']));
 
 export default [
   {
-    files: ['tools/**/*.mjs', 'scripts/**/*.mjs'],
+    files: ['tools/**/*.mjs', 'scripts/**/*.mjs', 'report/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

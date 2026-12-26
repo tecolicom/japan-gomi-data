@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>間違いや情報の知らせ方 — japan-gomi-data</title>
-<meta name="description" content="ごみカレンダーの間違いや、地区の収集日について知っていることの知らせ方。登録なしのフォームから送れます。">
+<meta name="description" content="ごみカレンダーの間違いや、地区の収集日について知っていることの知らせ方。登録なしで送れます。">
 <link rel="canonical" href="https://tecolicom.github.io/japan-gomi-data/report.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="間違いや情報の知らせ方 — japan-gomi-data">
-<meta property="og:description" content="ごみカレンダーの間違いや、地区の収集日について知っていることの知らせ方。登録なしのフォームから送れます。">
+<meta property="og:description" content="ごみカレンダーの間違いや、地区の収集日について知っていることの知らせ方。登録なしで送れます。">
 <meta property="og:url" content="https://tecolicom.github.io/japan-gomi-data/report.html">
 <meta property="og:image" content="https://tecolicom.github.io/japan-gomi-data/docs/images/social-preview.png">
 <style>
 :root {
   color-scheme: light;
   --bg: #fbfcfd; --panel: #f0f4f8; --ink: #191b1e; --sub: #59616b;
-  --accent: #2a78d6; --accent-ink: #1c5cab; --button: #1c5cab;
+  --accent: #2a78d6; --accent-ink: #1c5cab; --button: #1c5cab; --warn: #fff3d6; --warn-line: #b36b00; --error: #b3261e; --line: #8a94a0;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
     --bg: #16181b; --panel: #1e2226; --ink: #edeff2; --sub: #a6adb6;
-    --accent: #3987e5; --accent-ink: #86b6ef;
+    --accent: #3987e5; --accent-ink: #86b6ef; --warn: #3a2d10; --warn-line: #e0a030; --error: #ff9a8f; --line: #7d8791;
   }
 }
 * { box-sizing: border-box; }
@@ -35,9 +35,18 @@ h1 { font-size: 22px; margin: 0 0 8px; line-height: 1.4; }
 h2 { font-size: 18px; margin: 32px 0 8px; padding-left: 11px; border-left: 4px solid var(--accent); }
 .form { background: var(--panel); border-radius: 10px; padding: 18px; margin-top: 24px; }
 .form h2 { margin-top: 0; }
-.button { display: block; max-width: 340px; margin: 14px 0; padding: 12px 16px; border-radius: 8px;
-  background: var(--button); color: #fff; text-align: center; text-decoration: none; font-weight: 600; }
-.button:hover, .button:focus-visible { text-decoration: underline; }
+.form label { display: block; margin: 16px 0 4px; font-weight: 600; }
+.form small { font-weight: normal; color: var(--sub); }
+.form input, .form textarea { display: block; width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--bg); color: var(--ink); font: inherit; }
+.warn { margin: 20px 0 14px; padding: 12px 14px; border: 2px solid var(--warn-line); border-radius: 8px; background: var(--warn); }
+.warn p { margin: 0; }
+.button { display: block; width: 100%; margin: 14px 0 0; padding: 12px 16px; border: 0; border-radius: 8px;
+  background: var(--button); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.button:disabled { opacity: .6; cursor: default; }
+#error { margin: 10px 0 0; color: var(--error); font-weight: 600; }
+#error:empty { display: none; }
+[hidden] { display: none !important; }
 .form p:last-child { margin-bottom: 0; }
 ul { padding-left: 1.3em; margin: 8px 0; }
 li { margin: 6px 0; }
@@ -53,30 +62,73 @@ li { margin: 6px 0; }
   <p class="sub">市や町の公式サイトではありません。収集されなかったときや、ごみの出し方は、お住まいの市や町へお問い合わせください。</p>
 </header>
 
-<section class="form">
-  <h2>フォームで送る（登録なし）</h2>
-  <!-- 公開前に入れる: フォームの URL -->
-  <a class="button" href="#FORM_URL">フォームを開く</a>
-  <p>名前もメールアドレスも要りません。書いた文がそのまま公開されることはありません。</p>
-  <p class="sub">Google フォームを使っています。フォームからはお返事できません。やりとりが必要なときは、下の「ほかの方法」でお願いします。</p>
+<!-- 公開前に入れる: form の action に受け口の住所、data-sitekey に Turnstile のサイトキー。手順は report/README.md -->
+<form class="form" id="form" action="#REPORT_URL" method="post" hidden>
+  <h2>ここから送る（登録なし）</h2>
+  <p>送った内容は、公開の Discord にそのまま載ります。知っている人が、続きを書き込めるようにするためです。</p>
+  <label for="city">市町村</label>
+  <input id="city" name="city" required maxlength="40" autocomplete="off" placeholder="例: 富山県立山町">
+  <label for="area">地区 <small>（分かれば）</small></label>
+  <input id="area" name="area" maxlength="60" autocomplete="off">
+  <label for="message">内容 <small>（どの日の、どのごみが、どう違うか）</small></label>
+  <textarea id="message" name="message" required maxlength="1000" rows="5"></textarea>
+  <label for="source">市や町の資料 <small>（分かれば、ページの URL や、配られた紙の名前）</small></label>
+  <input id="source" name="source" maxlength="300" autocomplete="off">
+  <div class="warn">
+    <p><strong>書いたことは、全部公開されます。</strong></p>
+    <p>だれでも読めるようになり、送ったあとに自分では消せません。名前、番地、電話番号は書かないでください。</p>
+  </div>
+  <div class="cf-turnstile" data-sitekey="#SITE_KEY" data-language="ja" data-size="flexible"></div>
+  <button class="button" id="send">公開して送る</button>
+  <p id="error" role="alert"></p>
+</form>
+<noscript><p>登録なしで送る欄は、JavaScript を切っていると使えません。下の「ほかの方法」でお願いします。</p></noscript>
+
+<section class="form" id="done" tabindex="-1" hidden>
+  <h2>送りました</h2>
+  <p>ありがとうございます。番号は <strong id="number"></strong> です。</p>
+  <p>市や町の資料などで確かめられたものを、カレンダーに反映します。続きは <a href="https://discord.gg/BPsWP3YUcj">Discord</a> で読めます（登録が要ります）。</p>
+  <p>消してほしいときは、番号を書いて<a href="https://www.tecoli.com/contact/">お問合せ</a>へ送ってください。</p>
 </section>
 
-<h2>書いてほしいこと</h2>
-<ul>
-  <li>市町村と、地区の名前</li>
-  <li>どの日の、どのごみが、どう違うか</li>
-  <li>分かれば、市や町の資料の場所（ページの URL や、配られた紙の名前）</li>
-</ul>
-<p>全部そろっていなくても構いません。市や町の資料などで確かめられたものを、カレンダーに反映します。</p>
-
 <h2>ほかの方法</h2>
-<p>どれも登録が要ります。書いたことは、ほかの人にも見えます。名前や番地など、知られたくないことは書かないでください。</p>
+<p>どれも登録が要ります。書いたことは、ほかの人にも見えます。</p>
 <ul>
+  <li><strong>Discord:</strong> <a href="https://discord.gg/BPsWP3YUcj">チャンネル</a>へ</li>
   <li><strong>GitHub:</strong> 間違いは <a href="https://github.com/tecolicom/japan-gomi-data/issues">Issues</a> へ、質問や情報は <a href="https://github.com/tecolicom/japan-gomi-data/discussions">Discussions</a> へ</li>
   <li><strong>Qiita:</strong> <a href="https://qiita.com/advent-calendar/2026/gomi-cal">カレンダー作りの記事</a>のコメント欄へ</li>
-  <!-- 公開前に入れる: Discord の招待リンク -->
-  <li><strong>Discord:</strong> <a href="#DISCORD_URL">チャンネル</a>へ</li>
 </ul>
 </main>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$('form').hidden = false;
+$('form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = $('send'), error = $('error');
+  error.textContent = '';
+  button.disabled = true;
+  button.textContent = '送っています…';
+  let result;
+  try {
+    const response = await fetch(event.target.action, { method: 'POST', body: new URLSearchParams(new FormData(event.target)) });
+    result = await response.json();
+  } catch {
+    result = { error: '届いたか確かめられませんでした。お手数ですが、下の「ほかの方法」でお願いします。' };
+  }
+  if (result.number) {
+    $('number').textContent = result.number;
+    $('form').hidden = true;
+    $('done').hidden = false;
+    $('done').focus();
+    return;
+  }
+  // 書いた文は残したまま、理由を出す。確認の印は 1 回しか使えないので取り直す
+  error.textContent = result.error;
+  window.turnstile?.reset();
+  button.disabled = false;
+  button.textContent = '公開して送る';
+});
+</script>
 </body>
 </html>
