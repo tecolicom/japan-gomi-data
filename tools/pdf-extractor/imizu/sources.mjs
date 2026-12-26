@@ -65,7 +65,6 @@ export const OSHIMA_RESOURCE = {
 // コース。rows = その PDF の表の行番号 (extract.py の出力順、0 起点)。burn = 燃えるごみの曜日 (null = 資料に無い)。
 // areas = [名前, 注記, 注記の理由]。名前は PDF の表記どおり (全角数字はそのまま)。
 // missing = その地区が表か囲みのどちらかにしか無いときの注記 (area の note の後ろに足す)
-const NO_BURN = '燃えるごみの曜日は、このカレンダーの「燃えるごみ」の囲みに名前が無く分からない。市 (環境課) に確かめてください';
 const NO_TABLE = '燃えないごみ・資源・プラスチックの日は、このカレンダーの表に名前が無く分からない。市 (環境課) に確かめてください';
 // 囲み (燃えるごみ) は町名、表 (燃えないごみ・資源) は自治会名で書かれていて、名前がそのままでは合わない所。
 // 同じ所とみなして 1 つのコースにする。名前は「町名（自治会名）」とし、どちらでも探せるようにする。判断と根拠は meta.yaml。
@@ -73,6 +72,7 @@ const NO_TABLE = '燃えないごみ・資源・プラスチックの日は、�
 const matched = (cho, jichikai, judged, why) => [`${cho}（${jichikai}）`,
   `資料では、燃えるごみは「${cho}」、燃えないごみ・資源は「${jichikai}」と名前が違います。${judged}とみなしました。市 (環境課) に確かめてください`, why];
 const HOJOZU_WHY = '燃えるごみの欄にこの自治会の名前は無く、燃えないごみ・リサイクル物の表に「放生津町」は無い。放生津町は山王町・中町・奈呉町の 3 つの旧町からなる (ウィキペディア「放生津」) ので、放生津町の 火・金 を当てた';
+const CHOTOKUJI_WHY = '燃えるごみの欄に南長徳寺自治会1区の名前は無い。燃えないごみ・リサイクル物の表では本町一丁目と同じ行にあり、南長徳寺公民館の住所も本町1丁目なので、本町一丁目の 火・金 を当てた。月・木 の欄にある「西新湊（南長徳寺自治会の一部）」は、表でも別の行に書かれている';
 const NINOMARU_WHY = '燃えるごみの欄にも燃えないごみ・リサイクル物の表にも、二の丸の付く名前は 1 つしかない。令和6年度のカレンダーでは、表のほうも「二の丸町」だった';
 export const COURSES = [
   // 新湊地区: 表は 2 行ずつ (第2・第4 の同じ曜日)。燃えるごみは囲み
@@ -81,8 +81,8 @@ export const COURSES = [
   { id: 'shinminato-2-tufr', pdf: 'shinminato', rows: [2, 3], burn: 'tufr', areas: [['本町二丁目'], ['本町三丁目']] },
   { id: 'shinminato-2-moth', pdf: 'shinminato', rows: [2, 3], burn: 'moth', areas: [['善光寺自治会']] },
   { id: 'shinminato-3-tufr', pdf: 'shinminato', rows: [4, 5], burn: 'tufr', areas: [['本町一丁目']] },
-  { id: 'shinminato-3-x', pdf: 'shinminato', rows: [4, 5], burn: null, areas: [['南長徳寺自治会1区']], missing: NO_BURN },
-  // ID の「-x」は、燃えるごみの曜日を不明としていたときのまま (購読 URL を変えないため。hojyozu-2-x・hojyozu-3-x も同じ)
+  // ID の「-x」は、燃えるごみの曜日を不明としていたときのまま (購読 URL を変えないため。shinminato-4-x・hojyozu-2-x・hojyozu-3-x も同じ)
+  { id: 'shinminato-3-x', pdf: 'shinminato', rows: [4, 5], burn: 'tufr', areas: [matched('本町一丁目', '南長徳寺自治会1区', '南長徳寺自治会1区は本町一丁目の中', CHOTOKUJI_WHY)] },
   { id: 'shinminato-4-x', pdf: 'shinminato', rows: [6, 7], burn: 'tufr', areas: [matched('放生津町', '奈呉町自治会', '奈呉町自治会は放生津町の中', HOJOZU_WHY)] },
   { id: 'shinminato-5-tufr', pdf: 'shinminato', rows: [8, 9], burn: 'tufr', areas: [['港町']] },
   { id: 'shinminato-6-tufr', pdf: 'shinminato', rows: [10, 11], burn: 'tufr', areas: [['庄川本町']] },
@@ -162,6 +162,7 @@ export const NAME_IN_PDF = {
   '放生津町（中町自治会）': '中町自治会',
   '放生津町（山王町自治会）': '山王町自治会',
   '放生津町（奈呉町自治会）': '奈呉町自治会',
+  '本町一丁目（南長徳寺自治会1区）': '南長徳寺自治会1区',
 };
 
 // 囲み (燃えるごみ) にも名前があることを確かめる組。囲みは表の左の領域 (x < 表の左端) の文字。
