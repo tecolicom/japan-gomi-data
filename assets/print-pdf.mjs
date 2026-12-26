@@ -1,6 +1,7 @@
-// 1 コースの 1 年分を、週を途切れさせずにつなげた 1 枚の PDF にする。ブラウザ (calendar.js) と Node (検査) の
+// 1 コースの 1 年分の PDF を作る。1 枚目は週を途切れさせずにつなげた形、2 枚目は 1 か月を横一列にして曜日を縦にそろえた形。
+// ブラウザ (calendar.js) と Node (検査) の
 // 両方で動き、同じデータからは同じ紙面になる。長さの単位は pt、座標は左上が原点 (書くときに PDF の向きへ直す)。
-import { yearColumns, dayGroups, patternText, monthsOf, WEEKDAYS } from './year-columns.mjs';
+import { yearColumns, monthRows, dayGroups, patternText, monthsOf, WEEKDAYS } from './year-columns.mjs';
 
 const [W, H] = [841.89, 595.28]; // A4 横
 const INK = '#1d1f22', SUB = '#555b63', HAIR = '#bcc2ca', LINE = '#7b838d', SUN = '#b3261e', SAT = '#1c4f9c';
@@ -59,13 +60,24 @@ const mix = (h, to, t) => '#' + hex(h).map((v, i) => Math.round((v + (hex(to)[i]
 /**
  * @param d ics/<handle>/<course>.json の中身
  * @param env { pdfLib, fontkit, fontBytes, pageUrl, today }
+ * @returns { bytes, sheets, ...sheets[0] } sheets は紙ごとの割り付け (検査で使う)
  */
 export async function buildPdf(d, env) {
-  const { PDFDocument, PDFOperator, PDFOperatorNames: Op, PDFNumber, rgb, setFillingColor, setFontAndSize, setTextMatrix,
-    showText, beginText, endText, setLineWidth, setStrokingColor, pushGraphicsState, popGraphicsState } = env.pdfLib;
-  const doc = await PDFDocument.create();
+  const doc = await env.pdfLib.PDFDocument.create();
   doc.registerFontkit(env.fontkit);
   const font = await doc.embedFont(env.fontBytes, { subset: true });
+  const sheets = [false, true].map((flat) => drawSheet(doc, font, d, env, flat));
+  const span = monthsOf(d.period), ym = ({ y, m }) => `${y}年${m}月`;
+  doc.setTitle(`${d.city} ${d.course_name_ja || `コース ${d.course}`} ごみ収集日 ${ym(span[0])}〜${ym(span[span.length - 1])}`);
+  doc.setLanguage('ja');
+  doc.setCreator('japan-gomi-data');
+  return { bytes: await doc.save(), sheets, ...sheets[0] };
+}
+
+// 紙 1 枚を描く。flat は 1 か月を横一列にする形
+function drawSheet(doc, font, d, env, flat) {
+  const { PDFOperator, PDFOperatorNames: Op, PDFNumber, rgb, setFillingColor, setFontAndSize, setTextMatrix,
+    showText, beginText, endText, setLineWidth, setStrokingColor, pushGraphicsState, popGraphicsState } = env.pdfLib;
   const known = new Set(font.getCharacterSet());
   const page = doc.addPage([W, H]);
   const fkey = page.node.newFontDictionary(font.name, font.ref);
@@ -140,7 +152,7 @@ export async function buildPdf(d, env) {
         let lay = layLabel(g, w, h, 9.5);
         // 2 つの日は縦に並べるほか無いので、札の左右の空きを詰め、印の前に少し長い名前も試す
         const two = gs.length === 2;
-        if (marks !== undefined && lay.size < READABLE) lay = layLabel(g, w, h, 9.5, [...g.shorter, ...(two ? g.mid : []), ...(marks ? [g.mark] : [])], two ? w - 1.4 : undefined);
+        if (marks !== undefined && lay.size < READABLE) lay = layLabel(g, w, h, 9.5, [...g.shorter, ...(two ? g.mid : []), ...(marks ? [g.mark] : [])], two ? w - 1.4 : flat ? w - 1 : undefined);
         out.push({ g, x, y, w, h, lay });
       };
       if (beside) put(beside, DX + 1.2, 1.3, cw - DX - 2.2, 8.4);
@@ -156,7 +168,8 @@ export async function buildPdf(d, env) {
       return out;
     };
     // 札が 3 つ以上の日は、いちばん名前の短い札を日付の右に置いて、下の札の高さを確保する。2 つまでは日付の下に縦に並べる
-    const beside = gs.length > 2 ? gs.reduce((a, g) => (g.short.length < a.short.length ? g : a)) : null;
+    // 横一列の形はマスが細くて背が高いので、まず全部を日付の下に並べてみる
+    const beside = gs.length > 2 && !flat ? gs.reduce((a, g) => (g.short.length < a.short.length ? g : a)) : null;
     let plan = place(beside, false);
     if (plan.size < READABLE) {
       // 字が小さくなりすぎる日だけ置き直す。名前のまま入る置き方、次に短い印を使う置き方の順に探す
@@ -205,19 +218,19 @@ export async function buildPdf(d, env) {
   // 月が変わるたびに、月名の札ごと右下へずらす。ずらす幅は縦横とも同じで、空いた境目に曜日を置く。
   // マスの大きさは全部同じで、月数が同じ列どうしは高さもそろう。どの列も同じようにずれるので、
   // 右端の列の右に余るずれの幅は 1 回分でよい (列と列の間には要らない)
-  const step = 8.6, gapX = 8;
+  const step = flat ? 0 : 8.6, gapX = 8;
   const fitColumns = (n) => {
-    const cols = yearColumns(d.period, n), maxRows = Math.max(...cols.map((c) => c.rows.length)), maxMonths = Math.max(...cols.map((c) => c.months.length));
+    const cols = flat ? [monthRows(d.period)] : yearColumns(d.period, n), maxRows = Math.max(...cols.map((c) => c.rows.length)), maxMonths = Math.max(...cols.map((c) => c.months.length));
     const drift = step * (maxMonths - 1);
-    return { cols, maxRows, maxMonths, cw: Math.min(56, ((W - 2 * M - drift - (cols.length - 1) * gapX) / cols.length - STRIP) / 7),
+    return { cols, maxRows, maxMonths, cw: Math.min(56, ((W - 2 * M - drift - (cols.length - 1) * gapX) / cols.length - STRIP) / cols[0].rows[0].length),
       ch: Math.min(46, (H - M - foot - y - HEAD - drift) / maxRows) }; // 行の高さは全列で同じ
   };
   const groupsOf = (iso) => groups.filter((g) => g.cats.some((x) => (d.days[iso] || []).includes(x)));
   // 12 か月を超えると 1 列が 4 か月になって行が低い。札を 2 つ縦に並べる高さ (マスで 26.3) が取れなければ、3 か月ずつに分け直す
   let fitted = fitColumns();
-  if (fitted.maxMonths > 3 && fitted.ch < 26.3 && Object.keys(d.days).some((iso) => groupsOf(iso).length === 2)) fitted = fitColumns(Math.ceil(monthsOf(d.period).length / 3));
+  if (!flat && fitted.maxMonths > 3 && fitted.ch < 26.3 && Object.keys(d.days).some((iso) => groupsOf(iso).length === 2)) fitted = fitColumns(Math.ceil(monthsOf(d.period).length / 3));
   const { cols, maxRows, maxMonths, cw, ch } = fitted;
-  const colW = STRIP + 7 * cw;
+  const colW = STRIP + cols[0].rows[0].length * cw;
   const marked = new Set(Object.keys(d.days).flatMap((iso) => planDay(groupsOf(iso), cw, ch)).filter((o) => o.lay.marked).map((o) => o.g));
 
   // ---- 何の日に何を出すか。暦で印を使った組には、名前の右にその印も載せる
@@ -240,16 +253,17 @@ export async function buildPdf(d, env) {
   cols.forEach((col, ci) => {
     const x0 = M + ci * (colW + gapX), gx = x0 + STRIP, gy = y + HEAD;
     const base = col.rows[0].find(Boolean).mi, xOf = (c, k) => gx + k * cw + step * (c.mi - base), yOf = (c, r) => gy + r * ch + step * (c.mi - base);
-    WEEKDAYS.forEach((w, i) => text(w, gx + (i + 0.5) * cw, y + 8, 8, { bold: 1, align: 'center', c: i === 0 ? SUN : i === 6 ? SAT : INK }));
-    const at = (r, c) => (c >= 0 && c < 7 ? col.rows[r]?.[c]?.mi : undefined);
+    col.rows[0].forEach((_, i) => text(WEEKDAYS[i % 7], gx + (i + 0.5) * cw, y + 8, 8, { bold: 1, align: 'center', c: i % 7 === 0 ? SUN : i % 7 === 6 ? SAT : INK }));
+    const at = (r, c) => col.rows[r]?.[c]?.mi;
 
     // 月の数字は列の高さを月数で等分した真ん中に置く。月数が同じ列どうしは同じ高さに並ぶ
     const n = col.months.length, bodyH = (n === maxMonths ? maxRows : col.rows.length) * ch + step * (n - 1);
     col.months.forEach(({ y: yy, m }, k) => {
-      const cy = gy + (k + 0.5) * bodyH / n, w = STRIP - 4, tx = x0 + step * k, mid = tx + w / 2;
-      tags.push({ mi: base + k, x: tx, y: cy - 21, w, h: 30 });
-      text(String(m), mid, cy + 8, 22, { bold: 1.2, align: 'center', maxW: w });
-      if (base + k === 0 || m === 1) text(String(yy), mid, cy - 15.5, 6.5, { align: 'center', maxW: w });
+      const cy = gy + (k + 0.5) * bodyH / n + (flat ? 2 : 0), w = STRIP - 4, tx = x0 + step * k, mid = tx + w / 2;
+      const z = flat ? 16 : 22, up = flat ? 9.5 : 15.5; // 横一列の形は 1 か月の高さが 1 行分しか無い
+      tags.push({ mi: base + k, x: tx, y: cy - up - 5.5, w, h: up + z * 0.37 + 6.4 });
+      text(String(m), mid, cy + z * 0.37, z, { bold: 1.2, align: 'center', maxW: w });
+      if (base + k === 0 || m === 1) text(String(yy), mid, cy - up, 6.5, { align: 'center', maxW: w });
     });
 
     // 罫。同じ月の隣とは続け、違う月 (と空き) との間だけを分ける
@@ -258,7 +272,7 @@ export async function buildPdf(d, env) {
       if (!c) return;
       const X = xOf(c, k), Y = yOf(c, r), same = (dr, dc) => at(r + dr, k + dc) === c.mi;
       if (isUnknown(c.iso)) rect(X, Y, cw, ch, { fill: '#d5d5d5' });
-      if (same(0, 1)) edges.push([X + cw, Y, X + cw, Y + ch, 0.35, HAIR]);
+      if (same(0, 1)) edges.push([X + cw, Y, X + cw, Y + ch, 0.35, flat && c.dow === 6 ? LINE : HAIR]); // 横一列の形は週の境目を少し濃くする
       if (same(1, 0)) edges.push([X, Y + ch, X + cw, Y + ch, 0.35, HAIR]);
       if (!same(-1, 0)) edges.push([X, Y, X + cw, Y, 0.6, LINE]);
       if (!same(1, 0)) edges.push([X, Y + ch, X + cw, Y + ch, 0.6, LINE]);
@@ -279,7 +293,7 @@ export async function buildPdf(d, env) {
       }
       const ink = c.dow === 0 ? SUN : c.dow === 6 ? SAT : INK;
       // 右へずれた先でも曜日が読めるように、列の 2 か月目からは月の最初の 7 日に曜日を添える (1 か月目は上の見出しが真上にある)
-      if (c.mi > base && c.d <= 7) text(WEEKDAYS[c.dow], X + cw / 2, Y - 1.9, 6, { align: 'center', c: ink === INK ? SUB : ink });
+      if (!flat && c.mi > base && c.d <= 7) text(WEEKDAYS[c.dow], X + cw / 2, Y - 1.9, 6, { align: 'center', c: ink === INK ? SUB : ink });
       const gs = groupsOf(c.iso), plan = planDay(gs, cw, ch), beside = plan.some((o) => o.y < 8);
       text(String(c.d), X + 2.2, Y + 8.4, 7.8, { c: ink, maxW: beside ? 8.4 : cw - 3.5 });
       for (const o of plan) chip(o.g, X + o.x, Y + o.y, o.w, o.h, o.lay);
@@ -298,10 +312,7 @@ export async function buildPdf(d, env) {
   text(`作成: japan-gomi-data (CC BY 4.0) ${env.pageUrl}`, M, fy + 9.5, 7, { c: SUB, maxW: W - 2 * M - 110 });
   text(`${env.today} の収録データから作成`, W - M, fy + 9.5, 7, { c: SUB, align: 'right' });
 
-  doc.setTitle(`${d.city} ${name} ごみ収集日 ${spanText}`);
-  doc.setLanguage('ja');
-  doc.setCreator('japan-gomi-data');
-  return { bytes: await doc.save(), geometry, tags, groups, minSize: minSize.v, minAt: `${minSize.s} h${minSize.h.toFixed(1)}` };
+  return { geometry, tags, groups, minSize: minSize.v, minAt: `${minSize.s} h${minSize.h.toFixed(1)}` };
 }
 
 // ---- ブラウザ用。道具一式 (約 3 MB) は、ボタンが押されたときに初めて読む
