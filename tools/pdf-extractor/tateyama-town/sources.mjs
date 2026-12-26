@@ -80,7 +80,8 @@ export const PTA_MARK = /^[❶-❼]$/;
 // monthly: 集落一覧に載る (不燃物・小型家電は毎月第4水曜。地区の隔月の日ではない)
 // course:  同じ日程の名前をまとめたコースの番号。build が、同じ番号の名前は暦から読んだ日程が一致し、
 //          違う番号どうしは違うことを確かめる
-// why:     資料に直接は書いていない当てはめをしたときの、その理由 (meta.yaml と area の note に写す)
+// why:     資料に直接は書いていない当てはめをしたときの、その理由 (area の note に写す)。コースの全部の名前に
+//          当てはまる P1・P2 は、名前ごとに繰り返さず meta.yaml の notices に 1 回だけ書く
 //
 // 当てはめの前提 (資料に文としては無い。meta.yaml の判断にも書く):
 //   P1. プラ・紙容器の表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」は、可燃の区域表の A・B と同じ分け方
@@ -90,7 +91,9 @@ export const PTA_MARK = /^[❶-❼]$/;
 const U = (name, src, burn, plastic, chiku, course, extra = {}) => ({ name, src, burn, plastic, chiku, monthly: false, course, ...extra });
 const V = (name, chiku, burn, plastic, course, extra = {}) => ({ name, src: 'list', burn, plastic, chiku, monthly: true, course, ...extra });
 const P1 = 'プラ・紙容器の曜日は、見出しの表の「五百石 (Ａ区域)」「五百石 (Ｂ区域)」を可燃の区域表の A・B と同じ分け方と読んだ';
-const P2 = '可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ';
+export const P2 = '可燃の区域とプラ・紙容器の曜日は、集落一覧で書かれた地区のものと読んだ';
+export const NOTICE_WHY = { '01': P1, '02': P1 };   // notices に書いた why (このコースの名前の note には付けない)
+export const NOTICE_MONTHLY = /毎月収集の集落$/;        // 名前がこの形のコースは、毎月第4水曜であることと P2 を notices に書いた
 const P3 = 'リサイクルと不燃物・小型家電は新川の地区の日と読んだ (可燃 A の区域表の「新川（女川新・上女川新を除く）」から)';
 const GOHYAKU_VILLAGES = '同心8区・前沢9区の1・前沢9区の2';
 const GOHYAKU_UNKNOWN = `集落一覧の${GOHYAKU_VILLAGES}が、この区の中にあるか分からない (あればその集落は不燃物・小型家電が毎月第4水曜)`;

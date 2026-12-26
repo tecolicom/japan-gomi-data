@@ -6,19 +6,15 @@ metadata:
     - name: 海王町
       yomi: かいおうまち
       machiaza_id: 162116-0024000
-      note: 放生津地区①のカレンダー
     - name: 越の潟町
       yomi: こしのかたまち
       machiaza_id: 162116-0048000
-      note: 放生津地区①のカレンダー
     - name: 八幡町三丁目
       yomi: はちまんまち
       machiaza_id: 162116-0113003
-      note: 放生津地区①のカレンダー
     - name: 八幡町二丁目
       yomi: はちまんまち
       machiaza_id: 162116-0113002
-      note: 放生津地区①のカレンダー
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 放生津地区①
