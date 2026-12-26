@@ -85,7 +85,9 @@ body.wide main { max-width: 1440px; }
   text-align: center; font-size: 21px; line-height: 1; }
 .flat h3 small { font-size: 10px; font-weight: normal; margin-bottom: 2px; }
 .flat .weeks .chip { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; line-height: 1.25; padding: 1px 0; font-feature-settings: 'palt'; }
-.flat .weeks > .w::before { border-left-color: color-mix(in srgb, var(--sub) 55%, var(--line)); }
+/* 週の境目 (土曜と日曜の間) は外枠より太くし、下の月でも曜日を追えるようにする */
+.flat .weeks > .w::before { border-left: 2px solid var(--sub); } .flat .weeks > .e.r b { border-right-width: 2px; }
+.flat .weeks > .w { padding: 4px 0 3px 2px; } .flat .dnum { padding-left: 2px; }
 table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 th { padding: 4px 0; font-size: 12.5px; }
 th.sun { color: var(--sun); } th.sat { color: var(--sat); }

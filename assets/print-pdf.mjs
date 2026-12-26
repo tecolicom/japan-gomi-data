@@ -268,17 +268,18 @@ function drawSheet(doc, font, d, env, flat) {
     });
 
     // 罫。同じ月の隣とは続け、違う月 (と空き) との間だけを分ける
-    const edges = [];
+    // 横一列の形は、下の月でも曜日を追えるように、週の境目 (土曜と日曜の間) を外枠より太くし、月をまたいで縦に通す
+    const edges = [], WEEK = [1.5, LINE];
     col.rows.forEach((row, r) => row.forEach((c, k) => {
       if (!c) return;
       const X = xOf(c, k), Y = yOf(c, r), same = (dr, dc) => at(r + dr, k + dc) === c.mi;
       if (isUnknown(c.iso)) rect(X, Y, cw, ch, { fill: '#d5d5d5' });
-      if (same(0, 1)) edges.push([X + cw, Y, X + cw, Y + ch, 0.35, flat && c.dow === 6 ? LINE : HAIR]); // 横一列の形は週の境目を少し濃くする
+      if (same(0, 1)) edges.push([X + cw, Y, X + cw, Y + ch, ...(flat && c.dow === 6 ? WEEK : [0.35, HAIR])]);
       if (same(1, 0)) edges.push([X, Y + ch, X + cw, Y + ch, 0.35, HAIR]);
       if (!same(-1, 0)) edges.push([X, Y, X + cw, Y, 0.6, LINE]);
       if (!same(1, 0)) edges.push([X, Y + ch, X + cw, Y + ch, 0.6, LINE]);
-      if (!same(0, -1)) edges.push([X, Y, X, Y + ch, 0.6, LINE]);
-      if (!same(0, 1)) edges.push([X + cw, Y, X + cw, Y + ch, 0.6, LINE]);
+      if (!same(0, -1)) edges.push([X, Y, X, Y + ch, ...(flat && c.dow === 0 ? WEEK : [0.6, LINE])]);
+      if (!same(0, 1)) edges.push([X + cw, Y, X + cw, Y + ch, ...(flat && c.dow === 6 ? WEEK : [0.6, LINE])]);
     }));
     edges.sort((a, b) => a[4] - b[4]).forEach((e) => line(...e));
 
