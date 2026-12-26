@@ -12,7 +12,7 @@
 <meta property="og:description" content="{{DESC}}">
 <meta property="og:url" content="{{URL}}">
 <meta property="og:image" content="{{SITE}}/docs/images/social-preview.png">
-<link rel="stylesheet" href="{{ASSETS}}/calendar.css">
+<link rel="stylesheet" href="{{ASSETS}}/calendar.css" onerror="this.onerror=null;this.href='assets/calendar.css'">
 </head>
 <body>
 <main>
@@ -37,6 +37,6 @@
   <a href="https://github.com/tecolicom/japan-gomi-data/issues">GitHub Issues</a> へどうぞ。</p>
 </footer>
 </main>
-<script src="{{ASSETS}}/city.js"></script>
+<script src="{{ASSETS}}/city.js" onerror="document.body.append(Object.assign(document.createElement('script'),{src:'assets/city.js'}))"></script>
 </body>
 </html>

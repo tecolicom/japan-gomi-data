@@ -32,6 +32,8 @@ if (existsSync(CAL_OUT)) rmSync(CAL_OUT, { recursive: true, force: true });
 // ページが読む部品の置き場 cal/assets/<版>/。GitHub Pages のファイルは 1 つずつ別々に 10 分ほどブラウザや配信側に残るので、
 // 同じアドレスのままだと、公開の直後に新しいページと古い部品が混ざる。assets/ の中身から作った版の印を置き場の名前にし、
 // 中身が変わったら全部がそろって新しいアドレスになるようにする。部品どうしは相対パスで読むので、必ず同じ置き場にそろう。
+// 公開すると前の版の置き場は消える。ブラウザや配信側に残った前のページがそれを読みに行ったときは、ページの onerror と
+// calendar.js の part() が、いつも最新がある assets/ から読み直す。
 // (?v= を付ける形は、配信側が ? から後ろを区別せず、古い中身を返すことがあるので使わない)
 const V = readdirSync(join(ROOT, 'assets'), { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
   .map((f) => join(f.parentPath ?? f.path, f.name)).sort()
