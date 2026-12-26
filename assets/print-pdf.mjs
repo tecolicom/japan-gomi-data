@@ -305,13 +305,12 @@ const loadTools = () => (tools ??= (async () => {
   return { pdfLib, fontkit: globalThis.fontkit, fontBytes };
 })().catch((e) => { tools = undefined; throw e; }));
 
-/** PDF を作り、保存させる。返り値は作った PDF を開く URL */
-export async function downloadPdf(d, pageUrl) {
+/** PDF を作る。返り値は、開くための URL と、保存するときのファイル名 */
+export async function makePdf(d, pageUrl) {
   const now = new Date(), two = (n) => String(n).padStart(2, '0');
   const env = { ...await loadTools(), pageUrl, today: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}` };
   const { bytes } = await buildPdf(d, env);
-  const href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-  const download = `${d.city}_${d.course_name_ja || d.course}_${d.period.replace('--', '_')}.pdf`.replace(/[\\/:*?"<>|\s]+/g, '_');
-  Object.assign(document.createElement('a'), { href, download }).click();
-  return href;
+  const name = `${d.city}_${d.course_name_ja || d.course}_${d.period.replace('--', '_')}.pdf`.replace(/[\\/:*?"<>|\s]+/g, '_');
+  // Blob でなく File にすると、表示画面から保存したときの名前に使うブラウザがある (Firefox)
+  return { href: URL.createObjectURL(new File([bytes], name, { type: 'application/pdf' })), name };
 }

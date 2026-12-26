@@ -29,20 +29,37 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     y.hidden = false;
   }
   document.getElementById('acts').hidden = false;
+  // 印刷用 PDF は新しいタブで見せる。作り終えてから window.open すると、押した操作から時間が空いて
+  // ポップアップとして止められるので、押した瞬間に空のタブを開いておき、できたら PDF に差し替える。
+  // PDF を画面に出せないブラウザ (navigator.pdfViewerEnabled が false) ではタブを開かず、そのまま保存する。
   document.getElementById('pdf').addEventListener('click', async function () {
-    const idle = '印刷用PDFを作る';
+    const idle = '印刷用PDFを作る', viewer = navigator.pdfViewerEnabled !== false;
+    const tab = viewer ? window.open('', '_blank') : null;
+    const say = (s) => { try { tab.document.body.textContent = s; } catch { /* タブが無いか、もう閉じられた */ } };
+    if (tab) {
+      tab.document.title = idle;
+      tab.document.body.style.cssText = 'font:16px/1.8 sans-serif;margin:3em 1.5em';
+      say('印刷用PDFを作っています…');
+    }
     this.disabled = true;
     this.textContent = '作っています…';
     try {
-      const { downloadPdf } = await import('./print-pdf.mjs');
-      const href = await downloadPdf(d, document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`);
-      // 自動の保存が始まらない端末のために、開くためのリンクも出す
-      const a = document.getElementById('pdfopen') || this.insertAdjacentElement('afterend', Object.assign(document.createElement('a'),
-        { id: 'pdfopen', className: 'ghost', target: '_blank', textContent: '作ったPDFを開く' }));
-      a.href = href;
+      const { makePdf } = await import('./print-pdf.mjs');
+      const { href, name } = await makePdf(d, document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`);
+      const opened = tab && !tab.closed;
+      // ふだんはボタン 1 つだけにする。タブを開けなかったときだけ、このタブで開くリンクを出す
+      // (別タブを開けないアプリ内ブラウザでも動くように)
+      document.getElementById('pdfopen')?.remove();
+      if (opened) {
+        say('PDFができました。ここに表示されないときは、端末のダウンロードに保存されていることがあります。');
+        tab.location.replace(href);
+      } else if (viewer) {
+        this.insertAdjacentElement('afterend', Object.assign(document.createElement('a'), { id: 'pdfopen', className: 'ghost', textContent: 'PDFを開く', href }));
+      } else Object.assign(document.createElement('a'), { href, download: name }).click();
       this.textContent = idle;
     } catch (e) {
       console.error(e);
+      tab?.close();
       this.textContent = '作れませんでした (もう一度押してください)';
     }
     this.disabled = false;
