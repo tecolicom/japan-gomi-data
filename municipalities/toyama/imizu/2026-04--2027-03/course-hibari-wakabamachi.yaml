@@ -4,15 +4,15 @@ metadata:
   course_name_ja: 戸破地区 若葉町・南通り・栄町・宝町・新栄町 (燃えるごみ 月・木)
   areas:
     - name: 若葉町
-      note: 戸破地区のカレンダー。戸破地区
+      note: 戸破地区
     - name: 南通り
-      note: 戸破地区のカレンダー。戸破地区
+      note: 戸破地区
     - name: 栄町
-      note: 戸破地区のカレンダー。戸破地区
+      note: 戸破地区
     - name: 宝町
-      note: 戸破地区のカレンダー。戸破地区
+      note: 戸破地区
     - name: 新栄町
-      note: 戸破地区のカレンダー。戸破地区
+      note: 戸破地区
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 戸破地区

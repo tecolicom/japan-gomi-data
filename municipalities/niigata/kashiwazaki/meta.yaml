@@ -6,6 +6,9 @@ source:
   # 市公式「柏崎市資源物・ごみ収集カレンダー」(収集地区の一覧と、地区ごとの日本語版・英語版 PDF)
   index_url: https://www.city.kashiwazaki.lg.jp/kurashi_tetsuzuki/gomi_recycle/gomi_shigembutsunowakekata_dashikata/29843.html
   schedule_url: https://www.city.kashiwazaki.lg.jp/kurashi_tetsuzuki/gomi_recycle/gomi_shigembutsunowakekata_dashikata/29843.html
+notices:
+  - 2B地区の収集日は、市のカレンダーの差し替え版（2026年4月22日作成）によります。何が変わったかは市の資料に書かれていないので、2月に配られた紙のカレンダーとは違う日があるかもしれません。
+  - 4A地区の空き缶・スプレー缶・空きびん・廃蛍光管は、2026年9月の2回目の収集日が、市の日本語版のカレンダーでは25日、英語版では15日です。このページは日本語版に合わせています。
 notes:
   # course-*.yaml は tools/pdf-extractor/kashiwazaki が生成する。直したいときは生成器を直して make regen する
   # 市の資料の写し (PDF・案内ページ) と出典・取得日は research/README.md
@@ -41,7 +44,7 @@ notes:
     どちらが正しいかは確かめていない。ソースは直していない。
     このほか 2B「小町」「田町」、5B「長浜町」「新田畑」、9B「下軽井川」「御山町」は、PDF の欄で行末に読点が無く改行で区切られている (名前の違いではない)。build はこの改行を区切りとして読む。
     公開カレンダーに出るよう、これらの area の note に PDF の表記を書いた (build.mjs の AREA_NAME_DIFFS)。
-    2B 地区 (差し替え版) と 4A 地区 (9 月の空き缶等の日本語版・英語版の食い違い) の分からないことも、その地区の全 area の note に書いた (AREA_CAVEATS)。
+    2B 地区 (差し替え版) と 4A 地区 (9 月の空き缶等の日本語版・英語版の食い違い) の分からないことは、上の notices に 1 回だけ書いた。
   # 区分と語彙
   - |-
     区分の対応: 燃やすごみ → burnable、燃やさないごみ → non_burnable、空き缶・スプレー缶・空きびん・廃蛍光管 (表の 1 列、同じ日) → beverage_can / spray_can / glass_bottle / hazardous、プラスチック製容器包装・ペットボトル (表の 1 列、同じ日) → plastic / pet_bottle、紙類 → paper。

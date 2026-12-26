@@ -6,101 +6,101 @@ metadata:
     - name: 荒町
       yomi: あらまち
       machiaza_id: 162116-0005000
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 市井
       yomi: いちのい
       machiaza_id: 162116-0009000
-      note: 大門地区（南部）のカレンダー。水戸田地区
+      note: 水戸田地区
     - name: 梅木
       yomi: うめのき
       machiaza_id: 162116-0015000
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 開口
       yomi: かいぐち
       machiaza_id: 162116-0025000
-      note: 大門地区（南部）のカレンダー。水戸田地区
+      note: 水戸田地区
     - name: 下条
       yomi: げじょう
       machiaza_id: 162116-0045000
-      note: 大門地区（南部）のカレンダー。浅井地区
+      note: 浅井地区
     - name: 小泉
       yomi: こいずみ
       machiaza_id: 162116-0047000
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 島
       yomi: しま
       machiaza_id: 162116-0059000
-      note: 大門地区（南部）のカレンダー。浅井地区
+      note: 浅井地区
     - name: 生源寺
       yomi: しょうげんじ
       machiaza_id: 162116-0064000
-      note: 大門地区（南部）のカレンダー。水戸田地区
+      note: 水戸田地区
     - name: 上条
       yomi: じょうじょう
       machiaza_id: 162116-0174000
-      note: 大門地区（南部）のカレンダー。浅井地区
+      note: 浅井地区
     - name: 竹鼻
       yomi: たけはな
       machiaza_id: 162116-0081000
-      note: 大門地区（南部）のカレンダー。水戸田地区
+      note: 水戸田地区
     - name: 円池
       yomi: つぶらいけ
       machiaza_id: 162116-0087000
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 土合
       yomi: どあい
       machiaza_id: 162116-0175000
-      note: 大門地区（南部）のカレンダー。浅井地区。北部は大門地区（北部）のカレンダー (資料は「土合北部のみ」)。北部の範囲は資料に無い
+      note: 浅井地区。北部は大門地区（北部）のカレンダー (資料は「土合北部のみ」)。北部の範囲は資料に無い
     - name: 西広上
       yomi: にしひろかみ
       machiaza_id: 162116-0106000
-      note: 大門地区（南部）のカレンダー。浅井地区
+      note: 浅井地区
     - name: 布目沢
       yomi: ぬのめさわ
       machiaza_id: 162116-0109000
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 広上
       yomi: ひろかみ
       machiaza_id: 162116-0121000
-      note: 大門地区（南部）のカレンダー。浅井地区
+      note: 浅井地区
     - name: 藤巻
       yomi: ふじまき
       machiaza_id: 162116-0123000
-      note: 大門地区（南部）のカレンダー。水戸田地区
+      note: 水戸田地区
     - name: 堀内
       yomi: ほりのうち
       machiaza_id: 162116-0132000
-      note: 大門地区（南部）のカレンダー。浅井地区
+      note: 浅井地区
     - name: 水戸田
       yomi: みとだ
       machiaza_id: 162116-0150000
-      note: 大門地区（南部）のカレンダー。水戸田地区
+      note: 水戸田地区
     - name: 若林
       yomi: わかばやし
       machiaza_id: 162116-0165000
-      note: 大門地区（南部）のカレンダー。水戸田地区
+      note: 水戸田地区
     - name: 上条団地
-      note: 大門地区（南部）のカレンダー。浅井地区
+      note: 浅井地区
     - name: ほたる野
-      note: 大門地区（南部）のカレンダー。浅井地区
+      note: 浅井地区
     - name: 牧田
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 西村
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 本村
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 松原
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 宮新田
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 山ノ谷
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 新田
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 大久保
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
     - name: 竹原
-      note: 大門地区（南部）のカレンダー。櫛田地区
+      note: 櫛田地区
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 大門地区（南部）
