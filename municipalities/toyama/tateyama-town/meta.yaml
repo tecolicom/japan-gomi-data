@@ -8,6 +8,8 @@ source:
   # 一次ソース: 町全体のカレンダー PDF 1 本 (各コースの source_url)。ここには掲載ページを書く
   schedule_url: https://www.town.tateyama.toyama.jp/benrinaservice/gomi_recycle/11956.html
 notices:
+  - text: 不燃物・小型家電の収集は原則2か月に1回で、希望した集落だけ毎月（第4水曜日）です。
+    source_url: https://www.town.tateyama.toyama.jp/benrinaservice/gomi_recycle/11956.html
   - コース名に「毎月収集の集落」とある所は、不燃物・小型家電の収集が毎月第4水曜日です（町の集落一覧、2024年10月17日時点）。可燃ごみとプラ・紙容器の曜日は一覧に無いので、その集落が入る地区（大森・利田など）と同じとみて載せています。
   - 五百石のプラ・紙容器の曜日は、町のカレンダーでA区域とB区域に分かれています。どの区がどちらかは可燃ごみの表にしか書かれていないので、同じ分け方とみて載せています。
 notes:
