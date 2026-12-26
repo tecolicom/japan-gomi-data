@@ -29,6 +29,24 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     y.hidden = false;
   }
   document.getElementById('acts').hidden = false;
+  document.getElementById('pdf').addEventListener('click', async function () {
+    const idle = '印刷用PDFを作る';
+    this.disabled = true;
+    this.textContent = '作っています…';
+    try {
+      const { downloadPdf } = await import('./print-pdf.mjs');
+      const href = await downloadPdf(d, document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`);
+      // 自動の保存が始まらない端末のために、開くためのリンクも出す
+      const a = document.getElementById('pdfopen') || this.insertAdjacentElement('afterend', Object.assign(document.createElement('a'),
+        { id: 'pdfopen', className: 'ghost', target: '_blank', textContent: '作ったPDFを開く' }));
+      a.href = href;
+      this.textContent = idle;
+    } catch (e) {
+      console.error(e);
+      this.textContent = '作れませんでした (もう一度押してください)';
+    }
+    this.disabled = false;
+  });
 
   // 収録期間。一次ソースが裏付ける範囲そのもので、自治体ごとに異なる
   // (4月起点 / 10月起点 / 暦年 / 半期)。この範囲の外は展開していない。
@@ -69,8 +87,8 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
       out.push(`${y}-${String(mo).padStart(2, '0')}`);
     return out;
   }
-  // 凡例
-  document.getElementById('legend').innerHTML = Object.values(d.labels).map((l) =>
+  // 凡例。つなげた表示では、同じ日に出す品目を 1 つの札にまとめるので、札ごとの中身を出す
+  const legendOf = (items) => items.map((l) =>
     `<span><span class="chip" style="background:${l.color}">${esc(l.short)}</span>${esc(l.label)}</span>`).join('');
 
   let idx = 0;
@@ -106,10 +124,48 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     for (; col < 7; col++) html += '<td class="empty"></td>';
     return html + '</tr></tbody></table>';
   }
-  let yearMode = false;
+
+  // 週を途切れさせずにつなげた 1 年分。月が変わるたびにマスを少し右下へずらし、空いた所に曜日を置く。
+  // 割り付けは印刷用 PDF と同じ計算 (year-columns.mjs)。列の数は画面の幅で決める。
+  const wide = matchMedia('(min-width: 1000px)'), middle = matchMedia('(min-width: 620px)');
+  async function weeksView() {
+    const { yearColumns, dayGroups, WEEKDAYS } = await import('./year-columns.mjs');
+    const groups = dayGroups(d), closed = new Set(d.closed || []);
+    const cols = yearColumns(d.period, wide.matches ? undefined : middle.matches ? 2 : 1);
+    const rows = Math.max(...cols.map((c) => c.rows.length)), most = Math.max(...cols.map((c) => c.months.length));
+    grid.style.setProperty('--n', most - 1);
+    document.getElementById('legend').innerHTML = legendOf(groups.map((g) => ({ ...g, label: g.items.join('、') })));
+    return cols.map((col) => {
+      const base = col.rows[0].find(Boolean).mi;
+      const at = (r, k) => (k >= 0 && k < 7 ? col.rows[r]?.[k]?.mi : undefined);
+      const cells = col.rows.flatMap((row, r) => row.map((c, k) => {
+        if (!c) return '<div></div>';
+        const cls = [['t', -1, 0], ['b', 1, 0], ['l', 0, -1], ['r', 0, 1]].filter(([, dr, dk]) => at(r + dr, k + dk) !== c.mi).map(([n]) => n);
+        if (isUnknown(c.iso)) cls.push('unk');
+        const day = c.dow === 0 ? ' sun' : c.dow === 6 ? ' sat' : '';
+        return `<div class="${cls.join(' ')}" style="--k:${c.mi - base}" data-date="${c.iso}">` +
+          (c.d <= 7 ? `<i class="wd${day}">${WEEKDAYS[c.dow]}</i>` : '') +
+          `<div class="dnum${day}">${c.d === 1 ? `<b>${c.m}/1</b>` : c.d}</div>` +
+          (closed.has(c.iso) ? '<span class="closed">休</span>' : '') +
+          groups.filter((g) => g.cats.some((x) => (days[c.iso] || []).includes(x))).map((g) =>
+            `<span class="chip" style="background:${g.color}" title="${esc(g.items.join('、'))}">${esc(g.short)}</span>`).join('') + '</div>';
+      })).join('');
+      return `<section style="--n:${col.months.length - 1};--rows:${col.months.length === most ? rows : col.rows.length}"><div class="mnames">${col.months.map(({ y, m }, k) =>
+        `<h3 style="--k:${k}">${(base + k === 0 || m === 1) ? `<small>${y}年</small>` : ''}${m}<span>月</span></h3>`).join('')}</div>` +
+        `<div class="weeks">${cells}</div></section>`;
+    }).join('');
+  }
+
+  let view = 'month';
   const grid = document.getElementById('grid');
-  function render() {
-    if (yearMode) {
+  async function render() {
+    const html = view === 'weeks' ? await weeksView() : null;
+    if (view !== 'weeks') document.getElementById('legend').innerHTML = legendOf(Object.values(d.labels));
+    document.body.classList.toggle('wide', view === 'weeks');
+    if (view === 'weeks') {
+      grid.className = 'cont';
+      grid.innerHTML = html;
+    } else if (view === 'year') {
       grid.className = 'year';
       grid.innerHTML = months.map((mk, mi) => {
         const [y, m] = mk.split('-').map(Number);
@@ -123,12 +179,15 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
       grid.className = '';
       grid.innerHTML = monthTable(idx);
     }
-    document.getElementById('calnav').hidden = yearMode;
-    document.getElementById('toggle').textContent = yearMode ? '月ごとに表示' : '1年分を表示';
+    document.getElementById('calnav').hidden = view !== 'month';
+    for (const b of document.querySelectorAll('#viewtoggle button')) b.setAttribute('aria-pressed', b.dataset.view === view);
   }
   document.getElementById('prev').addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
   document.getElementById('next').addEventListener('click', () => { if (idx < months.length - 1) { idx++; render(); } });
-  document.getElementById('toggle').addEventListener('click', () => { yearMode = !yearMode; render(); });
+  document.getElementById('viewtoggle').addEventListener('click', (e) => {
+    if (e.target.dataset.view) { view = e.target.dataset.view; render(); }
+  });
+  for (const mq of [wide, middle]) mq.addEventListener('change', () => { if (view === 'weeks') render(); });
   document.getElementById('viewtoggle').hidden = false;
   render();
 }).catch(() => err('カレンダーデータの読み込みに失敗しました (再読み込みしてください)。'));
