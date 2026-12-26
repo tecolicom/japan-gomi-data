@@ -164,6 +164,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
         if (isUnknown(c.iso)) cls.push('unk');
         const day = c.dow === 0 ? ' sun' : c.dow === 6 ? ' sat' : '';
         return `<div class="${cls.join(' ')}" style="--k:${c.mi - base}" data-date="${c.iso}">` +
+          (cls.includes('b') || cls.includes('r') ? '<b></b>' : '') +
           (c.d <= 7 ? `<i class="wd${day}">${WEEKDAYS[c.dow]}</i>` : '') +
           `<div class="dnum${day}">${c.d}</div>` +
           (closed.has(c.iso) ? '<span class="closed">休</span>' : '') +
