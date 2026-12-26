@@ -1,5 +1,7 @@
 // 収集カレンダーの描画。cal/<handle>/<course>/index.html (build-ics.mjs が生成) から読み込む。
 // ページは <base href> でサイトの根を指すので、ここの相対パスはサイトの根から解決される。
+// 部品も、このファイルと同じ版 (アドレスの ?v=) で読む。付けないと、公開の直後に古い部品と混ざる
+const here = document.currentScript.src, at = (p) => Object.assign(new URL(p, here), { search: new URL(here).search }).href;
 const q = document.documentElement.dataset.course || '';
 const err = (m) => { const e = document.getElementById('err'); e.textContent = m; e.hidden = false;
   document.getElementById('title').textContent = '収集カレンダー'; };
@@ -43,7 +45,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     this.disabled = true;
     this.textContent = '作っています…';
     try {
-      const { makePdf } = await import('./print-pdf.mjs');
+      const { makePdf } = await import(at('print-pdf.mjs'));
       const { href, name } = await makePdf(d, document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`);
       const opened = tab && !tab.closed;
       // ふだんはボタン 1 つだけにする。タブを開けなかったときだけ、このタブで開くリンクを出す
@@ -145,7 +147,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   // 割り付けは印刷用 PDF と同じ計算 (year-columns.mjs)。列の数は画面の幅で決める。
   const wide = matchMedia('(min-width: 1180px)'), middle = matchMedia('(min-width: 620px)');
   async function weeksView() {
-    const { yearColumns, dayGroups, WEEKDAYS } = await import('./year-columns.mjs');
+    const { yearColumns, dayGroups, WEEKDAYS } = await import(at('year-columns.mjs'));
     const groups = dayGroups(d), closed = new Set(d.closed || []);
     const cols = yearColumns(d.period, wide.matches ? undefined : middle.matches ? 2 : 1);
     const rows = Math.max(...cols.map((c) => c.rows.length)), most = Math.max(...cols.map((c) => c.months.length));
@@ -153,10 +155,10 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     document.getElementById('legend').innerHTML = legendOf(groups.map((g) => ({ ...g, label: g.items.join('、') })));
     return cols.map((col) => {
       const base = col.rows[0].find(Boolean).mi;
-      const at = (r, k) => (k >= 0 && k < 7 ? col.rows[r]?.[k]?.mi : undefined);
+      const miAt = (r, k) => (k >= 0 && k < 7 ? col.rows[r]?.[k]?.mi : undefined);
       const cells = col.rows.flatMap((row, r) => row.map((c, k) => {
         if (!c) return '<div></div>';
-        const cls = [['t', -1, 0], ['b', 1, 0], ['l', 0, -1], ['r', 0, 1]].filter(([, dr, dk]) => at(r + dr, k + dk) !== c.mi).map(([n]) => n);
+        const cls = [['t', -1, 0], ['b', 1, 0], ['l', 0, -1], ['r', 0, 1]].filter(([, dr, dk]) => miAt(r + dr, k + dk) !== c.mi).map(([n]) => n);
         if (isUnknown(c.iso)) cls.push('unk');
         const day = c.dow === 0 ? ' sun' : c.dow === 6 ? ' sat' : '';
         return `<div class="${cls.join(' ')}" style="--k:${c.mi - base}" data-date="${c.iso}">` +

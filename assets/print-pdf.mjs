@@ -1,6 +1,8 @@
 // 1 コースの 1 年分を、週を途切れさせずにつなげた 1 枚の PDF にする。ブラウザ (calendar.js) と Node (検査) の
 // 両方で動き、同じデータからは同じ紙面になる。長さの単位は pt、座標は左上が原点 (書くときに PDF の向きへ直す)。
-import { yearColumns, dayGroups, patternText, monthsOf, WEEKDAYS } from './year-columns.mjs';
+// 読む部品は全部、このファイルと同じ版 (アドレスの ?v=) にそろえる。import 文では付けられないので await import にする
+const at = (p) => Object.assign(new URL(p, import.meta.url), { search: new URL(import.meta.url).search }).href;
+const { yearColumns, dayGroups, patternText, monthsOf, WEEKDAYS } = await import(at('year-columns.mjs'));
 
 const [W, H] = [841.89, 595.28]; // A4 横
 const INK = '#1d1f22', SUB = '#555b63', HAIR = '#bcc2ca', LINE = '#7b838d', SUN = '#b3261e', SAT = '#1c4f9c';
@@ -296,7 +298,6 @@ export async function buildPdf(d, env) {
 // ---- ブラウザ用。道具一式 (約 3 MB) は、ボタンが押されたときに初めて読む
 let tools;
 const loadTools = () => (tools ??= (async () => {
-  const at = (p) => new URL(p, import.meta.url).href;
   const [pdfLib, , fontBytes] = await Promise.all([
     import(at('vendor/pdf-lib.esm.min.js')),
     new Promise((ok, ng) => document.head.append(Object.assign(document.createElement('script'), { src: at('vendor/fontkit.umd.min.js'), onload: ok, onerror: ng }))),
