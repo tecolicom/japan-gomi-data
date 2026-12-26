@@ -269,7 +269,7 @@ function drawSheet(doc, font, d, env, flat) {
 
     // 罫。同じ月の隣とは続け、違う月 (と空き) との間だけを分ける
     // 横一列の形は、下の月でも曜日を追えるように、週の境目 (土曜と日曜の間) を外枠より太くし、月をまたいで縦に通す
-    const edges = [], WEEK = [1.1, LINE];
+    const edges = [], WEEK = [1.5, LINE];
     col.rows.forEach((row, r) => row.forEach((c, k) => {
       if (!c) return;
       const X = xOf(c, k), Y = yOf(c, r), same = (dr, dc) => at(r + dr, k + dc) === c.mi;
