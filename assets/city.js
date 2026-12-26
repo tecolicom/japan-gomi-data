@@ -17,7 +17,7 @@ fetch(`ics/${handle}/courses.json`).then((r) => { if (!r.ok) throw 0; return r.j
   }
   const courses = d.courses.map((c) => ({
     ...c,
-    label: c.name ? `${c.course} (${c.name})` : `コース ${c.course}`,
+    label: `${c.no ? `<small>${esc(c.no)}</small> ` : ''}${esc(c.name || `コース ${c.course}`)}`,
     key: norm(`${c.course} ${c.name}`),
     areas: c.areas.map(([name, yomi, note]) => ({ name, note, key: norm(name), ykey: norm(yomi) })),
   }));
@@ -38,7 +38,7 @@ fetch(`ics/${handle}/courses.json`).then((r) => { if (!r.ok) throw 0; return r.j
         ? `<details class="areas"><summary>対象地区: ${head} ほか ${more.length} 区域</summary>${more.map((a) => areaHtml(a)).join('、')}</details>`
         : `<p class="areas">対象地区: ${head}</p>`;
     }
-    return `<div class="course"><h3><a href="cal/${handle}/${c.slug}/">${esc(c.label)}</a></h3>${areas}
+    return `<div class="course"><h3><a href="cal/${handle}/${c.slug}/">${c.label}</a></h3>${areas}
       <div class="acts">
         <a href="cal/${handle}/${c.slug}/">カレンダーを見る</a>
         <a class="ghost" href="${esc(ics.replace(/^https:/, 'webcal:'))}">カレンダーに追加</a>

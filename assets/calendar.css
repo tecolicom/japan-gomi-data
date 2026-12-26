@@ -19,6 +19,8 @@ a { color: var(--accent-ink); }
 header.top { margin-bottom: 14px; }
 .crumb { font-size: 13px; margin-bottom: 10px; }
 h1 { font-size: 20px; margin: 0 0 2px; line-height: 1.4; }
+/* コースの番号。名前の前に小さく置く */
+h1 small, .course h3 small { margin-right: 2px; font-size: 13px; font-weight: normal; color: var(--sub); }
 .areas { font-size: 13px; color: var(--sub); margin: 0 0 10px; }
 .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
 .acts a, .acts button { font-size: 13.5px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--accent);

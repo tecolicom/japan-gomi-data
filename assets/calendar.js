@@ -10,9 +10,6 @@ const err = (m) => { const e = document.getElementById('err'); e.textContent = m
 if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   err('コースが指定されていません。トップページから「カレンダーを見る」で開いてください。');
 } else fetch(`ics/${q}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
-  const label = d.course_name_ja ? `${d.course} (${d.course_name_ja})` : `コース ${d.course}`;
-  document.getElementById('title').textContent = `${d.city} ${label}`;
-  document.title = `${d.city} ${label} の収集カレンダー — japan-gomi-data`;
   if (d.areas && d.areas.length) document.getElementById('areas').textContent = '対象地区: ' + d.areas.join('、');
   const ics = new URL(`ics/${q}.ics`, document.baseURI).href;
   document.getElementById('webcal').href = ics.replace(/^https:/, 'webcal:');
