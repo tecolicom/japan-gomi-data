@@ -77,8 +77,9 @@ body.wide main { max-width: 1440px; }
 @media (max-width: 619px) { #grid.cont { padding-right: 0; } .weeks > [style] { left: 0; } .mnames h3 { transform: none; } }
 /* 1 か月を横一列にした 1 年分。入りきらない幅では表だけを横に動かし、月の数字は左に残す。高さは全部の月でそろえる */
 #grid.flat { overflow-x: auto; }
-.flat .weeks { grid-template-columns: 30px repeat(var(--cols), minmax(34px, 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(54px, 1fr);
-  width: max-content; min-width: 100%; padding: 0 1px 1px 0; box-sizing: border-box; }
+.flat .weeks { grid-template-columns: 30px repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(54px, 1fr);
+  min-width: calc(31px + var(--cols) * 32px); padding: 0 1px 1px 0; }
+.flat .weeks > div { padding: 4px 2px 3px; }
 .flat .weeks > .wd { position: static; font-size: 11px; line-height: 18px; height: 18px; }
 .flat h3 { position: sticky; left: 0; z-index: 1; margin: 0; background: var(--bg); display: flex; flex-direction: column; justify-content: center;
   text-align: center; font-size: 21px; line-height: 1; }
