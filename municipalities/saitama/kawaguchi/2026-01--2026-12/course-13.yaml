@@ -1,7 +1,7 @@
 metadata:
   city: kawaguchi
   course: "13"
-  course_name_ja: 安行、安行北谷、安行吉蔵、安行小山、安行慈林、安行出羽１〜５丁目、安行藤八、安行西立野、安行原、安行吉岡、安行領家、大竹、坂下町４丁目、新堀、新堀町、榛松、榛松１〜３丁目、東貝塚、前田、前野宿、南鳩ヶ谷５・６丁目
+  course_name_ja: 安行、安行北谷、安行吉蔵、安行小山、安行慈林、安行出羽１〜５丁目、安行藤八、安行西立野、安行原、安行吉岡、安行領家、大竹、坂下町４丁目、新堀、新堀町、榛松、榛松１〜３丁目、東貝塚、前田、前野宿、南鳩ヶ谷５・６丁目、峯
   areas:
     - name: 安行
       yomi: あんぎょう
@@ -45,6 +45,8 @@ metadata:
       yomi: まえのしゅく
     - name: 南鳩ヶ谷５・６丁目
       yomi: みなみはとがや
+    - name: 峯
+      yomi: みね
   period: 2026-01--2026-12
   source:
     pdf_url: https://www.city.kawaguchi.lg.jp/material/files/group/94/2026---13.pdf
