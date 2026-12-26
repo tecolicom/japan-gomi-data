@@ -9,6 +9,57 @@ const norm = (s) => String(s).normalize('NFKC').replace(/ヶ/g, 'け').replace(/
   .replace(/[ァ-ヴ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
   .replace(/[\s・･]/g, '').toLowerCase();
 const AREA_PREVIEW = 12;   // 絞り込み前に見せる町名の数 (残りは「ほか N」で開く)
+const NOTE_INLINE = 20;    // この字数までの注記は、1 つの地区だけのものなら町名のすぐ後ろに出す
+
+// 番号だけが違って続く地区 (「東2号（北4線より北）」「東3号（北4線より北）」…) は、3 つ以上なら
+// 「東2〜5号（北4線より北）」とまとめる。かっこの中まで同じ文が繰り返される名前だけを対象にする。
+function mergeRuns(areas, same) {
+  const parts = (a) => a.name.match(/^(\D*)(\d+)(.*[（(].*)$/);
+  const out = [];
+  for (let i = 0; i < areas.length;) {
+    const m = parts(areas[i]);
+    let j = i + 1;
+    while (m && areas[j]?.name === `${m[1]}${+m[2] + j - i}${m[3]}` && same(areas[i], areas[j])) j++;
+    if (j - i >= 3) out.push({ name: `${m[1]}${m[2]}〜${+m[2] + j - i - 1}${m[3]}`, areas: areas.slice(i, j) });
+    else { j = i + 1; out.push({ name: areas[i].name, areas: [areas[i]] }); }
+    i = j;
+  }
+  return out;
+}
+
+// 対象地区。地区名を先に並べ、注記はその後ろにまとめる。同じ注記は 1 回だけ。
+// 全部の地区に当てはまる注記には印を付けず、一部の地区だけの注記は、地区名と注記の両方に ※ の印を付ける。
+// rest: 絞り込みで外れた地区の数 (null なら絞り込んでいない)
+function areasHtml(areas, rest) {
+  const count = new Map();
+  for (const { note } of areas) if (note) count.set(note, (count.get(note) || 0) + 1);
+  const inline = (a) => a.note && a.note.length <= NOTE_INLINE && count.get(a.note) === 1;
+  const notes = [...new Set(areas.filter((a) => a.note && !inline(a)).map((a) => a.note))];
+  const common = notes.length === 1 && count.get(notes[0]) === areas.length;
+  const mark = (note) => `※${notes.length > 1 ? notes.indexOf(note) + 1 : ''}`;
+  const items = mergeRuns(areas, (a, b) => a.note === b.note);
+  const itemHtml = ({ name, areas: [a] }) => `<span${rest === null ? '' : ' class="hit"'}>${esc(name)}${
+    inline(a) ? `<small> ※${esc(a.note)}</small>` : a.note && !common ? `<sup>${mark(a.note)}</sup>` : ''}</span>`;
+  const list = (xs) => xs.map(itemHtml).join('、');
+  const head = rest === null ? items.slice(0, AREA_PREVIEW) : items;
+  const more = items.slice(head.length);
+  const hidden = more.reduce((n, x) => n + x.areas.length, 0) + (rest || 0);
+  const names = `対象地区: ${list(head)}${hidden ? ` ほか ${hidden} 区域` : ''}`;
+  const seen = new Set(head.map((x) => x.areas[0].note));
+  const noteHtml = (note) => {
+    const text = `${common ? '※' : mark(note)} ${esc(note)}`;
+    // 理由は開いたときだけ見せる。地区で理由が違うときは、どの地区の理由かを添える
+    const why = new Map();
+    for (const a of areas) if (a.note === note && a.detail) why.set(a.detail, [...(why.get(a.detail) || []), a]);
+    const who = (as) => (why.size > 1 ? `${mergeRuns(as, () => true).map((x) => esc(x.name)).join('、')}: ` : '');
+    return `<div class="anote${seen.has(note) ? '' : ' more'}">${text}${why.size
+      ? `<details><summary>理由</summary>${[...why].map(([t, as]) => `<p>${who(as)}${esc(t)}</p>`).join('')}</details>` : ''}</div>`;
+  };
+  return (more.length
+    ? `<details class="areas"><summary>${names}</summary>${list(more)}</details>`
+    : `<p class="areas">${names}</p>`)
+    + (notes.length ? `<div class="anotes">${notes.map(noteHtml).join('')}</div>` : '');
+}
 
 // 収集日などのデータも 10 分ほどブラウザに残るので、読む前に毎回サーバーへ新しいものが無いか確かめる (変わっていなければ中身は送られない)
 fetch(`ics/${handle}/courses.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
@@ -20,25 +71,14 @@ fetch(`ics/${handle}/courses.json`, { cache: 'no-cache' }).then((r) => { if (!r.
     ...c,
     label: `${c.no ? `<small>${esc(c.no)}</small> ` : ''}${esc(c.name || `コース ${c.course}`)}`,
     key: norm(`${c.course} ${c.name}`),
-    areas: c.areas.map(([name, yomi, note]) => ({ name, note, key: norm(name), ykey: norm(yomi) })),
+    areas: c.areas.map(([name, yomi, note, detail]) => ({ name, note, detail, key: norm(name), ykey: norm(yomi) })),
   }));
   // 入力例はこの自治体の町名から取る (読みのある最初の町)
   const ex = courses.flatMap((c) => c.areas).find((a) => a.ykey && a.name.length <= 6) || courses[0]?.areas[0];
   if (ex) $('q').placeholder = `例: ${ex.name}${ex.ykey && ex.ykey !== norm(ex.name) ? `、${ex.ykey}` : ''}`;
   const card = (c, hits) => {
     const ics = new URL(`ics/${handle}/${c.slug}.ics`, document.baseURI).href;
-    const areaHtml = (a, hit) => `<span class="${hit ? 'hit' : ''}">${esc(a.name)}${a.note ? `<small> ※${esc(a.note)}</small>` : ''}</span>`;
-    let areas = '';
-    if (hits) {
-      const rest = c.areas.length - hits.length;
-      areas = `<p class="areas">対象地区: ${hits.map((a) => areaHtml(a, true)).join('、')}${rest > 0 ? ` ほか ${rest} 区域` : ''}</p>`;
-    } else if (c.areas.length) {
-      const head = c.areas.slice(0, AREA_PREVIEW).map((a) => areaHtml(a)).join('、');
-      const more = c.areas.slice(AREA_PREVIEW);
-      areas = more.length
-        ? `<details class="areas"><summary>対象地区: ${head} ほか ${more.length} 区域</summary>${more.map((a) => areaHtml(a)).join('、')}</details>`
-        : `<p class="areas">対象地区: ${head}</p>`;
-    }
+    const areas = hits ? areasHtml(hits, c.areas.length - hits.length) : c.areas.length ? areasHtml(c.areas, null) : '';
     return `<div class="course"><h3><a href="cal/${handle}/${c.slug}/">${c.label}</a></h3>${areas}
       <div class="acts">
         <a href="cal/${handle}/${c.slug}/">カレンダーを見る</a>

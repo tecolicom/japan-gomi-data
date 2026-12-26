@@ -110,8 +110,8 @@ for (const { handle, dir, pref } of handles) {
         // (course 値は course-<値>.yaml のファイル名とそのまま一致する)
         period: m.period, yamlPath: `municipalities/${pref}/${handle}/${entry}/${f}`,
         areas: (m.areas || []).map((a) => a.name),
-        // 自治体ページの町名検索用 (読みでも引けるようにする)
-        areaDetail: (m.areas || []).map((a) => [a.name, a.yomi ?? '', a.note ?? '']),
+        // 自治体ページの町名検索用 (読みでも引けるようにする)。4 つ目は注記の理由で、あるときだけ入れる
+        areaDetail: (m.areas || []).map((a) => [a.name, a.yomi ?? '', a.note ?? '', ...(a.note_detail ? [a.note_detail] : [])]),
         // 照合用の一次ソース URL (コース別 PDF を優先。無ければ自治体の掲載ページ)
         sourceUrl: m.source?.pdf_url || m.source?.source_url || meta.source?.schedule_url || '',
       });
