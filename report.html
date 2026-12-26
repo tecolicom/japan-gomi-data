@@ -14,13 +14,13 @@
 <style>
 :root {
   color-scheme: light;
-  --bg: #fbfcfd; --panel: #f0f4f8; --ink: #191b1e; --sub: #59616b; --line: #dde3ea;
+  --bg: #fbfcfd; --panel: #f0f4f8; --ink: #191b1e; --sub: #59616b;
   --accent: #2a78d6; --accent-ink: #1c5cab; --button: #1c5cab;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #16181b; --panel: #1e2226; --ink: #edeff2; --sub: #a6adb6; --line: #333a42;
+    --bg: #16181b; --panel: #1e2226; --ink: #edeff2; --sub: #a6adb6;
     --accent: #3987e5; --accent-ink: #86b6ef;
   }
 }
@@ -42,7 +42,6 @@ h2 { font-size: 18px; margin: 32px 0 8px; padding-left: 11px; border-left: 4px s
 ul { padding-left: 1.3em; margin: 8px 0; }
 li { margin: 6px 0; }
 .sub { font-size: 14px; color: var(--sub); }
-footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--sub); }
 </style>
 </head>
 <body>
@@ -50,7 +49,8 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line);
 <header>
   <p class="crumb"><a href="./">japan-gomi-data</a> › 知らせ方</p>
   <h1>間違いや情報の知らせ方</h1>
-  <p>カレンダーの収集日が違っていたら、教えてください。記事やカレンダーに「分からなかった」と書いてあることの答えも、お待ちしています。</p>
+  <p>このサイトのごみカレンダーで、収集日が違っていたら教えてください。「収集日が確定していません」と出ている日や、記事に「分からなかった」と書いてあることをご存じの方も、お願いします。</p>
+  <p class="sub">市や町の公式サイトではありません。収集されなかったときや、ごみの出し方は、お住まいの市や町へお問い合わせください。</p>
 </header>
 
 <section class="form">
@@ -58,7 +58,7 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line);
   <!-- 公開前に入れる: フォームの URL -->
   <a class="button" href="#FORM_URL">フォームを開く</a>
   <p>名前もメールアドレスも要りません。書いた文がそのまま公開されることはありません。</p>
-  <p class="sub">Google フォームを使っています。お返事はできないので、返事がほしい方は下の方法でお願いします。</p>
+  <p class="sub">Google フォームを使っています。フォームからはお返事できません。やりとりが必要なときは、下の「ほかの方法」でお願いします。</p>
 </section>
 
 <h2>書いてほしいこと</h2>
@@ -67,20 +67,16 @@ footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line);
   <li>どの日の、どのごみが、どう違うか</li>
   <li>分かれば、市や町の資料の場所（ページの URL や、配られた紙の名前）</li>
 </ul>
-<p>全部そろっていなくても構いません。届いた内容は、市や町の資料と見比べてから直します。</p>
+<p>全部そろっていなくても構いません。市や町の資料などで確かめられたものを、カレンダーに反映します。</p>
 
 <h2>ほかの方法</h2>
 <p>どれも登録が要ります。書いたことは、ほかの人にも見えます。名前や番地など、知られたくないことは書かないでください。</p>
 <ul>
   <li><strong>GitHub:</strong> 間違いは <a href="https://github.com/tecolicom/japan-gomi-data/issues">Issues</a> へ、質問や情報は <a href="https://github.com/tecolicom/japan-gomi-data/discussions">Discussions</a> へ</li>
-  <li><strong>Qiita:</strong> <a href="https://qiita.com/advent-calendar/2026/gomi-cal">町ごとの記事</a>のコメント欄へ</li>
+  <li><strong>Qiita:</strong> <a href="https://qiita.com/advent-calendar/2026/gomi-cal">カレンダー作りの記事</a>のコメント欄へ</li>
   <!-- 公開前に入れる: Discord の招待リンク -->
   <li><strong>Discord:</strong> <a href="#DISCORD_URL">チャンネル</a>へ</li>
 </ul>
-
-<footer>
-  <p>ここは市や町の公式サイトではありません。ごみの出し方や、収集されなかったときの問い合わせは、お住まいの市や町の窓口へお願いします。</p>
-</footer>
 </main>
 </body>
 </html>
