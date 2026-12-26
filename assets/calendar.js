@@ -5,11 +5,12 @@
 const here = document.currentScript.src;
 const part = (name) => import(new URL(name, here)).catch(() => import(new URL(`assets/${name}`, document.baseURI)));
 const q = document.documentElement.dataset.course || '';
+// 収集日などのデータ (下の fetch) も 10 分ほどブラウザに残るので、読む前に毎回サーバーへ新しいものが無いか確かめる (変わっていなければ中身は送られない)
 const err = (m) => { const e = document.getElementById('err'); e.textContent = m; e.hidden = false;
   document.getElementById('title').textContent = '収集カレンダー'; };
 if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   err('コースが指定されていません。トップページから「カレンダーを見る」で開いてください。');
-} else fetch(`ics/${q}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+} else fetch(`ics/${q}.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
   if (d.areas && d.areas.length) document.getElementById('areas').textContent = '対象地区: ' + d.areas.join('、');
   const ics = new URL(`ics/${q}.ics`, document.baseURI).href;
   document.getElementById('webcal').href = ics.replace(/^https:/, 'webcal:');
