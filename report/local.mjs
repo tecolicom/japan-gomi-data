@@ -23,7 +23,6 @@ const allowSender = async () => {
 
 const page = async () => (await readFile(new URL('../report.html', import.meta.url), 'utf8'))
   .replace(/(<form [^>]*action=")[^"]*/, `$1${origin}/send`) // 本番の住所が入っていても、手元へ送る
-  .replace(/<script src="https:\/\/challenges[^>]*><\/script>/, '')
   .replace(/<div class="cf-turnstile"[^>]*><\/div>/, '<input type="hidden" name="cf-turnstile-response" value="local">');
 const discord = () => `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Discord に載る形の見本</title>
 <style>body{margin:0;padding:16px;background:#313338;color:#dbdee1;font:16px/1.5 sans-serif}h2{font-size:17px;color:#f2f3f5;margin:20px 0 4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#2b2d31;border:1px solid #1e1f22;border-radius:4px;padding:8px;margin:4px 0}.s{color:#949ba4;font-size:13px}</style>

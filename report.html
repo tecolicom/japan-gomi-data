@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>間違いや情報の知らせ方 — japan-gomi-data</title>
-<meta name="description" content="ごみカレンダーの間違いや、地区の収集日について知っていることの知らせ方。登録なしで送れます。">
+<meta name="description" content="ごみカレンダーの間違いや、地区の収集日について知っていることの知らせ方。">
 <link rel="canonical" href="https://tecolicom.github.io/japan-gomi-data/report.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="間違いや情報の知らせ方 — japan-gomi-data">
-<meta property="og:description" content="ごみカレンダーの間違いや、地区の収集日について知っていることの知らせ方。登録なしで送れます。">
+<meta property="og:description" content="ごみカレンダーの間違いや、地区の収集日について知っていることの知らせ方。">
 <meta property="og:url" content="https://tecolicom.github.io/japan-gomi-data/report.html">
 <meta property="og:image" content="https://tecolicom.github.io/japan-gomi-data/docs/images/social-preview.png">
 <style>
@@ -62,8 +62,15 @@ li { margin: 6px 0; }
   <p class="sub">市や町の公式サイトではありません。収集されなかったときや、ごみの出し方は、お住まいの市や町へお問い合わせください。</p>
 </header>
 
-<!-- 公開前に入れる: form の action に受け口の住所、data-sitekey に Turnstile のサイトキー。手順は report/README.md -->
-<form class="form" id="form" action="#REPORT_URL" method="post" hidden>
+<section class="form" id="preparing">
+  <h2>登録なしで送る方法は、準備中です</h2>
+  <p>名前も登録もなしで送れる欄を、このページに用意しています。できるまでは、下の方法で教えてください。</p>
+  <noscript><p class="sub">ブラウザの JavaScript を切っているときも、この表示になります。</p></noscript>
+</section>
+
+<!-- 準備ができたら、form の action に受け口の住所、data-sitekey に Turnstile のサイトキーを入れる。
+     2 つを入れると送る欄が出て、「準備中」が消える。空に戻すと「準備中」に戻る。手順は report/README.md -->
+<form class="form" id="form" action="" method="post" hidden>
   <h2>ここから送る（登録なし）</h2>
   <p>これは問い合わせの窓口ではなく、公開の掲示板への書き込みです。書いたことは、Discord（登録すればだれでも読み書きできる掲示板）に全部そのまま載ります。知っている人が、続きを書けるようにするためです。</p>
   <label for="city">市町村</label>
@@ -78,11 +85,10 @@ li { margin: 6px 0; }
     <p><strong>書いたことは、全部公開されます。</strong></p>
     <p>登録すればだれでも読めるようになり、自分では消せません。名前、番地、電話番号は書かないでください。</p>
   </div>
-  <div class="cf-turnstile" data-sitekey="#SITE_KEY" data-language="ja" data-size="flexible"></div>
+  <div class="cf-turnstile" data-sitekey="" data-language="ja" data-size="flexible"></div>
   <button class="button" id="send">公開して送る</button>
   <p id="error" role="alert"></p>
 </form>
-<noscript><p>登録なしで送る欄は、JavaScript を切っていると使えません。下の「ほかの方法」でお願いします。</p></noscript>
 
 <section class="form" id="done" tabindex="-1" hidden>
   <h2>送りました</h2>
@@ -90,21 +96,30 @@ li { margin: 6px 0; }
   <p>市や町の資料などで確かめられたものを、カレンダーに反映します。続きは <a href="https://discord.gg/BPsWP3YUcj">Discord</a> で読めます（登録が要ります）。</p>
 </section>
 
-<h2>ほかの方法</h2>
-<p>どれも登録が要ります。書いたことは、ほかの人にも見えます。</p>
+<h2 id="ways">いま使える方法</h2>
+<p>どれも登録が要ります。書いたことは、ほかの人にも見えます。市町村と地区、どの日の、どのごみが、どう違うかを書いてもらえると助かります。</p>
 <ul>
   <li><strong>Discord:</strong> <a href="https://discord.gg/BPsWP3YUcj">チャンネル</a>へ</li>
   <li><strong>GitHub:</strong> 間違いは <a href="https://github.com/tecolicom/japan-gomi-data/issues">Issues</a> へ、質問や情報は <a href="https://github.com/tecolicom/japan-gomi-data/discussions">Discussions</a> へ</li>
   <li><strong>Qiita:</strong> <a href="https://qiita.com/advent-calendar/2026/gomi-cal">カレンダー作りの記事</a>のコメント欄へ</li>
 </ul>
 
+<section id="trouble" hidden>
 <h2>消してほしいとき、うまく送れないとき</h2>
 <p><a href="https://www.tecoli.com/contact/">運営者へのお問合せ</a>へどうぞ。登録は要りません（返事用のメールアドレスが要ります）。内容は公開されません。消してほしいときは、送ったときに出た番号（分からなければ、市町村と送った日時）を書いてください。</p>
+</section>
 </main>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 const $ = (id) => document.getElementById(id);
-$('form').hidden = false;
+// 受け口の住所が入っているときだけ、送る欄を出す
+if ($('form').getAttribute('action')) {
+  $('preparing').hidden = true;
+  $('form').hidden = $('trouble').hidden = false;
+  $('ways').textContent = 'ほかの方法';
+  if (document.querySelector('.cf-turnstile')) {
+    document.head.append(Object.assign(document.createElement('script'), { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js', async: true }));
+  }
+}
 $('form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const button = $('send'), error = $('error'), data = new FormData(event.target);

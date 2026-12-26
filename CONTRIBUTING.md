@@ -105,8 +105,8 @@ tools/<形式>-extractor/<handle>/
 
 GitHub のアカウントが無くても構いません。上の 2 つのディレクトリ一式を、どこかに公開して
 URL を知らせてください。連絡先は
-[間違いや情報の知らせ方](https://tecolicom.github.io/japan-gomi-data/report.html) の「ほかの方法」にあるどれでも構いません
-(登録なしの送信には、直接の返事ができないため)。そのとき、次の 2 つを書き添えてください。
+[間違いや情報の知らせ方](https://tecolicom.github.io/japan-gomi-data/report.html) にある
+Discord、GitHub、Qiita のどれでも構いません。そのとき、次の 2 つを書き添えてください。
 
 - CC BY 4.0 で取り込んでよいこと
 - 取り込んだときに記録する名前 (ハンドル名で可)

@@ -7,7 +7,7 @@ Discord の webhook の URL は、知っていればだれでも投稿できる�
 report.html (GitHub Pages) → 受け口 (Cloudflare Workers) → Discord の webhook
 ```
 
-**このリポジトリの main に入れても、受け口は配置されません。** 下の手順で置いたときに動きます。
+**このリポジトリの main に入れても、受け口は配置されません。** 受け口の住所が入るまで、ページには「登録なしで送る方法は、準備中です」と出て、送る欄は出ません。
 
 ## 受け口がすること
 
@@ -21,7 +21,7 @@ report.html (GitHub Pages) → 受け口 (Cloudflare Workers) → Discord の we
 | 送った人の情報 | 名前も連絡先も聞かない。IP アドレスは連投を数えるためだけに使い、この受け口の記録にも Discord にも残さない |
 | ほかのサイトからの送信 | 知らせ方のページからの送信だけを受ける |
 
-止まらない嫌がらせがあれば、Discord で webhook を消してください。その時から載らなくなり、ページには「いまは受け付けていません」と出ます。
+止まらない嫌がらせがあれば、Discord で webhook を消してください。その時から載らなくなり、ページには「いまは受け付けていません」と出ます。長く止めるときは、`action` と `data-sitekey` を空に戻すと「準備中」の表示に戻ります。
 
 Discord の AutoMod (自動の見張り) は、サーバーに入れたアプリの投稿を見ません。webhook の投稿も見ないと考えて、載ったものは人が見て、よくないものを消します。
 
@@ -49,7 +49,7 @@ tecoli.com が自分の Cloudflare に入っていて、`npx wrangler@4 login` �
    curl -i https://gomi-report.tecoli.com/    # 405 が返れば動いている
    ```
 
-4. **ページ:** `report.html` の `#REPORT_URL` を受け口の住所 (`https://gomi-report.tecoli.com/`) に、`#SITE_KEY` をサイトキーに変えて公開する
+4. **ページ:** `report.html` の `form` の `action` に受け口の住所 (`https://gomi-report.tecoli.com/`)、`data-sitekey` にサイトキーを入れて公開する。「準備中」が消えて、送る欄が出る。文は直さなくてよい
 5. **確かめる:** 公開したページから 1 件送り、Discord に載ることを見て、消す
 
 ## 届いた後

@@ -108,3 +108,12 @@ test('ページの欄と長さが、受け口と同じ', () => {
   const limits = Object.fromEntries([...html.matchAll(/name="(\w+)"[^>]*maxlength="(\d+)"/g)].map((m) => [m[1], Number(m[2])]));
   assert.deepEqual(limits, { city: 40, area: 60, message: 1000, source: 300 });
 });
+
+test('送る欄は、受け口の住所とサイトキーがそろうまで出ない', () => {
+  const html = readFileSync(new URL('../report.html', import.meta.url), 'utf8');
+  const [, action] = html.match(/<form [^>]*action="([^"]*)"/), [, key] = html.match(/data-sitekey="([^"]*)"/);
+  assert.equal(Boolean(action), Boolean(key), '2 つは一緒に入れる');
+  if (action) assert.match(action, /^https:/);
+  assert.match(html, /<form [^>]*hidden>/);
+  assert.match(html, /<section class="form" id="preparing">/);
+});
