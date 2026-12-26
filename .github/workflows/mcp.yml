@@ -1,0 +1,27 @@
+name: mcp
+# ごみの日を答える窓口 (mcp/) の検査。配置はしない。
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'mcp/**'
+      - 'tools/_lib/places.mjs'
+      - 'scripts/build-ics.mjs'
+      - 'scripts/build-places.mjs'
+      - '.github/workflows/mcp.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:ics
+      - name: 全コース・全日を .ics と突き合わせる
+        run: npm run check:mcp
+      - name: 公開中のファイルを読んで答える
+        run: node mcp/check.mjs --live
