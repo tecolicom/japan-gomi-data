@@ -241,18 +241,19 @@ const abr = (() => {
 if (abr.length < 200) throw new Error(`ABR の射水市の町字が少なすぎる (${abr.length})`);
 const abrStat = { hit: [], miss: 0 };
 const baseOf = (name) => name.replace(/（[^（）]*）$/, '');
-function areaOf(pdf, [name, note], extra) {
+function areaOf(pdf, [name, note, detail], extra) {
   // どの地区のカレンダーかはコース名の先頭にあるので、町ごとに繰り返さない (文の中で「このカレンダー」と指すときだけ付ける)
   const rest = [note, extra].filter(Boolean).join('。');
   const notes = rest.includes('このカレンダー') ? `${PDFS[pdf].ja}のカレンダー。${rest}` : rest;
+  const noted = { ...(notes && { note: notes }), ...(detail && { note_detail: detail }) };
   const base = baseOf(name);
-  if (NO_ABR.has(base) || /地区/.test(base)) { abrStat.miss++; return { name, ...(notes && { note: notes }) }; }
+  if (NO_ABR.has(base) || /地区/.test(base)) { abrStat.miss++; return { name, ...noted }; }
   const hits = abr.filter((r) => r.name === base && (!r.post || POST_PREFIX[pdf].some((p) => r.post.startsWith(p))));
   if (hits.length > 1) throw new Error(`ABR: ${base} が ${hits.length} 件`);
-  if (!hits.length) { abrStat.miss++; return { name, ...(notes && { note: notes }) }; }
+  if (!hits.length) { abrStat.miss++; return { name, ...noted }; }
   if (!/^[ァ-ヶー]+$/.test(hits[0].kana)) throw new Error(`ABR: ${base} の読み "${hits[0].kana}" が想定外`);
   abrStat.hit.push(name);
-  return { name, yomi: kata2hira(hits[0].kana), machiaza_id: `${LG_CODE}-${hits[0].id}`, ...(notes && { note: notes }) };
+  return { name, yomi: kata2hira(hits[0].kana), machiaza_id: `${LG_CODE}-${hits[0].id}`, ...noted };
 }
 const sortAreas = (areas) => [
   ...areas.filter((a) => a.yomi).sort((x, y) => (x.yomi < y.yomi ? -1 : x.yomi > y.yomi ? 1 : x.name < y.name ? -1 : 1)),

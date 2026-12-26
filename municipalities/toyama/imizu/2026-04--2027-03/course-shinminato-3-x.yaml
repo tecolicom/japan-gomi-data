@@ -1,10 +1,13 @@
 metadata:
   city: imizu
   course: shinminato-3-x
-  course_name_ja: 新湊地区 南長徳寺自治会1区 (燃えるごみの曜日は不明)
+  course_name_ja: 新湊地区 本町一丁目（南長徳寺自治会1区） (燃えるごみ 火・金)
   areas:
-    - name: 南長徳寺自治会1区
-      note: 新湊地区のカレンダー。燃えるごみの曜日は、このカレンダーの「燃えるごみ」の囲みに名前が無く分からない。市 (環境課) に確かめてください
+    - name: 本町一丁目（南長徳寺自治会1区）
+      yomi: ほんまち
+      machiaza_id: 162116-0147001
+      note: 資料では、燃えるごみは「本町一丁目」、燃えないごみ・資源は「南長徳寺自治会1区」と名前が違います。南長徳寺自治会1区は本町一丁目の中とみなしました。市 (環境課) に確かめてください
+      note_detail: 燃えるごみの欄に南長徳寺自治会1区の名前は無い。燃えないごみ・リサイクル物の表では本町一丁目と同じ行にあり、南長徳寺公民館の住所も本町1丁目なので、本町一丁目の 火・金 を当てた。月・木 の欄にある「西新湊（南長徳寺自治会の一部）」は、表でも別の行に書かれている
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 新湊地区
@@ -13,6 +16,11 @@ metadata:
     extracted_by: claude-opus-5-5
     verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
 rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
   - category: non_burnable
     pattern: monthly_nth
     days:
@@ -67,3 +75,6 @@ overrides:
   - date: 2026-09-30
     category: glass_bottle
     note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません

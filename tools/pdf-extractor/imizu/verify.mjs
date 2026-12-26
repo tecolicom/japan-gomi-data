@@ -8,7 +8,7 @@
 //      表の全行の「第n ○曜日」と分類の絵文字、燃えるごみの囲みの曜日を目で読み、生成 YAML の rules
 //      (品目 × 曜日 × 月内 n 回目、燃えるごみは毎週) と突き合わせる。build は rules を実日付から導く。
 //      共有: 行 → コースの対応 (sources.mjs)。見つけられない: 規則どおりでない日 (overrides) の誤り。
-//   B. 燃えるごみの囲み (燃えるごみの曜日が分かる 45 コース)
+//   B. 燃えるごみの囲み (全 49 コース)
 //      囲みの「祝日・休日も収集します」「年末は 12月28日(月) まで」「年始は 1月4日(月) から」(火・金 は 29日・5日) から
 //      1 年分の燃えるごみの日を作り、生成 YAML の展開と全日で突き合わせる。
 //      共有: コース → 囲みの側 (月・木 / 火・金) の対応。見つけられない: 燃えるごみ以外の誤り。
@@ -168,7 +168,7 @@ if (process.argv.includes('--mutate')) {
     ['大門 南部 燃えるごみの元日の休みを消す', (ds) => { dropOv(by(ds, 'daimon-south'), '2027-01-01'); }],
     ['下地区 燃えるごみの金曜を消す', (ds) => { rule(by(ds, 'shimo'), 'burnable').days.pop(); }],
     ['新湊 2 (火・金) 9/22→9/25 の振替を消す', (ds) => { dropOv(by(ds, 'shinminato-2-tufr'), '2026-09-25'); dropOv(by(ds, 'shinminato-2-tufr'), '2026-09-22'); }],
-    ['放生津① 中町・二の丸自治会 プラ 5/6→5/8 の振替を消す', (ds) => { dropOv(by(ds, 'hojyozu-2-x'), '2026-05-08'); dropOv(by(ds, 'hojyozu-2-x'), '2026-05-06'); }],
+    ['放生津① 中町自治会 プラ 5/6→5/8 の振替を消す', (ds) => { dropOv(by(ds, 'hojyozu-2-x'), '2026-05-08'); dropOv(by(ds, 'hojyozu-2-x'), '2026-05-06'); }],
     ['片口 燃えないごみの第n 2・4→2', (ds) => { rule(by(ds, 'kataguchi'), 'non_burnable').occurrences = [2]; }],
     ['三ケ 燃えないごみの曜日 月→火', (ds) => { rule(by(ds, 'sanga'), 'non_burnable').days = ['TU']; }],
     ['大門 北部 紙を消す', (ds) => { const d = by(ds, 'daimon-north'); d.rules = d.rules.filter((x) => x.category !== 'paper'); }],

@@ -1,12 +1,13 @@
 metadata:
   city: imizu
   course: hojyozu-burn-moth
-  course_name_ja: 放生津地区① 二の丸町 (燃えるごみ 月・木・燃えるごみだけ)
+  course_name_ja: 放生津地区① 二の丸町（二の丸自治会） (燃えるごみ 月・木)
   areas:
-    - name: 二の丸町
+    - name: 二の丸町（二の丸自治会）
       yomi: にのまるまち
       machiaza_id: 162116-0107000
-      note: 放生津地区①のカレンダー。表の「二の丸自治会」と同じかどうかは資料に無い。燃えないごみ・資源・プラスチックの日は、このカレンダーの表に名前が無く分からない。市 (環境課) に確かめてください
+      note: 資料では、燃えるごみは「二の丸町」、燃えないごみ・資源は「二の丸自治会」と名前が違います。同じ所とみなしました。市 (環境課) に確かめてください
+      note_detail: 燃えるごみの欄にも燃えないごみ・リサイクル物の表にも、二の丸の付く名前は 1 つしかない。令和6年度のカレンダーでは、表のほうも「二の丸町」だった
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 放生津地区①
@@ -20,7 +21,68 @@ rules:
     days:
       - MO
       - TH
+  - category: non_burnable
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+      - 4
+  - category: plastic
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 1
+      - 2
+      - 3
+      - 4
+  - category: pet_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: glass_bottle
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 4
+  - category: beverage_can
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
+  - category: paper
+    pattern: monthly_nth
+    days:
+      - WE
+    occurrences:
+      - 2
 overrides:
+  - date: 2026-05-06
+    cancelled: true
+    note: 5月の第1水曜日は5月8日 (カレンダーの注記)
+  - date: 2026-05-08
+    category: plastic
+    note: 5月の第1水曜日は5月8日 (カレンダーの注記)
+  - date: 2026-09-23
+    cancelled: true
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: non_burnable
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: plastic
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: pet_bottle
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
+  - date: 2026-09-30
+    category: glass_bottle
+    note: 9月の第4水曜日は9月30日 (カレンダーの注記)
   - date: 2026-12-31
     cancelled: true
     note: 年末年始 (12月30日〜1月3日) は収集しません
