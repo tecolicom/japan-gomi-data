@@ -1,5 +1,9 @@
 // 収集カレンダーの描画。cal/<handle>/<course>/index.html (build-ics.mjs が生成) から読み込む。
 // ページは <base href> でサイトの根を指すので、ここの相対パスはサイトの根から解決される。
+// 部品は、このファイルと同じ版の置き場 (cal/assets/<版>/) から読む。開いたままのページでは、次の公開でその置き場が
+// 消えていることがあるので、そのときだけ、いつも最新がある assets/ から読む
+const here = document.currentScript.src;
+const part = (name) => import(new URL(name, here)).catch(() => import(new URL(`assets/${name}`, document.baseURI)));
 const q = document.documentElement.dataset.course || '';
 const err = (m) => { const e = document.getElementById('err'); e.textContent = m; e.hidden = false;
   document.getElementById('title').textContent = '収集カレンダー'; };
@@ -43,7 +47,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     this.disabled = true;
     this.textContent = '作っています…';
     try {
-      const { makePdf } = await import('./print-pdf.mjs');
+      const { makePdf } = await part('print-pdf.mjs');
       const { href, name } = await makePdf(d, document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`);
       const opened = tab && !tab.closed;
       // ふだんはボタン 1 つだけにする。タブを開けなかったときだけ、このタブで開くリンクを出す
@@ -145,11 +149,14 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   // 割り付けは印刷用 PDF と同じ計算 (year-columns.mjs)。列の数は画面の幅で決める。
   const wide = matchMedia('(min-width: 1180px)'), middle = matchMedia('(min-width: 620px)');
   async function weeksView() {
-    const { yearColumns, dayGroups, WEEKDAYS } = await import('./year-columns.mjs');
+    const { yearColumns, dayGroups, WEEKDAYS } = await part('year-columns.mjs');
     const groups = dayGroups(d), closed = new Set(d.closed || []);
     const cols = yearColumns(d.period, wide.matches ? undefined : middle.matches ? 2 : 1);
     const rows = Math.max(...cols.map((c) => c.rows.length)), most = Math.max(...cols.map((c) => c.months.length));
     grid.style.setProperty('--n', most - 1);
+    // 1 日に札が 3 つ以上重なるコースでは、次の週にはみ出さないように、どの行も高くする
+    const chips = Math.max(...Object.values(days).map((cs) => groups.filter((g) => g.cats.some((x) => cs.includes(x))).length));
+    grid.style.setProperty('--row', `${Math.max(56, 18 + 16 * chips)}px`);
     document.getElementById('legend').innerHTML = legendOf(groups.map((g) => ({ ...g, label: g.items.join('、') })));
     return cols.map((col) => {
       const base = col.rows[0].find(Boolean).mi;
@@ -161,13 +168,13 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
         const day = c.dow === 0 ? ' sun' : c.dow === 6 ? ' sat' : '';
         return `<div class="${cls.join(' ')}" style="--k:${c.mi - base}" data-date="${c.iso}">` +
           (c.d <= 7 ? `<i class="wd${day}">${WEEKDAYS[c.dow]}</i>` : '') +
-          `<div class="dnum${day}">${c.d === 1 ? `<b>${c.m}/1</b>` : c.d}</div>` +
+          `<div class="dnum${day}">${c.d}</div>` +
           (closed.has(c.iso) ? '<span class="closed">休</span>' : '') +
           groups.filter((g) => g.cats.some((x) => (days[c.iso] || []).includes(x))).map((g) =>
             `<span class="chip" style="background:${g.color}" title="${esc(g.items.join('、'))}">${esc(g.short)}</span>`).join('') + '</div>';
       })).join('');
       return `<section style="--n:${col.months.length - 1};--rows:${col.months.length === most ? rows : col.rows.length}"><div class="mnames">${col.months.map(({ y, m }, k) =>
-        `<h3 style="--k:${k}">${(base + k === 0 || m === 1) ? `<small>${y}年</small>` : ''}${m}<span>月</span></h3>`).join('')}</div>` +
+        `<h3 style="--k:${k}" aria-label="${y}年${m}月">${(base + k === 0 || m === 1) ? `<small>${y}</small>` : ''}${m}</h3>`).join('')}</div>` +
         `<div class="weeks">${cells}</div></section>`;
     }).join('');
   }

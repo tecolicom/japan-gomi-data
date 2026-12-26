@@ -2,7 +2,7 @@
 // ページのボタンが使うものと同じ部品で PDF を組み、全部の日と品目が 1 回ずつ載ることを確かめる。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { yearColumns, dayGroups, patternText, monthsOf, isoOf } from '../assets/year-columns.mjs';
 import { buildPdf } from '../assets/print-pdf.mjs';
 
@@ -96,5 +96,23 @@ test('buildPdf: 1 日に 5 種類が重なっても、札が読める大きさ�
       assert.equal(owner.get(k.text) ?? k.group, k.group, k.text);
       owner.set(k.text, k.group);
     });
+  }
+});
+
+test('ページから読む部品が、全部同じ版の置き場から読まれる', () => {
+  // 1 つでも抜けると、公開の直後にブラウザに残った古い部品と混ざる
+  for (const page of ['calendar-page.html', 'city-page.html']) {
+    const tags = [...readFileSync(new URL(page, import.meta.url), 'utf8').matchAll(/<(?:script|link rel="stylesheet") (?:src|href)="([^"]*)"([^>]*)>/g)];
+    assert.equal(tags.length, 2, page);
+    for (const [, ref, rest] of tags) {
+      assert.ok(ref.startsWith('{{ASSETS}}/'), `${page}: ${ref}`);
+      // 前のページが残っていて、前の版の置き場がもう無いときは、assets/ の同じ部品を読む
+      assert.ok(rest.includes(` onerror="`) && rest.includes(ref.replace('{{ASSETS}}/', `'assets/`) + `'`), `${page}: ${ref} の読み直し`);
+    }
+  }
+  // 部品どうしは相対パスだけで読む。サイトの根からの assets/ を使ってよいのは、置き場が消えていたときの 1 か所だけ
+  for (const f of readdirSync(new URL('../assets/', import.meta.url)).filter((x) => /\.(m?js|css)$/.test(x))) {
+    const fixed = asset(f).toString().replace(/^\s*\/\/.*$/gm, '').match(/['"`(]\/?assets\/[^'"`)]*/g) ?? [];
+    assert.deepEqual(fixed, f === 'calendar.js' ? ['`assets/${name}'] : [], f);
   }
 });

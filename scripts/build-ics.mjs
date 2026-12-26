@@ -1,8 +1,9 @@
 // course YAML → 全日イベントの静的 .ics を生成する。
 // 展開ロジック (categoriesOn) は tools/_lib/schedule.mjs の正典実装を使う
 // (city.tecoli の src/lib/gomi-schedule.ts categoriesOn() と等価)。
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, statSync, existsSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { cpSync, readFileSync, readdirSync, writeFileSync, mkdirSync, statSync, existsSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as yamlParse } from 'yaml';
 import { expandRange, PERIOD_RE, parsePeriod, iso, pad2 as pad } from '../tools/_lib/schedule.mjs';
@@ -28,10 +29,21 @@ if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
 // (全国 5 万コース規模でも 1 ページ約 2 KB に収める)。
 const CAL_OUT = join(ROOT, 'cal');
 if (existsSync(CAL_OUT)) rmSync(CAL_OUT, { recursive: true, force: true });
-const CAL_TEMPLATE = readFileSync(join(ROOT, 'scripts/calendar-page.html'), 'utf8');
+// ページが読む部品の置き場 cal/assets/<版>/。GitHub Pages のファイルは 1 つずつ別々に 10 分ほどブラウザや配信側に残るので、
+// 同じアドレスのままだと、公開の直後に新しいページと古い部品が混ざる。assets/ の中身から作った版の印を置き場の名前にし、
+// 中身が変わったら全部がそろって新しいアドレスになるようにする。部品どうしは相対パスで読むので、必ず同じ置き場にそろう。
+// 公開すると前の版の置き場は消える。ブラウザや配信側に残った前のページがそれを読みに行ったときは、ページの onerror と
+// calendar.js の part() が、いつも最新がある assets/ から読み直す。
+// (?v= を付ける形は、配信側が ? から後ろを区別せず、古い中身を返すことがあるので使わない)
+const V = readdirSync(join(ROOT, 'assets'), { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
+  .map((f) => join(f.parentPath ?? f.path, f.name)).sort()
+  .reduce((h, p) => h.update(`${relative(ROOT, p)}\0`).update(readFileSync(p)), createHash('sha256')).digest('hex').slice(0, 10);
+cpSync(join(ROOT, 'assets'), join(CAL_OUT, 'assets', V), { recursive: true });
+const template = (name) => readFileSync(join(ROOT, 'scripts', name), 'utf8').replaceAll('{{ASSETS}}', `cal/assets/${V}`);
+const CAL_TEMPLATE = template('calendar-page.html');
 // cal/<handle>/index.html — 自治体のページ。町名からコースを探せる。描画は assets/city.js、
 // データは ics/<handle>/courses.json (コースと町名・読み)
-const CITY_TEMPLATE = readFileSync(join(ROOT, 'scripts/city-page.html'), 'utf8');
+const CITY_TEMPLATE = template('city-page.html');
 // 町全体に当てはまる利用者向けの備考 (meta.yaml の notices)。無い町のページは変わらない
 const noticesHtml = (ns) => (ns ?? []).map((n) => (typeof n === 'string' ? { text: n } : n)).map((n) =>
   `\n  <p class="notice">※ ${htmlEsc(n.text)}${n.source_url

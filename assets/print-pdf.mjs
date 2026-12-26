@@ -231,14 +231,13 @@ export async function buildPdf(d, env) {
     WEEKDAYS.forEach((w, i) => text(w, gx + (i + 0.5) * cw, y + 8, 8, { bold: 1, align: 'center', c: i === 0 ? SUN : i === 6 ? SAT : INK }));
     const at = (r, c) => (c >= 0 && c < 7 ? col.rows[r]?.[c]?.mi : undefined);
 
-    // 月名は列の高さを月数で等分して置く。月数が同じ列どうしは同じ高さに並ぶ
+    // 月の数字は列の高さを月数で等分した真ん中に置く。月数が同じ列どうしは同じ高さに並ぶ
     const n = col.months.length, bodyH = (n === maxMonths ? maxRows : col.rows.length) * ch + step * (n - 1);
     col.months.forEach(({ y: yy, m }, k) => {
       const cy = gy + (k + 0.5) * bodyH / n, w = STRIP - 4, tx = x0 + step * k, mid = tx + w / 2;
-      tags.push({ mi: base + k, x: tx, y: cy - 19, w, h: 38 });
-      text(String(m), mid, cy - 1.5, 22, { bold: 1.2, align: 'center', maxW: w });
-      text('月', mid, cy + 16.5, 18, { bold: 1.2, align: 'center' });
-      if (base + k === 0 || m === 1) text(`${yy}年`, mid, cy - 21, 6.5, { align: 'center', maxW: w });
+      tags.push({ mi: base + k, x: tx, y: cy - 21, w, h: 30 });
+      text(String(m), mid, cy + 8, 22, { bold: 1.2, align: 'center', maxW: w });
+      if (base + k === 0 || m === 1) text(String(yy), mid, cy - 15.5, 6.5, { align: 'center', maxW: w });
     });
 
     // 罫。同じ月の隣とは続け、違う月 (と空き) との間だけを分ける
@@ -270,7 +269,7 @@ export async function buildPdf(d, env) {
       // 右へずれた先でも曜日が読めるように、列の 2 か月目からは月の最初の 7 日に曜日を添える (1 か月目は上の見出しが真上にある)
       if (c.mi > base && c.d <= 7) text(WEEKDAYS[c.dow], X + cw / 2, Y - 1.9, 6, { align: 'center', c: ink === INK ? SUB : ink });
       const gs = groupsOf(c.iso), plan = planDay(gs, cw, ch), beside = plan.some((o) => o.y < 8);
-      text(c.d === 1 ? `${c.m}/1` : String(c.d), X + 2.2, Y + 8.4, 7.8, { c: ink, bold: c.d === 1 ? 1.6 : 0, maxW: beside ? 8.4 : cw - 3.5 });
+      text(String(c.d), X + 2.2, Y + 8.4, 7.8, { c: ink, maxW: beside ? 8.4 : cw - 3.5 });
       for (const o of plan) chip(o.g, X + o.x, Y + o.y, o.w, o.h, o.lay);
       geometry.push({ iso: c.iso, col: ci, row: r, x: X, y: Y, w: cw, h: ch, cats: gs.flatMap((g) => g.cats),
         groups: gs.map((g) => g.short), chips: plan.map((o) => ({ x: X + o.x, y: Y + o.y, w: o.w, h: o.h, text: o.lay.lines.join(''), group: o.g.short, size: o.lay.size })) });
