@@ -93,3 +93,11 @@ export async function writeAbrTownJson({ pref, lgPrefix, cacheDir, force = false
   console.log(`ABR ${label ?? lgPrefix} 町字 ${towns.length} 件 -> cache/abr-town.json (${source})`);
   return towns;
 }
+
+// 同梱版の県版フルセットを、列名をキーにした行の配列で返す。取得しに行かないので出力が決定的になる
+export function readAbrBundle(pref) {
+  const zip = join(BUNDLE, `mt_town_fullset_pref${pref}.csv.zip`);
+  const csv = execFileSync('unzip', ['-p', zip], { encoding: 'utf8', maxBuffer: 1 << 28 });
+  const [head, ...rows] = csv.replace(/^\uFEFF/, '').trim().split(/\r?\n/).map((l) => l.split(','));
+  return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+}
