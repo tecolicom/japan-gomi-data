@@ -1,17 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { handleRequest, clean, personalInfo, toDiscord } from './app.mjs';
+import { handleRequest, clean, personalInfo, senderKey, toDiscord } from './app.mjs';
 
 const origin = 'https://example.github.io';
 const good = { city: '見本県見本市', area: '東一丁目', message: '12月30日も、燃やすごみの収集があります。', source: 'https://www.example.jp/uploaded/attachment/0312-34-5678.pdf', 'cf-turnstile-response': 'ok' };
 
-async function send(fields = good, { headers = {}, method = 'POST', allowed = true, discord = 200, verify = { success: true, hostname: 'example.github.io' } } = {}) {
+async function send(fields = good, { headers = {}, method = 'POST', allowed = true, room = true, discord = 200, verify = { success: true, hostname: 'example.github.io' } } = {}) {
   const calls = [];
+  let counted = 0;
   const response = await handleRequest(new Request('https://report.example/', {
     method, headers: { origin, 'cf-connecting-ip': '192.0.2.1', ...headers }, ...(method === 'POST' && { body: new URLSearchParams(fields) }),
   }), {
-    allow: async () => allowed,
+    allowSender: async () => allowed,
+    allowAll: async () => { counted += 1; return room; },
     fetch: async (url, options) => {
       calls.push({ url, body: options.body });
       if (url.includes('siteverify')) return Response.json(verify);
@@ -21,7 +23,7 @@ async function send(fields = good, { headers = {}, method = 'POST', allowed = tr
     config: { origin, hostname: 'example.github.io', webhook: 'https://discord.example/hook', turnstileSecret: 's', forum: true },
   });
   const posted = calls.filter((c) => c.url.startsWith('https://discord.example'));
-  return { status: response.status, headers: response.headers, body: await response.json(), posted, post: posted[0] && JSON.parse(posted[0].body) };
+  return { status: response.status, headers: response.headers, body: await response.json(), counted, posted, post: posted[0] && JSON.parse(posted[0].body) };
 }
 
 test('届いた文が、番号と一緒に Discord へ 1 件だけ渡る', async () => {
@@ -46,6 +48,7 @@ test('断るときは、Discord へ何も渡さない', async () => {
     [good, { headers: { origin: 'https://other.example' } }, 403],
     [good, { method: 'GET' }, 405],
     [good, { allowed: false }, 429],
+    [good, { room: false }, 429],
     [good, { verify: { success: false } }, 403],
     [good, { verify: { success: true, hostname: 'other.example' } }, 403],
     [{ ...good, city: ' \u200b ' }, {}, 400],
@@ -67,12 +70,27 @@ test('Discord が受け取れないときは、送れたことにしない', asy
     const r = await send(good, { discord });
     assert.equal(r.status, status);
     assert.equal(r.body.number, undefined);
+    // 返事が来ないまま切れたときは、載っているかもしれないので番号を伝える
+    assert.equal(/番号は [A-Z0-9]{6} です/.test(r.body.error), discord === 'down');
   }
 });
 
+test('人の確認が済まない送信は、全体の枠を使わない', async () => {
+  assert.equal((await send(good, { verify: { success: false } })).counted, 0);
+  assert.equal((await send()).counted, 1);
+});
+
+test('IPv6 は前半でまとめて数える', () => {
+  assert.equal(senderKey('192.0.2.1'), '192.0.2.1');
+  assert.equal(senderKey('2001:db8:1:2:3:4:5:6'), '2001:db8:1:2');
+  assert.equal(senderKey('2001:db8:1:2::9'), senderKey('2001:db8:1:2:3:4:5:6'));
+  assert.equal(senderKey('2001:db8::1'), '2001:db8:0:0');
+});
+
 test('電話番号とメールアドレスらしいものだけを止める', () => {
-  for (const s of ['０４２−９７３−２１１１', '(042) 973-2111', '09012345678', 'a.b@example.co.jp']) assert.ok(personalInfo(s), s);
-  for (const s of ['2026-12-30', '12/30 と 1/4', '令和8年度 第2・第4水曜', 'https://example.jp/03-1234-5678.html', '1-2-3丁目', '午前8時30分']) assert.equal(personalInfo(s), null, s);
+  for (const s of ['０４２−９７３−２１１１', '(042) 973-2111', '09012345678', '0429732111', '+81-90-1234-5678', '090.1234.5678', '090・1234・5678',
+    'https://example.jp/gomi.htmlに載っています。電話は090-1234-5678です', 'a.b@example.co.jp']) assert.ok(personalInfo(s), s);
+  for (const s of ['2026-12-30', '12/30 と 1/4', '令和8年度 第2・第4水曜', 'https://example.jp/03-1234-5678.html', '1-2-3丁目', '04-07-2027', '01-04 2027', '区域コード 01-02-003', '03-04 1200円', '午前8時30分']) assert.equal(personalInfo(s), null, s);
 });
 
 test('一番長い文でも、Discord の 2000 字に収まる', () => {
@@ -81,6 +99,7 @@ test('一番長い文でも、Discord の 2000 字に収まる', () => {
   assert.ok(post.content.length <= 2000);
   assert.ok(post.thread_name.length <= 100);
   assert.equal(clean('a\u202eb\u0000c\r\nd'), 'abc\nd');
+  assert.equal(clean('第1\t3水曜'), '第1 3水曜');
   assert.equal(toDiscord(values, 'ABCDEF', false).thread_name, undefined);
 });
 

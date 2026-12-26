@@ -16,13 +16,13 @@ const fakeFetch = async (url, options) => {
   return Response.json({ id: '0' });
 };
 const recent = [];
-const allow = async () => {
+const allowSender = async () => {
   while (recent[0] < Date.now() - 60000) recent.shift();
   return recent.length < 3 && recent.push(Date.now()) > 0;
 };
 
 const page = async () => (await readFile(new URL('../report.html', import.meta.url), 'utf8'))
-  .replace('#REPORT_URL', `${origin}/send`)
+  .replace(/(<form [^>]*action=")[^"]*/, `$1${origin}/send`) // 本番の住所が入っていても、手元へ送る
   .replace(/<script src="https:\/\/challenges[^>]*><\/script>/, '')
   .replace(/<div class="cf-turnstile"[^>]*><\/div>/, '<input type="hidden" name="cf-turnstile-response" value="local">');
 const discord = () => `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Discord に載る形の見本</title>
@@ -35,7 +35,7 @@ createServer(async (req, res) => {
     const chunks = [];
     for await (const c of req) chunks.push(c);
     const request = new Request(origin + path, { method: req.method, headers: req.headers, ...(req.method === 'POST' && { body: Buffer.concat(chunks) }) });
-    const r = await handleRequest(request, { fetch: fakeFetch, allow, config: { origin, hostname: '127.0.0.1', webhook: 'https://discord.invalid/', turnstileSecret: '', forum: true } });
+    const r = await handleRequest(request, { fetch: fakeFetch, allowSender, allowAll: async () => true, config: { origin, hostname: '127.0.0.1', webhook: 'https://discord.invalid/', turnstileSecret: '', forum: true } });
     res.writeHead(r.status, Object.fromEntries(r.headers));
     return res.end(await r.text());
   }

@@ -65,7 +65,7 @@ li { margin: 6px 0; }
 <!-- 公開前に入れる: form の action に受け口の住所、data-sitekey に Turnstile のサイトキー。手順は report/README.md -->
 <form class="form" id="form" action="#REPORT_URL" method="post" hidden>
   <h2>ここから送る（登録なし）</h2>
-  <p>送った内容は、公開の Discord にそのまま載ります。知っている人が、続きを書き込めるようにするためです。</p>
+  <p>これは問い合わせの窓口ではなく、公開の掲示板への書き込みです。書いたことは、Discord（登録すればだれでも読み書きできる掲示板）に全部そのまま載ります。知っている人が、続きを書けるようにするためです。</p>
   <label for="city">市町村</label>
   <input id="city" name="city" required maxlength="40" autocomplete="off" placeholder="例: 富山県立山町">
   <label for="area">地区 <small>（分かれば）</small></label>
@@ -76,7 +76,7 @@ li { margin: 6px 0; }
   <input id="source" name="source" maxlength="300" autocomplete="off">
   <div class="warn">
     <p><strong>書いたことは、全部公開されます。</strong></p>
-    <p>だれでも読めるようになり、送ったあとに自分では消せません。名前、番地、電話番号は書かないでください。</p>
+    <p>登録すればだれでも読めるようになり、自分では消せません。名前、番地、電話番号は書かないでください。</p>
   </div>
   <div class="cf-turnstile" data-sitekey="#SITE_KEY" data-language="ja" data-size="flexible"></div>
   <button class="button" id="send">公開して送る</button>
@@ -86,9 +86,8 @@ li { margin: 6px 0; }
 
 <section class="form" id="done" tabindex="-1" hidden>
   <h2>送りました</h2>
-  <p>ありがとうございます。番号は <strong id="number"></strong> です。</p>
+  <p>ありがとうございます。番号は <strong id="number"></strong> です。消してほしいときに要るので、控えてください。</p>
   <p>市や町の資料などで確かめられたものを、カレンダーに反映します。続きは <a href="https://discord.gg/BPsWP3YUcj">Discord</a> で読めます（登録が要ります）。</p>
-  <p>消してほしいときは、番号を書いて<a href="https://www.tecoli.com/contact/">お問合せ</a>へ送ってください。</p>
 </section>
 
 <h2>ほかの方法</h2>
@@ -98,6 +97,9 @@ li { margin: 6px 0; }
   <li><strong>GitHub:</strong> 間違いは <a href="https://github.com/tecolicom/japan-gomi-data/issues">Issues</a> へ、質問や情報は <a href="https://github.com/tecolicom/japan-gomi-data/discussions">Discussions</a> へ</li>
   <li><strong>Qiita:</strong> <a href="https://qiita.com/advent-calendar/2026/gomi-cal">カレンダー作りの記事</a>のコメント欄へ</li>
 </ul>
+
+<h2>消してほしいとき、うまく送れないとき</h2>
+<p><a href="https://www.tecoli.com/contact/">運営者へのお問合せ</a>へどうぞ。登録は要りません（返事用のメールアドレスが要ります）。内容は公開されません。消してほしいときは、送ったときに出た番号（分からなければ、市町村と送った日時）を書いてください。</p>
 </main>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
@@ -105,16 +107,20 @@ const $ = (id) => document.getElementById(id);
 $('form').hidden = false;
 $('form').addEventListener('submit', async (event) => {
   event.preventDefault();
-  const button = $('send'), error = $('error');
+  const button = $('send'), error = $('error'), data = new FormData(event.target);
   error.textContent = '';
+  if (!data.get('cf-turnstile-response')) {
+    error.textContent = 'ボタンの上の、人が送っていることの確認が済むまで待ってください。何も出ないときは、別のブラウザで開くか、下の「運営者へのお問合せ」へどうぞ。';
+    return;
+  }
   button.disabled = true;
   button.textContent = '送っています…';
   let result;
   try {
-    const response = await fetch(event.target.action, { method: 'POST', body: new URLSearchParams(new FormData(event.target)) });
+    const response = await fetch(event.target.action, { method: 'POST', body: new URLSearchParams(data) });
     result = await response.json();
   } catch {
-    result = { error: '届いたか確かめられませんでした。お手数ですが、下の「ほかの方法」でお願いします。' };
+    result = { error: '届いたか確かめられませんでした。もう公開されているかもしれません。' };
   }
   if (result.number) {
     $('number').textContent = result.number;

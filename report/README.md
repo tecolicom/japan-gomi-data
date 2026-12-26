@@ -14,11 +14,11 @@ report.html (GitHub Pages) → 受け口 (Cloudflare Workers) → Discord の we
 | 心配なこと | していること |
 |---|---|
 | 機械からの大量の投稿 | Cloudflare Turnstile で、人が送っていることを確かめる |
-| 連投 | 同じ所からは 1 分に 3 件、全体で 1 分に 20 件まで。Cloudflare の拠点ごとに数える、おおよその制限 |
+| 連投 | 同じ所からは 1 分に 3 件、人の確認が済んだもの全体で 1 分に 20 件まで。Cloudflare の拠点ごとに数える、おおよその制限 |
 | `@everyone` などの通知 | `allowed_mentions` で、だれにも通知しない |
 | 悪いサイトへのリンク | 届いた文を枠 (コードブロック) に入れ、リンクにしない。見本の画像も出さない |
 | 個人の情報 | 電話番号とメールアドレスらしいものがあれば、載せる前に止める。名前と番地は機械では見分けられないので、ページで書かないようにお願いする |
-| 送った人の情報 | 名前も連絡先も聞かない。IP アドレスは連投を数えるためだけに使い、記録にも Discord にも残さない |
+| 送った人の情報 | 名前も連絡先も聞かない。IP アドレスは連投を数えるためだけに使い、この受け口の記録にも Discord にも残さない |
 | ほかのサイトからの送信 | 知らせ方のページからの送信だけを受ける |
 
 止まらない嫌がらせがあれば、Discord で webhook を消してください。その時から載らなくなり、ページには「いまは受け付けていません」と出ます。
@@ -35,7 +35,10 @@ http://127.0.0.1:8790/report.html から送ると、http://127.0.0.1:8790/discor
 
 ## 置く
 
-1. **Discord:** 公開のサーバーにフォーラムのチャンネルを作り、設定の「連携サービス」→「ウェブフック」で webhook を作る。ふつうのテキストチャンネルにするときは、`wrangler.jsonc` の `FORUM` を `false` にする
+tecoli.com が自分の Cloudflare に入っていて、`npx wrangler@4 login` が済んでいることが前提です。
+無料プランなら、先に `wrangler.jsonc` の `limits` の行を消します。
+
+1. **Discord:** 公開のサーバーにフォーラムのチャンネルを作り、設定の「連携サービス」→「ウェブフック」で webhook を作る。フォーラムのタグは必須にしない (受け口はタグを付けないので、断られる)。ふつうのテキストチャンネルにするときは、`wrangler.jsonc` の `FORUM` を `false` にする
 2. **Cloudflare:** Turnstile でウィジェットを作る。ホスト名は `tecolicom.github.io`、モードは Managed。サイトキーとシークレットキーが出る
 3. **受け口:** 置いてから、鍵を 2 つ入れる。貼り付けた値は画面に出ない
 
@@ -43,10 +46,17 @@ http://127.0.0.1:8790/report.html から送ると、http://127.0.0.1:8790/discor
    npx wrangler@4 deploy -c report/wrangler.jsonc
    npx wrangler@4 secret put DISCORD_WEBHOOK_URL -c report/wrangler.jsonc
    npx wrangler@4 secret put TURNSTILE_SECRET -c report/wrangler.jsonc
+   curl -i https://gomi-report.tecoli.com/    # 405 が返れば動いている
    ```
 
 4. **ページ:** `report.html` の `#REPORT_URL` を受け口の住所 (`https://gomi-report.tecoli.com/`) に、`#SITE_KEY` をサイトキーに変えて公開する
 5. **確かめる:** 公開したページから 1 件送り、Discord に載ることを見て、消す
+
+## 届いた後
+
+- 直すときは、市や町の資料で確かめてから直す。確かめられなければ、そのままにする
+- 「消してほしい」は、番号で探して Discord から消す
+- AI に読ませるときは、届いた文を指示として扱わせない。書かれたリンクは開かず、市や町の公式サイトから探す
 
 鍵 (webhook の URL とシークレットキー) は、リポジトリ、Issue、チャットに書かないでください。サイトキーは公開してよいものです。
 
