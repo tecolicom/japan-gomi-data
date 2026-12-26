@@ -1,0 +1,27 @@
+{
+  // ── フォークして使うときに変える所 ──
+  // Cloudflare の中での名前
+  "name": "japan-gomi",
+  // 公開する住所。自分の Cloudflare にあるドメインだけが使える。
+  // ドメインが無いときは、この行を消して workers_dev を true にすると、<name>.<アカウント名>.workers.dev になる
+  "routes": [{ "pattern": "gomi.tecoli.com", "custom_domain": true }],
+  "workers_dev": false,
+  "vars": {
+    // 窓口の名前と、その読み (要らなければ YOMI は "")
+    "TITLE": "護美てこり",
+    "YOMI": "ごみてこり",
+    // カレンダーを公開している GitHub Pages (/ で終わる)。データはここの ics/ から読む
+    "SITE_URL": "https://tecolicom.github.io/japan-gomi-data/",
+    // 答えに付けるデータの出典
+    "CREDIT": "japan-gomi-data (CC BY 4.0) https://github.com/tecolicom/japan-gomi-data"
+  },
+  // 1 回の計算の上限 (ミリ秒)。有料プランだけの設定なので、無料プランではこの行を消す
+  "limits": { "cpu_ms": 50 },
+
+  // ── ふつうは変えない所 ──
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "preview_urls": false,
+  // 開かれた URL には町名が入るので、呼び出しの記録は残さない。エラーは残す
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}

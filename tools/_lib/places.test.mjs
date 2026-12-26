@@ -59,6 +59,8 @@ test('searchPlaces: 政令指定都市の区', () => {
   assert.deepEqual(find(p, '中区末広町'), ['ok', ['naka4']]);
   assert.deepEqual(find(p, '鶴見区末広町'), ['near', ['naka4']]); // 同じ名前の町が別の区にある
   assert.deepEqual(find(p, '青葉区青葉台1丁目'), ['ok', ['aoba6']]);
+  const sendai = buildPlaces([course('a', [['六丁目字', '', '若林区']])], [{ ward: '若林区', roma: 'wakabayashi' }]);
+  assert.deepEqual(find(sendai, '若林区六丁目字'), ['ok', ['a']]); // 数で始まる町名
 });
 
 test('searchPlaces: コースの名前で引く', () => {

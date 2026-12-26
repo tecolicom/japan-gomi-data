@@ -131,8 +131,8 @@ export function searchPlaces(places, text) {
   if (same.length) return { how: 'near', hits: same }; // 町名は合うが、その丁目が一覧に無い
   const named = courses.filter((c) => whole && (normalizePlace(c.name) === whole || normalizePlace(c.course) === whole));
   if (named.length) return { how: 'exact', hits: named.map((c) => ({ name: c.name || c.course, slug: c.slug })) };
-  // 政令指定都市で区の名前が付いている (「青葉区木町」)
-  const ward = q.stem.match(/^(.+?区)(.+)$/)?.[1];
+  // 政令指定都市で区の名前が付いている (「青葉区木町」「若林区六丁目字…」)
+  const ward = whole.match(/^(\D+?区)(.+)$/)?.[1];
   if (ward) {
     const r = searchPlaces(places, whole.slice(ward.length));
     // 同じ町名がほかの区にもある (横浜市の末広町は鶴見区と中区)。区が違うと分かるものは、決めずに候補として返す

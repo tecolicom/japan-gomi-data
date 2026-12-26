@@ -12,11 +12,12 @@ const nodeGlobals = Object.fromEntries([
   'fetch', 'Response', 'Request', 'Headers', 'AbortController', 'structuredClone',
   'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'queueMicrotask',
   '__dirname', '__filename', 'global', 'globalThis',
+  'caches', 'atob', 'btoa', // Cloudflare Workers と Node の両方にあるもの (mcp/)。caches は Workers だけ
 ].map((k) => [k, 'readonly']));
 
 export default [
   {
-    files: ['tools/**/*.mjs', 'scripts/**/*.mjs'],
+    files: ['tools/**/*.mjs', 'scripts/**/*.mjs', 'mcp/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
