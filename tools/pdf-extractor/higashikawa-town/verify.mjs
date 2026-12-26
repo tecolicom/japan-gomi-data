@@ -14,6 +14,7 @@ import { expandRange, periodDates, isUnknown } from '../../_lib/schedule.mjs';
 import { ruleOfThreePct } from '../../_lib/verify.mjs';
 import { findPython } from '../../_lib/python.mjs';
 import { HERE, CACHE, FILES, PERIOD, UNITS, RESOURCE_CATS } from './sources.mjs';
+import { YEAREND_CLOSED } from './yearend.mjs';
 
 const DIR = join(HERE, '..', '..', '..', 'municipalities', 'hokkaido', 'higashikawa-town', PERIOD);
 
@@ -80,6 +81,7 @@ const DOW = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
 const dates = periodDates(PERIOD);
 // 単位の規則を、schedule.mjs を使わずに展開する
 function expectOf(u, d) {
+  if (YEAREND_CLOSED.includes(d)) return '';
   const [y, m, dd] = d.split('-').map(Number);
   const w = DOW[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()];
   const n = Math.ceil(dd / 7);
@@ -98,10 +100,11 @@ function checkB(docs) {
   for (const { f, doc } of docs) {
     const { metadata, rules, overrides = [], unknown_periods: unknown = [] } = doc;
     const ex = expandRange(metadata.period, rules, overrides, unknown);
-    // 祝日・年末年始以外に不明の区間が無いこと (不明で照合をすり抜けないように、区間の数と長さも見る)
+    // 祝日以外に不明の区間が無いこと (不明で照合をすり抜けないように、区間の数と長さも見る)
     const unknownDays = dates.filter((d) => isUnknown(d, unknown));
-    if (unknownDays.length > 8 + 7) problems.push(`${f}: 不明の日が ${unknownDays.length} 日`);
-    if (!unknownDays.includes('2027-01-01')) problems.push(`${f}: 元日が不明になっていない`);
+    if (unknownDays.length > 8) problems.push(`${f}: 不明の日が ${unknownDays.length} 日`);
+    // 年末年始は町の発表で決まっているので、不明が残っていないこと
+    if (unknownDays.some((d) => d >= '2026-12-29' && d <= '2027-01-05')) problems.push(`${f}: 年末年始に不明の日が残っている`);
     for (const a of metadata.areas) {
       const u = unitOf.get(a.name);
       if (!u) { problems.push(`${f}: area「${a.name}」が単位の対応表に無い`); continue; }
@@ -144,7 +147,7 @@ if (process.argv.includes('--mutate')) {
       to.doc.metadata.areas.push(from.doc.metadata.areas.splice(a, 1)[0]); return to.f !== from.f;
     }],
     ['南町3丁目 平日に休止を足す', (docs) => { const d = find(docs, '南町3丁目'); (d.doc.overrides ??= []).push({ date: '2026-06-08', cancelled: true }); return d.doc.overrides.length; }],
-    ['東町1丁目 年末年始の不明を外す', (docs) => { const d = find(docs, '東町1丁目'); const n = d.doc.unknown_periods.length; d.doc.unknown_periods = d.doc.unknown_periods.filter((u) => u.from !== '2026-12-29'); return n !== d.doc.unknown_periods.length; }],
+    ['東町1丁目 年末年始の休みを外す', (docs) => { const d = find(docs, '東町1丁目'); const n = d.doc.overrides.length; d.doc.overrides = d.doc.overrides.filter((o) => o.date !== '2027-01-04'); return n !== d.doc.overrides.length; }],
     ['西町6丁目 平日を不明にする', (docs) => { const d = find(docs, '西町6丁目'); d.doc.unknown_periods.push({ from: '2026-05-11', to: '2026-06-30', reason: 'x' }); return d.doc.unknown_periods.length; }],
   ];
   let caught = 0;

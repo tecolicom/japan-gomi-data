@@ -40,3 +40,65 @@ export function sampleStratified(items, n) {
   for (let i = 1; i < n - 1; i++) picked.add(Math.round(i * step));
   return [...picked].sort((a, b) => a - b).map((i) => items[i]);
 }
+
+// 自治体が年末に出す「年末最終日・年始開始日」の表と、コースの展開を比べる。
+// 表は収録の一次ソース (曜日表・カレンダー) とは別に発表されるので、独立の照合相手になる。
+//
+// year:     年始側の年。12/1〜12/31 の最後の収集日と、1/1〜1/31 の最初の収集日を見る
+// columns:  表の列ごとのカテゴリ [['burnable'], ['paper', 'glass_bottle'], ...]
+// rows:     [町名の書き方の配列, [最終日 (12 月の日), ...], [開始日 (1 月の日), ...]]
+//           町名は「八丁堀2-4」(丁目の範囲)・「銀座*」(その町の全部。丁目の有無を問わない)・area 名そのもの、の 3 通り
+// notInTable: 表に載っていない area (理由を呼び出し側に書く)
+// 返り値: { problems, areas, cells }。**両方向で見る** — どの行にも当たらない area も、area に当たらない町名も問題にする
+export function checkYearendTable({ year, columns, rows, courses, notInTable = [] }) {
+  const problems = [];
+  const areas = new Map();
+  for (const doc of courses) for (const a of doc.metadata.areas) areas.set(a.name, doc);
+  const matches = (spec) => {
+    const all = /^(.+)\*$/.exec(spec);
+    if (all) return [...areas.keys()].filter((n) => n.startsWith(all[1]) && /^(\d+丁目)?$/.test(n.slice(all[1].length)));
+    const range = /^(.+?)(\d+)-(\d+)$/.exec(spec);
+    if (!range) return areas.has(spec) ? [spec] : [];
+    const names = [];
+    for (let i = Number(range[2]); i <= Number(range[3]); i++) names.push(`${range[1]}${i}丁目`);
+    return names.every((n) => areas.has(n)) ? names : [];
+  };
+  const edge = new Map(); // コースごとの [最終日, 開始日] (カテゴリ → 日)
+  const edgeOf = (doc) => {
+    if (!edge.has(doc)) {
+      const last = {}, first = {};
+      for (const [key, cats] of expandRange(doc.metadata.period, doc.rules, doc.overrides, doc.unknown_periods)) {
+        for (const c of cats) {
+          if (key.startsWith(`${year - 1}-12`)) last[c] = Number(key.slice(8));
+          if (key.startsWith(`${year}-01`)) first[c] ??= Number(key.slice(8));
+        }
+      }
+      edge.set(doc, [last, first]);
+    }
+    return edge.get(doc);
+  };
+  const seen = new Set();
+  let cells = 0;
+  for (const [specs, last, first] of rows) {
+    for (const spec of specs) {
+      const names = matches(spec);
+      if (!names.length) problems.push(`表の「${spec}」に当たる area が無い`);
+      for (const name of names) {
+        if (seen.has(name)) problems.push(`${name}: 表の 2 つの行に当たる`);
+        seen.add(name);
+        const [gotLast, gotFirst] = edgeOf(areas.get(name));
+        columns.forEach((cats, i) => {
+          for (const c of cats) {
+            if (gotLast[c] !== last[i]) problems.push(`${name} ${c}: 年末最終日 表 12/${last[i]} ≠ 展開 12/${gotLast[c]}`);
+            if (gotFirst[c] !== first[i]) problems.push(`${name} ${c}: 年始開始日 表 1/${first[i]} ≠ 展開 1/${gotFirst[c]}`);
+          }
+          cells += 2;
+        });
+      }
+    }
+  }
+  for (const n of areas.keys()) {
+    if (seen.has(n) === notInTable.includes(n)) problems.push(`${n}: ${seen.has(n) ? '表に無いはずが載っている' : '表のどの行にも当たらない'}`);
+  }
+  return { problems, areas: seen.size, cells };
+}

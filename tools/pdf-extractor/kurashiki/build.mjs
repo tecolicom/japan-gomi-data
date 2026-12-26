@@ -11,18 +11,13 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { foldCourses, courseDoc, writeCourses } from '../../_lib/emit.mjs';
 import { expandRow, compressChomes } from './areas.mjs';
+import { yearendOverrides } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..', '..');
 const OUTDIR = join(ROOT, 'municipalities', 'okayama', 'kurashiki');
 const PERIOD = '2026-04--2027-03'; // 恒常規則の材料化窓 (ソースは日付入りカレンダーではない)
-// 年末年始: PDFに「年末年始の休業日は事前に広報紙を通じてお知らせします」とあり実日付が無い。
-// cancelled を書かないことは「収集あり」の断定になるため、不明として宣言する。
-const UNKNOWN = [{
-  from: '2026-12-30', to: '2027-01-03',
-  reason: 'PDFに「年末年始の休業日は事前に広報紙を通じてお知らせします」と明記され、実日付は一次ソースに載らない',
-  source_url: 'https://www.city.kurashiki.okayama.jp/',
-}];
+// 年末年始: PDFは「年末年始の休業日は事前に広報紙を通じてお知らせします」とだけ書く。実日付は市の発表から写した yearend.mjs。
 const FY_JA = '令和8年度';
 const EXTRACTED_AT = process.env.EXTRACTED_AT || (() => { throw new Error('EXTRACTED_AT env 必須'); })();
 const EXTRACTED_BY = 'claude-opus-4-8';
@@ -240,10 +235,10 @@ for (const [distJa, meta] of Object.entries(DISTRICTS)) {
         pdf_url: `${PDF_BASE}/${meta.pdf}`,
         extracted_at: EXTRACTED_AT,
         extracted_by: EXTRACTED_BY,
-        verified_by: 'Claude(地区別PDFを pdfplumber 罫線グリッド抽出。area 文字列は areas.mjs で 1 町名=1 area へ機械分解。読みは ABR 倉敷市町字マスター由来。data eye 平成31年度地区別収集日CSVと曜日/第n を独立照合)',
+        verified_by: 'Claude(地区別PDFを pdfplumber 罫線グリッド抽出。area 文字列は areas.mjs で 1 町名=1 area へ機械分解。読みは ABR 倉敷市町字マスター由来。data eye 平成31年度地区別収集日CSVと曜日/第n を独立照合。年末年始は市の発表 (2026-11-25 更新) による)',
       },
       rules: c.rules,
-      unknownPeriods: UNKNOWN,
+      overrides: yearendOverrides(distJa, c.rules),
     }));
     const gakkuByName = new Map();
     for (const a of uniq) if (!gakkuByName.has(a.name)) gakkuByName.set(a.name, a.gakku || '');

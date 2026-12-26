@@ -7,12 +7,13 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { foldCourses, courseDoc, writeCourses } from '../../_lib/emit.mjs';
-import { expandRange, periodDates, isUnknown } from '../../_lib/schedule.mjs';
+import { expandRange, periodDates } from '../../_lib/schedule.mjs';
 import { parsePage, parseDays, splitChome, areaName } from './parse.mjs';
 import {
-  PERIOD, YEAREND_UNKNOWN, EDITION_JA, INDEX_URL, LG_CODE, CAT_ORDER, AREAS_JA,
+  PERIOD, EDITION_JA, INDEX_URL, LG_CODE, CAT_ORDER, AREAS_JA,
   COLUMNS, EMITTED, GROUP_CATEGORIES,
 } from './sources.mjs';
+import { YEAREND_CLOSED, yearendOverrides } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(HERE, 'cache');
@@ -141,10 +142,10 @@ const docs = folded.map(({ rules, areas }, i) => {
         'Claude (区公式「あなたの町のごみ・資源収集曜日」HTML 表 56 行の機械変換。'
         + '「ごみと資源の分け方・出し方」パンフレットの外国語版 3 種 (英・中・韓) に同じ曜日表が入っており、'
         + '56 行 × 5 品目 (収録しない粗大ごみを含む) で全数照合した。'
-        + '粗大ごみは申込制のため収録しない。年末年始は区が未公表のため unknown_periods)',
+        + '粗大ごみは申込制のため収録しない。年末年始の休みは区の発表 (2026-12-01 掲載) により、地域別の表と全行で照合した)',
     },
     rules,
-    unknownPeriods: [YEAREND_UNKNOWN],
+    overrides: yearendOverrides(rules),
   });
 });
 
@@ -154,13 +155,12 @@ const docs = folded.map(({ rules, areas }, i) => {
   let checked = 0;
   for (const [i, f] of folded.entries()) {
     const sample = built.find((b) => f.areas.includes(b.area));
-    const got = expandRange(PERIOD, docs[i].rules, [], [YEAREND_UNKNOWN]);
+    const got = expandRange(PERIOD, docs[i].rules, docs[i].overrides);
     for (const iso of dates) {
-      if (isUnknown(iso, [YEAREND_UNKNOWN])) continue; // 不明区間は展開されない
       const dow = DOW[(new Date(`${iso}T00:00:00`).getDay() + 6) % 7];
       const want = new Set();
       EMITTED.forEach((group, ci) => {
-        if (parseDays(sample.row.days[ci]).map((n) => DOW[n]).includes(dow)) {
+        if (!YEAREND_CLOSED.includes(iso) && parseDays(sample.row.days[ci]).map((n) => DOW[n]).includes(dow)) {
           for (const c of GROUP_CATEGORIES[group]) want.add(c);
         }
       });

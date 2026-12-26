@@ -8,16 +8,12 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { foldCourses, courseDoc, writeCourses } from '../../_lib/emit.mjs';
+import { yearendOverrides } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', '..', '..', 'municipalities', 'saitama', 'asaka');
 const PERIOD = '2026-04--2027-03'; // 一次ソースが裏付ける範囲 (会計年度とは限らない)
-// 年末年始: 市は「祝日も収集します(年末年始を除く)」と明記するが実日付は毎年12月に別途告知。
-const UNKNOWN = [{
-  from: '2026-12-30', to: '2027-01-03',
-  reason: '市は「祝日も収集します(年末年始を除く)」と明記するが、休止の実日付は毎年12月に別途告知され一次ソースに載らない',
-  source_url: 'https://www.city.asaka.lg.jp/soshiki/15/dust-syuusyuu.html',
-}];
+// 年末年始: 一覧表は「祝日も収集します(年末年始を除く)」とだけ書き、実日付は毎年12月に別のページで告知される (yearend.mjs)。
 const FY_JA = '令和8年度';
 const EXTRACTED_AT = process.env.EXTRACTED_AT || (() => { throw new Error('EXTRACTED_AT env 必須'); })();
 const SRC_HTML = 'https://www.city.asaka.lg.jp/soshiki/15/dust-syuusyuu.html';
@@ -172,10 +168,10 @@ folded.forEach((c, i) => {
       source_url: SRC_HTML,
       extracted_at: EXTRACTED_AT,
       extracted_by: 'claude-opus-4-8',
-      verified_by: 'Claude(朝霞市公式「家庭ごみ収集日一覧表」HTML表を一次ソースに機械抽出。市民団体Publitech ASAKAの5374版 area_days.csv と全地区の4分別×曜日を照合し、CSVが欠く大字溝沼の東上線北側区分・自衛隊はHTMLを採用。読みはCSVの読み併記、町字IDはABR町字マスター埼玉県版由来。日付入り年間カレンダーは市非公開のため日付レベルの独立照合は不可)',
+      verified_by: 'Claude(朝霞市公式「家庭ごみ収集日一覧表」HTML表を一次ソースに機械抽出。市民団体Publitech ASAKAの5374版 area_days.csv と全地区の4分別×曜日を照合し、CSVが欠く大字溝沼の東上線北側区分・自衛隊はHTMLを採用。読みはCSVの読み併記、町字IDはABR町字マスター埼玉県版由来。日付入り年間カレンダーは市非公開のため日付レベルの独立照合は不可。年末年始の休みは市の発表 (2026-12-21 更新) により、最終日・開始日の表と照合した)',
     },
     rules: c.rules,
-    unknownPeriods: UNKNOWN,
+    overrides: yearendOverrides(c.rules),
   }));
 });
 

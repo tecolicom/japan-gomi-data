@@ -1,4 +1,4 @@
-// 豊島区の照合。3 系統ある。
+// 豊島区の照合。4 系統ある。
 //
 //   A. 版どうしの照合   一次ソース (英中韓版) と、同じ表の別言語版 5 種を全数比較する。
 //                       組版が別なので、版面を読み違えていれば食い違う。
@@ -7,6 +7,7 @@
 //   C. 保存版との照合   保存版冊子の曜日一覧 (画像 PDF・機械では読めない) を目視で全数転記し、
 //                       生成した course YAML を収録期間の全日に展開して突き合わせる。
 //                       **別の刊行物**なので A/B と違って真に独立した照合になる。
+//   D. 年末年始の一覧   区の「年末最終日・年始開始日一覧(50音順)」を全行で突き合わせる。
 //
 // 目視転記は BOOKLET_ROWS に固定保持する (一過性にしない)。
 // 「不一致 0」を信じてよいかは --tamper で確かめる。抽出結果を 1 か所書き換えて
@@ -19,9 +20,11 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { parse as yamlParse } from 'yaml';
 import { findPython } from '../../_lib/python.mjs';
-import { expandRange, periodDates, isUnknown } from '../../_lib/schedule.mjs';
+import { expandRange, periodDates } from '../../_lib/schedule.mjs';
+import { checkYearendTable } from '../../_lib/verify.mjs';
 import { splitAreas, cellsToRules } from './parse.mjs';
 import { PRIMARY, CROSS_LANG, PERIOD } from './sources.mjs';
+import { YEAREND_CLOSED, YEAREND_COLUMNS, YEAREND_TABLE } from './yearend.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(HERE, 'cache');
@@ -222,8 +225,7 @@ function checkBooklet(rows) {
       checkedAreas++;
       const have = expandRange(PERIOD, got.rules, got.overrides, got.unknown);
       for (const iso of dates) {
-        if (isUnknown(iso, got.unknown)) continue; // 年末年始の不明区間は保存版の曜日表と比べられない
-        const w = [...(want.get(iso) ?? [])].sort().join(',');
+        const w = YEAREND_CLOSED.includes(iso) ? '' : [...(want.get(iso) ?? [])].sort().join(',');
         const h = [...(have.get(iso) ?? [])].sort().join(',');
         if (w !== h) {
           console.log(`  ✗ ${a.name} ${iso}: 保存版 [${w}] ≠ 生成物 [${h}] (course ${got.course})`);
@@ -236,10 +238,20 @@ function checkBooklet(rows) {
   for (const key of byArea.keys()) {
     if (!seen.has(key)) { console.log(`  ✗ 保存版に無い area: "${key}"`); diffs++; }
   }
-  const skipped = checkedAreas ? dates.length - checkedDays / checkedAreas : 0;
-  console.log(`C. 保存版との全数照合: ${checkedAreas} area × ${dates.length - skipped} 日 = ${checkedDays} 日枠 / 不一致 ${diffs}` +
-    (skipped ? ` (年末年始の不明区間 ${skipped} 日を除く)` : ''));
+  console.log(`C. 保存版との全数照合: ${checkedAreas} area × ${dates.length} 日 = ${checkedDays} 日枠 / 不一致 ${diffs}`);
   return diffs;
+}
+
+// ---------------------------------------------------------------------------
+// D. 区の「年末最終日・年始開始日一覧」との照合 (全行)
+// ---------------------------------------------------------------------------
+function checkYearend(table) {
+  const courses = readdirSync(OUTDIR).filter((x) => x.startsWith('course-'))
+    .map((f) => yamlParse(readFileSync(join(OUTDIR, f), 'utf8')));
+  const r = checkYearendTable({ year: 2027, columns: YEAREND_COLUMNS, rows: table, courses });
+  for (const p of r.problems) console.log(`  ✗ ${p}`);
+  console.log(`D. 年末年始の一覧との照合: ${table.length} 行 / ${r.areas} area / ${r.cells} セル / 不一致 ${r.problems.length}`);
+  return r.problems.length;
 }
 
 // ---------------------------------------------------------------------------
@@ -247,7 +259,7 @@ function checkBooklet(rows) {
 const tamper = process.argv.includes('--tamper');
 
 if (!tamper) {
-  const total = checkCrossLang(primary) + checkEnglish(primary) + checkBooklet(BOOKLET_ROWS);
+  const total = checkCrossLang(primary) + checkEnglish(primary) + checkBooklet(BOOKLET_ROWS) + checkYearend(YEAREND_TABLE);
   console.log(total === 0 ? '\n照合: すべて一致' : `\n照合: 不一致 ${total} 件`);
   if (total) process.exit(1);
 } else {
@@ -302,9 +314,18 @@ if (!tamper) {
     console.log(`[5] 目視転記の 16 行目 (駒込1～7丁目) を削除`);
     expectFail('  C. 保存版との全数照合', checkBooklet(t));
   }
+  // 6) 年末年始の一覧の日を 1 つ変える → D が落ちるはず
+  {
+    const t = clone(YEAREND_TABLE);
+    const before = t[0][1][2];
+    t[0][1][2] = 31;
+    if (before === 31) throw new Error('改竄が空振り');
+    console.log(`[6] 年末年始の一覧 1 行目の燃やすごみの最終日を 12/${before} → 12/31 に改竄`);
+    expectFail('  D. 年末年始の一覧との照合', checkYearend(t));
+  }
 
   console.log(failures === 0
-    ? '改竄検査: 5 通りすべてで検査が反応した'
+    ? '改竄検査: 6 通りすべてで検査が反応した'
     : `改竄検査: ${failures} 通りで検査が反応しなかった`);
   if (failures) process.exit(1);
 }
