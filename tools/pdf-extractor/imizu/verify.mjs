@@ -168,7 +168,7 @@ if (process.argv.includes('--mutate')) {
     ['大門 南部 燃えるごみの元日の休みを消す', (ds) => { dropOv(by(ds, 'daimon-south'), '2027-01-01'); }],
     ['下地区 燃えるごみの金曜を消す', (ds) => { rule(by(ds, 'shimo'), 'burnable').days.pop(); }],
     ['新湊 2 (火・金) 9/22→9/25 の振替を消す', (ds) => { dropOv(by(ds, 'shinminato-2-tufr'), '2026-09-25'); dropOv(by(ds, 'shinminato-2-tufr'), '2026-09-22'); }],
-    ['放生津① 中町・二の丸自治会 プラ 5/6→5/8 の振替を消す', (ds) => { dropOv(by(ds, 'hojyozu-2-x'), '2026-05-08'); dropOv(by(ds, 'hojyozu-2-x'), '2026-05-06'); }],
+    ['放生津① 中町自治会 プラ 5/6→5/8 の振替を消す', (ds) => { dropOv(by(ds, 'hojyozu-2-x'), '2026-05-08'); dropOv(by(ds, 'hojyozu-2-x'), '2026-05-06'); }],
     ['片口 燃えないごみの第n 2・4→2', (ds) => { rule(by(ds, 'kataguchi'), 'non_burnable').occurrences = [2]; }],
     ['三ケ 燃えないごみの曜日 月→火', (ds) => { rule(by(ds, 'sanga'), 'non_burnable').days = ['TU']; }],
     ['大門 北部 紙を消す', (ds) => { const d = by(ds, 'daimon-north'); d.rules = d.rules.filter((x) => x.category !== 'paper'); }],

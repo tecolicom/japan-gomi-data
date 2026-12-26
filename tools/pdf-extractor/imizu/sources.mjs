@@ -63,10 +63,12 @@ export const OSHIMA_RESOURCE = {
 // 中伏木 (表の行が無い PDF の見出しの地区)、放生津② の行の外の地区 などの扱いは meta.yaml。
 //
 // コース。rows = その PDF の表の行番号 (extract.py の出力順、0 起点)。burn = 燃えるごみの曜日 (null = 資料に無い)。
-// areas = [名前, 注記]。名前は PDF の表記どおり (全角数字はそのまま)。
+// areas = [名前, 注記, 注記の理由]。名前は PDF の表記どおり (全角数字はそのまま)。
 // missing = その地区が表か囲みのどちらかにしか無いときの注記 (area の note の後ろに足す)
 const NO_BURN = '燃えるごみの曜日は、このカレンダーの「燃えるごみ」の囲みに名前が無く分からない。市 (環境課) に確かめてください';
 const NO_TABLE = '燃えないごみ・資源・プラスチックの日は、このカレンダーの表に名前が無く分からない。市 (環境課) に確かめてください';
+const NINOMARU = '資料では、燃えるごみは「二の丸町」、燃えないごみ・資源は「二の丸自治会」と名前が違います。同じ所とみなしました。市 (環境課) に確かめてください';
+const NINOMARU_WHY = '放生津地区①のカレンダーの「燃えるごみ」の囲みには「二の丸町」、「燃えないごみ・リサイクル物」の表には「二の丸自治会」とだけある。どちらにも二の丸の付く名前は 1 つしかない。名前が違う理由は書かれていない';
 export const COURSES = [
   // 新湊地区: 表は 2 行ずつ (第2・第4 の同じ曜日)。燃えるごみは囲み
   { id: 'shinminato-1-tufr', pdf: 'shinminato', rows: [0, 1], burn: 'tufr', areas: [['中央町', '放生津地区②のカレンダーにも中央町の表があり、プラスチックの日が違う (②は毎週月曜)。市に確かめてください'], ['桜町']] },
@@ -82,9 +84,11 @@ export const COURSES = [
   // 放生津地区①
   { id: 'hojyozu-1-moth', pdf: 'hojyozu', rows: [0, 1, 2, 3], burn: 'moth', areas: [['海王町'], ['越の潟町'], ['八幡町二丁目'], ['八幡町三丁目']] },
   { id: 'hojyozu-1-tufr', pdf: 'hojyozu', rows: [0, 1, 2, 3], burn: 'tufr', areas: [['八幡町一丁目']] },
-  { id: 'hojyozu-2-x', pdf: 'hojyozu', rows: [4, 5, 6, 7], burn: null, areas: [['中町自治会'], ['二の丸自治会', '燃えるごみの囲みにある「二の丸町」(月・木) と同じかどうかは資料に無い']], missing: NO_BURN },
+  { id: 'hojyozu-2-x', pdf: 'hojyozu', rows: [4, 5, 6, 7], burn: null, areas: [['中町自治会']], missing: NO_BURN },
   { id: 'hojyozu-3-x', pdf: 'hojyozu', rows: [8, 9, 10, 11], burn: null, areas: [['山王町自治会']], missing: NO_BURN },
-  { id: 'hojyozu-burn-moth', pdf: 'hojyozu', rows: [], burn: 'moth', areas: [['二の丸町', '表の「二の丸自治会」と同じかどうかは資料に無い']], missing: NO_TABLE },
+  // 囲みの「二の丸町」と表の「二の丸自治会」を同じ所とみなした (meta.yaml)。ID は、二の丸町が燃えるごみだけのコースだったときのまま
+  // (購読 URL を変えないため)。二の丸町は表に名前が無いので、囲みの文字にあることを確かめる (inBox)
+  { id: 'hojyozu-burn-moth', pdf: 'hojyozu', rows: [4, 5, 6, 7], burn: 'moth', areas: [['二の丸町', NINOMARU, NINOMARU_WHY], ['二の丸自治会', NINOMARU, NINOMARU_WHY]], inBox: ['二の丸町'] },
   { id: 'hojyozu-burn-tufr', pdf: 'hojyozu', rows: [], burn: 'tufr', areas: [['荒屋本町自治会'], ['放生津町', '新湊地区のカレンダーの囲みにも 火・金 とある']], missing: NO_TABLE },
   // 放生津地区② (アウトライン化した PDF。行の中身は H2 に書き起こし)
   { id: 'hojyozu2-tatemachi', pdf: 'hojyozu2', rows: [0, 1, 2, 3], burn: 'moth', areas: [['立町']] },
