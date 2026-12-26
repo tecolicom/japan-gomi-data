@@ -28,7 +28,7 @@ for (const pref of readdirSync(muniDir).filter((p) => statSync(join(muniDir, p))
     for (const y of readdirSync(dir).filter((e) => PERIOD_RE.test(e)).sort().slice(-1)) {
       for (const f of readdirSync(join(dir, y)).filter((f) => /^course-.*\.yaml$/.test(f))) {
         const doc = loadYaml(join(dir, y, f));
-        if (!doc.metadata.undetermined) courseCount++; // 曜日が決められない地区はコースに数えない
+        if (!doc.metadata.undetermined) courseCount++; // 「コース不明」はコースに数えない
         areaCount += (doc.metadata.areas || []).length;
         for (const r of doc.rules) {
           if (!freq[r.category]) freq[r.category] = new Set();

@@ -198,7 +198,7 @@ groups.forEach(({ rules, units }, i) => {
     city: 'higashikawa-town',
     course: String(i + 1),
     courseNameJa: courseName(rules),
-    // 表から決められない区分。町のページでは、こういうコースを「曜日が決められない地区」にまとめる
+    // 表から決められない区分。町のページでは、こういうコースを「コース不明」にまとめる
     undetermined: ['burnable', 'non_burnable'].filter((c) => !rules.some((r) => r.category === c)),
     areas,
     period: PERIOD,

@@ -38,7 +38,7 @@ for (const pref of readdirSync(muniDir).filter((p) => isDir(join(muniDir, p)))) 
     if (!existsSync(coursesPath)) continue; // 調査のみ (未収録)
     const meta = yamlParse(readFileSync(join(muniDir, pref, handle, 'meta.yaml'), 'utf8'));
     const { courses: listed, undetermined = [] } = JSON.parse(readFileSync(coursesPath, 'utf8'));
-    // 曜日が決められない地区も、町名で引けるようにする (分かっている区分の日は、その slug の .json にある)
+    // 「コース不明」の地区も、町名で引けるようにする (分かっている区分の日は、その slug の .json にある)
     const courses = [...listed, ...undetermined].sort((a, b) => a.course.localeCompare(b.course, 'ja', { numeric: true }));
     const { yomi, wards } = cityInfo(meta.code, meta.name_ja);
     const places = buildPlaces(courses, wards);

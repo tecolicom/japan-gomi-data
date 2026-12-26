@@ -22,7 +22,7 @@ const vocab = loadYaml(join(ROOT, 'schema/categories.yaml')).categories;
 
 const labelOf = (cat, taxOv) => taxOv?.[cat]?.label ?? vocab[cat]?.label ?? cat;
 
-// 資料から収集日を決められない区分のあるコース (metadata.undetermined) を、町のページで「曜日が決められない地区」に
+// 資料から収集日を決められない区分のあるコース (metadata.undetermined) を、町のページで「コース不明」に
 // まとめるための中身。known: 分かっている区分の曜日と、休みになる日。missing: 決められない区分。unknown: 収集があるか分からない日
 function undeterminedInfo(m, rules, overrides, unknown, { taxOv, taxGroups }) {
   const daysOf = (ov, c) => [...expandRange(m.period, rules, ov, unknown)].filter(([, cats]) => cats.includes(c)).map(([d]) => d);
