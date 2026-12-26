@@ -24,7 +24,7 @@ surveyed_at: "2026-12-15"
 曜日と「月の n 回目」の規則表で、日付は無い。テキスト層があるので読み取りは易しいが、
 3 つの表で地区の切り方が違い、表どうしで食い違う所・どの表にも無い所がある。
 
-- **収録:** 2026-12-15 に収録 (24 コース・87 area)。運用ルールと検証の記録は [meta.yaml](meta.yaml)
+- **収録:** 2026-12-15 に収録 (18 コースと、曜日の一部が決められない 18 地区。全部で 87 area)。運用ルールと検証の記録は [meta.yaml](meta.yaml)
 - **生成器:** [tools/pdf-extractor/higashikawa-town](../../../tools/pdf-extractor/higashikawa-town/README.md)
 - **資料:** [research/](research/README.md)
 

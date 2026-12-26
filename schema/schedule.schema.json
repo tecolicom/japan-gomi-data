@@ -30,6 +30,15 @@
         "course_name_ja": {
           "type": "string"
         },
+        "undetermined": {
+          "description": "自治体の資料から収集日を決められない区分 (rules に無いもの)。書いたコースは、町のページのコース一覧・コース数・index.csv に入れず、町のページの「コース不明」に、分かっている曜日と一緒にまとめる。購読カレンダーとカレンダーのページは、分かっている区分だけで作り続ける (使っている人の URL を変えないため)",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
         "areas": {
           "type": "array",
           "items": {

@@ -8,6 +8,8 @@ metadata:
   city: higashikawa-town
   course: "24"
   course_name_ja: 燃やせる不明 / 燃やせない第2火 / 資源1・3回目土
+  undetermined:
+    - burnable
   areas:
     - name: 北町4丁目（13番）
       yomi: きたまち

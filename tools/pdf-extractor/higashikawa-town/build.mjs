@@ -198,6 +198,8 @@ groups.forEach(({ rules, units }, i) => {
     city: 'higashikawa-town',
     course: String(i + 1),
     courseNameJa: courseName(rules),
+    // 表から決められない区分。町のページでは、こういうコースを「コース不明」にまとめる
+    undetermined: ['burnable', 'non_burnable'].filter((c) => !rules.some((r) => r.category === c)),
     areas,
     period: PERIOD,
     source: { edition_ja: EDITION_JA, source_url: SCHEDULE_PDF, extracted_at: EXTRACTED_AT, extracted_by: MODEL, verified_by: VERIFIED_BY },

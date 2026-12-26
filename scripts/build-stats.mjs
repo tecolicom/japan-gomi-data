@@ -27,8 +27,8 @@ for (const pref of readdirSync(muniDir).filter((p) => statSync(join(muniDir, p))
     // 次の版を並べて収録している間は最新の版だけを数える (足すとコース数と町の数が 2 倍になる)
     for (const y of readdirSync(dir).filter((e) => PERIOD_RE.test(e)).sort().slice(-1)) {
       for (const f of readdirSync(join(dir, y)).filter((f) => /^course-.*\.yaml$/.test(f))) {
-        courseCount++;
         const doc = loadYaml(join(dir, y, f));
+        if (!doc.metadata.undetermined) courseCount++; // 「コース不明」はコースに数えない
         areaCount += (doc.metadata.areas || []).length;
         for (const r of doc.rules) {
           if (!freq[r.category]) freq[r.category] = new Set();
