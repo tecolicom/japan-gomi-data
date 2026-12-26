@@ -24,7 +24,8 @@
   <div class="acts" id="acts" hidden>
     <a id="webcal" href="#">カレンダーに追加</a>
     <button class="ghost" id="copy">購読 URL をコピー</button>
-    <button class="ghost" id="pdf">印刷用PDF</button>
+    <button class="ghost" data-pdf="weeks">印刷用PDF（連続）</button>
+    <button class="ghost" data-pdf="rows">印刷用PDF（横一列）</button>
     <a id="source" class="ghost" href="#" target="_blank" rel="noopener" hidden>自治体の資料</a>
     <a id="yaml" class="ghost" href="#" target="_blank" rel="noopener" hidden>収録データ (YAML)</a>
   </div>
@@ -55,5 +56,5 @@
 </footer>
 </main>
 <script src="assets/calendar.js" onerror="document.body.append(Object.assign(document.createElement('script'),{src:'assets/calendar.js'}))"></script>
-<script>setTimeout(()=>{const v=location.hash.slice(1).split(',');if(v[0])document.querySelector('[data-view="'+v[0]+'"]').click();setTimeout(()=>{if(v[1]==='s')document.getElementById('grid').scrollLeft=9999;if(v[2])scrollTo(0,+v[2]);document.getElementById('pdf').focus({preventScroll:true})},400)},900)</script></body>
+<script>setTimeout(()=>{const v=location.hash.slice(1).split(',');if(v[0])document.querySelector('[data-view="'+v[0]+'"]').click();setTimeout(()=>{if(v[1]==='s')document.getElementById('grid').scrollLeft=9999;if(v[2])scrollTo(0,+v[2]);document.querySelector('[data-pdf="'+(v[3]||'weeks')+'"]').focus({preventScroll:true})},400)},900)</script></body>
 </html>
