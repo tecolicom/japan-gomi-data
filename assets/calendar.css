@@ -138,5 +138,12 @@ details.areas summary { cursor: pointer; }
 .anote summary { width: fit-content; cursor: pointer; }
 .anote p { margin: 2px 0; }
 details.areas:not([open]) + .anotes .more { display: none; }
+/* 曜日が決められない地区。1 つの枠に、分かっている曜日の同じ地区ごとに並べる */
+.undet { border-top: 1px solid var(--line); padding: 8px 0; font-size: 13.5px; }
+.undet:last-child { padding-bottom: 0; }
+.undet p { margin: 0; }
+.undet .name { color: var(--ink); }
+.undet details { font-size: 12px; color: var(--sub); }
+.undet summary { width: fit-content; cursor: pointer; }
 /* 利用者向けの備考 (meta.yaml の notices) */
 .notice { margin: 8px 0 0; padding: 7px 11px; border-left: 3px solid var(--sub); font-size: 13.5px; }

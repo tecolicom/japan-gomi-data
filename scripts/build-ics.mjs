@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { parse as yamlParse } from 'yaml';
 import { expandRange, PERIOD_RE, parsePeriod, iso, pad2 as pad } from '../tools/_lib/schedule.mjs';
 import { courseNo } from './course-no.mjs';
+import { patternText } from '../assets/year-columns.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const loadYaml = (p) => yamlParse(readFileSync(p, 'utf8'), {
@@ -20,6 +21,26 @@ const esc = (s) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '
 const vocab = loadYaml(join(ROOT, 'schema/categories.yaml')).categories;
 
 const labelOf = (cat, taxOv) => taxOv?.[cat]?.label ?? vocab[cat]?.label ?? cat;
+
+// 資料から収集日を決められない区分のあるコース (metadata.undetermined) を、町のページで「曜日が決められない地区」に
+// まとめるための中身。known: 分かっている区分の曜日と、休みになる日。missing: 決められない区分。unknown: 収集があるか分からない日
+function undeterminedInfo(m, rules, overrides, unknown, { taxOv, taxGroups }) {
+  const daysOf = (ov, c) => [...expandRange(m.period, rules, ov, unknown)].filter(([, cats]) => cats.includes(c)).map(([d]) => d);
+  const cats = [...new Set(rules.map((r) => r.category))];
+  const plain = Object.fromEntries(cats.map((c) => [c, daysOf([], c)]));
+  const known = [];
+  for (const c of cats) {
+    const days = plain[c], when = patternText(days, m.period, unknown.map((u) => ({ from: iso(u.from), to: iso(u.to) }))).when;
+    if (!when) throw new Error(`${m.city}/${m.course}: ${c} の曜日を文にできない`);
+    // 同じ日に集める区分の括り名があり、全部の品目がそろっていれば、1 つにまとめる
+    const g = taxGroups.find((x) => x.members.includes(c) && x.members.every((k) => plain[k]?.join() === days.join()));
+    const label = g ? g.label.replace(/[（(].*$/, '') : labelOf(c, taxOv);
+    if (known.some((k) => k.label === label)) continue;
+    const actual = new Set(daysOf(overrides, c));
+    known.push({ label, when, closed: days.filter((d) => !actual.has(d)) });
+  }
+  return { known, missing: m.undetermined.map((c) => labelOf(c, taxOv)), unknown: unknown.map((u) => [iso(u.from), iso(u.to)]) };
+}
 
 // (handle, slug) ごとに全年度の VEVENT を集約
 const muniDir = join(ROOT, 'municipalities');
@@ -112,6 +133,7 @@ for (const { handle, dir, pref } of handles) {
         areas: (m.areas || []).map((a) => a.name),
         // 自治体ページの町名検索用 (読みでも引けるようにする)。4 つ目は注記の理由で、あるときだけ入れる
         areaDetail: (m.areas || []).map((a) => [a.name, a.yomi ?? '', a.note ?? '', ...(a.note_detail ? [a.note_detail] : [])]),
+        undetermined: m.undetermined ? undeterminedInfo(m, rules, overrides, unknown, { taxOv, taxGroups }) : null,
         // 照合用の一次ソース URL (コース別 PDF を優先。無ければ自治体の掲載ページ)
         sourceUrl: m.source?.pdf_url || m.source?.source_url || meta.source?.schedule_url || '',
       });
@@ -143,7 +165,7 @@ for (const { handle, dir, pref } of handles) {
       bySlug.set(slug, rec);
     }
   }
-  const cityCourses = [];
+  const cityCourses = [], cityUndetermined = [];
   const names = [...bySlug.values()].map((r) => r.courseNameJa);
   for (const [slug, rec] of bySlug) {
     if (slug === 'courses') throw new Error(`${handle}: course "courses" は ics/<handle>/courses.json と衝突する`);
@@ -217,6 +239,12 @@ for (const { handle, dir, pref } of handles) {
       .replaceAll('{{TITLE}}', () => htmlEsc(calTitle))
       .replaceAll('{{HEADING}}', () => heading)
       .replaceAll('{{DESC}}', () => htmlEsc(calDesc)));
+    // 収集日を決められない区分のあるコースは、コースの一覧に入れない。上の .ics とページは、使っている人のために作り続ける
+    if (rec.undetermined) {
+      cityUndetermined.push({ course: rec.course, slug, no, name: rec.courseNameJa, areas: rec.areaDetail, ...rec.undetermined });
+      count++;
+      continue;
+    }
     indexRows.push({
       code: meta.code, pref, handle, name_ja: meta.name_ja,
       course: rec.course, course_name_ja: rec.courseNameJa,
@@ -227,11 +255,12 @@ for (const { handle, dir, pref } of handles) {
     count++;
   }
   if (!cityCourses.length) continue;
-  cityCourses.sort((a, b) => a.course.localeCompare(b.course, 'ja', { numeric: true }));
+  for (const cs of [cityCourses, cityUndetermined]) cs.sort((a, b) => a.course.localeCompare(b.course, 'ja', { numeric: true }));
   writeFileSync(join(OUT, handle, 'courses.json'), JSON.stringify({
     city: meta.name_ja, pref, handle, code: meta.code,
     official_url: meta.source?.index_url || '',
     courses: cityCourses,
+    ...(cityUndetermined.length ? { undetermined: cityUndetermined } : {}),
   }) + '\n');
   // 町名で探す欄は、コース名と別に町名が収録されているときだけ出す
   // (鶴ヶ島のように areas がコース名と同じ「A地区」だけの自治体では探しようがない)

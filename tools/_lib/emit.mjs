@@ -22,10 +22,11 @@ export function foldCourses(rows, toRules, toArea) {
 // period は "YYYY-MM--YYYY-MM" (収録期間 = 出力ディレクトリ名と一致させる)。
 // editionJa は自治体自身の刊行物名 (例「令和7年度版」)。期間とは一致しないことがあるので
 // 期間の説明には使わない (例: 東村山は 2025-10--2026-09 を「令和7年度版」と呼ぶ)。
-export function courseDoc({ city, course, courseNameJa, areas, period, source, rules, overrides, unknownPeriods }) {
+export function courseDoc({ city, course, courseNameJa, undetermined, areas, period, source, rules, overrides, unknownPeriods }) {
   if (!parsePeriod(period)) throw new Error(`courseDoc: 不正な period "${period}" (${city}/${course})`);
   const metadata = { city, course: String(course) };
   if (courseNameJa) metadata.course_name_ja = courseNameJa;
+  if (undetermined?.length) metadata.undetermined = undetermined; // 資料から収集日を決められない区分
   Object.assign(metadata, { areas, period, source });
   const doc = { metadata, rules };
   if (overrides?.length) doc.overrides = overrides;

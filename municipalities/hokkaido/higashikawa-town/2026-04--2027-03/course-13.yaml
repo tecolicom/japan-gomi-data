@@ -8,6 +8,8 @@ metadata:
   city: higashikawa-town
   course: "13"
   course_name_ja: 燃やせる水 / 燃やせない不明 / 資源1・3回目土
+  undetermined:
+    - non_burnable
   areas:
     - name: 東町4丁目（9〜15番）
       yomi: ひがしまち

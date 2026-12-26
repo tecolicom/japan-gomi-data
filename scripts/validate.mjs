@@ -215,6 +215,10 @@ for (const { handle, dir } of handles) {
       for (const r of doc.rules ?? []) {
         if (!taxCats.has(r.category)) fail(rel, `rule category "${r.category}" が taxonomy に無い`);
       }
+      for (const c of doc.metadata.undetermined ?? []) {
+        if (!taxCats.has(c)) fail(rel, `undetermined の "${c}" が taxonomy に無い`);
+        if ((doc.rules ?? []).some((r) => r.category === c)) fail(rel, `undetermined の "${c}" に rule がある`);
+      }
       for (const o of doc.overrides ?? []) {
         if (o.category != null && !taxCats.has(o.category)) fail(rel, `override category "${o.category}" が taxonomy に無い`);
       }
