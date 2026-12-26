@@ -82,7 +82,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   // 収集の有無が確定できない区間。黙って空白にすると「収集なし」に見えるため明示する。
   const unknown = d.unknown || [];
   document.getElementById('unknotes').innerHTML = unknown.map((u) =>
-    `<p class="unknote">⚠️ <b>${esc(jaDate(u.from))}〜${esc(jaDate(u.to))} は収集日が確定していません。</b>` +
+    `<p class="unknote">⚠️ <b>${esc([...new Set([u.from, u.to])].map(jaDate).join('〜'))} は収集日が確定していません。</b>` +
     `自治体の告知をご確認ください。<br><span class="why">${esc(u.reason)}</span></p>`).join('');
   const isUnknown = (iso) => unknown.some((u) => u.from <= iso && iso <= u.to);
 
