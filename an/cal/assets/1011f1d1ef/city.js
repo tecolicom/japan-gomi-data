@@ -61,18 +61,51 @@ function areasHtml(areas, rest) {
     + (notes.length ? `<div class="anotes">${notes.map(noteHtml).join('')}</div>` : '');
 }
 
+// 曜日が決められない地区 (courses.json の undetermined)。コースの後に 1 つにまとめ、分かっている曜日だけを書く。
+// hits: 絞り込みで残った地区 (コースの slug → 地区)。null なら絞り込んでいない
+function undeterminedHtml(city, list, hits) {
+  const rows = list.filter((c) => !hits || hits.has(c.slug));
+  if (!rows.length) return '';
+  // 過ぎた日は書かない
+  const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const md = (iso) => iso.slice(5).split('-').map(Number).join('/');
+  const text = (k) => {
+    const closed = k.closed.filter((x) => x >= today);
+    return `${esc(k.label)}は${esc(k.when.replace('毎週 ', '毎週'))}${closed.length ? `（${closed.map(md).join('、')}は休み）` : ''}`;
+  };
+  // どの地区でも同じものは、上に 1 回だけ書く
+  const common = list[0].known.map(text).filter((t) => list.every((c) => c.known.map(text).includes(t)));
+  const row = (c) => {
+    const areas = hits ? hits.get(c.slug) : c.areas;
+    const known = c.known.map(text).filter((t) => !common.includes(t));
+    const why = new Map();
+    for (const a of areas) if (a.detail || a.note) why.set(a.detail || a.note, [...(why.get(a.detail || a.note) || []), a]);
+    const names = (as) => mergeRuns(as, () => true).map((x) => esc(x.name)).join('、');
+    const lines = [...why].map(([t, as]) => `<p>${why.size > 1 ? `${names(as)}: ` : ''}${esc(t)}</p>`);
+    const unsure = c.unknown.filter(([, t]) => t >= today);
+    if (unsure.length) lines.push(`<p>${unsure.map(([f, t]) => (f === t ? md(f) : `${md(f)}〜${md(t)}`)).join('、')}は、収集があるか分からない。</p>`);
+    return `<div class="undet"><p class="areas"><span class="${hits ? 'hit' : 'name'}">${names(areas)}</span></p>
+      <p>${[...known, `<b>${c.missing.map(esc).join('と')}は${esc(city)}に確認</b>`].join('。')}</p>${
+      lines.length ? `<details><summary>理由</summary>${lines.join('')}</details>` : ''}</div>`;
+  };
+  return `<div class="course"><h3>曜日が決められない地区</h3>
+    <p class="areas">${esc(city)}の資料からは、収集日の一部を決められない地区です。${common.length ? `${common.join('。')}です。` : ''}</p>
+    ${rows.map(row).join('')}</div>`;
+}
+
 // 収集日などのデータも 10 分ほどブラウザに残るので、読む前に毎回サーバーへ新しいものが無いか確かめる (変わっていなければ中身は送られない)
 fetch(`ics/${handle}/courses.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
   if (d.official_url) {
     $('official').innerHTML = `${esc(d.city)}の公式案内: <a href="${esc(d.official_url)}" target="_blank" rel="noopener">${esc(d.official_url)}</a>`;
     $('official').hidden = false;
   }
-  const courses = d.courses.map((c) => ({
+  const withAreas = (c) => ({
     ...c,
     label: `${c.no ? `<small>${esc(c.no)}</small> ` : ''}${esc(c.name || `コース ${c.course}`)}`,
     key: norm(`${c.course} ${c.name}`),
     areas: c.areas.map(([name, yomi, note, detail]) => ({ name, note, detail, key: norm(name), ykey: norm(yomi) })),
-  }));
+  });
+  const courses = d.courses.map(withAreas), undetermined = (d.undetermined || []).map(withAreas);
   // 入力例はこの自治体の町名から取る (読みのある最初の町)
   const ex = courses.flatMap((c) => c.areas).find((a) => a.ykey && a.name.length <= 6) || courses[0]?.areas[0];
   if (ex) $('q').placeholder = `例: ${ex.name}${ex.ykey && ex.ykey !== norm(ex.name) ? `、${ex.ykey}` : ''}`;
@@ -90,16 +123,18 @@ fetch(`ics/${handle}/courses.json`, { cache: 'no-cache' }).then((r) => { if (!r.
     const q = norm($('q').value);
     let html;
     if (!q) {
-      html = courses.map((c) => card(c)).join('');
+      html = courses.map((c) => card(c)).join('') + undeterminedHtml(d.city, undetermined, null);
     } else {
       const found = [];
+      const hitsOf = (c) => c.areas.filter((a) => a.key.includes(q) || (a.ykey && a.ykey.includes(q)));
+      const rest = new Map(undetermined.map((c) => [c.slug, hitsOf(c)]).filter(([, hits]) => hits.length));
       for (const c of courses) {
-        const hits = c.areas.filter((a) => a.key.includes(q) || (a.ykey && a.ykey.includes(q)));
+        const hits = hitsOf(c);
         if (hits.length || c.key.includes(q)) found.push([c, hits.length ? hits : null]);
       }
-      html = `<p class="count">${found.length ? `${found.length} コース` : '見つかりませんでした。町名の一部だけや、読み (ひらがな) でお試しください。'}</p>`
-        + (found.length > 1 ? '<p class="hint">同じ町が複数のコースに出るときは、町内の場所や集積所でコースが分かれています。分からなければ町内会や自治体にご確認ください。</p>' : '')
-        + found.map(([c, hits]) => card(c, hits)).join('');
+      html = `<p class="count">${found.length ? `${found.length} コース${rest.size ? 'と、曜日が決められない地区' : ''}` : rest.size ? '曜日が決められない地区に入っています。' : '見つかりませんでした。町名の一部だけや、読み (ひらがな) でお試しください。'}</p>`
+        + (found.length + rest.size > 1 ? '<p class="hint">同じ町が複数のコースに出るときは、町内の場所や集積所でコースが分かれています。分からなければ町内会や自治体にご確認ください。</p>' : '')
+        + found.map(([c, hits]) => card(c, hits)).join('') + undeterminedHtml(d.city, undetermined, rest);
     }
     $('list').innerHTML = html;
   }
