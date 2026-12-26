@@ -47,19 +47,15 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
       const { makePdf } = await import('./print-pdf.mjs');
       const { href, name } = await makePdf(d, document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`);
       const opened = tab && !tab.closed;
-      // PDF の表示画面から保存すると名前が付かないことがあるので、名前付きで保存するリンクも出す。
-      // タブを開けなかったときは、このタブで開くリンクも出す (別タブを開けないアプリ内ブラウザでも動くように)
-      const link = (id, text, on, props) => {
-        const a = document.getElementById(id) || this.parentNode.insertBefore(Object.assign(document.createElement('a'), { id, className: 'ghost', textContent: text }), document.getElementById('source'));
-        Object.assign(a, { href, hidden: !on }, props);
-        return a;
-      };
-      link('pdfopen', 'PDFを開く', viewer && !opened);
-      const save = link('pdfsave', 'PDFを保存', true, { download: name });
+      // ふだんはボタン 1 つだけにする。タブを開けなかったときだけ、このタブで開くリンクを出す
+      // (別タブを開けないアプリ内ブラウザでも動くように)
+      document.getElementById('pdfopen')?.remove();
       if (opened) {
-        say('PDFができました。表示されないときは、元のページの「PDFを保存」を押してください。');
+        say('PDFができました。ここに表示されないときは、端末のダウンロードに保存されていることがあります。');
         tab.location.replace(href);
-      } else if (!viewer) save.click();
+      } else if (viewer) {
+        this.insertAdjacentElement('afterend', Object.assign(document.createElement('a'), { id: 'pdfopen', className: 'ghost', textContent: 'PDFを開く', href }));
+      } else Object.assign(document.createElement('a'), { href, download: name }).click();
       this.textContent = idle;
     } catch (e) {
       console.error(e);
