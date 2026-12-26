@@ -307,7 +307,7 @@ function drawSheet(doc, font, d, env, flat) {
   // ---- 欄外
   let fy = H - M - foot + 10;
   if (d.unknown?.length) {
-    text('? の日は収集の有無が確定していません: ' + d.unknown.map((u) => [u.from, u.to].map((s) => s.slice(5).split('-').map(Number).join('/')).join('〜')).join('、'), M, fy, 7, { maxW: W - 2 * M });
+    text('? の日は収集の有無が確定していません: ' + d.unknown.map((u) => [...new Set([u.from, u.to])].map((s) => s.slice(5).split('-').map(Number).join('/')).join('〜')).join('、'), M, fy, 7, { maxW: W - 2 * M });
     fy += 10;
   }
   if (d.source_url) text(`出典: ${d.city}の公表資料 ${d.source_url}`, M, fy, 7, { c: SUB, maxW: W - 2 * M });
