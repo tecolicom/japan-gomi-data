@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><pre id=o>…</pre><script>
+(async()=>{const o=[];const u=new URL('new/ics/tonami/courses.json',location).href;
+for(const m of ['default','no-cache','no-cache']){performance.clearResourceTimings();const r=await fetch(u,{cache:m});const t=await r.text();await new Promise(f=>setTimeout(f,300));
+const e=performance.getEntriesByName(u).pop()||{};o.push([m,r.status,'番号あり='+t.includes('"no"'),'本文='+e.decodedBodySize,'受信='+e.transferSize,'送信元の状態='+e.responseStatus,r.headers.get('cache-control'),r.headers.get('etag'),'age='+r.headers.get('age'),r.headers.get('cf-cache-status')].join(' | '));}
+document.getElementById('o').textContent=o.join('\n')+'\nおわり';})()</script>
