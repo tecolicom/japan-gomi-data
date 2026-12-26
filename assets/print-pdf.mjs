@@ -114,13 +114,13 @@ export async function buildPdf(d, env) {
     }
     return best;
   }
-  function chip(g, x, y, w, h, lay = layLabel(g, w, h, 9.5)) {
+  function chip(g, x, y, w, h, lay = layLabel(g, w, h, 9.5), bold = 1) {
     const { st, lines, z } = lay, { fill, w: lw, dash, inner } = st;
     const dark = mix(g.color, '#000000', 0.38);
     rect(x + lw / 2, y + lw / 2, w - lw, h - lw, { fill: mix(g.color, '#ffffff', FILL[fill]), stroke: dark, lw, dash });
     if (inner) rect(x + 1.7, y + 1.7, w - 3.4, h - 3.4, { stroke: dark, lw: 0.5 });
     lines.forEach((s, i) => {
-      const r = text(s, x + w / 2, y + h / 2 + z * 0.37 + (i - (lines.length - 1) / 2) * (z + 0.8), z, { c: INK, bold: 1, align: 'center', maxW: roomOf(st, w) });
+      const r = text(s, x + w / 2, y + h / 2 + z * 0.37 + (i - (lines.length - 1) / 2) * (z + 0.8), z, { c: INK, bold, align: 'center', maxW: roomOf(st, w) });
       if (r.size < minSize.v) Object.assign(minSize, { v: r.size, s, h });
     });
   }
@@ -271,7 +271,7 @@ export async function buildPdf(d, env) {
       if (c.mi > base && c.d <= 7) text(WEEKDAYS[c.dow], X + cw / 2, Y - 1.9, 6, { align: 'center', c: ink === INK ? SUB : ink });
       const gs = groupsOf(c.iso), plan = planDay(gs, cw, ch), beside = plan.some((o) => o.y < 8);
       text(c.d === 1 ? `${c.m}/1` : String(c.d), X + 2.2, Y + 8.4, 7.8, { c: ink, bold: c.d === 1 ? 1.6 : 0, maxW: beside ? 8.4 : cw - 3.5 });
-      for (const o of plan) chip(o.g, X + o.x, Y + o.y, o.w, o.h, o.lay);
+      for (const o of plan) chip(o.g, X + o.x, Y + o.y, o.w, o.h, o.lay, 0); // マスの中は狭いので、太字だと字がつぶれる
       geometry.push({ iso: c.iso, col: ci, row: r, x: X, y: Y, w: cw, h: ch, cats: gs.flatMap((g) => g.cats),
         groups: gs.map((g) => g.short), chips: plan.map((o) => ({ x: X + o.x, y: Y + o.y, w: o.w, h: o.h, text: o.lay.lines.join(''), group: o.g.short, size: o.lay.size })) });
     }));
