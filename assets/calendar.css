@@ -41,8 +41,8 @@ h1 { font-size: 20px; margin: 0 0 2px; line-height: 1.4; }
 #grid.year .dnum { font-size: 11px; margin-bottom: 2px; }
 #grid.year .chip { font-size: 10px; line-height: 1.4; border-radius: 3px; }
 /* 週をつなげた 1 年分。月が変わるたびに (--k)、月名ごと右下へずらし、空いた帯に曜日を置く */
-body.wide main { max-width: 1280px; }
-#grid.cont { display: flex; align-items: flex-start; gap: 10px; --step: 15px; --row: 50px; padding-right: calc(var(--n) * var(--step)); }
+body.wide main { max-width: 1440px; }
+#grid.cont { display: flex; align-items: flex-start; gap: 10px; --step: 15px; --row: 56px; padding-right: calc(var(--n) * var(--step)); }
 #grid.cont section { flex: 1; min-width: 0; display: flex; gap: 6px; padding-top: var(--step);
   height: calc(var(--rows) * var(--row) + (var(--n) + 1) * var(--step)); }
 .mnames { flex: 0 0 34px; display: flex; flex-direction: column; justify-content: space-around; }
@@ -60,6 +60,7 @@ body.wide main { max-width: 1280px; }
 .weeks .wd.sun { color: var(--sun); } .weeks .wd.sat { color: var(--sat); }
 .weeks .dnum { font-size: 11.5px; margin-bottom: 2px; }
 .weeks .chip { font-size: 10px; line-height: 1.45; border-radius: 3px; padding: 0 1px; margin-bottom: 1px; }
+.weeks .dnum + .chip:last-child { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; line-height: 1.25; padding: 2px 1px; font-feature-settings: 'palt'; }
 .weeks .unk { background: repeating-linear-gradient(135deg, var(--bg), var(--bg) 4px, #d6a30029 4px, #d6a30029 8px); }
 .weeks .unk .dnum::after { content: '⚠'; margin-left: 2px; font-size: 10px; color: #b98a00; }
 .closed { display: block; width: 22px; margin: 0 auto; border: 1px solid var(--sun); border-radius: 50%; color: var(--sun);
