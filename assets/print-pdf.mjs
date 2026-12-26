@@ -261,7 +261,7 @@ function drawSheet(doc, font, d, env, flat) {
     const n = col.months.length, bodyH = (n === maxMonths ? maxRows : col.rows.length) * ch + step * (n - 1);
     col.months.forEach(({ y: yy, m }, k) => {
       const cy = gy + (k + 0.5) * bodyH / n + (flat ? 2 : 0), w = STRIP - 4, tx = x0 + step * k, mid = tx + w / 2;
-      const [z, up, dn] = flat ? [16, 9.5, 5.9] : [22, 15.5, 8]; // 横一列の形は 1 か月の高さが 1 行分しか無い
+      const [z, up, dn] = flat ? [16, 11.5, 5.9] : [22, 15.5, 8]; // 横一列の形は 1 か月の高さが 1 行分しか無い
       tags.push({ mi: base + k, x: tx, y: cy - up - 5.5, w, h: up + dn + 6.5 });
       text(String(m), mid, cy + dn, z, { bold: 1.2, align: 'center', maxW: w });
       if (base + k === 0 || m === 1) text(String(yy), mid, cy - up, 6.5, { align: 'center', maxW: w });
