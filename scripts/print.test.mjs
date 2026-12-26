@@ -99,22 +99,15 @@ test('buildPdf: 1 日に 5 種類が重なっても、札が読める大きさ�
   }
 });
 
-test('ページから読む部品が、全部同じ版 (?v=) で読まれる', async () => {
+test('ページから読む部品が、全部同じ版の置き場から読まれる', () => {
   // 1 つでも抜けると、公開の直後にブラウザに残った古い部品と混ざる
   for (const page of ['calendar-page.html', 'city-page.html']) {
-    const refs = readFileSync(new URL(page, import.meta.url), 'utf8').match(/(?:src|href)="assets\/[^"]*"/g);
-    assert.ok(refs.length >= 2 && refs.every((r) => r.endsWith('?v={{V}}"')), `${page}: ${refs}`);
+    const refs = [...readFileSync(new URL(page, import.meta.url), 'utf8').matchAll(/<(?:script|link rel="stylesheet")[^>]*(?:src|href)="([^"]*)"/g)].map((m) => m[1]);
+    assert.ok(refs.length >= 2 && refs.every((r) => r.startsWith('{{ASSETS}}/')), `${page}: ${refs}`);
   }
-  const own = readdirSync(new URL('../assets/', import.meta.url)).filter((f) => /\.m?js$/.test(f));
-  for (const f of own) {
-    const src = asset(f).toString().replace(/^\s*\/\/.*$/gm, '');
-    assert.doesNotMatch(src, /(?:\bfrom|\bimport)\s*\(?\s*['"`]\.{0,2}\//, `${f}: 版を付けずに部品を読んでいる`);
-    assert.doesNotMatch(src, /['"`](?:\.\/)?assets\//, `${f}: 版を付けずに assets/ を指している`);
+  // 部品どうしは相対パスだけで読む。サイトの根からの assets/ を使ってよいのは、置き場が消えていたときの 1 か所だけ
+  for (const f of readdirSync(new URL('../assets/', import.meta.url)).filter((x) => /\.(m?js|css)$/.test(x))) {
+    const fixed = asset(f).toString().replace(/^\s*\/\/.*$/gm, '').match(/['"`(]\/?assets\/[^'"`)]*/g) ?? [];
+    assert.deepEqual(fixed, f === 'calendar.js' ? ['`assets/${name}'] : [], f);
   }
-  // 版を付けて読んだ部品が、その先の部品にも同じ版を渡す
-  const seen = [], { registerHooks } = await import('node:module');
-  if (!registerHooks) return; // Node 22.15 より前には無い
-  const hooks = registerHooks({ resolve: (s, c, next) => { const r = next(s, c); if (r.url.includes('/assets/')) seen.push(r.url.split('/').pop()); return r; } });
-  try { await import('../assets/print-pdf.mjs?v=test'); } finally { hooks.deregister(); }
-  assert.deepEqual(seen, ['print-pdf.mjs?v=test', 'year-columns.mjs?v=test']);
 });

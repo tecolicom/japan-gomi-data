@@ -1,7 +1,7 @@
 // course YAML → 全日イベントの静的 .ics を生成する。
 // 展開ロジック (categoriesOn) は tools/_lib/schedule.mjs の正典実装を使う
 // (city.tecoli の src/lib/gomi-schedule.ts categoriesOn() と等価)。
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, statSync, existsSync, rmSync } from 'node:fs';
+import { cpSync, readFileSync, readdirSync, writeFileSync, mkdirSync, statSync, existsSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,13 +29,15 @@ if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
 // (全国 5 万コース規模でも 1 ページ約 2 KB に収める)。
 const CAL_OUT = join(ROOT, 'cal');
 if (existsSync(CAL_OUT)) rmSync(CAL_OUT, { recursive: true, force: true });
-// assets/ の版の印。GitHub Pages のファイルは 1 つずつ別々に 10 分ほどブラウザに残るので、そのままだと公開の直後に
-// 新しいページと古い部品が混ざる。中身から作った印をアドレスに付け、変わったときだけ全部がそろって読み直されるようにする。
-// ページから読む部品へは、受け取った側が自分のアドレスの ?v= を引き継ぐ (assets/calendar.js、print-pdf.mjs)
+// ページが読む部品の置き場 cal/assets/<版>/。GitHub Pages のファイルは 1 つずつ別々に 10 分ほどブラウザや配信側に残るので、
+// 同じアドレスのままだと、公開の直後に新しいページと古い部品が混ざる。assets/ の中身から作った版の印を置き場の名前にし、
+// 中身が変わったら全部がそろって新しいアドレスになるようにする。部品どうしは相対パスで読むので、必ず同じ置き場にそろう。
+// (?v= を付ける形は、配信側が ? から後ろを区別せず、古い中身を返すことがあるので使わない)
 const V = readdirSync(join(ROOT, 'assets'), { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
   .map((f) => join(f.parentPath ?? f.path, f.name)).sort()
   .reduce((h, p) => h.update(`${relative(ROOT, p)}\0`).update(readFileSync(p)), createHash('sha256')).digest('hex').slice(0, 10);
-const template = (name) => readFileSync(join(ROOT, 'scripts', name), 'utf8').replaceAll('{{V}}', V);
+cpSync(join(ROOT, 'assets'), join(CAL_OUT, 'assets', V), { recursive: true });
+const template = (name) => readFileSync(join(ROOT, 'scripts', name), 'utf8').replaceAll('{{ASSETS}}', `cal/assets/${V}`);
 const CAL_TEMPLATE = template('calendar-page.html');
 // cal/<handle>/index.html — 自治体のページ。町名からコースを探せる。描画は assets/city.js、
 // データは ics/<handle>/courses.json (コースと町名・読み)
