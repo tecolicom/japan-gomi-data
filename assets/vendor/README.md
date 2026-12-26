@@ -1,6 +1,6 @@
 # 印刷用 PDF を作るための外部の部品
 
-`assets/print-pdf.mjs` が、ページの「印刷用PDFを作る」が押されたときだけ読み込む。配布物をそのまま置いている
+`assets/print-pdf.mjs` が、ページの「印刷用PDF」が押されたときだけ読み込む。配布物をそのまま置いている
 (pdf-lib は末尾の sourceMappingURL の行だけ外した)。
 
 | ファイル | 元 | ライセンス |

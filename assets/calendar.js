@@ -20,7 +20,6 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   if (d.source_url) {
     const s = document.getElementById('source');
     s.href = d.source_url;
-    s.textContent = /\.pdf(\?|$)/i.test(d.source_url) ? '元PDFを見る' : '元データを見る';
     s.hidden = false;
   }
   if (d.yaml_path) {
@@ -33,7 +32,7 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   // ポップアップとして止められるので、押した瞬間に空のタブを開いておき、できたら PDF に差し替える。
   // PDF を画面に出せないブラウザ (navigator.pdfViewerEnabled が false) ではタブを開かず、そのまま保存する。
   document.getElementById('pdf').addEventListener('click', async function () {
-    const idle = '印刷用PDFを作る', viewer = navigator.pdfViewerEnabled !== false;
+    const idle = '印刷用PDF', viewer = navigator.pdfViewerEnabled !== false;
     const tab = viewer ? window.open('', '_blank') : null;
     const say = (s) => { try { tab.document.body.textContent = s; } catch { /* タブが無いか、もう閉じられた */ } };
     if (tab) {

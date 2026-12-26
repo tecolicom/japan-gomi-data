@@ -8,16 +8,20 @@ const M = 21;      // 紙の余白。家庭用プリンタの印字できない�
 const STRIP = 26;  // 月名を置く幅
 const HEAD = 11;   // 曜日の行の高さ
 
-// 組ごとの札の形。色が無くても見分けられるように、塗りの濃さ・枠・線の種類を変える (札には必ず名前も入れる)。
-// どれか 1 つだけが目立たないように、真っ黒な塗りは使わない。
-const STYLES = [
-  { fill: 'tint', w: 0.5 }, { fill: 'mid', w: 0.5 }, { fill: 'none', w: 1.2 }, { fill: 'tint', w: 0.9, dash: [3, 1.6] },
-  { fill: 'none', w: 0.9, dash: [1, 1.3] }, { fill: 'mid', w: 0.5, inner: true }, { fill: 'none', w: 0.6, inner: true },
-  { fill: 'tint', w: 0.6, inner: true }, { fill: 'none', w: 1.2, dash: [4, 1.2, 1, 1.2] },
-];
-const FILL = { tint: 0.82, mid: 0.56, none: 1 }; // 白へ寄せる割合
+// 札の塗り。組の色を白へ寄せた薄い色にし、枠線は付けない (見分けは色と、必ず入れる名前)。狭いので名前は太字にしない。
+// 先に決めた組と色が近いときは、寄せる割合を変えて濃さで差を付ける
+const FADE = [0.62, 0.8, 0.45], APART = 0.17;
+function setTints(groups) {
+  const used = [];
+  for (const g of groups) {
+    const gap = (c) => Math.min(9, ...used.map((u) => Math.hypot(...hex(c).map((v, i) => v - hex(u)[i]))));
+    const tints = FADE.map((t) => mix(g.color, '#ffffff', t));
+    g.tint = tints.find((c) => gap(c) >= APART) ?? tints.reduce((a, b) => (gap(b) > gap(a) ? b : a));
+    used.push(g.tint);
+  }
+}
 
-const READABLE = 5.2; // マスの札の名前をこれより小さくしない (pt)。届かない日だけ、置き方と名前を変える
+const READABLE = 5.6; // マスの札の名前をこれより小さくしない (pt)。届かない日だけ、置き方と名前を変える
 
 // 札の名前を 2 行に割ってよい位置。中黒の後ろと、語の種類 (かな・カナ・漢字) の変わり目。送りがなの前では割らない
 function breaksOf(s) {
@@ -77,29 +81,28 @@ export async function buildPdf(d, env) {
       setFontAndSize(fkey, size), setTextMatrix(sx, 0, 0, 1, left, H - y), showText(font.encodeText(s)), endText(), popGraphicsState());
     return { w, size };
   }
-  const rect = (x, y, w, h, { fill, stroke, lw = 0, dash } = {}) => page.drawRectangle({ x, y: H - y - h, width: w, height: h,
-    ...(fill ? { color: color(fill) } : {}), ...(stroke ? { borderColor: color(stroke), borderWidth: lw } : {}), ...(dash ? { borderDashArray: dash } : {}) });
+  const rect = (x, y, w, h, { fill, stroke, lw = 0 } = {}) => page.drawRectangle({ x, y: H - y - h, width: w, height: h,
+    ...(fill ? { color: color(fill) } : {}), ...(stroke ? { borderColor: color(stroke), borderWidth: lw } : {}) });
   const line = (x1, y1, x2, y2, lw, c = INK) => page.drawLine({ start: { x: x1, y: H - y1 }, end: { x: x2, y: H - y2 }, thickness: lw, color: color(c), lineCap: 2 });
 
-  const groups = dayGroups(d).map((g, i) => ({ ...g, st: STYLES[i % STYLES.length], ...patternText(g.days, d.period, d.unknown) }));
+  const groups = dayGroups(d).map((g) => ({ ...g, ...patternText(g.days, d.period, d.unknown) }));
   setMarks(groups);
+  setTints(groups);
   const minSize = { v: 99 };
   // 札に入れる名前の割り付け。{ lines, z: 行の字の大きさ, size: 横幅に合わせて縮めた後の大きさ } を返す
-  // 置き直した日の幅の狭い札は、二重線をやめて線も細くし、字に場所を回す
-  const styleOf = (g, w, labels) => (labels && w < 18 ? { ...g.st, w: Math.min(g.st.w, 0.7), inner: false } : g.st);
-  const roomOf = (st, w) => w - 2 * st.w - (st.inner ? 3.6 : 1.6);
+  const roomOf = (w) => w - 2.4;
   function layLabel(g, w, h, max, labels) {
-    const st = styleOf(g, w, labels), room = roomOf(st, w), one = Math.min(max, h < 9 ? h - 1.1 : h - 2.4), two = Math.min(max, (h - 2.6) / 2);
+    const room = roomOf(w), one = Math.min(max, h < 9 ? h - 1.1 : h - 2.4), two = Math.min(max, (h - 2.6) / 2);
     const fit = (s, z) => Math.min(z, z * room / (widthOf(s, z) * 0.68));
     if (!labels) { // ふつうの割り付け。1 行に入らず高さに余裕があれば 2 行に割る
       let label = g.short;
-      // 同じ日に札が重なって低いときは、2 つ目からの名前を「他」に縮める (札の形と先頭の名前で上の表と結び付く)
-      if (h < 13 && g.names.length > 1 && fit(label, one) < 6) label = `${g.names[0]}他`;
+      // 同じ日に札が重なって低いときは、2 つ目からの名前を「他」に縮める (札の色と先頭の名前で上の表と結び付く)
+      if (h < 13 && g.names.length > 1 && fit(label, one) < 6.4) label = `${g.names[0]}他`;
       const cut = /(ほか|ない)$/.test(label) ? label.length - 2
         : label.lastIndexOf('・', Math.ceil(label.length / 2) + 1) + 1 || (label.length > 5 ? Math.ceil(label.length / 2) : 0);
       const parts = [label.slice(0, cut), label.slice(cut)], both = Math.min(...parts.map((p) => fit(p, two)));
-      if (cut > 0 && cut < label.length && both > fit(label, one) + 0.4) return { st, lines: parts, z: two, size: both };
-      return { st, lines: [label], z: one, size: fit(label, one) };
+      if (cut > 0 && cut < label.length && both > fit(label, one) + 0.4) return { lines: parts, z: two, size: both };
+      return { lines: [label], z: one, size: fit(label, one) };
     }
     // 読める大きさに届かないときの割り付け。長い名前から順に試し、語の切れ目で 2 行に割る。届くものが無ければ最も大きいもの
     let best;
@@ -107,7 +110,6 @@ export async function buildPdf(d, env) {
       const options = [{ lines: [label], z: one, size: fit(label, one) },
         ...breaksOf(label).map((k) => [label.slice(0, k), label.slice(k)]).map((lines) => ({ lines, z: two, size: Math.min(...lines.map((p) => fit(p, two))) }))];
       const top = options.reduce((a, b) => (b.size > a.size + 0.2 ? b : a));
-      top.st = st;
       top.marked = label === g.mark && label !== g.short;
       if (!best || top.size > best.size) best = top;
       if (top.size >= READABLE) return top;
@@ -115,12 +117,10 @@ export async function buildPdf(d, env) {
     return best;
   }
   function chip(g, x, y, w, h, lay = layLabel(g, w, h, 9.5)) {
-    const { st, lines, z } = lay, { fill, w: lw, dash, inner } = st;
-    const dark = mix(g.color, '#000000', 0.38);
-    rect(x + lw / 2, y + lw / 2, w - lw, h - lw, { fill: mix(g.color, '#ffffff', FILL[fill]), stroke: dark, lw, dash });
-    if (inner) rect(x + 1.7, y + 1.7, w - 3.4, h - 3.4, { stroke: dark, lw: 0.5 });
+    const { lines, z } = lay;
+    rect(x, y, w, h, { fill: g.tint });
     lines.forEach((s, i) => {
-      const r = text(s, x + w / 2, y + h / 2 + z * 0.37 + (i - (lines.length - 1) / 2) * (z + 0.8), z, { c: INK, bold: 1, align: 'center', maxW: roomOf(st, w) });
+      const r = text(s, x + w / 2, y + h / 2 + z * 0.37 + (i - (lines.length - 1) / 2) * (z + 0.8), z, { align: 'center', maxW: roomOf(w) });
       if (r.size < minSize.v) Object.assign(minSize, { v: r.size, s, h });
     });
   }
@@ -215,7 +215,7 @@ export async function buildPdf(d, env) {
     chip(g, x, ly + 1.2, 58, lh - 2.4);
     if (marked.has(g)) chip(g, x + 60, ly + 1.2, 17, lh - 2.4, layLabel(g, 17, lh - 2.4, 9.5, [g.mark]));
     const when = g.when || '下の暦のとおり', ww = lcols === 1 ? 128 : 88;
-    text(when, x + 65 + mw, ly + 11, 9, { bold: 1, maxW: ww });
+    text(when, x + 65 + mw, ly + 11, 9, { maxW: ww });
     text(g.items.join('、'), x + 69 + mw + ww, ly + 11, 9, { maxW: lw - 69 - mw - ww });
     line(x, ly + lh, x + lw, ly + lh, 0.4, HAIR);
   });
