@@ -33,4 +33,9 @@ https://higashikawa-town.jp/portal/kurashi/panel/66 から) を探したが見�
 ## 切り出した画像
 
 `03-gomisyusyubi-2-kitamachi9.png` は、`03-gomisyusyubi-2.pdf` を 1.6 倍で描画し、燃やせないゴミの表の「月の1回目」〜「月の3回目」を切り出したもの (2026-12-25)。北町9丁目9番が、月の1回目の木曜日 (「北町９丁目９～１１番」) と月の3回目の金曜日 (「北町８・９丁目１～９番」) の両方に載っていることを示す。赤い枠だけを足した。
-出典: 東川町「ごみ収集日のご案内」 https://higashikawa-town.jp/storage/files/files/03-gomisyusyubi%282%29.pdf
+
+次の 2 枚は記事の説明のために、同じ PDF から必要な曜日の列だけを抜き出して並べたもの (2026-12-26)。間の列は省いてある。赤い枠だけを足した。
+- `03-gomisyusyubi-2-kitamachi9-moyasenai.png`: 燃やせないゴミの表の、木曜日と金曜日の列の「月の1回目」〜「月の3回目」。北町9丁目9番が両方の欄に載っていることを示す。
+- `03-gomisyusyubi-2-kitamachi9-moyaseru.png`: 燃やせるごみの表の、火曜日と金曜日の列。北町9丁目の 10 番だけがどちらにも載っていないことを示す。
+
+出典 (3 枚とも): 東川町「ごみ収集日のご案内」 https://higashikawa-town.jp/storage/files/files/03-gomisyusyubi%282%29.pdf
