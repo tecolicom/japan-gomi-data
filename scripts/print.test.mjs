@@ -52,13 +52,17 @@ test('patternText: 規則を読み取り、例外の有無を分ける', () => {
   assert.equal(patternText(['2026-04-01', '2026-06-13', '2026-09-22'], d.period).when, null);
 });
 
-test('buildPdf: A4 1 枚で、日と品目がデータと一致し、マスと月名が重ならない', async () => {
+async function loadEnv() {
   const env = {}; // fontkit は UMD なので、読み込み先を渡して取り出す
   new Function('self', 'module', 'exports', 'define', asset('vendor/fontkit.umd.min.js').toString()).call(env, env);
-  const pdfLib = await import('../assets/vendor/pdf-lib.esm.min.js');
+  return { pdfLib: await import('../assets/vendor/pdf-lib.esm.min.js'), fontkit: env.fontkit,
+    fontBytes: asset('fonts/BIZUDPGothic-Regular-subset.ttf'), pageUrl: 'https://example.jp/cal/', today: '2026-12-26' };
+}
+
+test('buildPdf: A4 1 枚で、日と品目がデータと一致し、マスと月名が重ならない', async () => {
+  const env = await loadEnv(), { pdfLib } = env;
   const d = sample();
-  const r = await buildPdf(d, { pdfLib, fontkit: env.fontkit, fontBytes: asset('fonts/BIZUDPGothic-Regular-subset.ttf'),
-    pageUrl: 'https://example.jp/cal/', today: '2026-12-26' });
+  const r = await buildPdf(d, env);
   const doc = await pdfLib.PDFDocument.load(r.bytes);
   assert.equal(doc.getPageCount(), 1);
   assert.deepEqual(doc.getPage(0).getSize(), { width: 841.89, height: 595.28 });
@@ -70,4 +74,27 @@ test('buildPdf: A4 1 枚で、日と品目がデータと一致し、マスと�
     assert.ok(!r.tags.some((t) => hit(a, t)), `${a.iso} と月名`);
     assert.ok(!r.geometry.slice(i + 1).some((b) => hit(a, b)), a.iso);
   });
+});
+
+test('buildPdf: 1 日に 5 種類が重なっても、札が読める大きさで重ならず、縮めた名前が別の組と紛れない', async () => {
+  const period = '2026-04--2027-03', days = {};
+  for (const iso of datesOf(period)) {
+    const dt = new Date(iso + 'T00:00:00'), nth = Math.ceil(dt.getDate() / 7);
+    if (dt.getDay() === 5) days[iso] = ['burn', 'pet', 'haz', ...[['plastic', 'paper', 'can'], ['plastic', 'paper', 'glass'],
+      ['paper', 'can', 'non'], ['plastic', 'glass', 'cloth'], ['plastic', 'can']][nth - 1]];
+  }
+  const names = { burn: '燃やす', pet: 'ペット', haz: '有害', plastic: '容プラ', paper: '古紙', can: '缶', glass: 'びん', non: '燃やさない', cloth: '古布' };
+  const labels = Object.fromEntries(Object.entries(names).map(([k, s]) => [k, { label: s, short: s, color: '#5B9BB0' }]));
+  const r = await buildPdf({ city: '見本市', course: '1', areas: [], period, days, labels }, await loadEnv());
+  assert.ok(r.minSize >= 5, `最小の字 ${r.minSize}`);
+  const owner = new Map();
+  for (const c of r.geometry) {
+    assert.equal(c.chips.length, c.groups.length, c.iso);
+    c.chips.forEach((k, i) => {
+      assert.ok(k.x >= c.x && k.y >= c.y && k.x + k.w <= c.x + c.w + 0.01 && k.y + k.h <= c.y + c.h + 0.01, `${c.iso} 札がマスの外`);
+      assert.ok(!c.chips.slice(i + 1).some((o) => k.x < o.x + o.w && o.x < k.x + k.w && k.y < o.y + o.h && o.y < k.y + k.h), `${c.iso} 札どうし`);
+      assert.equal(owner.get(k.text) ?? k.group, k.group, k.text);
+      owner.set(k.text, k.group);
+    });
+  }
 });
