@@ -187,7 +187,7 @@ console.log('[2] 行の検査: 日付はすべて「第n曜日」か注記どお
   for (const c of COURSES) for (const i of c.rows) used.add(`${c.pdf}:${i}`);
   for (const k of keys) got[k].rows.forEach((r, i) => { if (!r.span && !used.has(`${k}:${i}`)) throw new Error(`${k} 行 ${i} がどのコースにも入っていない`); });
   const missing = [];
-  // 表の行があるコースは、その行の「収集区域」の欄の文字に。燃えるごみだけのコースと inBox の名前は囲みの文字に
+  // 表の行があるコースは、その行の「収集区域」の欄の文字に。燃えるごみだけのコースは囲みの文字に
   for (const c of COURSES) {
     if (PDFS[c.pdf].outlined) continue;
     const t = c.rows.length
@@ -195,7 +195,7 @@ console.log('[2] 行の検査: 日付はすべて「第n曜日」か注記どお
       : squash(got[c.pdf].box);
     for (const [name] of c.areas) {
       const n = squash(NAME_IN_PDF[name] || name);
-      if (!(c.inBox?.includes(name) ? squash(got[c.pdf].box) : t).includes(n)) missing.push(`${c.pdf}:${name}`);
+      if (!t.includes(n)) missing.push(`${c.pdf}:${name}`);
     }
   }
   for (const [k, sides] of Object.entries(BURN_BOX)) {

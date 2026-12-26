@@ -1,10 +1,13 @@
 metadata:
   city: imizu
   course: shinminato-4-x
-  course_name_ja: 新湊地区 奈呉町自治会 (燃えるごみの曜日は不明)
+  course_name_ja: 新湊地区 放生津町（奈呉町自治会） (燃えるごみ 火・金)
   areas:
-    - name: 奈呉町自治会
-      note: 新湊地区のカレンダー。燃えるごみの曜日は、このカレンダーの「燃えるごみ」の囲みに名前が無く分からない。市 (環境課) に確かめてください
+    - name: 放生津町（奈呉町自治会）
+      yomi: ほうじょうづまち
+      machiaza_id: 162116-0125000
+      note: 資料では、燃えるごみは「放生津町」、燃えないごみ・資源は「奈呉町自治会」と名前が違います。奈呉町自治会は放生津町の中とみなしました。市 (環境課) に確かめてください
+      note_detail: 燃えるごみの欄にこの自治会の名前は無く、燃えないごみ・リサイクル物の表に「放生津町」は無い。放生津町は山王町・中町・奈呉町の 3 つの旧町からなる (ウィキペディア「放生津」) ので、放生津町の 火・金 を当てた
   period: 2026-04--2027-03
   source:
     edition_ja: 令和8年度 射水市ごみ収集カレンダー (地区別) 新湊地区
@@ -13,6 +16,11 @@ metadata:
     extracted_by: claude-opus-5-5
     verified_by: claude-opus-5-5 (PDF の表を座標で読み、月ごとの日付が「第n曜日」か赤字の注記どおりで、注記と桃色の塗りが 1 対 1 であることを build で確かめた。規則と overrides の再展開は全 365 日で一致。燃えるごみの曜日と行 → 地区の対応は画面で読んだもの。照合は meta.yaml)
 rules:
+  - category: burnable
+    pattern: weekly
+    days:
+      - TU
+      - FR
   - category: non_burnable
     pattern: monthly_nth
     days:
@@ -51,3 +59,7 @@ rules:
       - TH
     occurrences:
       - 1
+overrides:
+  - date: 2027-01-01
+    cancelled: true
+    note: 年末年始 (12月30日〜1月3日) は収集しません

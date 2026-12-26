@@ -67,8 +67,13 @@ export const OSHIMA_RESOURCE = {
 // missing = その地区が表か囲みのどちらかにしか無いときの注記 (area の note の後ろに足す)
 const NO_BURN = '燃えるごみの曜日は、このカレンダーの「燃えるごみ」の囲みに名前が無く分からない。市 (環境課) に確かめてください';
 const NO_TABLE = '燃えないごみ・資源・プラスチックの日は、このカレンダーの表に名前が無く分からない。市 (環境課) に確かめてください';
-const NINOMARU = '資料では、燃えるごみは「二の丸町」、燃えないごみ・資源は「二の丸自治会」と名前が違います。同じ所とみなしました。市 (環境課) に確かめてください';
-const NINOMARU_WHY = '放生津地区①のカレンダーの「燃えるごみ」の囲みには「二の丸町」、「燃えないごみ・リサイクル物」の表には「二の丸自治会」とだけある。どちらにも二の丸の付く名前は 1 つしかない。名前が違う理由は書かれていない';
+// 囲み (燃えるごみ) は町名、表 (燃えないごみ・資源) は自治会名で書かれていて、名前がそのままでは合わない所。
+// 同じ所とみなして 1 つのコースにする。名前は「町名（自治会名）」とし、どちらでも探せるようにする。判断と根拠は meta.yaml。
+// 囲みの町名は BURN_BOX、表の自治会名は NAME_IN_PDF で、PDF の文字にあることを build が確かめる。
+const matched = (cho, jichikai, judged, why) => [`${cho}（${jichikai}）`,
+  `資料では、燃えるごみは「${cho}」、燃えないごみ・資源は「${jichikai}」と名前が違います。${judged}とみなしました。市 (環境課) に確かめてください`, why];
+const HOJOZU_WHY = '燃えるごみの欄にこの自治会の名前は無く、燃えないごみ・リサイクル物の表に「放生津町」は無い。放生津町は山王町・中町・奈呉町の 3 つの旧町からなる (ウィキペディア「放生津」) ので、放生津町の 火・金 を当てた';
+const NINOMARU_WHY = '燃えるごみの欄にも燃えないごみ・リサイクル物の表にも、二の丸の付く名前は 1 つしかない。令和6年度のカレンダーでは、表のほうも「二の丸町」だった';
 export const COURSES = [
   // 新湊地区: 表は 2 行ずつ (第2・第4 の同じ曜日)。燃えるごみは囲み
   { id: 'shinminato-1-tufr', pdf: 'shinminato', rows: [0, 1], burn: 'tufr', areas: [['中央町', '放生津地区②のカレンダーにも中央町の表があり、プラスチックの日が違う (②は毎週月曜)。市に確かめてください'], ['桜町']] },
@@ -77,19 +82,19 @@ export const COURSES = [
   { id: 'shinminato-2-moth', pdf: 'shinminato', rows: [2, 3], burn: 'moth', areas: [['善光寺自治会']] },
   { id: 'shinminato-3-tufr', pdf: 'shinminato', rows: [4, 5], burn: 'tufr', areas: [['本町一丁目']] },
   { id: 'shinminato-3-x', pdf: 'shinminato', rows: [4, 5], burn: null, areas: [['南長徳寺自治会1区']], missing: NO_BURN },
-  { id: 'shinminato-4-x', pdf: 'shinminato', rows: [6, 7], burn: null, areas: [['奈呉町自治会']], missing: NO_BURN },
+  // ID の「-x」は、燃えるごみの曜日を不明としていたときのまま (購読 URL を変えないため。hojyozu-2-x・hojyozu-3-x も同じ)
+  { id: 'shinminato-4-x', pdf: 'shinminato', rows: [6, 7], burn: 'tufr', areas: [matched('放生津町', '奈呉町自治会', '奈呉町自治会は放生津町の中', HOJOZU_WHY)] },
   { id: 'shinminato-5-tufr', pdf: 'shinminato', rows: [8, 9], burn: 'tufr', areas: [['港町']] },
   { id: 'shinminato-6-tufr', pdf: 'shinminato', rows: [10, 11], burn: 'tufr', areas: [['庄川本町']] },
   { id: 'shinminato-6-moth', pdf: 'shinminato', rows: [10, 11], burn: 'moth', areas: [['西新湊（南長徳寺自治会の一部）']] },
   // 放生津地区①
   { id: 'hojyozu-1-moth', pdf: 'hojyozu', rows: [0, 1, 2, 3], burn: 'moth', areas: [['海王町'], ['越の潟町'], ['八幡町二丁目'], ['八幡町三丁目']] },
   { id: 'hojyozu-1-tufr', pdf: 'hojyozu', rows: [0, 1, 2, 3], burn: 'tufr', areas: [['八幡町一丁目']] },
-  { id: 'hojyozu-2-x', pdf: 'hojyozu', rows: [4, 5, 6, 7], burn: null, areas: [['中町自治会']], missing: NO_BURN },
-  { id: 'hojyozu-3-x', pdf: 'hojyozu', rows: [8, 9, 10, 11], burn: null, areas: [['山王町自治会']], missing: NO_BURN },
-  // 囲みの「二の丸町」と表の「二の丸自治会」を同じ所とみなした (meta.yaml)。ID は、二の丸町が燃えるごみだけのコースだったときのまま
-  // (購読 URL を変えないため)。二の丸町は表に名前が無いので、囲みの文字にあることを確かめる (inBox)
-  { id: 'hojyozu-burn-moth', pdf: 'hojyozu', rows: [4, 5, 6, 7], burn: 'moth', areas: [['二の丸町', NINOMARU, NINOMARU_WHY], ['二の丸自治会', NINOMARU, NINOMARU_WHY]], inBox: ['二の丸町'] },
-  { id: 'hojyozu-burn-tufr', pdf: 'hojyozu', rows: [], burn: 'tufr', areas: [['荒屋本町自治会'], ['放生津町', '新湊地区のカレンダーの囲みにも 火・金 とある']], missing: NO_TABLE },
+  { id: 'hojyozu-2-x', pdf: 'hojyozu', rows: [4, 5, 6, 7], burn: 'tufr', areas: [matched('放生津町', '中町自治会', '中町自治会は放生津町の中', HOJOZU_WHY)] },
+  { id: 'hojyozu-3-x', pdf: 'hojyozu', rows: [8, 9, 10, 11], burn: 'tufr', areas: [matched('放生津町', '山王町自治会', '山王町自治会は放生津町の中', HOJOZU_WHY)] },
+  // ID は、二の丸町が燃えるごみだけのコースだったときのまま (購読 URL を変えないため)
+  { id: 'hojyozu-burn-moth', pdf: 'hojyozu', rows: [4, 5, 6, 7], burn: 'moth', areas: [matched('二の丸町', '二の丸自治会', '同じ所', NINOMARU_WHY)] },
+  { id: 'hojyozu-burn-tufr', pdf: 'hojyozu', rows: [], burn: 'tufr', areas: [['荒屋本町自治会']], missing: NO_TABLE },
   // 放生津地区② (アウトライン化した PDF。行の中身は H2 に書き起こし)
   { id: 'hojyozu2-tatemachi', pdf: 'hojyozu2', rows: [0, 1, 2, 3], burn: 'moth', areas: [['立町']] },
   { id: 'hojyozu2-chuomachi', pdf: 'hojyozu2', rows: [4, 5, 6, 7], burn: 'tufr', areas: [['中央町', '新湊地区のカレンダーにも中央町の表があり、プラスチックの日が違う (新湊は第2・第4月曜だけ)。市に確かめてください']] },
@@ -153,6 +158,10 @@ export const NAME_IN_PDF = {
   '土合（北部）': '土合北部のみ',
   '中太閤山１～６丁目': '中太閤山１～６丁目',
   '市営住宅（赤井）': '市営住宅(赤井)',
+  '二の丸町（二の丸自治会）': '二の丸自治会',
+  '放生津町（中町自治会）': '中町自治会',
+  '放生津町（山王町自治会）': '山王町自治会',
+  '放生津町（奈呉町自治会）': '奈呉町自治会',
 };
 
 // 囲み (燃えるごみ) にも名前があることを確かめる組。囲みは表の左の領域 (x < 表の左端) の文字。
