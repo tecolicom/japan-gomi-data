@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><pre id=o>…</pre><script>
+(async()=>{const o=[];for(const k of ['old','new']){const u=new URL(k+'/ics/tonami/courses.json',location).href;
+for(const m of ['force-cache','default']){const r=await fetch(u,{cache:m});const t=await r.text();o.push([k,m,'番号あり='+t.includes('"no"'),r.headers.get('date')].join(' | '));}}
+document.getElementById('o').textContent=o.join('\n')+'\n'+new Date().toUTCString()+' おわり';})()</script>
