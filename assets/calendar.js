@@ -33,9 +33,9 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   // 印刷用 PDF は新しいタブで見せる。作り終えてから window.open すると、押した操作から時間が空いて
   // ポップアップとして止められるので、押した瞬間に空のタブを開いておき、できたら PDF に差し替える。
   // PDF を画面に出せないブラウザ (navigator.pdfViewerEnabled が false) ではタブを開かず、そのまま保存する。
-  document.getElementById('pdf').addEventListener('click', async function () {
-    const idle = '印刷用PDF', viewer = navigator.pdfViewerEnabled !== false;
-    const flat = view === 'rows'; // 横一列を見ているときは横一列、ほかの表示では連続の形を出す
+  // 出す形は押したボタンで決まり (data-pdf。weeks は連続、rows は横一列)、画面の表示とは関係しない。
+  for (const button of document.querySelectorAll('[data-pdf]')) button.addEventListener('click', async function () {
+    const idle = (this.dataset.idle ??= this.textContent), flat = this.dataset.pdf === 'rows', viewer = navigator.pdfViewerEnabled !== false;
     const tab = viewer ? window.open('', '_blank') : null;
     const say = (s) => { try { tab.document.body.textContent = s; } catch { /* タブが無いか、もう閉じられた */ } };
     if (tab) {
@@ -44,12 +44,13 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
       say('印刷用PDFを作っています…');
     }
     this.disabled = true;
+    this.style.minWidth = `${this.offsetWidth}px`; // 名前が短くなる間も、隣のボタンを動かさない
     this.textContent = '作っています…';
     try {
       const { makePdf } = await part('print-pdf.mjs');
       const { href, name } = await makePdf(latestOnly(), document.baseURI.replace(/[^/]*$/, '') + `cal/${q}/`, flat);
       const opened = tab && !tab.closed;
-      // ふだんはボタン 1 つだけにする。タブを開けなかったときだけ、このタブで開くリンクを出す
+      // ふだんはボタンだけにする。タブを開けなかったときだけ、このタブで開くリンクを出す
       // (別タブを開けないアプリ内ブラウザでも動くように)
       document.getElementById('pdfopen')?.remove();
       if (opened) {
@@ -241,7 +242,6 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
   document.getElementById('viewtoggle').addEventListener('click', (e) => {
     if (!e.target.dataset.view) return;
     view = e.target.dataset.view;
-    document.getElementById('pdfopen')?.remove(); // 前に選んでいた形の PDF を残さない
     render();
   });
   for (const mq of [wide, middle]) mq.addEventListener('change', () => { if (view === 'weeks') render(); });
