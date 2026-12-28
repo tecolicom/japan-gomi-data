@@ -252,6 +252,9 @@ if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q)) {
     render();
   });
   for (const mq of [wide, middle]) mq.addEventListener('change', () => { if (view === 'weeks') render(); });
+  // ボタンの「1年分」は、実際に並べる月 (最新の版) の長さに合わせる。半年ぶんしか公表しない町も、15 か月ぶんの町もある
+  const n = (latest || months).length, span = n === 6 ? '半年分' : n % 12 ? `${n}か月分` : `${n / 12}年分`;
+  for (const b of document.querySelectorAll('#viewtoggle button')) b.textContent = b.textContent.replace('1年分', span);
   document.getElementById('viewtoggle').hidden = false;
   return render();
 }).catch(() => err('カレンダーデータの読み込みに失敗しました (再読み込みしてください)。'));
