@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light;
+  --bg: #fbfcfd; --panel: #f0f4f8; --ink: #191b1e; --sub: #59616b; --line: #dde3ea;
+  --accent: #2a78d6; --accent-ink: #1c5cab; --sun: #c0392b; --sat: #1c5cab;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #16181b; --panel: #1e2226; --ink: #edeff2; --sub: #a6adb6; --line: #333a42;
+    --accent: #3987e5; --accent-ink: #86b6ef; --sun: #e07060; --sat: #86b6ef;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  font-size: 15.5px; line-height: 1.7; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 16px 60px; }
+a { color: var(--accent-ink); }
+header.top { margin-bottom: 14px; }
+.crumb { font-size: 13px; margin-bottom: 10px; }
+h1 { font-size: 20px; margin: 0 0 2px; line-height: 1.4; }
+/* コースの番号。名前の前に小さく置く */
+h1 small, .course h3 small { margin-right: 2px; font-size: 13px; font-weight: normal; color: var(--sub); }
+.areas { font-size: 13px; color: var(--sub); margin: 0 0 10px; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.acts a, .acts button { font-size: 13.5px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; text-decoration: none; cursor: pointer; font-family: inherit; }
+.acts .ghost { background: transparent; color: var(--accent-ink); }
+.calnav { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 8px; }
+.calnav[hidden] { display: none; }
+.calnav h2 { font-size: 17px; margin: 0; }
+.calnav button { font-size: 13.5px; padding: 5px 12px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); cursor: pointer; font-family: inherit; }
+.calnav button:disabled { opacity: .35; cursor: default; }
+.viewtoggle { text-align: right; margin: 0 0 8px; }
+.viewtoggle button { font-size: 13px; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--line);
+  background: transparent; color: var(--accent-ink); cursor: pointer; font-family: inherit; }
+.viewtoggle button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 600; }
+.acts button:disabled { opacity: .6; cursor: default; }
+#grid.year { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px 20px; }
+#grid.year h3 { font-size: 15px; margin: 10px 0 4px; }
+#grid.year td { height: 52px; padding: 1px; }
+#grid.year .dnum { font-size: 11px; margin-bottom: 2px; }
+#grid.year .chip { font-size: 10px; line-height: 1.4; border-radius: 3px; }
+/* 週をつなげた 1 年分。月が変わるたびに (--k)、月名ごと右下へずらし、空いた帯に曜日を置く */
+body.wide main { max-width: 1440px; }
+#grid.cont { display: flex; align-items: flex-start; gap: 10px; --step: 15px; --row: 56px; padding-right: calc(var(--n) * var(--step)); }
+#grid.cont section { flex: 1; min-width: 0; display: flex; gap: 6px; padding-top: var(--step);
+  height: calc(var(--rows) * var(--row) + (var(--n) + 1) * var(--step)); }
+.mnames { flex: 0 0 34px; display: flex; flex-direction: column; justify-content: space-around; }
+.mnames h3 { position: relative; margin: 0; text-align: center; font-size: 31px; line-height: 1; transform: translateX(calc(var(--k) * var(--step))); }
+.mnames h3 small { position: absolute; inset: auto 0 calc(100% + 5px); font-size: 10px; font-weight: normal; }
+.weeks { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: var(--row); align-content: start; }
+.weeks > div { position: relative; min-width: 0; padding: 4px 2px 0 3px; }
+/* ずらしは transform にしない。倍率 110% などで半端な位置になり、線がにじむ (left / top なら画面の点にそろう) */
+.weeks > [style] { left: calc(var(--k) * var(--step)); top: calc(var(--k) * var(--step)); }
+/* 線は、薄い線 (::before) の上に月の外枠を重ねる。1 つの border に 2 色を混ぜると、角が斜めに分かれて外枠が欠ける。
+   外枠の上と左 (::after) はマスの内側、右と下 (b) はすぐ外側に引き、隣のマスの線と同じ位置でつながるようにする */
+.weeks > [style]::before, .weeks > [style]::after, .weeks b { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  border: 0 solid var(--sub); pointer-events: none; }
+.weeks > [style]::before { border-color: var(--line); border-width: 1px 0 0 1px; }
+.weeks > .t::after { border-top-width: 1px; } .weeks > .l::after { border-left-width: 1px; }
+.weeks b { box-sizing: content-box; }
+.weeks > .b b { border-bottom-width: 1px; } .weeks > .r b { border-right-width: 1px; }
+/* 曜日は、上の月の枠より、自分の月の枠に近く置く */
+.weeks .wd { position: absolute; left: 0; right: 0; top: calc(2px - var(--step)); height: calc(var(--step) - 1px); text-align: center;
+  font-style: normal; font-size: 10px; line-height: calc(var(--step) - 1px); color: var(--sub); }
+.weeks .wd.sun { color: var(--sun); } .weeks .wd.sat { color: var(--sat); }
+.weeks .dnum { font-size: 11.5px; margin-bottom: 2px; }
+.weeks .chip { font-size: 10px; line-height: 1.45; border-radius: 3px; padding: 0 1px; margin-bottom: 1px; }
+.weeks .dnum + .chip:last-child { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; line-height: 1.25; padding: 2px 1px; font-feature-settings: 'palt'; }
+.weeks .unk { background: repeating-linear-gradient(135deg, var(--bg), var(--bg) 4px, #d6a30029 4px, #d6a30029 8px); }
+.weeks .unk .dnum::after { content: '⚠'; margin-left: 2px; font-size: 10px; color: #b98a00; }
+.closed { display: block; width: 22px; margin: 0 auto; border: 1px solid var(--sun); border-radius: 50%; color: var(--sun);
+  font-size: 12px; line-height: 20px; text-align: center; }
+/* 1 列で 12 か月をつなげる幅では、右へのずれが積もってマスが細るので、縦の隙間だけにする */
+@media (max-width: 619px) { #grid.cont { padding-right: 0; } .weeks > [style] { left: 0; } .mnames h3 { transform: none; } }
+/* 1 か月を横一列にした 1 年分。入りきらない幅では表だけを横に動かし、月の数字は左に残す。高さは全部の月でそろえる */
+#grid.flat { overflow-x: auto; }
+.flat .weeks { grid-template-columns: 30px repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(54px, 1fr);
+  min-width: calc(31px + var(--cols) * 32px); padding: 0 1px 1px 0; }
+.flat .weeks > div { padding: 4px 1px 3px; }
+.flat .weeks > .wd { position: static; font-size: 11px; line-height: 18px; height: 18px; }
+.flat h3 { position: sticky; left: 0; z-index: 1; margin: 0; background: var(--bg); display: flex; flex-direction: column; justify-content: center;
+  text-align: center; font-size: 21px; line-height: 1; }
+.flat h3 small { font-size: 10px; font-weight: normal; margin-bottom: 5px; }
+.flat .weeks .chip { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; line-height: 1.25; padding: 1px 0; font-feature-settings: 'palt'; }
+/* 週の境目 (土曜と日曜の間) は外枠より太くし、下の月でも曜日を追えるようにする */
+.flat .weeks > .w::before { border-left: 2px solid var(--sub); } .flat .weeks > .e.r b { border-right-width: 2px; }
+.flat .weeks > .w { padding: 4px 0 3px 2px; } .flat .dnum { padding-left: 2px; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+th { padding: 4px 0; font-size: 12.5px; }
+th.sun { color: var(--sun); } th.sat { color: var(--sat); }
+td { vertical-align: top; border: 1px solid var(--line); height: 74px; padding: 2px; }
+td.empty { background: var(--panel); }
+.dnum { font-size: 12.5px; line-height: 1; margin-bottom: 3px; }
+.dnum.sun { color: var(--sun); } .dnum.sat { color: var(--sat); }
+.chips { display: flex; flex-direction: column; gap: 2px; }
+.chip { display: block; color: #fff; text-align: center; border-radius: 4px;
+  font-size: 11.5px; line-height: 1.5; padding: 0 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.legend { display: flex; gap: 8px 14px; flex-wrap: wrap; margin: 16px 0 0; font-size: 13px; }
+.legend .chip { display: inline-block; min-width: 3.2em; margin-right: 4px; }
+/* 収録期間 — 自治体ごとに違う (4月起点/10月起点/暦年/半期)。範囲外は展開していない */
+.period { margin: 2px 0 0; font-size: 12.5px; color: var(--sub); }
+/* 収集の有無が一次ソースから確定できない区間。「収集なし」ではなく「不明」 */
+.unknote { margin: 12px 0 0; padding: 9px 11px; border: 1px solid #d6a300; border-radius: 6px;
+  background: rgba(214, 163, 0, .09); font-size: 13px; line-height: 1.5; }
+.unknote b { font-weight: 600; }
+.unknote .why { color: var(--sub); font-size: 12.5px; }
+td.unk { background: repeating-linear-gradient(135deg, transparent, transparent 4px,
+  rgba(214, 163, 0, .16) 4px, rgba(214, 163, 0, .16) 8px); }
+td.unk .dnum::after { content: '⚠'; margin-left: 3px; font-size: 11px; color: #b98a00; }
+footer { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--sub); }
+#err { color: var(--sun); }
+/* 自治体のページ (cal/<handle>/) */
+.find { background: var(--panel); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+.find[hidden] { display: none; }
+.find label { display: block; font-weight: bold; margin-bottom: 6px; }
+.find input { width: 100%; font-size: 17px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font-family: inherit; }
+.hint { font-size: 13px; color: var(--sub); margin: 6px 0 0; }
+.count { font-weight: bold; margin: 0 0 4px; }
+#list { display: grid; gap: 10px; }
+#list .hint { margin: 0 0 4px; }
+.course { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.course h3 { margin: 0 0 2px; font-size: 16px; }
+.course h3 a { text-decoration: none; }
+.course .areas { margin: 0 0 8px; }
+.course .acts { margin-bottom: 0; }
+.course .hit { font-weight: bold; color: var(--ink); }
+.course small { font-size: 12px; }
+details.areas summary { cursor: pointer; }
+.course sup { font-size: 10px; line-height: 0; }
+/* 地区の注記。地区名の後ろにまとめる。.more は、畳んである地区だけの注記 */
+.anotes { margin: -4px 0 8px; font-size: 12px; color: var(--sub); }
+.anote { padding-left: 1em; text-indent: -1em; }
+.anote > * { text-indent: 0; }
+.anote summary { width: fit-content; cursor: pointer; }
+.anote p { margin: 2px 0; }
+details.areas:not([open]) + .anotes .more { display: none; }
+/* コース不明の地区。1 つの枠に、分かっている曜日の同じ地区ごとに並べる */
+.undet { border-top: 1px solid var(--line); padding: 8px 0; font-size: 13.5px; }
+.undet:last-child { padding-bottom: 0; }
+.undet p { margin: 0; }
+.undet .name { color: var(--ink); }
+.undet details { font-size: 12px; color: var(--sub); }
+.undet summary { width: fit-content; cursor: pointer; }
+/* 利用者向けの備考 (meta.yaml の notices) */
+.notice { margin: 8px 0 0; padding: 7px 11px; border-left: 3px solid var(--sub); font-size: 13.5px; }
