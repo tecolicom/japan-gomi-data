@@ -28,7 +28,7 @@ jobs:
       - name: assemble site
         run: |
           mkdir -p _site/docs
-          cp index.html calendar.html _site/
+          cp index.html calendar.html report.html _site/
           cp -r assets cal ics _site/
           cp -r docs/images _site/docs/
       - uses: actions/configure-pages@v6

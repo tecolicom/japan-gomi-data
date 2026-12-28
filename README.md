@@ -227,7 +227,7 @@ course 単位の取得メタは各 `course-*.yaml` の `metadata.source`(`pdf_ur
 検証の強度と限界 (独立照合/自己照合の区別、確率論的な信頼度の考え方) は
 `docs/opendata-sources.md` の「検証の考え方」を参照。
 機械変換のため誤りが残りうる。実際のごみ出しは各自治体の公式情報も併せて確認すること。
-誤りに気づいた場合の報告先は各ダウンストリーム(街てこり等)の Discord などを利用のこと。
+誤りに気づいた場合は [間違いや情報の知らせ方](https://tecolicom.github.io/japan-gomi-data/report.html) を参照。
 
 ## カレンダー購読 (.ics)
 
