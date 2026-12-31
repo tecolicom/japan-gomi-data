@@ -81,3 +81,7 @@ PDF のファイル名は配布元と同じ。Last-Modified はサーバーの�
 | `kurobe-tanke-sample.png` | 328250 | `3f660342aa732bb8` |
 | `kurobe-tanke-sample-v2.png` | 327709 | `7797c99a6b24289f` |
 | `kurobe-tanke-sample-v3.png` | 314629 | `235cdd1ffbe57ef2` |
+
+## 記事用に撮った公開ページの画面
+
+`kurobe-tanke-weeks-page.png` は、japan-gomi-data の公開ページ https://tecolicom.github.io/japan-gomi-data/cal/kurobe/3/?view=weeks (田家地区、表示「1年分（連続）」) を 2026-12-31 に開いて撮った画面の、見出しから凡例までの部分 (幅 1146 px)。523066 バイト、SHA-256 先頭16桁 `1ab7b22904f6083b`。
